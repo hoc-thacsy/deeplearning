@@ -1,5 +1,7 @@
 # Chấm bài C++ và phản hồi tiếng Việt
 
+Đọc [báo cáo chuẩn hóa và so sánh LoRA với RL](BAO_CAO_TASK2_LORA_RL.md) để xem kết quả trên 32 bài có nhãn và lộ trình cho ba task. Với dữ liệu và cache trên máy hiện tại, chạy `.\run_task2_joint.ps1` để tái lập. Dùng `.\run_task2_joint.ps1 -CheckOnly` để kiểm tra lại kết quả đã lưu.
+
 **Task 2 v3 đạt 0,3484 trên public.** Xem [phân tích lỗi, thí nghiệm LoRA và kế hoạch tiếp theo](KE_HOACH_TASK2_FINETUNE.md). Hai cấu hình LoRA được đánh giá cục bộ và chưa dùng để nộp.
 
 Xem [hướng dẫn chạy, kiểm thử và nộp Task 2 v3 và Task 3 v2](CAI_TIEN_TASK_2_3.md). Chạy `.\run_refined.ps1 -FromCache` khi đã có đủ kết quả trung gian trên máy. Hai file nộp riêng nằm trong `runs/refined/task2/` và `runs/refined/task3/`.
