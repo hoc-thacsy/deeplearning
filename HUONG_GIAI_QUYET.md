@@ -4,16 +4,16 @@
 
 Nhóm nên so sánh **prompting** và **fine-tune mô hình open-weight bằng QLoRA** trên cùng tập đánh giá. Hiện có thể làm ngay bộ đọc dữ liệu, kiểm tra định dạng, bộ kiểm thử và bản prompting đầu tiên. Tập 32 bài chỉ đủ để kiểm tra quy trình và phát hiện vấn đề ban đầu. Cần tập train chính thức để huấn luyện và đánh giá khả năng tổng quát hóa.
 
-Tài liệu này phân biệt số liệu đã đo trên các file trong thư mục với phương án dự kiến triển khai. Chưa có kết quả chạy mô hình hay điểm leaderboard.
+**Bắt đầu ở [mục 7](#7-chạy-nhanh-kiểm-thử-từng-bước-và-quyết-định-đổi-hướng)** để chạy thử ngay. [Mục 8](#8-kết-quả-chạy-thử-cục-bộ) ghi kết quả quan sát trên bộ mẫu. Chưa có điểm leaderboard hoặc kết quả fine-tune.
 
 ## 1. Dữ liệu thực tế trong thư mục
 
-Đã đối chiếu [đề bài](debai.md), [mẫu nộp Task 1](sample_submission_task1__DL-XH33AE3K.json), [README bộ mẫu](public-test-cham-diem-phan-hoi-2-files/sample_dataset/sample_dataset/README.md), các JSON, đường dẫn tới 360 file C++ và hai CSV. Hai ZIP con có SHA-256 khớp với `metadata.txt`. Nội dung các file giải nén khớp với ZIP tương ứng.
+Đã đối chiếu [đề bài](debai.md), `sample_submission_task1__DL-XH33AE3K.json`, `public-test-cham-diem-phan-hoi-2-files/sample_dataset/sample_dataset/README.md`, các JSON, đường dẫn tới 360 file C++ và hai CSV. Hai ZIP con có SHA-256 khớp với `metadata.txt`. Nội dung các file giải nén khớp với ZIP tương ứng.
 
 | Thư mục tính từ `public-test-cham-diem-phan-hoi-2-files/` | Số đề | Số bài duy nhất theo ID | Vai trò |
 |---|---:|---:|---|
-| [sample_dataset/sample_dataset/](public-test-cham-diem-phan-hoi-2-files/sample_dataset/sample_dataset/) | 2 | 32 | Có nhãn. EX01 có 15 bài, EX02 có 17 bài. README xác định đây là bộ minh họa. |
-| [public_test_release/public_test_release/](public-test-cham-diem-phan-hoi-2-files/public_test_release/public_test_release/) | 6 | 328 | Không có `output`. Dùng để chạy suy luận và tạo file nộp public. |
+| `sample_dataset/sample_dataset/` | 2 | 32 | Có nhãn. EX01 có 15 bài, EX02 có 17 bài. README xác định đây là bộ minh họa. |
+| `public_test_release/public_test_release/` | 6 | 328 | Không có `output`. Dùng để chạy suy luận và tạo file nộp public. |
 
 Trong mỗi bộ, ba file task dùng chung tập `sample_id`. Mỗi đường dẫn `input.code_file` đều tồn tại và đọc được bằng UTF-8. Mỗi bài có thể xuất hiện ở cả ba task nên cần chia tập theo bài trước khi tạo ví dụ huấn luyện.
 
@@ -32,7 +32,7 @@ Trong mỗi bộ, ba file task dùng chung tập `sample_id`. Mỗi đường d�
 | Quan sát đã kiểm tra | Hệ quả và cách xử lý |
 |---|---|
 | Cả 32 bài mẫu và 328 bài public ở Task 1, 2 đều có `compile_log = ""` và `test_report = null`. README mô tả 8 test cho EX02 nhưng cả 17 bài EX02 đều thiếu báo cáo. | Đánh dấu là thiếu dữ liệu. Nếu suy ra log rỗng nghĩa là biên dịch được, sẽ sai 6/32 bài mẫu. Tách kết quả tự đo khỏi trường gốc. |
-| Task 3 mẫu cho sẵn `input.taxonomy_error`, trùng tập nhãn Task 2 ở 32/32 bài. Task 3 public không có trường này và yêu cầu cả `taxonomy_error` lẫn `feedback` ở đầu ra. | Theo [định dạng public](public-test-cham-diem-phan-hoi-2-files/public_test_release/public_test_release/task3_feedback.json) và đề bài. Loại nhãn thật khỏi đầu vào. Khi thử trên mẫu, dùng nhãn Task 2 làm đích đối chiếu. |
+| Task 3 mẫu cho sẵn `input.taxonomy_error`, trùng tập nhãn Task 2 ở 32/32 bài. Task 3 public không có trường này và yêu cầu cả `taxonomy_error` lẫn `feedback` ở đầu ra. | Theo định dạng `task3_feedback.json` của public và đề bài. Loại nhãn thật khỏi đầu vào. Khi thử trên mẫu, dùng nhãn Task 2 làm đích đối chiếu. |
 | EX01 ghi 2,5 điểm mỗi câu trong `problems`, nhưng `statement` và README ghi 1/4/2/3. Ba đề nhiều câu public thống nhất 1/4/2/3. | Với EX01, tạm ưu tiên 1/4/2/3 và ghi rõ ngoại lệ trong cấu hình. Không áp dụng ngoại lệ cho đề mới. Báo xung đột trước khi huấn luyện. |
 | Public có 328 ID nhưng chỉ 326 nội dung C++ khác nhau theo SHA-256. Hai file 0 byte thuộc hai đề Midterm khác nhau, thêm một cặp file giống hệt nhau ở Final. | Giữ đủ 328 đầu ra. Khóa lưu kết quả cần có cả đề, nội dung, phiên bản mô hình, task và mức phản hồi nếu có. Trùng nội dung chưa đủ để kết luận sao chép. |
 | Trong 6 bài mẫu có `compilable = 0`, ba bài EX01 được 0 điểm, ba bài EX02 vẫn được 1 điểm ở `code_quality`. | Áp dụng quy định điểm 0 theo từng đề. Không đặt quy tắc chung rằng biên dịch lỗi thì mọi chiều đều bằng 0. |
@@ -194,22 +194,112 @@ Ví dụ riêng cho phần `output` của Task 2 là `{"taxonomy_error":["Lỗi 
 - [ ] Task 2–3 chỉ chứa nhãn hợp lệ, không lặp. Task 3 có phản hồi tiếng Việt không rỗng và đúng mức yêu cầu.
 - [ ] File dưới 200 MB. Chạy trình kiểm tra chính thức khi có. Đề giới hạn 2 lượt/ngày/nhóm, file lỗi vẫn mất lượt và bảng lấy lần nộp mới nhất.
 
-## 7. Kế hoạch 8 tuần
+## 7. Chạy nhanh, kiểm thử từng bước và quyết định đổi hướng
 
-| Tuần | Việc cần hoàn thành | Tiêu chí kiểm tra |
+**Mục tiêu của lượt đầu là tìm lỗi sớm.** Dừng ngay khi một bước sai. Chỉ mở rộng từ 2 lên 8 rồi 32 bài sau khi đã xác định đầu ra hợp lệ. Thời gian bên dưới là ước lượng cho máy đã có Python, Ollama và mô hình. Việc nhận train, fine-tune và chấm private phụ thuộc dữ liệu và tài nguyên thực tế.
+
+### Bước 1 — Kiểm tra đầu vào và bộ đo (khoảng 1 phút)
+
+Trong PowerShell, đứng tại thư mục chứa `debai.md`. Nếu vừa clone, giải nén bộ dữ liệu được cấp riêng theo cấu trúc mục 1. Các file dữ liệu và thư mục `runs/` được loại khỏi Git.
+
+```powershell
+$env:PYTHONUTF8 = "1"
+$public = ".\public-test-cham-diem-phan-hoi-2-files\public_test_release\public_test_release"
+py -3.12 -m unittest -v
+py -3.12 quickcheck.py audit
+py -3.12 quickcheck.py audit --data $public
+```
+
+**Qua bước này khi** 8 kiểm thử đạt, mẫu có 32 ID và 0 file trống, public có 328 ID và 2 file trống. Nếu sai đường dẫn, chọn thư mục chứa trực tiếp `exams.json` và ba file task. Nếu sai ID hoặc thiếu file, kiểm tra lại bản giải nén trước khi chạy mô hình.
+
+### Bước 2 — Chạy một bài mỗi đề (khoảng 1–3 phút)
+
+Dùng Ollama cục bộ. Nếu dịch vụ chưa chạy, mở PowerShell thứ hai và chạy `ollama serve`. Cổng mặc định là 11434. Lệnh `run` chỉ gửi yêu cầu tới 127.0.0.1 và dùng `mistral:latest` có sẵn trên máy. Dùng `--port 11435` nếu chọn cổng khác tương ứng. Không gửi dữ liệu lớp lên dịch vụ bên ngoài.
+
+```powershell
+ollama list
+$run = "runs/" + (Get-Date -Format "yyyyMMdd-HHmmss")
+py -3.12 quickcheck.py run --task 1 --per-exam 1 --file "$run/smoke1.json"
+py -3.12 quickcheck.py check --task 1 --per-exam 1 --file "$run/smoke1.json"
+```
+
+Kỳ vọng hai lần đều in `Valid rows 2 subset only`. Thử bỏ `--per-exam 1` khi chạy lại **check**. Công cụ phải từ chối file thiếu ID với thông báo `Wrong row count`. Đây là ca kiểm thử âm, không gửi file này lên bảng xếp hạng. Nếu lỗi kết nối, kiểm tra cổng. Nếu thiếu mô hình, chuẩn bị đúng bản local. Nếu báo `context limit`, rút gọn đề và chia theo hàm, giữ P1 và quy tắc chấm. Không bỏ bài dài khỏi tập đánh giá.
+
+### Bước 3 — So sánh hai cách hỏi Task 1 trên cùng 8 bài (khoảng 2–5 phút)
+
+```powershell
+py -3.12 quickcheck.py run --task 1 --variant base --per-exam 4 --file "$run/base8.json"
+py -3.12 quickcheck.py run --task 1 --variant checklist --per-exam 4 --file "$run/list8.json"
+```
+
+`base` là A0. `checklist` thêm lời nhắc kiểm tra theo loại đề. Biến thể này chưa chạy C++ và chưa phải A1 ở mục 5. Hai lệnh lấy bốn ID đầu mỗi đề theo thứ tự file, dùng seed 42 và nhiệt độ 0. Giữ nguyên dữ liệu, digest, máy và tham số khi so sánh. Chạy lại với tên file mới để tránh ghi đè. Dùng `check` với cùng `--per-exam` để đọc kết quả cũ mà không gọi lại mô hình.
+
+So QWK trước, rồi MAE, số bài có sai số từ 3 điểm và số lần đúng từng chiều. `qwk = None` nghĩa là mẫu không đủ biến thiên để tính chỉ số đó. Nếu tổng đúng nhưng thành phần sai, kiểm tra từng chiều. Nếu chỉ một loại đề cải thiện, thử tách prompt cho hai loại. Không chọn cấu hình cuối dựa trên 8 bài.
+
+### Bước 4 — Kiểm tra Task 2 và 3 trước khi tăng số lượng
+
+```powershell
+py -3.12 quickcheck.py run --task 2 --per-exam 1 --file "$run/smoke2.json"
+py -3.12 quickcheck.py run --task 3 --per-exam 1 --file "$run/smoke3.json"
+```
+
+Task 2 kiểm tra danh sách rỗng, trùng, sai tên nhãn và macro/micro-F1. Quy ước cục bộ cho F1 là 0 nếu cả nhãn thật và dự đoán không có phần tử dương. Vì vậy macro-F1 trên hai bài có thể thấp ngay cả khi khớp hoàn toàn. Task 3 trong công cụ này tự đoán lỗi và sinh phản hồi trong **cùng một lần gọi**, chưa dùng chuỗi hai bước ở mục 4. Ở Level 1, chương trình thay văn bản tự do bằng một trong hai câu mẫu tùy việc có dự đoán lỗi hay không. Ở Level 2, chương trình giữ tên hàm dưới dạng văn bản thường. F1 ở đây chỉ đo nhãn. Cảnh báo mã ở Level 1–2 dùng biểu thức chính quy, có thể bỏ sót lời giải bằng văn xuôi.
+
+Trên **bộ mẫu có nhãn**, đọc đối chiếu một số phản hồi với định nghĩa từng mức. Thử phản hồi giả định có câu lệnh C++ ở Level 2, gợi ý sửa ở Level 2 và nêu nguyên nhân ở Level 1. Cả ba phải bị từ chối khi hoàn thiện bộ kiểm tra mức. Trên public và private, toàn bộ xử lý phải tự động.
+
+### Bước 5 — Mở rộng khi đã có lý do
+
+Chạy 32 bài mẫu với biến thể được giữ lại. Ví dụ dùng `checklist` theo kết quả mục 8. Đổi về `base` nếu biến thể mới không cải thiện trên tập lớn hơn. Có thể ước lượng thời gian bằng số giây mỗi bài sau khi máy đã nạp mô hình nhân với số bài còn lại, tính riêng từng loại đề.
+
+```powershell
+py -3.12 quickcheck.py run --task 1 --variant checklist --file "$run/checklist32.json"
+py -3.12 quickcheck.py check --task 1 --file "$run/checklist32.json"
+```
+
+Không có `--per-exam` nghĩa là chạy hết tập được chọn. Với tập train chính thức, tách validation trước, giữ cố định danh sách ID và dùng cùng bộ đo trên cả hai mô hình. Lưu mỗi thí nghiệm một dòng gồm phiên bản, thay đổi duy nhất, tập đánh giá, metric chính, lỗi lớn, thời gian và quyết định. Chỉ dùng 32 bài mẫu để nhận diện lỗi và ước lượng chi phí.
+
+| Tín hiệu quan sát | Thay đổi tiếp theo | Điều kiện giữ hoặc quay lại |
 |---|---|---|
-| 1 | Bộ đọc dữ liệu, thống kê, kiểm tra JSON Task 1 | Đọc đủ 32 và 328 ID, phát hiện file trống, tổng điểm sai và ID trùng |
-| 2 | Zero-shot Task 1, tạo đáp án đối chiếu cho ba đề một câu | Chạy tự động, có nhật ký lỗi và thời gian mỗi bài |
-| 3 | Kiểm thử ba đề nhiều câu và chính sách P1 | Ca giả lập P1 sai không được cộng P2–P4 |
-| 4 | Task 2 và 3, kiểm tra rò rỉ dữ liệu, chuẩn hóa train khi nhận được | Chạy được Task 3 khi không có nhãn thật |
-| 5 | Chạy A0–A2 và thử QLoRA | Cùng tập validation, đo bộ nhớ và lưu cấu hình |
-| 6 | Fine-tune, thử nghiệm B1–B2, phân tích lỗi | Có bảng so sánh và phân tích nhãn hiếm, P1, phản hồi vượt mức |
-| 7 | Chốt cấu hình, kiểm tra tái lập và file nộp public | Chạy lại bằng một lệnh, kiểm tra đủ ID và đối chiếu kết quả |
-| 8 | Chạy private khi được cấp, hoàn thiện báo cáo và diễn tập | Đủ sản phẩm, có bảng đóng góp xác nhận bởi cả nhóm |
+| Lỗi JSON, thiếu bài, sai tổng hoặc rò nhãn | Sửa đầu vào, giới hạn cấu trúc đầu ra, chạy lại kiểm thử âm | Phải qua 100% kiểm tra cấu trúc trước khi so chất lượng |
+| Task 1 sai lớn chủ yếu ở đề nhiều câu | Thử tách kiểm tra P1 thành bước riêng. Dùng ca tự tạo P1 sai/P2 đúng, P1 đúng/P2 trống, P1 chưa rõ | Giữ nếu đúng tiên quyết, QWK tăng và lỗi lớn giảm trên validation. Khi chưa rõ P1, không tự chặn |
+| Task 1 sai chủ yếu ở đề một câu | Thêm kiểm thử cách ly theo mục 3.2 cho nhóm sai nhiều nhất | So với A0 trên cùng ID. Nếu QWK ngang nhau, ưu tiên MAE thấp rồi thời gian ngắn hơn |
+| Task 2 micro-F1 khá nhưng macro-F1 thấp | Xem số mẫu dương và recall từng nhãn. Thử ví dụ train cho nhãn hiếm, sau đó mới thử chỉnh ngưỡng | Giữ nếu macro-F1 trên validation tăng qua các lần chia tập. Bỏ thay đổi nếu chỉ cải thiện trên ví dụ đã dùng để chỉnh |
+| Task 3 vượt mức hoặc sai tiếng Việt | Tách chẩn đoán và diễn đạt, dùng mẫu câu theo mức, kiểm tra rồi sinh lại | Loại cấu hình làm lộ lời giải Level 1–2 trên bộ kiểm thử. Trong số còn lại, chọn chẩn đoán tốt hơn |
+| Hai thay đổi liên tiếp không cải thiện | Quay về cấu hình tốt nhất đã lưu. Chuyển sang nguồn bằng chứng khác hoặc fine-tune thay vì tiếp tục sửa prompt | Đây là quy ước tiết kiệm thời gian của nhóm. Khi chênh lệch nhỏ, kiểm tra lại trên fold khác trước khi chọn |
+| Fine-tune thiếu VRAM hoặc thua prompting | Thử 10 bước với batch 1, giảm độ dài, chia theo hàm. Nếu vẫn thiếu, dùng mô hình nhỏ hơn | Hoàn thành và báo cáo cả hai hướng theo đề. Có thể chọn prompting để nộp nếu tốt hơn |
 
-Nếu train chưa được phát đúng kế hoạch, tiếp tục kiểm thử bằng dữ liệu tự tạo và hoàn thiện prompting. Ghi rõ giới hạn của thí nghiệm, không gán nhãn thủ công cho public hay private.
+### Bước 6 — Chốt cấu hình và kiểm tra file nộp
+
+Khi có train, triển khai hướng B song song với việc cải thiện A nếu nhóm có đủ người. Thử một lượt huấn luyện ngắn trước, kiểm tra loss hữu hạn, lưu và nạp lại adapter, rồi mới chạy dài. Chọn theo validation riêng cho từng task. Dùng một tập giữ lại chưa tham gia chỉnh prompt để xác nhận lựa chọn. Không có bằng chứng rằng một cấu hình luôn tốt nhất trên private.
+
+Kiểm tra **file đầy đủ** do hệ thống cuối tạo ra bằng lệnh dưới. Đặt file ở đường dẫn tương ứng hoặc sửa `--file`. Không dùng tùy chọn giới hạn số bài.
+
+```powershell
+py -3.12 quickcheck.py check --task 1 --data $public --file "$run/task1/predictions.json"
+py -3.12 quickcheck.py check --task 2 --data $public --file "$run/task2/predictions.json"
+py -3.12 quickcheck.py check --task 3 --data $public --file "$run/task3/predictions.json"
+```
+
+Kỳ vọng `Valid rows 328 full input` và thông báo không có nhãn. Công cụ không thể xác nhận tính đúng của P1, điểm private hoặc mức phản hồi chỉ từ JSON. Dùng thêm bộ kiểm tra chính thức khi có. Chưa có lý do nộp nếu chỉ qua kiểm tra cấu trúc. Giữ lượt nộp cho cấu hình đã vượt bản trước trên validation.
+
+**Phạm vi đã có.** `quickcheck.py` dùng thư viện chuẩn Python, chạy prompting cục bộ, kiểm tra định dạng và đo sơ bộ. Bộ chạy C++ cách ly, truy xuất ví dụ train, chặn điểm tiên quyết bằng mã, đánh giá ngữ nghĩa phản hồi, fine-tune và lệnh tái lập toàn hệ thống là các phần cần triển khai tiếp. Không đưa dữ liệu sinh viên, dự đoán, log hoặc trọng số đã học lên Git.
 
 **Sản phẩm cuối kỳ** gồm repository riêng tư có hướng dẫn và lệnh tái lập, báo cáo 10–15 trang, model card, slide cho 15 phút trình bày và 10 phút hỏi đáp, bảng đóng góp và `predictions.json` cho private. Ghi công cụ AI đã dùng và mục đích ở cuối báo cáo. Không phát tán bài làm, tìm danh tính sinh viên hay chia sẻ dự đoán giữa các nhóm.
+
+## 8. Kết quả chạy thử cục bộ
+
+Ngày 16/12/2026, dùng Python 3.12, Ollama 0.6.5, RTX 2060 6 GiB, `mistral:latest` có digest `f974a74358d62a017b37c6f424fcdf2744ca02926c4f952513ddf474b2fa5091`. Nhiệt độ 0, seed 42, cửa sổ 4.096 token, tối đa 512 token sinh. Dữ liệu và file dự đoán nằm ngoài Git. Không có lượt nộp leaderboard nào trong phép thử.
+
+| Task 1 trên cùng 8 bài | QWK | MAE | Số bài lệch ≥ 3 điểm | QWK một câu | QWK nhiều câu |
+|---|---:|---:|---:|---:|---:|
+| `base` | 0,7128 | 1,50 | 1 | 0,1818 | 0,9841 |
+| `checklist` | 0,8351 | 1,25 | 1 | 0,5455 | 0,9841 |
+
+**Quyết định tạm thời.** Dùng `checklist` cho lượt 32 bài ở bước 5. Toàn bộ cải thiện MAE đến từ một bài EX02 giảm sai số từ 7 xuống 5 điểm. Cả hai biến thể đều đánh giá sai khả năng biên dịch ở bài này. Hơn nữa, số dự đoán đúng `complexity` giảm từ 6 xuống 5 và `code_quality` giảm từ 8 xuống 7. Vì vậy ưu tiên thử bổ sung tín hiệu biên dịch trong môi trường cách ly trước khi chỉnh thêm prompt. Bốn bài mỗi đề và thứ tự lấy cố định chưa đủ để kết luận biến thể nào tốt nhất.
+
+**Task 2 và 3 chỉ thử hai bài mỗi task.** Ban đầu mô hình liệt kê quá nhiều lỗi và một lần sinh Task 3 chạm giới hạn. Khi chuyển sang xét đúng/sai riêng cho từng nhãn, micro-F1 Task 2 tăng từ 0,20 lên 0,50 và macro-F1 từ 0,0667 lên 0,10. Task 3 hoàn thành cả hai bài, micro-F1 nhãn đạt 0,2857. Một phản hồi Level 1 đã nêu nguyên nhân cụ thể nên công cụ hiện dùng câu mẫu ở mức này. Chạy lại không còn cảnh báo cú pháp trên hai bài, nhưng vẫn có chẩn đoán sai. Chưa thể suy ra điểm sư phạm từ kết quả này.
+
+**Ưu tiên tiếp theo.** So sánh hai cách sinh Task 3 trên cùng tập có nhãn. Một cách sinh cả lỗi và phản hồi cùng lúc như hiện tại. Cách còn lại dùng dự đoán Task 2 rồi mới diễn đạt. Giữ cách thứ hai nếu chẩn đoán chính xác hơn và tỷ lệ vượt mức không tăng. Nếu cả hai gán nhiều lỗi thừa, kiểm tra từng nhãn với bằng chứng từ mã trước khi sinh nhận xét.
 
 ## Phụ lục — Kiểm tra lại số liệu bằng Python
 
