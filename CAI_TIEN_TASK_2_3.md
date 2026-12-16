@@ -1,5 +1,7 @@
 # Task 2 v3 và Task 3 v2 ngày 17/12/2026
 
+**Cập nhật sau khi nộp.** Task 2 v3 đạt 0,3484. Giữ v3 làm mốc thay cho v2. Xem [kiểm tra và thí nghiệm LoRA tiếp theo](KE_HOACH_TASK2_FINETUNE.md). Các mục dưới đây ghi lại thời điểm chuẩn bị bản nộp.
+
 ## Chọn file để nộp
 
 Mốc public do người dùng cung cấp là 0,8892 cho Task 1, 0,3125 rồi 0,3292 cho Task 2 và 0,4756 cho Task 3. Giữ nguyên Task 1. Hai bản mới chưa nộp, chưa có điểm public. Khi chỉ có một nhóm tham gia, hạng nhất chưa cho biết mức độ cạnh tranh.
