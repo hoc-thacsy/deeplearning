@@ -1,5 +1,7 @@
 # Chấm bài C++ và phản hồi tiếng Việt
 
+**Mới nhất: [Task 2 v4 và Task 3 v3](CAI_TIEN_V4.md).** Chạy `.\run_v4.ps1 -FromCache`. Hai file nộp thử nằm trong `runs/v4/task2/` và `runs/v4/task3/`. Trên 32 bài mẫu, Task 2 đạt Macro-F1 0,7634 so với 0,7522 của v3. Phản hồi Task 3 viết theo cách của giảng viên.
+
 Đọc [báo cáo chuẩn hóa và so sánh LoRA với RL](BAO_CAO_TASK2_LORA_RL.md) để xem kết quả trên 32 bài có nhãn và lộ trình cho ba task. Với dữ liệu và cache trên máy hiện tại, chạy `.\run_task2_joint.ps1` để tái lập. Dùng `.\run_task2_joint.ps1 -CheckOnly` để kiểm tra lại kết quả đã lưu.
 
 **Task 2 v3 đạt 0,3484 trên public.** Xem [phân tích lỗi, thí nghiệm LoRA và kế hoạch tiếp theo](KE_HOACH_TASK2_FINETUNE.md). Hai cấu hình LoRA được đánh giá cục bộ và chưa dùng để nộp.
