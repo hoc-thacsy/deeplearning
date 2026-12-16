@@ -1,5 +1,5 @@
 import unittest
-from quickcheck import grading, limit_feedback, prompt, validate
+from quickcheck import audit_levels, grading, limit_feedback, prompt, validate
 
 
 class QuickCheckTest(unittest.TestCase):
@@ -65,6 +65,25 @@ class QuickCheckTest(unittest.TestCase):
         output["feedback"] = "Hàm `prob4` bỏ sót nút cuối."
         limit_feedback("Level 2", output)
         self.assertEqual(output["feedback"], "Hàm prob4 bỏ sót nút cuối.")
+
+    def test_requested_levels_match_by_id(self):
+        definitions = [{"level": "Level 1 - Hint"}, {"level": "Level 2 - Diagnosis"}]
+        task3 = {"demo": {"input": {"target_feedback_level": definitions[1]["level"]}}}
+        rows = [{"sample_id": "extra", "requested_level": 1},
+                {"sample_id": "demo", "requested_level": 2}]
+        report = audit_levels(rows, task3, definitions)
+        self.assertEqual((report["matched"], report["extra"]), (1, 1))
+        self.assertEqual(report["extra_levels"], {1: 1})
+        self.assertEqual(list(task3), ["demo"])
+
+    def test_requested_levels_reject_bad_input(self):
+        definitions = [{"level": "Level 1"}, {"level": "Level 2"}]
+        task3 = {"demo": {"input": {"target_feedback_level": "Level 1"}}}
+        ok = {"sample_id": "demo", "requested_level": 1}
+        for rows in ([], [ok, ok], [dict(ok, requested_level=2)], [dict(ok, requested_level=5)],
+                     [dict(ok, requested_level=True)], [dict(ok, requested_level="1")]):
+            with self.assertRaises(ValueError):
+                audit_levels(rows, task3, definitions)
 
 
 if __name__ == "__main__":

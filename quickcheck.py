@@ -47,6 +47,34 @@ def load(root):
     return exams, limits, space, tables, files
 
 
+def audit_levels(rows, task3, definitions):
+    """Cross-check the active split. Extra requests never become prediction IDs."""
+    require(type(rows) is list, "Expected a list of level requests")
+    names = {}
+    for rule in definitions:
+        name = rule["level"]
+        match = re.match(r"Level (\d+)\b", name)
+        require(match, "Unknown feedback level format")
+        names[int(match.group(1))] = name
+    requested = {}
+    for row in rows:
+        require(type(row) is dict and set(row) == {"sample_id", "requested_level"},
+                "Invalid level request fields")
+        k, number = row["sample_id"], row["requested_level"]
+        require(isinstance(k, str) and k.strip() and k not in requested, "Invalid/duplicate level ID")
+        require(type(number) is int and number in names, k + ": invalid requested_level")
+        requested[k] = number
+    missing = task3.keys() - requested.keys()
+    require(not missing, f"Missing requested_level for {len(missing)} input IDs")
+    conflicts = sum(names[requested[k]] != r["input"]["target_feedback_level"]
+                    for k, r in task3.items())
+    require(not conflicts, f"Conflicting feedback levels for {conflicts} input IDs")
+    extra = requested.keys() - task3.keys()
+    return {"requested": len(requested), "matched": len(task3), "extra": len(extra),
+            "all_levels": dict(sorted(Counter(requested.values()).items())),
+            "extra_levels": dict(sorted(Counter(requested[k] for k in extra).items()))}
+
+
 def validate(rows, ids, task, limits, labels):
     require(type(rows) is list and len(rows) == len(ids), "Wrong row count")
     by_id = {}
@@ -170,8 +198,12 @@ def main():
     parser.add_argument("--variant", choices=("base", "checklist"), default="base")
     parser.add_argument("--file", type=Path)
     parser.add_argument("--port", type=int, default=11434)
+    parser.add_argument("--levels", type=Path, help="Cross-check task3_requested_levels.json by ID")
     args = parser.parse_args()
     exams, limits, space, tables, files = load(args.data)
+    if args.levels:
+        require(args.action == "audit" or args.task == 3, "--levels is for audit or Task 3 only")
+        print("Task 3", audit_levels(read(args.levels), tables[2], space["feedback_level"]))
     if args.action == "audit":
         return
     require(args.per_exam >= 0 and args.file, "Provide --file and nonnegative --per-exam")

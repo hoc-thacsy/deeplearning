@@ -8,7 +8,7 @@ Nhóm nên so sánh **prompting** và **fine-tune mô hình open-weight bằng Q
 
 ## 1. Dữ liệu thực tế trong thư mục
 
-Đã đối chiếu [đề bài](debai.md), `sample_submission_task1__DL-XH33AE3K.json`, `public-test-cham-diem-phan-hoi-2-files/sample_dataset/sample_dataset/README.md`, các JSON, đường dẫn tới 360 file C++ và hai CSV. Hai ZIP con có SHA-256 khớp với `metadata.txt`. Nội dung các file giải nén khớp với ZIP tương ứng.
+Đã đối chiếu [đề bài](debai.md), mẫu nộp Task 1 và Task 3, README bộ mẫu, các JSON, đường dẫn tới 360 file C++ và hai CSV. Trong `public-test-cham-diem-phan-hoi-2-files/`, hai ZIP con có SHA-256 khớp với `metadata.txt` trong cùng thư mục. Gói `t3-feedback/` có bảng mã băm riêng tại thư mục gốc, xem mục 1.1.
 
 | Thư mục tính từ `public-test-cham-diem-phan-hoi-2-files/` | Số đề | Số bài duy nhất theo ID | Vai trò |
 |---|---:|---:|---|
@@ -26,6 +26,22 @@ Trong mỗi bộ, ba file task dùng chung tập `sample_id`. Mỗi đường d�
 | `data_files/` | Chỉ thấy ở bộ public. Hai CSV, mỗi file có 20 bản ghi ngoài dòng tiêu đề. Chọn theo `exam.data_file`. |
 
 **Chưa tìm thấy** tập train chính thức, tập private hoặc script kiểm tra định dạng của ban tổ chức trong các file hiện có. File mẫu ở thư mục gốc chỉ có một phần tử minh họa cấu trúc. Các số 0 trong đó không phải nhãn của bài public.
+
+### 1.1. Gói bổ sung `t3-feedback/`
+
+**Có 700 yêu cầu phản hồi, trong đó 328 yêu cầu có bài làm trong bộ public hiện tại.** File `task3_requested_levels.json` là một mảng gồm 700 `sample_id` khác nhau thuộc 13 mã đề. Mỗi phần tử chỉ có `sample_id` và số nguyên `requested_level`. File này không chứa mã C++, điểm, nhãn lỗi hay nhận xét của giảng viên.
+
+| Phạm vi | Số mã đề | Level 1 | Level 2 | Level 3 | Level 4 | Tổng ID |
+|---|---:|---:|---:|---:|---:|---:|
+| Có trong public | 6 | 115 | 163 | 50 | 0 | 328 |
+| Chỉ có trong bảng yêu cầu | 7 | 62 | 213 | 97 | 0 | 372 |
+| Toàn bộ bảng yêu cầu | 13 | 177 | 376 | 147 | 0 | 700 |
+
+Đối chiếu theo `sample_id`, cả **328/328** mức số đều khớp với `input.target_feedback_level` trong `task3_feedback.json` public. Ví dụ, số `2` tương ứng `Level 2 - Chẩn đoán` trong `label_space.json`. Bảng này không chứa 32 ID của bộ mẫu.
+
+**Cách xác định phạm vi nộp.** Khi chạy trên public hiện có, tạo đầu ra cho 328 ID trong file task. Không tự tạo nhận xét cho 372 ID còn lại. Chưa có căn cứ xác nhận đó là tập private. Nếu hệ thống nộp yêu cầu đủ 700 ID, cần có thêm đề và mã nguồn cho 372 ID trước khi tạo file hoàn chỉnh. Khi nhận bộ mới, ghép lại bằng ID và xác định số bài theo bộ đầu vào đó.
+
+**Kiểm tra nguồn dữ liệu.** Hai JSON trên máy khớp từng byte với file trong `public-test-cham-diem-phan-hoi-2-files (1).zip`, nhưng SHA-256 của cả hai khác giá trị ghi trong `metadata.txt` ở thư mục gốc. Với mẫu nộp, định dạng lại JSON bằng UTF-8, thụt 2 khoảng trắng và thêm ký tự xuống dòng cuối file cho mã băm khớp. Với bảng 700 mức, nguyên nhân vẫn chưa rõ. Giữ nguyên bản tải về và đối chiếu lại khi có bản phát hành mới. Việc khớp 328 ID chỉ xác nhận phần giao với public.
 
 ## 2. Các phát hiện ảnh hưởng trực tiếp đến cách giải
 
@@ -123,6 +139,10 @@ Với prompting, bắt đầu bằng danh sách nhãn mô hình trả về. Khi 
 
 Tạo phản hồi từ đề, mã, bằng chứng, nhãn **dự đoán** và `target_feedback_level`. Nếu huấn luyện theo hai bước, sinh nhãn đầu vào bằng mô hình chưa học chính bài đó, ví dụ dùng dự đoán ngoài fold. Chỉ dùng phản hồi giảng viên làm đích huấn luyện hoặc tham chiếu đánh giá.
 
+**Ưu tiên kiểm thử theo mức.** Level 1–2 chiếm 553/700 yêu cầu (79%). Trong 372 ID bổ sung, Level 3 chiếm 97/372 (26,1%), cao hơn 50/328 (15,2%) ở public. Sau khi kiểm tra việc giữ kín lời giải ở hai mức đầu, cần thử riêng Level 3 để tránh phản hồi chỉ dừng ở chẩn đoán. Không dùng mức yêu cầu để suy ra sinh viên làm đúng hay sai.
+
+**Phép thử kiểm soát mức.** Trên một bài tự tạo có lỗi đã biết, giữ nguyên đề, mã và kết quả chẩn đoán. Lần lượt yêu cầu Level 1, 2 và 3. Kiểm tra nhãn không đổi, Level 1 không chỉ vị trí, Level 2 thêm nguyên nhân, Level 3 thêm hướng sửa. Nếu nhãn thay đổi theo mức, tách bước chẩn đoán ra trước khi sinh lời nhận xét. Nếu Level 2 vẫn tiết lộ cách sửa, kiểm tra cả câu hướng dẫn bằng lời dù không có mã C++.
+
 | Mức | Giới hạn | Ví dụ tự tạo cho lỗi mất thứ tự khi loại trùng |
 |---|---|---|
 | 1 | Chỉ báo có vấn đề hoặc khen. Không nêu vị trí, nguyên nhân, cách sửa hay mã. | “Kết quả của em vẫn chưa đúng trong một số trường hợp. Em thử đối chiếu thêm với yêu cầu đề bài nhé.” |
@@ -186,7 +206,21 @@ Mỗi lần nộp xuất một mảng JSON cho task được chọn. Có thể l
 ]
 ```
 
-Ví dụ riêng cho phần `output` của Task 2 là `{"taxonomy_error":["Lỗi logic"]}`. Với Task 3 Level 2 có thể dùng `{"taxonomy_error":["Lỗi logic"],"feedback":"Bước sắp xếp đã làm mất thứ tự xuất hiện ban đầu."}`. Hai cấu trúc này dựa trên `output_fields` của bộ public. Đối chiếu thêm với mẫu nộp chính thức từng task khi được phát.
+Ví dụ riêng cho phần `output` của Task 2 là `{"taxonomy_error":["Lỗi logic"]}`, theo `output_fields` của public.
+
+**Task 3.** Đã đối chiếu với `t3-feedback/sample_submission_task3.json`. File mẫu chỉ có một phần tử minh họa định dạng. Không coi nhãn và câu gợi ý trong mẫu là đáp án chuẩn. Mức yêu cầu chỉ dùng lúc sinh phản hồi. Không gửi `requested_level` hoặc `target_feedback_level` trong file nộp. Ví dụ Level 2 dưới đây dùng ID tự tạo.
+
+```json
+[
+  {
+    "sample_id": "DEMO-002",
+    "output": {
+      "taxonomy_error": ["Lỗi logic"],
+      "feedback": "Ở bước loại trùng, thao tác sắp xếp đã làm mất thứ tự xuất hiện ban đầu."
+    }
+  }
+]
+```
 
 - [ ] Đọc lại file UTF-8 bằng trình phân tích JSON. Mỗi phần tử có `sample_id` và `output`. Không bọc mảng trong `samples`, không thêm log hay Markdown.
 - [ ] Tập ID bằng đúng tập ID đầu vào, không thiếu, dư hoặc trùng. Public hiện tại cần 328 phần tử mỗi task. Private lấy số lượng từ file tương ứng.
@@ -210,7 +244,17 @@ py -3.12 quickcheck.py audit
 py -3.12 quickcheck.py audit --data $public
 ```
 
-**Qua bước này khi** 8 kiểm thử đạt, mẫu có 32 ID và 0 file trống, public có 328 ID và 2 file trống. Nếu sai đường dẫn, chọn thư mục chứa trực tiếp `exams.json` và ba file task. Nếu sai ID hoặc thiếu file, kiểm tra lại bản giải nén trước khi chạy mô hình.
+**Qua bước này khi** 10 kiểm thử đạt, mẫu có 32 ID và 0 file trống, public có 328 ID và 2 file trống. Nếu sai đường dẫn, chọn thư mục chứa trực tiếp `exams.json` và ba file task. Nếu sai ID hoặc thiếu file, kiểm tra lại bản giải nén trước khi chạy mô hình.
+
+Nếu đã giải nén gói Task 3 ở thư mục gốc, chạy thêm hai lệnh kiểm tra sau.
+
+```powershell
+$levels = ".\t3-feedback\task3_requested_levels.json"
+py -3.12 quickcheck.py audit --data $public --levels $levels
+Get-FileHash -Algorithm SHA256 -Path .\t3-feedback\*.json | Format-List Path,Hash
+```
+
+Kỳ vọng `requested = 700`, `matched = 328`, `extra = 372`. Lệnh `audit` kiểm tra nội dung theo ID. Lệnh `Get-FileHash` dùng để đối chiếu riêng với `metadata.txt` như mục 1.1. Tùy chọn `--levels` cũng dùng được với `run --task 3` và `check --task 3` trên public. Công cụ dừng nếu ID bị trùng, thiếu mức cho bài đang xét, mức ngoài miền hoặc hai nguồn mâu thuẫn. Các ID dư chỉ được đếm. Không dùng bảng này với 32 bài mẫu.
 
 ### Bước 2 — Chạy một bài mỗi đề (khoảng 1–3 phút)
 
