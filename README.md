@@ -1,6 +1,8 @@
 # Chấm bài C++ và phản hồi tiếng Việt
 
-**Mới nhất: [Task 2 v4 và Task 3 v3](CAI_TIEN_V4.md).** Chạy `.\run_v4.ps1 -FromCache`. Hai file nộp thử nằm trong `runs/v4/task2/` và `runs/v4/task3/`. Trên 32 bài mẫu, Task 2 đạt Macro-F1 0,7634 so với 0,7522 của v3. Phản hồi Task 3 viết theo cách của giảng viên.
+**Mới nhất: [Task 2 v5 và Task 3 v4](BAO_CAO_THUC_NGHIEM_V5.md).** Có bộ sinh dữ liệu C++ tổng hợp được kiểm chứng bằng sandbox, mô hình học từ bằng chứng kết hợp với luật, kiểm tra phản hồi nhiều lớp và LoRA trên GPU. Đọc thêm [phản biện Codex và Claude](PHAN_BIEN_CODEX_VA_CLAUDE.md) và [lộ trình hoàn thiện](LO_TRINH_HOAN_THIEN_DO_AN.md). Chạy `.\run_v5.ps1`. File nộp thử nằm trong `runs/v5/task2/` và `runs/v5/task3/`, chưa nộp leaderboard.
+
+Bản trước: [Task 2 v4 và Task 3 v3](CAI_TIEN_V4.md). Chạy `.\run_v4.ps1 -FromCache`. Hai file nộp thử nằm trong `runs/v4/task2/` và `runs/v4/task3/`. Trên 32 bài mẫu, Task 2 đạt Macro-F1 0,7634 so với 0,7522 của v3. Phản hồi Task 3 viết theo cách của giảng viên.
 
 Đọc [báo cáo chuẩn hóa và so sánh LoRA với RL](BAO_CAO_TASK2_LORA_RL.md) để xem kết quả trên 32 bài có nhãn và lộ trình cho ba task. Với dữ liệu và cache trên máy hiện tại, chạy `.\run_task2_joint.ps1` để tái lập. Dùng `.\run_task2_joint.ps1 -CheckOnly` để kiểm tra lại kết quả đã lưu.
 
