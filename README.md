@@ -1,5 +1,9 @@
 # Chấm bài C++ và phản hồi tiếng Việt
 
+**Bản thử mới nhất ngày 17/12/2026** có [hướng dẫn chạy, kiểm thử và nộp Task 2 v3 và Task 3 v2](CAI_TIEN_TASK_2_3.md). Chạy `.\run_refined.ps1 -FromCache` khi đã có đủ kết quả trung gian trên máy. Hai file nộp riêng nằm trong `runs/refined/task2/` và `runs/refined/task3/`.
+
+Các mốc trước gồm [thử nghiệm bandit cho ba task](KET_QUA_RL.md) và [Task 2 v2](TASK2_V2.md).
+
 Đọc [hướng giải và số liệu thực nghiệm](HUONG_GIAI_QUYET.md). Đi thẳng tới [mục 7 để chạy thử](HUONG_GIAI_QUYET.md#7-chạy-nhanh-kiểm-thử-từng-bước-và-quyết-định-đổi-hướng) hoặc [mục 8 để xem kết quả](HUONG_GIAI_QUYET.md#8-kết-quả-chạy-thử-cục-bộ).
 
 **Task 3** có bảng 700 mức phản hồi trong gói `t3-feedback/`. Cả 328 bài public đều khớp mức yêu cầu. Xem [mục 1.1](HUONG_GIAI_QUYET.md#11-gói-bổ-sung-t3-feedback) để phân biệt số yêu cầu với số bài có mã nguồn và bước 1 ở mục 7 để chạy kiểm tra `--levels`.
@@ -19,6 +23,6 @@ $run = "runs/" + (Get-Date -Format "yyyyMMdd-HHmmss")
 py -3.12 quickcheck.py run --task 1 --variant checklist --per-exam 1 --file "$run/demo.json"
 ```
 
-Lệnh cuối tạo dự đoán thử trên hai bài mẫu. File này chỉ dùng để kiểm tra luồng chạy. Công cụ hiện hỗ trợ prompting, kiểm tra định dạng và đánh giá sơ bộ cho ba task. Các phần fine-tune và kiểm thử C++ cách ly được mô tả trong kế hoạch.
+Lệnh cuối tạo dự đoán thử trên hai bài mẫu để kiểm tra luồng chạy. Quy trình đầy đủ có kiểm thử C++ cách ly và chạy Qwen cục bộ. Bước fine-tune mô hình vẫn còn thiếu.
 
 Repo riêng tư. Giữ bộ dữ liệu, bài làm sinh viên, kết quả và log ngoài Git. Xem [đề bài](debai.md) để biết các yêu cầu về bảo mật và liêm chính học thuật.
