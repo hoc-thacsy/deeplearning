@@ -48,16 +48,33 @@ def p1_status(x, detail):
         return "Bộ kiểm thử chưa gọi được P1 theo giao diện của đề nên chưa đủ bằng chứng để kết luận về P1."
     if not x["pass1"]:
         return "P1 sai. " + multi(x, set(), detail).replace("P2–P4 phụ thuộc vào kết quả đọc tệp ở P1.", "").strip()
+    # pass1 uses the best run. A successful retry does not clear a runtime fault.
+    runs = [parts[k] for k in "1567" if k in parts]
+    issues = detail.get("issues", {})
+    notes = []
+    for opt in "1567":
+        if opt in issues:
+            notes.append(runtime_message("P1", *issues[opt]))
+            break
+        if parts.get(opt) in ("crash", "time"):
+            notes.append(runtime_message("P1", "crash" if parts[opt] == "crash" else "timeout", None))
+            break
+    if any(isinstance(parts.get(a), list) and isinstance(parts.get(b), list) and parts[a] != parts[b]
+           for a, b in (("1", "6"), ("5", "7"))):
+        notes.append("Kết quả đọc tệp của P1 thay đổi theo giá trị ban đầu của tham số số lượng.")
+    elif any(isinstance(v, list) and v[:2] != [1, 1] for v in runs):
+        notes.append("P1 có ca sai số bản ghi, tên hoặc thứ tự.")
+    if not notes and (not runs or any(not isinstance(v, list) for v in runs)):
+        return "Chưa đủ bằng chứng để kết luận về P1."
     if parts.get("limited"):
-        return ("P1 đọc đủ bản ghi, đúng tên và thứ tự, nhưng cấu trúc dữ liệu khác khai báo của đề "
-                "nên chưa kiểm tra được các trường còn lại.")
-    names = sorted({n for opt in ("1", "6") for n in detail.get("fields", {}).get(opt, [])})
-    if names or (isinstance(x["data"], list) and x["data"][2] < 1.0):
+        notes.append("Ở P1, cấu trúc dữ liệu khác khai báo của đề nên chưa kiểm tra được các trường chi tiết.")
+        return " ".join(notes)
+    names = sorted({n for opt in "1567" for n in detail.get("fields", {}).get(opt, [])})
+    if names or any(isinstance(v, list) and v[:2] == [1, 1] and v[2] < 1.0 for v in runs):
         which = ", ".join(FIELDS.get(n, n) for n in names) or "một số trường chi tiết"
-        return f"P1 đọc đủ bản ghi, đúng tên và thứ tự, nhưng {which} chưa khớp với tệp."
-    if isinstance(parts.get("1"), list) and isinstance(parts.get("6"), list) and parts["1"] != parts["6"]:
-        return "P1 đọc đúng tệp thử, nhưng kết quả thay đổi theo giá trị ban đầu của tham số số lượng."
-    return "P1 đúng trên các tệp thử."
+        prefix = "Ở P1," if notes else "P1 đọc đủ bản ghi, đúng tên và thứ tự, nhưng"
+        notes.append(f"{prefix} {which} chưa khớp với tệp.")
+    return " ".join(notes) or "P1 đúng trên các tệp thử."
 
 
 def later_parts(x, detail, graded):
@@ -72,10 +89,10 @@ def later_parts(x, detail, graded):
         state = x["parts"].get(i)
         if i in x["missing"]:
             out.append(f"P{i} chưa làm.")
-        elif state == "ok":
-            out.append(f"P{i} đúng trên ca thử." if graded else f"P{i} chạy đúng trên ca thử riêng.")
         elif i in issues:
             out.append(runtime_message("P" + i, *issues[i]))
+        elif state == "ok":
+            out.append(f"P{i} đúng trên ca thử." if graded else f"P{i} chạy đúng trên ca thử riêng.")
         elif graded and i in notes and state in ("wrong", "time", "crash"):
             out.append(notes[i])
         elif state in STATE:

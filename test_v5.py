@@ -51,6 +51,22 @@ class Audit(unittest.TestCase):
 
 
 class Task3V4(unittest.TestCase):
+    def test_runtime_error_outweighs_matching_output(self):
+        from task3_v4 import later_parts
+        notes = later_parts(row(), {"issues": {"2": ["return", 12]}}, True)
+        self.assertNotIn("P2 đúng", " ".join(notes))
+        self.assertIn("dòng 12", " ".join(notes))
+
+    def test_p1_success_cannot_hide_failures_in_other_runs(self):
+        from task3_v4 import p1_status
+        for opt, value in (("1", "crash"), ("6", "time"), ("5", [0, 0, 0]), ("7", [1, 1, 0])):
+            with self.subTest(opt=opt):
+                x = row()
+                x["parts"][opt] = value
+                self.assertNotIn("P1 đúng", p1_status(x, {}))
+        self.assertNotIn("P1 đúng", p1_status(row(), {"issues": {"5": ["bounds", 3]}}))
+        self.assertNotIn("P1 đúng", p1_status(row(parts={}), {}))
+
     def test_p1_claim_is_graded_by_fields(self):
         from task3_v4 import p1_status
         x = row(data=[1, 1, 0.0], parts={"1": [1, 1, 0.0], "6": [1, 1, 0.0], "2": "ok"})
@@ -81,6 +97,39 @@ class Task3V4(unittest.TestCase):
 
 @unittest.skipUnless(HAS_NP, "numpy required")
 class Task2V5(unittest.TestCase):
+    def test_mutation_audit_counts_each_pair_only_once_and_within_seed(self):
+        from evaluate_v5 import mutation_audit
+        ev = {"probe": {}, "detail": {}, "warnings": []}
+        a = dict(seed="A", mutations=["a"], labels=[1], evidence=ev)
+        b = dict(a, mutations=["b"], labels=[2])
+        pair = dict(a, mutations=["a", "b"], labels=[1, 2])
+        result = mutation_audit([a, b, pair, dict(pair, seed="B")])
+        self.assertEqual(result, {"pairs": 2, "extra_labels_without_distinct_evidence": 1})
+
+    def test_evaluation_requires_complete_predictions_and_disjoint_folds(self):
+        from evaluate_v5 import check_folds, metrics
+        with self.assertRaises(ValueError):
+            metrics([{1}, {2}], [{1}])
+        check_folds([[1], [0, 2]], 3)
+        for folds in ([[0], [0, 2]], [[0], [2]], [[0, 1, 2], []]):
+            with self.assertRaises(ValueError):
+                check_folds(folds, 3)
+
+    def test_changed_synthetic_code_rejected_before_using_evidence(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from task2_v5 import LABELS, synthetic_rows
+        with TemporaryDirectory() as tmp, patch("task2_v5.SYN", Path(tmp)):
+            root = Path(tmp)
+            (root / "programs").mkdir()
+            (root / "programs/test.cpp").write_bytes(b"changed")
+            data = {"labels": LABELS, "stats": {"kept": 1}, "rows": [{"id": "test", "sha256": "0" * 64}]}
+            (root / "dataset.json").write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Changed or duplicate"):
+                synthetic_rows()
+
     def test_unfinished_part_is_logic_only_after_p1(self):
         from task2_v5 import incomplete_logic
         self.assertEqual(incomplete_logic(row(missing=["4"]), set()), {3})

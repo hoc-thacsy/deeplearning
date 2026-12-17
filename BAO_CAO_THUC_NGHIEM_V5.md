@@ -28,13 +28,15 @@ Ngày chạy: 17/12/2026. Kết quả đầy đủ nằm trong `runs/v5/eval.jso
 | Biến không dùng | Style |
 | Dùng `pow` thư viện | Thuật toán |
 
-Có thêm 30 cặp ghép hai đột biến để tạo bài đa nhãn.
+Mỗi lời giải gốc được thử ghép tối đa 30 cặp đột biến để tạo bài đa nhãn.
 
 **Chạy trong sandbox.** Bubblewrap trên WSL, dùng đúng `probe_cpp`, `detail_probes` (UBSan) và `task2_warnings` như với bài sinh viên.
 
-**Kiểm chứng.** Một biến thể chỉ được giữ khi dấu vân tay bằng chứng của nó khác lời giải gốc, tức là lỗi phải quan sát được. Riêng style cần ít nhất 3 cảnh báo biến không dùng. Biến thể trùng mã băm SHA nguồn bị loại.
+**Kiểm chứng.** Bộ sinh so sánh kết quả probe, kiểm tra chi tiết và cảnh báo với lời giải gốc. Biến thể chỉ mang nhãn style phải có ít nhất 3 cảnh báo biến không dùng. Mã nguồn trùng SHA-256 bị loại. Khi đọc lại, pipeline kiểm tra mã băm từng tệp và chỉ dùng các mục trong `dataset.json`.
 
-**Kết quả.** 461 biến thể, giữ 439. Có 22 biến thể bị loại vì không quan sát được, ví dụ `pow` trả kết quả đúng với dữ liệu nhỏ, đổi thứ tự duyệt nhưng ca thử không phân biệt được, hoặc câu bị làm rỗng nhưng đã sai từ trước. Chạy mất 3 phút 12 giây với 7 tiến trình.
+**Kết quả.** Bộ sinh giữ 439/461 chương trình, gồm 15 lời giải gốc, 127 biến thể đơn và 297 biến thể ghép. Trong 55/297 biến thể ghép, toàn bộ kết quả quan sát trùng với một biến thể đơn cùng gốc dù có thêm nhãn. Những nhãn này dựa vào cách tạo đột biến và chưa có bằng chứng riêng từ probe. Xem `mutation_audit` trong `eval.json`.
+
+Khi thử bỏ 55 biến thể này và giữ nguyên α = 0,5 cùng t = 0,4, Macro-F1 của hệ kết hợp giảm từ 0,6728 xuống 0,6596 theo nhóm và tăng từ 0,6568 lên 0,6619 khi giữ riêng một đề. Hai phép thử cho kết quả trái chiều nên file dự đoán vẫn dùng 439 chương trình.
 
 **Số mẫu dương theo nhãn:**
 
@@ -48,7 +50,7 @@ Có thêm 30 cặp ghép hai đột biến để tạo bài đa nhãn.
 
 ## 2. Task 2 v5 ([task2_v5.py](task2_v5.py))
 
-**Vector bằng chứng.** Khoảng 80 đặc trưng chung cho mọi đề, **không có đặc trưng nhận diện dạng đề** (đã có unit test kiểm tra). Gồm:
+**Vector bằng chứng.** 86 đặc trưng. Không có cột mã đề hay ID bài. Các đặc trưng như hằng số và cấu trúc hàm vẫn có thể gián tiếp nhận diện dạng đề. Các nhóm chính gồm
 - loại lỗi biên dịch;
 - tỉ lệ ca thử sai, quá thời gian hoặc crash;
 - nhóm kiểm tra chi tiết của UBSan và probe;
@@ -59,14 +61,16 @@ Có thêm 30 cặp ghép hai đột biến để tạo bài đa nhãn.
 
 **Mô hình.** Hồi quy logistic một-đối-phần-còn-lại, `class_weight=balanced`, C = 0,5. Mỗi bài thật có trọng số 3. StandardScaler chỉ được khớp trên tập train.
 
-**Kết hợp với luật.** Gán nhãn khi `α·p + (1−α)·r ≥ t`, trong đó r là quyết định 0/1 của luật v4: giữ edge case, cộng quy tắc "câu chưa làm thì gán Logic". α = 0,5 và t = 0,4 được **chọn trên dữ liệu tổng hợp giữ riêng theo lời giải gốc**, không chọn trên 32 bài. Đây là cách làm có chủ ý: chọn trên 32 bài luôn ra α = 0 vì luật đã được viết trên chính các bài đó (xem dòng "nested" trong bảng).
+**Kết hợp với luật.** Dự đoán nhãn khi `α·p + (1−α)·r ≥ t`. Luật v5 giữ edge case và gán Logic cho phần chưa làm sau khi P1 đạt. Tìm kiếm trên các nhóm lời giải gốc tổng hợp chọn α = 0,5 và t = 0,4. Với cấu hình này, mọi nhãn do luật đưa ra đều được giữ. LR chỉ bổ sung nhãn khi p ≥ 0,8. Đây là lý do cần theo dõi số dự đoán dương sai.
+
+Trong thí nghiệm chọn tham số lồng trên 32 bài, tất cả các fold chọn α = 0,5 và t = 0,5 theo quy tắc phá hòa. Kết quả trùng với luật trên tập này. File public dùng LR học từ 439 chương trình tổng hợp và 32 bài thật, với ngưỡng 0,4.
 
 **Từ chối dự đoán.** Đầu ra là danh sách nhãn, không có lựa chọn "không biết". Trong thực tế, bài trống, chỉ có chú thích, hoặc không biên dịch được thì chỉ gán các nhãn có bằng chứng trực tiếp. Bài không có tín hiệu nào được để rỗng (79/328).
 
 **Prompting 10 quyết định độc lập** ([llm_multilabel.py](llm_multilabel.py)):
 - Mistral 7B qua Ollama, temperature 0, seed 42, đầu ra theo schema JSON 10 trường.
 - Đầu vào gồm đề bài, mã đã bỏ chú thích và bản tóm tắt bằng chứng.
-- Hai biến thể: zero-shot, và RAG lấy ví dụ gần nhất trong cùng fold (để không rò nhãn).
+- Hai biến thể gồm zero-shot và RAG lấy hai ví dụ gần nhất từ các fold huấn luyện. Đã đối chiếu mã băm của cả 64 prompt với cache.
 - Mỗi lần gọi có trung vị 12,2 giây, dùng 4.970 MiB VRAM.
 
 **LoRA trên GPU** ([finetune_v5.py](finetune_v5.py)), chạy trong venv riêng `.venv-gpu` để không động tới môi trường cũ:
@@ -74,7 +78,7 @@ Có thêm 30 cặp ghép hai đột biến để tạo bài đa nhãn.
 - LoRA r = 8 trên **mọi** phép chiếu q/k/v/o/gate/up/down của 24 lớp, đầu phân loại 10 nhãn.
 - fp16, gradient checkpointing, 3 epoch, độ dài 768.
 - Hàm mất mát: BCE có trọng số, hoặc ASL.
-- Mỗi lượt khoảng 5,3 phút, đỉnh VRAM 2.330 MiB trên RTX 2060 6 GiB. Tổng 13 lượt.
+- Năm tệp cache ghi nhận 12 lượt huấn luyện trên RTX 2060 6 GiB, gồm 7 lượt BCE và 5 lượt ASL. Tổng thời gian huấn luyện khoảng 66 phút, đỉnh VRAM 2.330 MiB.
 
 ### 2.1. Bảng tổng hợp (32 bài mẫu, Macro-F1 tính trên 10 nhãn, `zero_division=0`)
 
@@ -92,7 +96,9 @@ Có thêm 30 cặp ghép hai đột biến để tạo bài đa nhãn.
 | LR học từ tổng hợp + thật | loeo | 0,5215 | 0,5741 | 5 | 0,144 | 36 | 10 |
 | Luật + LR, chọn α, t lồng trên 32 bài | oof/loeo | 0,7634 | 0,8409 | 21 | 0,044 | 10 | 4 |
 | **LR chỉ học từ tổng hợp** | **syn→real** | **0,5042** | 0,5825 | 6 | 0,134 | 32 | 11 |
-| **Ensemble v5: luật + LR tổng hợp, α, t chọn trên tổng hợp** | syn→real (phần luật là dev) | 0,6631 | 0,7170 | 9 | 0,094 | 27 | 3 |
+| Luật v5 + LR chỉ học tổng hợp | syn→real, luật dev | 0,6631 | 0,7170 | 9 | 0,094 | 27 | 3 |
+| **Cấu hình public, luật v5 + LR tổng hợp và thật** | oof, luật dev | **0,6728** | 0,7475 | 15 | 0,078 | 21 | 4 |
+| **Cấu hình public, luật v5 + LR tổng hợp và thật** | loeo, luật dev | **0,6568** | 0,7103 | 8 | 0,097 | 28 | 3 |
 | Prompting Mistral 7B, zero-shot | không học | 0,0787 | 0,1035 | 4 | 0,163 | 14 | 38 |
 | Prompting Mistral 7B, RAG theo fold | oof | 0,1641 | 0,3467 | 4 | 0,153 | 21 | 28 |
 | Luật OR LLM-RAG | dev | 0,6754 | 0,7170 | 13 | 0,094 | 27 | 3 |
@@ -105,7 +111,7 @@ Có thêm 30 cặp ghép hai đột biến để tạo bài đa nhãn.
 | Luật + LoRA BCE | oof (phần luật là dev) | 0,7169 | 0,7957 | 18 | 0,059 | 15 | 4 |
 | Codex: LoRA một lớp / LoRA+RL / logistic 64 tín hiệu | oof, cùng fold | 0,179 / 0,166 / 0,267 | | | | | |
 | Codex: tốt nhất khi giữ riêng một đề | loeo | 0,20 | | | | | |
-| **Luật v4, chấm trên tổng hợp** | **rules→syn** | **0,5947** | 0,7067 | 161/439 | 0,093 | 163 | 247 |
+| **Luật v5 không dùng LLM, chấm trên tổng hợp** | **rules→syn** | **0,5947** | 0,7067 | 161/439 | 0,093 | 163 | 247 |
 | LR chỉ học từ tổng hợp | syn, giữ riêng theo lời giải gốc | 0,6149 | 0,7661 | 217/439 | 0,085 | 243 | 130 |
 | LR chỉ học từ bài thật, chấm trên tổng hợp | real→syn | 0,4201 | 0,4462 | 48/439 | 0,159 | 241 | 459 |
 
@@ -120,15 +126,15 @@ Thứ tự cột: Biên dịch, Nhập/xuất, Logic, Vòng lặp, Mảng/chuỗ
 | v3 (dev) | 1,00 | 0,67 | 0,85 | 0,73 | 1,00 | 0,62 | 0,00 | 1,00 | 1,00 | 0,67 |
 | v4 (dev) | 1,00 | 0,67 | 0,85 | 0,73 | 1,00 | 0,73 | 0,00 | 1,00 | 1,00 | 0,67 |
 | LR tổng hợp (syn→real) | 0,77 | 0,40 | 0,61 | 0,59 | 0,67 | 0,43 | 0,00 | 0,33 | 0,75 | 0,50 |
-| Ensemble v5 | 1,00 | 0,67 | 0,65 | 0,67 | 0,67 | 0,57 | 0,00 | 0,89 | 0,86 | 0,67 |
+| Luật v5 + LR chỉ học tổng hợp | 1,00 | 0,67 | 0,65 | 0,67 | 0,67 | 0,57 | 0,00 | 0,89 | 0,86 | 0,67 |
 | LoRA BCE (oof) | 1,00 | 0,33 | 0,33 | 0,00 | 0,00 | 0,53 | 0,00 | 0,00 | 0,67 | 0,00 |
 | Mistral RAG (oof) | 0,67 | 0,00 | 0,67 | 0,00 | 0,00 | 0,31 | 0,00 | 0,00 | 0,00 | 0,00 |
-| Luật v4 (rules→syn) | 1,00 | 0,87 | 0,74 | 0,37 | 0,80 | 0,14 | 0,00 | 0,06 | 0,96 | 1,00 |
+| Luật v5 (rules→syn) | 1,00 | 0,87 | 0,74 | 0,37 | 0,80 | 0,14 | 0,00 | 0,06 | 0,96 | 1,00 |
 | LR tổng hợp (syn, giữ riêng theo lời giải gốc) | 1,00 | 0,82 | 0,88 | 0,59 | 0,44 | 0,54 | 0,00 | 0,00 | 0,87 | 1,00 |
 
 Trên tổng hợp, Macro-F1 chỉ tính các nhãn có mặt, theo từng dạng đề:
 
-| Dạng đề | n | Luật v4 | LR học từ bài thật | LR tổng hợp (giữ riêng theo lời giải gốc) |
+| Dạng đề | n | Luật v5 | LR học từ bài thật | LR tổng hợp (giữ riêng theo lời giải gốc) |
 |---|---:|---:|---:|---:|
 | arm | 99 | 0,658 | 0,465 | 0,680 |
 | battle | 62 | 0,702 | 0,276 | 0,708 |
@@ -139,9 +145,9 @@ Trên tổng hợp, Macro-F1 chỉ tính các nhãn có mặt, theo từng dạn
 
 ### 2.3. Diễn giải
 
-1. **Luật bị chấm quá cao trên 32 bài.** Trên chính các bài đã dùng để viết luật, điểm là 0,76. Trên chương trình mới, kể cả chương trình được sinh theo đúng quy ước, điểm chỉ còn 0,59. Luật yếu nhất ở vòng lặp (0,37), hàm (0,14) và thuật toán (0,06), và ở hai dạng đề cây (0,47) và ghép tên (0,55). Đây cũng là 4 dạng đề chiếm 73% public mà không có mẫu nào. Điều này lý giải khoảng cách giữa 0,75 cục bộ và 0,35 trên leaderboard.
+1. **Điểm luật phụ thuộc tập đánh giá.** Luật v5 đạt 0,7634 trên 32 bài dùng để xây dựng luật. Trên dữ liệu tổng hợp khi tắt tín hiệu LLM, điểm là 0,5947. Hai phép đo khác cả dữ liệu và tín hiệu đầu vào. Bốn dạng đề chưa có nhãn mẫu chiếm 239/328 bài public. Đây là rủi ro khi suy rộng, chưa đủ để xác định nguyên nhân điểm leaderboard thấp.
 2. **Dữ liệu tổng hợp mang lại cải thiện lớn và có thể kiểm chứng.** Khi giữ riêng một đề, LR học từ bài thật chỉ đạt 0,068. Thêm dữ liệu tổng hợp thì đạt 0,522. Chỉ học từ tổng hợp mà không thấy nhãn thật nào vẫn đạt 0,504 trên bài thật. Theo chiều ngược lại, LR học từ 32 bài thật chỉ đạt 0,42 trên dữ liệu tổng hợp. Ở mọi dạng đề, LR tổng hợp đều tốt hơn luật trên phần dữ liệu tổng hợp giữ riêng.
-3. **Ensemble là phương án nộp.** Mô hình học bù cho luật ở các dạng đề mới, còn luật giữ độ chính xác ở những nhãn có bằng chứng trực tiếp (biên dịch, thuật toán). 0,663 trên mẫu thấp hơn 0,763 của v4, nhưng phép so sánh này **không công bằng với v5**, vì 0,763 là điểm dev. Không có số cục bộ nào cho biết chắc v5 sẽ tốt hơn v3 trên public. Chỉ lượt nộp mới trả lời được.
+3. **File public vẫn là phương án thử nghiệm.** Khi giữ nguyên cấu hình nộp và chỉ huấn luyện LR trên phần train của từng fold, Macro-F1 đạt 0,6728 theo nhóm và 0,6568 khi giữ riêng một đề. Luật dùng chung đã được thiết kế trên 32 bài. Vì thế cả hai số này đều có nguy cơ lạc quan. Mức 0,6631 thuộc thí nghiệm LR chỉ học tổng hợp. Chưa có bằng chứng V5 vượt 0,3484 trên leaderboard.
 4. **LoRA trên mọi lớp vẫn thua logistic.** LoRA đạt 0,29–0,35, còn LR đạt 0,48–0,52, dù LoRA đã tốt hơn LoRA một lớp của Codex (0,18). Với khoảng 460 ví dụ, mô hình 0.5B đọc mã thô không vượt được đặc trưng bằng chứng có cấu trúc. ASL tăng recall (FN 13) nhưng làm FP tăng gấp đôi.
 5. **Prompting 7B không dùng được làm bộ phân loại chính.** Zero-shot đạt 0,08, RAG đạt 0,16. Ghép OR với luật làm giảm điểm (FP tăng). Ghép AND làm mất recall.
 6. **RL.** Không chạy RL mới. Lý do và thực nghiệm của Codex nằm trong [phần phản biện](PHAN_BIEN_CODEX_VA_CLAUDE.md#2-phản-biện-các-phương-pháp-của-codex). Ngưỡng và α được chọn bằng tìm kiếm lưới trên dữ liệu tổng hợp, không dùng Bayesian Optimization: lưới chỉ có 5 × 5 điểm, chạy hết cả lưới chỉ mất vài giây, và BO trên 32 bài chỉ làm thiên lệch nặng hơn.
@@ -180,13 +186,15 @@ v5 khác v3 ở 107/328 bài và khác v4 ở 93 bài. 79 bài để rỗng. T�
 | v1 (đã nộp, 0,4756) | 115 (Level 1 có chỉ dẫn sửa) | 52 / 9 | 0 | 0 | — |
 | v2 | 0 | 65 / 39 | 0 | 0 | — |
 | v3 (`758de89`) | 14 | 20 / 6 | 22 | 2 | — |
-| **v4** | **0** | **0 / 0** | 9 (đều đạt mọi probe) | **0** | **0** |
+| **v4 sau kiểm tra** | **0** | **0 / 0** | 8 | **0** | **0** |
+
+So với `92e1e07`, 8 phản hồi thay đổi, toàn bộ nhãn giữ nguyên. Trước đây một bài được khen P1 đúng dù có ca dừng bất thường. Giờ đây nhận xét xét cả tệp nhỏ, các lần thay giá trị ban đầu và lỗi khi chạy. Với P2–P4, lỗi khi chạy được ưu tiên kể cả khi kết quả in ra khớp. Kiểm tra tự động chỉ phát hiện các mẫu đã lập trình, chưa đo được điểm chẩn đoán của giảng viên.
 
 **So sánh template với LLM viết lại có kiểm soát** ([task3_compare.py](task3_compare.py)): xem mục 3.1. Mistral chỉ viết lại câu chữ từ đúng các sự kiện của template v4. Bản viết lại chỉ được dùng khi qua cả 8 lớp kiểm tra, không thì quay về template. Mistral cũng làm giám khảo (LLM-judge) để tham khảo. Vì giám khảo và người viết lại là cùng một mô hình, kết quả có thể thiên vị bản LLM viết. Điểm giám khảo không bao giờ được dùng làm căn cứ duy nhất.
 
 ### 3.1. Kết quả so sánh (32 bài mẫu, nhãn v5 dev)
 
-Cả bốn phương án dùng chung bộ nhãn (phần luật v5, bỏ edge). Dữ liệu ở `runs/v5/task3_compare_summary.json`.
+Bảng này lưu kết quả gốc ở `92e1e07` từ `runs/v5/task3_compare_summary.json`. Cả bốn phương án dùng chung phần luật v5 bỏ edge. Sau khi chỉnh mẫu phản hồi, lượt kiểm tra này chưa gọi lại giám khảo Mistral.
 
 | Văn bản | Điểm chẩn đoán do giám khảo chấm (0–10) | Giám khảo báo vi phạm | Vi phạm nghiêm trọng (kiểm tra 8 lớp) | Nhãn không được nhắc | Phải quay về template | Số từ trung bình |
 |---|---:|---:|---:|---:|---:|---:|
@@ -197,7 +205,7 @@ Cả bốn phương án dùng chung bộ nhãn (phần luật v5, bỏ edge). D�
 
 **Nhận xét:**
 - Viết lại không kiểm soát thì Mistral tự thêm chỉ dẫn sửa ở Level 2 trong 6/32 bài, ví dụ "Hãy kiểm tra lại tên và đường dẫn của tệp hoặc thay đổi cách khai báo…". Theo metric Task 3, những bài này bị **0 điểm**. LLM cũng làm rơi các nhãn đã có trong 13–15 bài.
-- Giám khảo LLM **không đáng tin để phát hiện vi phạm**. Nó báo vi phạm ở 10 bài template v4, nhưng khi đọc lại cả 10 bài thì không bài nào chứa code hay cách sửa. Ví dụ bài EX01-S105 chỉ có "P1 sai. Ở P1 khi đọc tệp gần dòng 31, bộ kiểm tra phát hiện thao tác không hợp lệ…".
+- Giám khảo LLM báo 10 vi phạm ở template v4. Theo lần rà soát ban đầu, cả 10 phản hồi đều không chứa code hay cách sửa. Cần đối chiếu với giảng viên trước khi xem đây là kết quả chấm chính thức.
 - Điểm chẩn đoán của template v4 cao nhất, dù giám khảo có thể thiên vị văn bản do chính nó viết.
 
 **Quyết định:** nộp template v4, không dùng LLM để viết lại.
@@ -210,7 +218,7 @@ Cả bốn phương án dùng chung bộ nhãn (phần luật v5, bỏ edge). D�
 | `evaluate_v5.py` | 23–33 giây | Python đỉnh 71 MB | Dùng cache |
 | `task2_v5.py` (Task 2 + Task 3 public) | 6,0 giây | — | Dùng cache probe |
 | Prompting Mistral 7B, 64 lượt gọi | trung vị 12,2 giây/lượt | VRAM 4.970 MiB | temperature 0, seed 42 |
-| LoRA, mỗi lượt | khoảng 5,3 phút | VRAM đỉnh 2.330 MiB | 13 lượt tổng cộng khoảng 70 phút |
+| LoRA, mỗi lượt | khoảng 5,5 phút | VRAM đỉnh 2.330 MiB | 12 lượt, tổng cộng khoảng 66 phút |
 
 **Phần cứng:** RTX 2060 6 GiB, 2 × Xeon E5-2680 v4, 64 GB RAM.
 
@@ -218,17 +226,17 @@ Cả bốn phương án dùng chung bộ nhãn (phần luật v5, bỏ edge). D�
 - `py -3.10`: scikit-learn 1.6.1.
 - `.venv-gpu`: torch 2.14.1+cu126, peft 0.21.3, transformers 4.52.4.
 
-**Tái lập.** Chạy lại toàn bộ `evaluate_v5.py` rồi `task2_v5.py` cho mã băm SHA-256 giống hệt:
+**Tái lập từ cache trên Windows.** Cần dữ liệu của môn, các cache của `run_refined.ps1`, `run_v4.ps1`, kết quả `runs/task2_joint/report.json` và dự đoán OOF của v1. Lần kiểm tra này dùng lại dữ liệu tổng hợp, cache LLM và LoRA. Không huấn luyện lại GPU. Mã băm SHA-256 của hai file dự đoán sau khi sửa như sau.
 - Task 2: `b5931b8b3d2ee3a4ca258e3e429cb637843a6f30207c3266a4633a658c1cae13`
-- Task 3: `07067bcd24a46d9e5506dc6eee5a713e93b5dbe95e8a1f87ac9e2e647a17ef3f`
+- Task 3 `0c832bd70ead98128f9ad4bb21cb451ce1aff2efaf693c8d2a03153d3ee131b2`
 
-Kiểm thử: 66 test trên Python 3.12 (bỏ qua 4 test vì không có numpy), và 17 test của `test_v5` trên Python 3.10. Kiểm tra định dạng bằng `quickcheck.py` cho cả hai file.
+Python 3.10 chạy thành công 71/71 kiểm thử, gồm 22 kiểm thử riêng của `test_v5`. Python 3.12 bỏ qua 7 do thiếu thư viện. Hai file đều qua `quickcheck.py` với 328 bài. Hai lần chạy từ cache cho mã băm trùng khớp và cùng 37 kết quả đánh giá Task 2. Toàn bộ 34 kết quả trước đây được tái lập, có điều chỉnh tên dòng luật v5 trên tập tổng hợp.
 
 ## 5. Phát hiện về dữ liệu và metric (ứng viên điểm thưởng)
 
 1. **Edge case gần như không được giảng viên dùng làm nhãn.** 22/32 bài bị trừ điểm `edge_case`, nhưng 0/32 bài có nhãn này. Hai metric dùng hai khái niệm khác nhau.
-2. **Trần Macro-F1 là 0,9 khi metric dùng 10 nhãn cố định và có nhãn vắng.** Dự đoán hoàn hảo trên mẫu chỉ đạt 0,9 với `zero_division=0` và 1,0 với `zero_division=1`. Kết quả nộp v4 (bỏ edge) so với v3 sẽ cho biết script chấm dùng quy ước nào.
-3. **`compilable` khác với biên dịch được trên máy.** EX02-S214 chỉ có chú thích và không biên dịch được, nhưng được chấm `compilable = 1` và chỉ có nhãn style.
+2. **Quy ước cho nhãn vắng ảnh hưởng tới Macro-F1.** Với 10 nhãn cố định và một nhãn vắng, dự đoán hoàn hảo trên mẫu đạt 0,9 nếu dùng `zero_division=0` và 1,0 nếu dùng `zero_division=1`. So sánh v4 với v3 không thể xác định riêng quy ước này vì hai bản còn khác luật gán nhãn Hàm.
+3. **`compilable` khác với khả năng tạo chương trình chạy được trên máy.** Có trường hợp bài chỉ chứa chú thích được chấm `compilable = 1` và chỉ có nhãn style.
 4. **Đầu vào Task 3 khác nhau giữa mẫu và public.** Ở mẫu, đầu vào có `taxonomy_error`. Ở public, trường này được thay bằng `test_report`. Nếu đánh giá Task 3 trên mẫu bằng nhãn thật thì là rò rỉ.
 5. **Không có yêu cầu Level 4 trong 700 ID** (177 / 376 / 147 cho Level 1/2/3).
 6. **Phân bố nhãn rất lệch và đề mẫu không phủ được public.** Số mẫu dương trên 32 bài là [6, 2, 12, 6, 1, 5, 0, 4, 3, 2]. 239/328 bài public thuộc 4 dạng đề không có mẫu nào.
@@ -262,16 +270,16 @@ Kiểm thử: 66 test trên Python 3.12 (bỏ qua 4 test vì không có numpy), 
   - Luật có học thuộc một phần: 0,76 trên 32 bài, nhưng 0,59 trên chương trình mới.
   - LR chỉ học từ bài thật thì học thuộc theo đề: 0,07 khi giữ riêng một đề.
   - LR học từ tổng hợp không thấy nhãn thật nào vẫn đạt 0,50, tức là có học được một phần đặc trưng lỗi.
-- **Nếu private có dạng đề mới, hệ thống có chạy được không?** Bộ phân loại không dùng đặc trưng nhận diện dạng đề. Các probe chung (biên dịch, chạy, UBSan, cảnh báo) vẫn hoạt động. Probe chi tiết theo từng câu thì chỉ có cho 6 dạng đề public. Với dạng mới, những đặc trưng này bằng 0 và hệ thống tự hạ về bằng chứng chung, nên chạy được nhưng kém hơn. Muốn hỗ trợ dạng mới cần viết thêm harness và lời giải gốc.
-- **Bỏ LLM thì kết quả thay đổi bao nhiêu?** Pipeline v5 không dùng LLM, nên không thay đổi. Thêm LLM theo kiểu OR làm điểm giảm từ 0,7634 xuống 0,6754 trên dev. Ở Task 3, LLM chỉ được dùng để viết lại câu chữ, kết quả ở mục 3.1.
+- **Nếu private có dạng đề mới, hệ thống có chạy được không?** Quy trình hiện ánh xạ mã đề qua `KINDS` và cần cache theo đề. Mã đề lạ chưa có phương án dự phòng tự động. Cần bổ sung ánh xạ, bộ kiểm thử và kiểm tra lại đặc trưng trước khi suy luận.
+- **Bỏ LLM thì kết quả thay đổi bao nhiêu?** V5 vẫn dùng tín hiệu LLM qua các luật cũ trong `refined.infer`. Khi tính lại luật với vector mô hình bằng 0 và bỏ tín hiệu review, 15/328 bộ nhãn từ luật thay đổi và 7/328 bộ nhãn cuối thay đổi. Trên mẫu, khi LR chỉ học tổng hợp, Macro-F1 giảm từ 0,6631 xuống 0,6521. Hai kết quả này có trong `public_without_cached_llm` và `syn->real:fusion without cached LLM`. Thử nghiệm Mistral RAG ở mục 2.1 là phép đo riêng.
 - **Bỏ RL thì kết quả thay đổi bao nhiêu?** v5 không dùng RL. Trên cùng fold, bỏ RL làm LoRA tăng từ 0,166 lên 0,179 (số liệu của Codex). UCB ở v1 là chọn chiến lược, đã bị v2 thay thế.
 - **Thành phần nào đóng góp nhiều nhất?**
-  - Thứ nhất là bằng chứng thực thi và luật. Bỏ chúng thì LR thuần chỉ còn 0,50.
+  - LR vẫn sử dụng bằng chứng thực thi. Điểm 0,5042 đo LR học tổng hợp khi bỏ phần luật kết hợp. Chưa đo riêng tác động của việc bỏ bằng chứng thực thi.
   - Thứ hai là dữ liệu tổng hợp. Khi giữ riêng một đề, điểm tăng từ 0,07 lên 0,52.
   - Fine-tune và RL không đóng góp vào file nộp.
 - **Nên đầu tư tiếp hướng nào, bỏ hướng nào?** Đầu tư vào mở rộng lời giải gốc và đột biến, AST thật, và thêm harness. Bỏ RL trên Macro-F1, prompting làm bộ phân loại chính, và chọn siêu tham số trên 32 bài.
 - **Có bằng chứng v5 tốt hơn v3 và v4 không?** **Chưa có bằng chứng trực tiếp.**
-  - Trên 32 bài, v5 thấp hơn (0,663 so với 0,763), nhưng phép so sánh không công bằng vì v3/v4 là điểm dev.
+  - Mốc 0,7634 của v4 là điểm phát triển. Mốc 0,6728 của v5 dùng LR ngoài fold nhưng vẫn có luật xây dựng từ 32 bài. Cả hai chưa thay thế được phép đo trên tập độc lập.
   - Bằng chứng gián tiếp: thành phần học của v5 tốt hơn luật trên chương trình mới, ở mọi dạng đề (mục 2.2).
   - Chỉ lượt nộp public mới trả lời được. Nếu v5 thấp hơn 0,3484 thì giữ v3.
 

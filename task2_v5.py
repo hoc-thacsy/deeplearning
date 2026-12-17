@@ -12,6 +12,7 @@ Everything needed for the public file is computed from inputs allowed by the bri
 Run with Python that has scikit-learn (py -3.10 here). Outputs go to runs/v5/.
 """
 from collections import Counter
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -125,7 +126,7 @@ def evidence_vector(src, probe, detail, warnings):
 
 def incomplete_logic(x, tags):
     """P1 passed but a later part is not implemented: unfinished work is "Lỗi logic"
-    for the instructors (S101, S210, S217). Not applied when P1 blocks the grading (S108)."""
+    in the sample annotations. Not applied when P1 blocks grading."""
     tags = set(tags)
     if x["multi"] and x["compiled"] and x["pass1"] and any(i in x["missing"] for i in "234"):
         tags.add(3)
@@ -194,9 +195,17 @@ def fuse(p, r, alpha, threshold):
 
 def synthetic_rows():
     data = json.loads((SYN / "dataset.json").read_text(encoding="utf-8"))
+    if data["labels"] != LABELS or len(data["rows"]) != data["stats"]["kept"]:
+        raise ValueError("Synthetic dataset label order or row count mismatch")
     rows = []
+    seen = set()
     for r in data["rows"]:
-        src = (SYN / "programs" / (r["id"] + ".cpp")).read_text(encoding="utf-8")
+        raw = (SYN / "programs" / (r["id"] + ".cpp")).read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        if digest != r["sha256"] or digest in seen:
+            raise ValueError(f"Changed or duplicate synthetic source: {r['id']}")
+        seen.add(digest)
+        src = raw.decode("utf-8")
         ev = r["evidence"]
         rule, _ = rule_labels(src, ev["probe"], ev["detail"], ev["warnings"])
         rows.append(dict(id=r["id"], group="syn:" + r["seed"], kind=r["kind"], y=set(r["labels"]),
@@ -239,7 +248,6 @@ def predict_public(data, alpha, threshold):
 
 
 def main():
-    import hashlib
     from collections import Counter as C
     from evaluate_v5 import load_all, PUBLIC
     from quickcheck import read, validate

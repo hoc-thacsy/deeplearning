@@ -1,17 +1,17 @@
-"""Synthetic C++ programs with known, verified faults for Task 2 (no student code is used).
+"""Synthetic C++ programs with mutation-based labels for Task 2 (no student code is used).
 
 Pipeline (run inside WSL, same Bubblewrap sandbox as the real submissions):
   1. Independent correct seed programs for all six exam kinds (several styles per kind).
   2. Deliberate single-fault mutations, plus pairs of faults for multi-label examples.
   3. Compile and run every program with the exact probes used for real submissions
      (probe_cpp, detail_probes, task2_warnings), so features are computed the same way.
-  4. Keep a variant only if its evidence differs from its seed's (the fault is observable).
+  4. Compare each variant with its seed. A difference does not verify every label of a pair.
   5. Store labels by construction, the group (seed id) for grouped splits, and the evidence.
 
 Label conventions follow the instructors' own wording on the 32 sample submissions, e.g.
-infinite loop -> logic + loop (S106, S107), stoi failure in P1 -> function (S113, S114),
-fixed file name or size -> hard-code (S108, S112), placeholder `return;` -> compile only (S109),
-assuming n is given -> logic (S110). These conventions are a design choice and are reported.
+infinite loop -> logic + loop, stoi failure in P1 -> function,
+fixed file name or size -> hard-code, placeholder `return;` -> compile only,
+assuming n is given -> logic. These conventions are a design choice and are reported.
 
 Usage (WSL):  python3 -u synthetic_data_generator.py [--pairs 6] [--workers 6]
 """
@@ -609,8 +609,7 @@ SEEDS = {"arm": {"armA": ARM_A, "armB": ARM_B, "armC": ARM_C},
 
 def stub(name):
     """Empty body for one function, as the exam regulations ask for unsolved problems.
-    Labelled logic: instructors label unfinished work "Lỗi logic" (S210 "Chưa hoàn thiện",
-    S217, S101 "P3 không làm"), never "Lỗi hàm"."""
+    Labelled "Lỗi logic" following the examples of unfinished work in the sample."""
     return ("stub_" + name, [("@STUB " + name, "")], {LOGIC})
 
 

@@ -23,8 +23,9 @@ try {
     if ($FineTune) {
         $py = '.\.venv-gpu\Scripts\python.exe'
         & $py -u finetune_v5.py --loss bce --protocols syn,oof,loeo
+        if ($LASTEXITCODE -ne 0) { throw 'BCE fine-tune failed' }
         & $py -u finetune_v5.py --loss asl --protocols syn,oof
-        if ($LASTEXITCODE -ne 0) { throw 'Fine-tune failed' }
+        if ($LASTEXITCODE -ne 0) { throw 'ASL fine-tune failed' }
     }
     py -3.10 evaluate_v5.py
     if ($LASTEXITCODE -ne 0) { throw 'Evaluation failed' }

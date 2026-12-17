@@ -16,7 +16,8 @@ import tracemalloc
 
 import numpy as np
 
-from task2_v5 import (LABELS, OUT, Model, fuse, matrix, real_rows, rules_matrix, synthetic_rows, targets)
+from task2_v5 import (LABELS, OUT, SYN, Model, fuse, matrix, real_rows, rule_labels,
+                      rules_matrix, synthetic_rows, targets)
 
 BASE = Path("public-test-cham-diem-phan-hoi-2-files")
 SAMPLE = BASE / "sample_dataset/sample_dataset"
@@ -27,6 +28,8 @@ THRESHOLDS = [0.3, 0.4, 0.5, 0.6, 0.7]
 
 def metrics(gold, pred):
     gold, pred = [set(g) for g in gold], [set(p) for p in pred]
+    if not gold or len(gold) != len(pred):
+        raise ValueError("Expected one prediction per labelled sample")
     per, f1s = {}, []
     for i, name in enumerate(LABELS, 1):
         tp = sum(i in g and i in p for g, p in zip(gold, pred))
@@ -55,11 +58,19 @@ def as_sets(M):
     return [{j + 1 for j in range(M.shape[1]) if M[i, j]} for i in range(M.shape[0])]
 
 
+def check_folds(folds, n):
+    if (len(folds) < 2 or not all(folds)
+            or sorted(i for fold in folds for i in fold) != list(range(n))):
+        raise ValueError("Test folds must partition the labelled samples exactly once")
+
+
 def load_all():
     data = dict(sample=real_rows(SAMPLE, True), public=real_rows(PUBLIC, False), synthetic=synthetic_rows())
     joint = json.loads(Path("runs/task2_joint/report.json").read_text(encoding="utf-8"))
     data["grouped_folds"] = joint["grouped_folds"]
     data["exam_folds"] = joint["exam_folds"]
+    for key in ("grouped_folds", "exam_folds"):
+        check_folds(data[key], len(data["sample"]))
     data["codex"] = {k: joint[k] for k in ("grouped", "exam")}
     order = [r["sample_id"] for r in json.loads((SAMPLE / "task2_error_taxonomy.json").read_text(encoding="utf-8"))["samples"]]
     assert [r["id"] for r in data["sample"]] == order, "fold indices assume file order"
@@ -135,6 +146,37 @@ def group_folds(rows, key="group"):
     return [[i for i, r in enumerate(rows) if r[key] == g] for g in groups]
 
 
+def mutation_audit(rows):
+    """Count pairs where a single mutation already produces the same observations."""
+    from synthetic_data_generator import fingerprint
+    singles = {(r["seed"], r["mutations"][0]): r for r in rows if len(r["mutations"]) == 1}
+    pairs = [r for r in rows if len(r["mutations"]) == 2]
+    masked = 0
+    for pair in pairs:
+        for mutation in pair["mutations"]:
+            single = singles.get((pair["seed"], mutation))
+            if (single and set(pair["labels"]) - set(single["labels"])
+                    and fingerprint(pair["evidence"]) == fingerprint(single["evidence"])):
+                masked += 1
+                break
+    return {"pairs": len(pairs), "extra_labels_without_distinct_evidence": masked}
+
+
+def without_cached_llm(rows, root):
+    """Recompute rule decisions without the inherited model and review signals."""
+    from quickcheck import read
+    from refined import ROOT
+    inputs = {r["sample_id"]: r["input"] for r in read(root / "task2_error_taxonomy.json")["samples"]}
+    rules = []
+    for row in rows:
+        key = row["id"]
+        src = (root / inputs[key]["code_file"]).read_text(encoding="utf-8-sig")
+        warnings = read(ROOT / "warnings" / (key + ".json"))["warnings"]
+        tags, _ = rule_labels(src, row["x"]["raw"], row["detail"], warnings)
+        rules.append({"rule": tags})
+    return rules_matrix(rules)
+
+
 def main(write=True):
     tracemalloc.start()
     t0 = time.monotonic()
@@ -146,6 +188,7 @@ def main(write=True):
                          "synthetic_label_support": {LABELS[i - 1]: sum(i in r["y"] for r in syn) for i in range(1, 11)}},
               "load_seconds": round(time.monotonic() - t0, 1)}
     res = {}
+    report["mutation_audit"] = mutation_audit(json.loads((SYN / "dataset.json").read_text(encoding="utf-8"))["rows"])
 
     # A. Fixed systems on the 32 samples (development scores: rules were designed on them).
     v1 = {r["sample_id"]: {LABELS.index(v) + 1 for v in r["output"]["taxonomy_error"]}
@@ -156,9 +199,12 @@ def main(write=True):
         res["dev:" + k] = metrics(gold, p)
 
     # B. Learned models, same grouped folds and leave-one-exam-out folds as runs/task2_joint.
+    mixed_oof = {}
     for proto, folds in (("oof", data["grouped_folds"]), ("loeo", data["exam_folds"])):
         for name, use_syn, use_real in (("LR_real", False, True), ("LR_syn+real", True, True)):
             P = oof_proba(real, syn, folds, use_syn, use_real)
+            if use_syn:
+                mixed_oof[proto] = P
             res[f"{proto}:{name}@0.5"] = metrics(gold, as_sets(P >= 0.5))
         for name, use_syn in (("fusion_rule+LR_real", False), ("fusion_rule+LR_syn+real", True)):
             pred, chosen = nested_fusion(real, syn, folds, use_syn)
@@ -176,10 +222,24 @@ def main(write=True):
                 for a in ALPHAS for t in THRESHOLDS))
     report["syn_selected"] = {"alpha": best[1], "threshold": best[2], "syn_macro": best[0]}
     res["syn->real:fusion(alpha,t from synthetic)"] = metrics(gold, as_sets(fuse(P_syn, rules_matrix(real), best[1], best[2])))
+    # Match predict_public: fit LR on synthetic + real training rows, keep the
+    # synthetic-only operating point fixed. Rules still saw the development set.
+    for proto, probabilities in mixed_oof.items():
+        pred = fuse(probabilities, rules_matrix(real), best[1], best[2])
+        res[f"{proto}:public fusion (rules dev, LR_syn+real)"] = metrics(gold, as_sets(pred))
+    res["syn->real:fusion without cached LLM"] = metrics(
+        gold, as_sets(fuse(P_syn, without_cached_llm(real, SAMPLE), best[1], best[2])))
+    public_rules, no_llm = rules_matrix(public), without_cached_llm(public, PUBLIC)
+    public_p = fit_predict(syn + real, public)
+    with_llm = fuse(public_p, public_rules, best[1], best[2])
+    without_llm = fuse(public_p, no_llm, best[1], best[2])
+    report["public_without_cached_llm"] = {
+        "changed_rules": int(np.any(public_rules != no_llm, axis=1).sum()),
+        "changed_predictions": int(np.any(with_llm != without_llm, axis=1).sum())}
 
     # C. Rules evaluated on synthetic programs (rules never saw them; LLM signals off).
     sy = [r["y"] for r in syn]
-    res["rules->syn:v4 rules (no LLM)"] = metrics(sy, [r["rule"] for r in syn])
+    res["rules->syn:v5 rules (no LLM)"] = metrics(sy, [r["rule"] for r in syn])
     P_real_on_syn = fit_predict(real, syn)
     res["real->syn:LR_real@0.5"] = metrics(sy, as_sets(P_real_on_syn >= 0.5))
     per_kind = {}
@@ -213,8 +273,14 @@ def main(write=True):
             if not path.exists():
                 continue
             ft = json.loads(path.read_text())
-            assert ft["ids"] == [r["id"] for r in real]
-            P = np.array(ft["proba"])
+            folds = {"syn": [real], "oof": data["grouped_folds"], "loeo": data["exam_folds"]}[proto]
+            sizes = [len(syn) + len(real) - len(fold) for fold in folds]
+            P = np.asarray(ft["proba"], dtype=float)
+            if (ft["protocol"] != proto or ft["args"]["loss"] != loss
+                    or ft["ids"] != [r["id"] for r in real]
+                    or [run["train_rows"] for run in ft["runs"]] != sizes
+                    or P.shape != (len(real), len(LABELS)) or not np.all((0 <= P) & (P <= 1))):
+                raise ValueError(f"Inconsistent fine-tuning cache: {path}")
             info = {"train_seconds": sum(x["train_seconds"] for x in ft["runs"]),
                     "peak_vram_mb": max(x["peak_vram_mb"] for x in ft["runs"])}
             res[f"{proto}:LoRA-all-layers {loss}@0.5"] = metrics(gold, as_sets(P >= 0.5)) | info

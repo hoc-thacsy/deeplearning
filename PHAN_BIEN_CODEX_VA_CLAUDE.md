@@ -25,11 +25,11 @@ Task 3 v4 phân tầng câu nhận xét theo đúng phần đã kiểm được:
 - Phụ thuộc giá trị ban đầu của `n`.
 - "P1 đúng trên các tệp thử", chỉ khi mọi probe đều đạt.
 
-Sau khi sửa, chỉ còn 9 bài bắt đầu bằng "P1 đúng" (trước đây là 22), và đều qua mọi kiểm tra.
+Sau khi đối chiếu các lần chạy P1, còn 8 bài bắt đầu bằng "P1 đúng". Bản trước có 9 bài, trong đó một bài dừng bất thường ở một lần chạy khác.
 
 ### 1.3. Nhãn rỗng nhưng còn câu chưa làm: Codex đúng
 
-Hai bài Class01-Test2-S03 và S33 có nhãn rỗng, trong khi phản hồi ghi "P4 chưa làm". Theo đề, nhãn rỗng nghĩa là "bài không mắc lỗi nào", nên hai bài này không nhất quán. Trên mẫu, giảng viên gán "Lỗi logic" cho bài chưa hoàn thiện: S210 "Chưa hoàn thiện." được gán logic, S217 được gán biên dịch + logic, S101 ("P3 không làm") được gán logic. Giảng viên không dùng "Lỗi hàm" cho trường hợp này. Quy ước v5 là: khi P1 đạt nhưng còn câu P2–P4 chưa làm thì gán Lỗi logic. Quy ước áp dụng cho cả luật, dữ liệu tổng hợp và Task 3. Không thêm nhãn ngoài `label_space.json`. Sau khi sửa, không còn bài nào có nhãn rỗng mà phản hồi lại nêu lỗi.
+Hai bài từng có nhãn rỗng trong khi phản hồi nêu P4 chưa làm. Theo quy ước quan sát trên tập mẫu, v5 gán Lỗi logic khi P1 đạt nhưng còn câu P2–P4 chưa làm. Quy ước áp dụng cho luật, dữ liệu tổng hợp và Task 3. Sau khi sửa, không còn bài nào có nhãn rỗng mà phản hồi ghi "chưa làm".
 
 ### 1.4. Rủi ro Level 2: Codex đúng, và regex của chính dự án còn báo sai theo cả hai chiều
 
@@ -72,10 +72,10 @@ Bài học: khi một bộ lọc chặn văn bản, vẫn phải đọc mẫu b�
 
 **Các vấn đề khác cả hai AI chưa nêu**
 1. Mỗi fold chỉ có 7–9 bài. Nhãn mảng/chuỗi chỉ có 1 bài dương, nên F1 của nhãn này hoàn toàn do một fold quyết định.
-2. Nested selection trên 32 bài luôn chọn α = 0, tức chỉ dùng luật. Lý do là luật đã được viết trên đúng các bài đó. Chọn siêu tham số trên dữ liệu đã dùng để thiết kế sẽ tự khuếch đại thiên lệch.
+2. Khi chọn tham số lồng trên 32 bài, các fold đều chọn α = 0,5 và t = 0,5. Với xác suất LR nhỏ hơn 1, ngưỡng này cho kết quả trùng với luật. Luật đã được thiết kế trên các bài đó nên điểm vẫn có nguy cơ lạc quan.
 3. Ở bộ mẫu, đầu vào Task 3 có trường `taxonomy_error`. Ở public, trường này bị thay bằng `test_report`. Mô tả metric ở hai tập cũng khác nhau. Đánh giá Task 3 trên mẫu mà dùng nhãn thật là rò rỉ.
 4. Không có yêu cầu Level 4 trong cả 700 ID (177 / 376 / 147 cho Level 1/2/3). Nhánh Level 4 chưa từng được kiểm thử.
-5. EX02-S214 chỉ toàn chú thích, không biên dịch được (thiếu `main`), nhưng giảng viên vẫn chấm `compilable = 1` và chỉ gán nhãn style.
+5. Có trường hợp bài chỉ chứa chú thích được gán nhãn style và `compilable = 1` dù không có hàm `main`.
 
 ## 3. Tự phản biện v5
 
