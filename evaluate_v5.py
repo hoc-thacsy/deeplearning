@@ -15,6 +15,7 @@ import time
 import tracemalloc
 
 import numpy as np
+from quickcheck import read
 
 from task2_v5 import (LABELS, OUT, SYN, Model, fuse, matrix, real_rows, rule_labels,
                       rules_matrix, synthetic_rows, targets)
@@ -164,7 +165,6 @@ def mutation_audit(rows):
 
 def without_cached_llm(rows, root):
     """Recompute rule decisions without the inherited model and review signals."""
-    from quickcheck import read
     from refined import ROOT
     inputs = {r["sample_id"]: r["input"] for r in read(root / "task2_error_taxonomy.json")["samples"]}
     rules = []
@@ -192,7 +192,7 @@ def main(write=True):
 
     # A. Fixed systems on the 32 samples (development scores: rules were designed on them).
     v1 = {r["sample_id"]: {LABELS.index(v) + 1 for v in r["output"]["taxonomy_error"]}
-          for r in json.loads(Path("runs/rl/public/oof_sample/task2/predictions.json").read_text(encoding="utf-8"))}
+          for r in read(Path("runs/rl/public/oof_sample/task2/predictions.json"))}
     dev = {"v1_ucb_oof": [v1[r["id"]] for r in real], "v2": [r["v2"] for r in real], "v3": [r["v3"] for r in real],
            "v4": [r["rule_v4"] for r in real], "v5 rule part (v4 func + unfinished->logic, edge kept)": [r["rule"] for r in real]}
     for k, p in dev.items():

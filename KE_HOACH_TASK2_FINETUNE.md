@@ -1,11 +1,13 @@
 # Task 2 sau mốc 0,3484 và kế hoạch fine-tune
 
+> Tài liệu lịch sử. [Chọn tệp nộp theo điểm mới nhất](NOP_BAI/README.md).
+
 Ngày 17/12/2026. Mục tiêu trước mắt là giữ bản nộp tốt nhất đã biết, tìm nguyên nhân lỗi trên dữ liệu có nhãn và hoàn thành thí nghiệm LLM theo [mục 4 của đề](debai.md). Mốc điểm do người dùng cung cấp. Báo cáo này phân biệt kết quả chạy với kế hoạch tiếp theo.
 
 ## 1. Quyết định hiện tại
 
-- Giữ [Task 2 v3](runs/refined/task2/predictions.json) ở 0,3484. Hai bản trước đạt 0,3125 và 0,3292. Mức tăng cuối là 0,0192 điểm, tương đương 5,83% so với v2. Macro-F1 không phải tỉ lệ bài đúng. Không có nhãn public hay điểm từng nhãn để quy mức tăng cho một thay đổi riêng lẻ.
-- Giữ Task 1 ở 0,8892. Task 3 có mốc 0,4756. Điểm của [Task 3 v2](runs/refined/task3/predictions.json) chưa được xác nhận. Đánh giá Task 3 riêng.
+- Giữ [Task 2 v3](runs/KHO_KHONG_NOP/DIEM_THAP/Task2_V3_0.3484.json) ở 0,3484. Hai bản trước đạt 0,3125 và 0,3292. Mức tăng cuối là 0,0192 điểm, tương đương 5,83% so với v2. Macro-F1 không phải tỉ lệ bài đúng. Không có nhãn public hay điểm từng nhãn để quy mức tăng cho một thay đổi riêng lẻ.
+- Giữ Task 1 ở 0,8892. Task 3 có mốc 0,4756. Điểm của [Task 3 v2](runs/KHO_KHONG_NOP/CHUA_CO_DIEM/Task3_V2.json) chưa được xác nhận. Đánh giá Task 3 riêng.
 - Các bản đã nộp dùng Qwen qua prompting, kiểm thử và quy tắc. Bandit UCB trước đó học chọn chiến lược. Trọng số LLM được giữ nguyên trong giai đoạn này. Vì ưu tiên tạo file nộp nhanh, thí nghiệm fine-tune bắt buộc đã bị trì hoãn. Mục 4 không yêu cầu fine-tune riêng từng task. Đã chọn Task 2 để thử LoRA cục bộ vì có nhãn đánh giá rõ ràng.
 - Thí nghiệm LoRA dùng 32 bài minh họa. Giữ adapter ngoài bản nộp. Chưa có lý do để thay v3 hoặc chi thêm lượt nộp chỉ vì đã huấn luyện.
 

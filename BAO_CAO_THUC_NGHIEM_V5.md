@@ -1,5 +1,9 @@
 # Báo cáo thực nghiệm v5: Task 2 v5 và Task 3 v4
 
+> Tài liệu lịch sử. [Chọn tệp nộp theo điểm mới nhất](NOP_BAI/README.md).
+
+> **Cập nhật 18/12/2026.** Người nộp đã xác nhận Task 2 V5 đạt 0,3304 public, thấp hơn V3 0,0180. Các ghi chú về tình trạng nộp bên dưới phản ánh ngày chạy 17/12. Xem [kết quả đối chiếu mới](DOI_CHIEU_TASK2.md).
+
 Ngày chạy: 17/12/2026. Kết quả đầy đủ nằm trong `runs/v5/eval.json`, file này không đưa lên Git. Lệnh tái lập: `powershell -ExecutionPolicy Bypass -File .\run_v5.ps1`, thêm các tham số `-Synthetic -Llm -FineTune -Task3Judge` nếu muốn chạy lại từ đầu.
 
 > **Đọc bảng cho đúng.** Mỗi số liệu thuộc đúng một trong các loại sau, không được so sánh lẫn lộn:

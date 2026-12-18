@@ -4,14 +4,7 @@ Cập nhật ngày 17/12/2026, sau khi làm v5. Theo mục 6 của [đề bài](
 
 ## 1. Nộp leaderboard (2 lượt/ngày, mỗi lượt kiểm một giả thuyết)
 
-| Thứ tự | File | So với | Câu hỏi cần trả lời |
-|---|---|---|---|
-| 1 | `runs/v5/task2/predictions.json` | v3 0,3484 | Học từ dữ liệu tổng hợp kết hợp luật có tổng quát tốt hơn luật thuần trên 4 dạng đề không có mẫu không? |
-| 2 | `runs/v5/task3/predictions.json` | v1 0,4756 | Nhãn v5 cộng phản hồi có kiểm chứng có cải thiện độ chính xác chẩn đoán không? |
-| 3 | `runs/v4/task2_ablation/v3_func_rule/predictions.json` | v3 | Tách riêng tác động của quy tắc "Lỗi hàm" |
-| 4 | `runs/v4/task2/predictions.json` | kết quả lượt 3 | Có nên bỏ edge case không? Câu trả lời cho biết quy ước `zero_division` của script chấm |
-
-Nếu v5 thấp hơn 0,3484, nộp lại v3 bằng `runs/refined/task2/predictions.json`. File cũ vẫn còn nguyên. Không nộp tự động. Ghi mọi điểm vào bảng điểm của báo cáo.
+Theo [ảnh Task 2 lúc 14:44 ngày 18/12](BANG_XEP_HANG_3_TASK.md), V8 giảm 0,0100 xuống 0,3512. [Khôi phục V7](NOP_BAI/README.md) khi còn lượt, giữ Task 3 V6. Kiểm chứng từng quy tắc với bằng chứng cùng loại trước khi cân nhắc một lượt nộp tiếp theo.
 
 ## 2. Việc kỹ thuật tiếp theo, xếp theo giá trị trên chi phí
 

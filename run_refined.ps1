@@ -10,7 +10,8 @@ try {
     py -3.12 -m unittest -q
     if ($LASTEXITCODE -ne 0) { throw 'Unit tests failed' }
     if (-not $FromCache) {
-        if (-not (Test-Path -LiteralPath 'runs/rl/public/task3/predictions.json')) {
+        if (-not (Test-Path -LiteralPath 'runs/rl/public/task3/predictions.json') -and
+            -not (Test-Path -LiteralPath 'runs/KHO_KHONG_NOP/DIEM_THAP/Task3_V1_0.4756.json')) {
             if (Test-Path -LiteralPath 'runs/rl/public') {
                 throw 'Incomplete baseline. Use a clean working directory to avoid overwriting previous submissions.'
             }
@@ -18,7 +19,8 @@ try {
         }
         wsl.exe -d $Distro --exec /usr/bin/python3 -u task2_warnings.py
         if ($LASTEXITCODE -ne 0) { throw 'GCC checks failed' }
-        if (-not (Test-Path -LiteralPath 'runs/task2_v2/task2/predictions.json')) {
+        if (-not (Test-Path -LiteralPath 'runs/task2_v2/task2/predictions.json') -and
+            -not (Test-Path -LiteralPath 'runs/KHO_KHONG_NOP/DIEM_THAP/Task2_V2_0.3292.json')) {
             py -3.12 task2_v2.py
             if ($LASTEXITCODE -ne 0) { throw 'Task 2 v2 failed' }
         }

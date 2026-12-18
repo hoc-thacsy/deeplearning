@@ -1,5 +1,7 @@
 # Task 2 v4 và Task 3 v3 ngày 17/12/2026
 
+> Tài liệu lịch sử. [Chọn tệp nộp theo điểm mới nhất](NOP_BAI/README.md).
+
 ## 1. Tình trạng trước lượt này
 
 Đối chiếu [đề bài](debai.md) với các báo cáo của Codex:

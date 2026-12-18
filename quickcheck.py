@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import time
 import urllib.request
+from submission_archive import historical
 
 BASE = Path("public-test-cham-diem-phan-hoi-2-files")
 TASKS = ("task1_grading", "task2_error_taxonomy", "task3_feedback")
@@ -18,6 +19,8 @@ def require(condition, message):
 
 
 def read(path):
+    if path.name == "predictions.json":
+        path = historical(path)
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
@@ -248,6 +251,7 @@ def main():
         args.file.parent.mkdir(parents=True, exist_ok=True)
         with args.file.open("x", encoding="utf-8") as f:
             json.dump(rows, f, ensure_ascii=False, indent=2)
+    args.file = historical(args.file)
     require(args.file.stat().st_size < 200_000_000, "File too large")
     outputs = validate(read(args.file), set(ids), args.task, limits, labels)
     print("Valid rows", len(ids), "subset only" if len(ids) != len(files) else "full input")

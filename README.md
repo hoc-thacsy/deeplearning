@@ -1,14 +1,22 @@
 # Chấm bài C++ và phản hồi tiếng Việt
 
-**Mới nhất: [Task 2 v5 và Task 3 v4](BAO_CAO_THUC_NGHIEM_V5.md).** Có bộ sinh dữ liệu C++ tổng hợp được kiểm chứng bằng sandbox, mô hình học từ bằng chứng kết hợp với luật, kiểm tra phản hồi nhiều lớp và LoRA trên GPU. Đọc thêm [phản biện Codex và Claude](PHAN_BIEN_CODEX_VA_CLAUDE.md) và [lộ trình hoàn thiện](LO_TRINH_HOAN_THIEN_DO_AN.md). Chạy `.\run_v5.ps1`. File nộp thử nằm trong `runs/v5/task2/` và `runs/v5/task3/`, chưa nộp leaderboard.
+**[Cập nhật Task 2 lúc 14:44 ngày 18/12/2026](BANG_XEP_HANG_3_TASK.md)** · V8 đạt 0,3512, hạng 3/7. Khi còn lượt, ưu tiên [khôi phục V7 đạt 0,3612](NOP_BAI/01_TOT_NHAT/Task2_V7_0.3612/predictions.json).
 
-Bản trước: [Task 2 v4 và Task 3 v3](CAI_TIEN_V4.md). Chạy `.\run_v4.ps1 -FromCache`. Hai file nộp thử nằm trong `runs/v4/task2/` và `runs/v4/task3/`. Trên 32 bài mẫu, Task 2 đạt Macro-F1 0,7634 so với 0,7522 của v3. Phản hồi Task 3 viết theo cách của giảng viên.
+**[Tệp nộp và nhật ký thí nghiệm](NOP_BAI/README.md)**. Ba bản tốt nhất ở `NOP_BAI/01_TOT_NHAT` gồm Task 1 V2 (0,8973), Task 2 V7 (0,3612) và Task 3 V6 (0,4802). Chạy `py -3.12 verify_submissions.py` để kiểm tra ba tệp. `py -3.12 task2_v8.py` chỉ đối chiếu V8 trong kho và ghi báo cáo.
+
+[Thí nghiệm Task 1 V2 và Task 3 V5](DOI_CHIEU_TASK1_TASK3.md). Chạy `py -3.10 evaluate_task13.py` khi đã có cache. Chạy `py -3.12 audit_task3_drop.py` để đối chiếu hai tệp Task 3.
+
+[Đối chiếu Task 2 V1–V6 trước lần cập nhật bảng mới nhất](DOI_CHIEU_TASK2.md). Chạy `py -3.10 compare_task2_versions.py` với dữ liệu và cache hiện có để kiểm tra lại.
+
+[Task 2 V5 và Task 3 V4](BAO_CAO_THUC_NGHIEM_V5.md) gồm bộ sinh dữ liệu C++ tổng hợp được kiểm chứng bằng sandbox, mô hình học từ bằng chứng kết hợp với luật, kiểm tra phản hồi nhiều lớp và LoRA trên GPU. Đọc thêm [phản biện Codex và Claude](PHAN_BIEN_CODEX_VA_CLAUDE.md) và [lộ trình hoàn thiện](LO_TRINH_HOAN_THIEN_DO_AN.md). Chạy `.\run_v5.ps1` để tái lập thí nghiệm cũ.
+
+Thí nghiệm cũ [Task 2 V4 và Task 3 V3](CAI_TIEN_V4.md). Chạy `.\run_v4.ps1 -FromCache` để tái lập. Trên 32 bài mẫu, Task 2 đạt Macro-F1 0,7634 so với 0,7522 của V3.
 
 Đọc [báo cáo chuẩn hóa và so sánh LoRA với RL](BAO_CAO_TASK2_LORA_RL.md) để xem kết quả trên 32 bài có nhãn và lộ trình cho ba task. Với dữ liệu và cache trên máy hiện tại, chạy `.\run_task2_joint.ps1` để tái lập. Dùng `.\run_task2_joint.ps1 -CheckOnly` để kiểm tra lại kết quả đã lưu.
 
 **Task 2 v3 đạt 0,3484 trên public.** Xem [phân tích lỗi, thí nghiệm LoRA và kế hoạch tiếp theo](KE_HOACH_TASK2_FINETUNE.md). Hai cấu hình LoRA được đánh giá cục bộ và chưa dùng để nộp.
 
-Xem [hướng dẫn chạy, kiểm thử và nộp Task 2 v3 và Task 3 v2](CAI_TIEN_TASK_2_3.md). Chạy `.\run_refined.ps1 -FromCache` khi đã có đủ kết quả trung gian trên máy. Hai file nộp riêng nằm trong `runs/refined/task2/` và `runs/refined/task3/`.
+Xem [thử nghiệm Task 2 V3 và Task 3 V2](CAI_TIEN_TASK_2_3.md). Các đường dẫn `runs/` trong tài liệu cũ mô tả lúc sinh tệp. Tra vị trí lưu hiện tại bằng [danh mục SHA-256](runs/KHO_KHONG_NOP/danh_muc.csv).
 
 Các mốc trước gồm [thử nghiệm bandit cho ba task](KET_QUA_RL.md) và [Task 2 v2](TASK2_V2.md).
 

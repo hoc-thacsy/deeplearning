@@ -1,5 +1,7 @@
 # Task 2 v3 và Task 3 v2 ngày 17/12/2026
 
+> Tài liệu lịch sử. [Chọn tệp nộp theo điểm mới nhất](NOP_BAI/README.md).
+
 **Cập nhật sau khi nộp.** Task 2 v3 đạt 0,3484. Giữ v3 làm mốc thay cho v2. Xem [kiểm tra và thí nghiệm LoRA tiếp theo](KE_HOACH_TASK2_FINETUNE.md). Các mục dưới đây ghi lại thời điểm chuẩn bị bản nộp.
 
 ## Chọn file để nộp
@@ -8,8 +10,8 @@ Mốc public do người dùng cung cấp là 0,8892 cho Task 1, 0,3125 rồi 0,
 
 | Bảng | File thử mới trên máy | File để quay lại nếu giảm điểm |
 |---|---|---|
-| Task 2 | [v3](runs/refined/task2/predictions.json) | [v2](runs/task2_v2/task2/predictions.json) |
-| Task 3 | [v2](runs/refined/task3/predictions.json) | [v1](runs/rl/public/task3/predictions.json) |
+| Task 2 | [v3](runs/KHO_KHONG_NOP/DIEM_THAP/Task2_V3_0.3484.json) | [v2](runs/KHO_KHONG_NOP/DIEM_THAP/Task2_V2_0.3292.json) |
+| Task 3 | [v2](runs/KHO_KHONG_NOP/CHUA_CO_DIEM/Task3_V2.json) | [v1](runs/KHO_KHONG_NOP/DIEM_THAP/Task3_V1_0.4756.json) |
 
 1. Kiểm tra số lượt còn lại. Theo đề, mỗi nhóm có 2 lượt mỗi ngày và bảng tính bài mới nhất. Nộp sai định dạng vẫn mất lượt.
 2. Thử Task 2 trước. Chọn đúng file trong thư mục `runs/refined/task2/` và ghi lại điểm. Nếu điểm thấp hơn 0,3292, ưu tiên dùng lượt còn lại để khôi phục bản cũ khi cần giữ điểm. Kiểm tra riêng các quy tắc mới cho bài mảng và chuỗi trước khi thử tiếp.

@@ -1,6 +1,8 @@
 # Thử nghiệm Task 2 ngày 17/12/2026
 
-[File thử nghiệm](runs/task2_v2/task2/predictions.json) có 328 ID public. Bản này thay đổi tập nhãn của 58 bài so với [bản đầu](runs/rl/public/task2/predictions.json). Task 1 và 3 giữ nguyên. Khi đánh giá Task 2, không dùng trường phản hồi, mức phản hồi hoặc điểm dự đoán từ Task 1.
+> Tài liệu lịch sử. [Chọn tệp nộp theo điểm mới nhất](NOP_BAI/README.md).
+
+[File thử nghiệm](runs/KHO_KHONG_NOP/DIEM_THAP/Task2_V2_0.3292.json) có 328 ID public. Bản này thay đổi tập nhãn của 58 bài so với [bản đầu](runs/KHO_KHONG_NOP/DIEM_THAP/Task2_V1_0.3125.json). Task 1 và 3 giữ nguyên. Khi đánh giá Task 2, không dùng trường phản hồi, mức phản hồi hoặc điểm dự đoán từ Task 1.
 
 ## Kết quả trên 32 bài minh họa
 

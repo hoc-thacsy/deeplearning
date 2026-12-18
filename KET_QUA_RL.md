@@ -1,14 +1,16 @@
 # Chạy ba task trên bộ public ngày 16/12/2026
 
+> Tài liệu lịch sử. [Chọn tệp nộp theo điểm mới nhất](NOP_BAI/README.md).
+
 ## Kết quả được chọn
 
 Ba file bên dưới có cùng 328 ID như bộ public. Mỗi task dùng một file riêng. Đây là phiên bản đầu tiên. Xem [bản thử mới và điểm các lần nộp trước](CAI_TIEN_TASK_2_3.md). Các đường dẫn trong `runs/` chỉ có trên máy chạy.
 
 | Task | File | Kết quả kiểm tra |
 |---|---|---|
-| 1 | [Điểm và rubric](runs/rl/public/task1/predictions.json) | 328 tổng hợp lệ. 39 bài không vượt điều kiện P1 đều có tổng tối đa 1. |
-| 2 | [Nhãn lỗi](runs/rl/public/task2/predictions.json) | 328 danh sách hợp lệ, 89 danh sách rỗng. |
-| 3 | [Nhãn và phản hồi](runs/rl/public/task3/predictions.json) | 115 bài Level 1, 163 bài Level 2 và 50 bài Level 3. Nhãn khớp Task 2 trên 328 bài. |
+| 1 | [Điểm và rubric](runs/KHO_KHONG_NOP/DIEM_THAP/Task1_V1_0.8892.json) | 328 tổng hợp lệ. 39 bài không vượt điều kiện P1 đều có tổng tối đa 1. |
+| 2 | [Nhãn lỗi](runs/KHO_KHONG_NOP/DIEM_THAP/Task2_V1_0.3125.json) | 328 danh sách hợp lệ, 89 danh sách rỗng. |
+| 3 | [Nhãn và phản hồi](runs/KHO_KHONG_NOP/DIEM_THAP/Task3_V1_0.4756.json) | 115 bài Level 1, 163 bài Level 2 và 50 bài Level 3. Nhãn khớp Task 2 trên 328 bài. |
 
 Đã đối chiếu các mức với `t3-feedback/task3_requested_levels.json`. Chỉ dùng 328 ID có đề và mã nguồn trong bộ public. Không tạo phản hồi cho 372 ID chỉ có mức yêu cầu. Bộ kiểm tra cục bộ không phát hiện dấu hiệu đưa mã sửa ở Level 1–2. Chưa có công cụ chấm ngữ nghĩa chính thức nên không thể xác nhận mọi nhận xét đều đúng mức hoặc đúng nguyên nhân.
 
