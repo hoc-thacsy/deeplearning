@@ -14,7 +14,9 @@
 
 V7 đạt 0,3612 lúc 14:34, cao hơn mốc hạng 2 hiện tại 0,0007. Giữ nguyên Task 1 và 3 khi khôi phục Task 2. Kiểm tra lượt còn lại theo [đề bài](../debai.md). Chưa có bản mới được khuyến nghị thay V7.
 
-Chạy lệnh dưới đây từ thư mục gốc để xác minh file. Công cụ chỉ chấp nhận ba bản tốt nhất đã ghi điểm. Đầu SHA-256 của V7 là `a9e64cef96f9`.
+**[Task 2 V9](02_THU_NGHIEM/Task2_V9/predictions.json) chỉ là thí nghiệm.** V9 xuất phát từ V7. Bản này bỏ nhãn nhập/xuất ở hai bài loại trùng khi 36 ca đối chứng cho thấy cấu trúc đếm hợp lệ và có hiện tượng mất số 0. Chưa có điểm public.
+
+Chạy lệnh dưới đây từ thư mục gốc để xác minh tệp. Công cụ phân biệt ba bản tốt nhất đã ghi điểm với V9 có trạng thái `TRIAL`. Đầu SHA-256 của V7 là `a9e64cef96f9`, còn V9 là `43c5af99c66d`.
 
 ```powershell
 py -3.12 verify_submissions.py --task 2 --file NOP_BAI/01_TOT_NHAT/Task2_V7_0.3612/predictions.json
@@ -32,6 +34,7 @@ py -3.12 verify_submissions.py --task 2 --file NOP_BAI/01_TOT_NHAT/Task2_V7_0.36
 | V6 | 0,3523 | Từ V3, phân biệt phần bỏ trống với lỗi hàm đã viết sau khi vượt P1. Đổi 10 bài, tăng 0,0039 so với V3. Micro-F1 0,4746. |
 | **V7** | **0,3612** | Từ V6, bỏ nhãn hàm ở 11 ca GCC báo thiếu giá trị khi biên dịch. Thêm nhãn hàm ở 3 ca chuyển đổi dữ liệu và 2 ca thiếu giá trị trả về khi chạy. Tăng 0,0089. Micro-F1 0,4852. |
 | V8 | 0,3512 | Thêm 4 nhãn hard-code. Macro-F1 giảm 0,0100 và Micro-F1 giảm 0,0030 xuống 0,4822. Đã lưu kho. |
+| V9 | Chưa nộp | 32 mẫu không đổi. Trên 439 bài tổng hợp, Macro-F1 tăng 0,64856 → 0,65039. Ba ca cải thiện cùng một gốc. Bỏ nhóm đó, cả hai bản đạt 0,65058 trên 398 bài. Giữ V7. |
 
 ### Vì sao V8 giảm?
 
@@ -100,6 +103,8 @@ Sau V6, thử riêng một bản Level 2 chỉ nêu vị trí và biểu hiện 
 [Rà soát mức giảm V5](../RA_SOAT_TASK3_V5.md) · [Số liệu V6](../runs/improvements/task3_v6.json)
 
 ## Tra cứu và tái lập
+
+Để tái lập ba bản tốt nhất và dựng V9, chạy `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -V9`. Xem [cài đặt](../docs/REPRODUCE.md) và [phân tích V9](../docs/BAO_CAO_VI.md). Các lệnh bên dưới dành cho lịch sử trên máy có kho lưu trữ.
 
 [Danh mục 36 tệp gốc và SHA-256](../runs/KHO_KHONG_NOP/danh_muc.csv) lưu đường dẫn và điểm. Kho `runs/KHO_KHONG_NOP` chứa 11 bản có điểm thấp hơn, 8 bản chưa xác nhận điểm, 3 bản trùng, 9 mẫu và 2 nháp. Hai bản đối chứng cũ ở `runs/v6/task2` và `runs/v5/task3` còn được giữ cho các script so sánh. Các bản vừa nộp đã rời thư mục thử nghiệm. Khi chọn tệp hãy mở lại theo liên kết ở đầu trang.
 

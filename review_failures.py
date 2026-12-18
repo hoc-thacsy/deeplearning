@@ -14,7 +14,7 @@ OPTIONS={
 INDEX={"logic":3,"loop":4,"array":5,"string":5,"function":6,"edge":7,"algorithm":8,"hardcode":9,"style":10}
 
 
-def review(port=11435):
+def review(port=11435, cache_only=False):
     dest=WORK/"review"
     dest.mkdir(exist_ok=True,parents=True)
     n=0
@@ -38,6 +38,8 @@ def review(port=11435):
             path=dest/(k+".json")
             if path.exists() and read(path)["key"]==key:
                 continue
+            if cache_only:
+                raise ValueError("Missing or stale second-pass LLM response")
             schema={"type":"object","properties":{"cause":{"type":"string","enum":OPTIONS[task]}},"required":["cause"]}
             result=request(port,"generate",{"model":first["model"],"prompt":prompt,"stream":False,
                 "format":schema,"options":{"seed":42,"temperature":0,"num_ctx":4096,"num_predict":50}})

@@ -8,11 +8,11 @@ import json
 import re
 import tempfile
 
-from joint_llm import WORK, PUBLIC, SAMPLE, KINDS
+from joint_llm import WORK, PUBLIC, SAMPLE, KINDS, RUN, csv_for
 from probe_cpp import BWRAP, sandbox, cases, harness
 from quickcheck import read, require
 
-OUT = Path("runs/refined")
+OUT = RUN / "refined"
 REVISION = 2
 
 
@@ -181,7 +181,7 @@ def collect(item):
         if not read(WORK/"tests"/(k+".json"))["compile"]:
             result={"not_compiled":True}
         elif exam["exam_type"]=="multi_problem":
-            data=PUBLIC/"data_files"/(exam.get("data_file") or "50-best-european-generals-cleaned-first-20.csv")
+            data=csv_for(exam)
             result=multiple(path,code,kind,data)
         else:
             result=single(path,code,kind)

@@ -1,8 +1,22 @@
 # Chấm bài C++ và phản hồi tiếng Việt
 
-**[Cập nhật Task 2 lúc 14:44 ngày 18/12/2026](BANG_XEP_HANG_3_TASK.md)** · V8 đạt 0,3512, hạng 3/7. Khi còn lượt, ưu tiên [khôi phục V7 đạt 0,3612](NOP_BAI/01_TOT_NHAT/Task2_V7_0.3612/predictions.json).
+**[Cài đặt và tái lập](docs/REPRODUCE.md)** · [Báo cáo 12 trang](docs/BAO_CAO_VI.pdf) · [Thẻ mô hình](docs/MODEL_CARD_VI.md) · [Slide 15 phút](docs/SLIDES_VI.pptx) · [Hỏi đáp 10 phút](docs/HOI_DAP.md)
 
-**[Tệp nộp và nhật ký thí nghiệm](NOP_BAI/README.md)**. Ba bản tốt nhất ở `NOP_BAI/01_TOT_NHAT` gồm Task 1 V2 (0,8973), Task 2 V7 (0,3612) và Task 3 V6 (0,4802). Chạy `py -3.12 verify_submissions.py` để kiểm tra ba tệp. `py -3.12 task2_v8.py` chỉ đối chiếu V8 trong kho và ghi báo cáo.
+**English** · [Report](docs/REPORT_EN.pdf) · [Model card](docs/MODEL_CARD_EN.md) · [Slides](docs/SLIDES_EN.pptx) · [Q&A](docs/QA_EN.md)
+
+[Bảng đóng góp cần xác nhận](docs/DONG_GOP.md) · [Báo cáo dạng văn bản](docs/BAO_CAO_VI.md) · [Text version](docs/REPORT_EN.md)
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1
+```
+
+Ba bản tốt nhất đã xác nhận là Task 1 V2 (0,8973), Task 2 V7 (0,3612), Task 3 V6 (0,4802). [Nhật ký](NOP_BAI/README.md) phân biệt tệp đã chấm và thí nghiệm V9. JSON, dữ liệu lớp và trọng số chỉ có trên máy được cấp quyền. Lệnh trên tính lại cả ba bản và đối chiếu SHA-256. Xem [hướng dẫn](docs/REPRODUCE.md) để chạy từ cache, tạo mới bằng chứng, fine-tune, nạp lại LoRA và xử lý tập private khi được cấp.
+
+**Đánh giá V9 ngày 18/12/2026.** Qwen 0.5B fine-tune trên 439 bài tổng hợp đạt Macro-F1 0,32516 trên 32 bài thật. Mistral zero-shot đạt 0,07872, truy xuất ngoài fold đạt 0,16410. V7 đạt 0,76340 trên chính các mẫu phát triển luật. V9 sửa cách chẩn đoán khi giá trị 0 biến mất ở bài loại trùng. Mức tăng chỉ xuất hiện ở một nhóm chương trình tổng hợp nên giữ V7 làm mốc. Chưa có điểm private.
+
+### Lịch sử phát triển
+
+**Kiểm toán dữ liệu V9.** Hai đề public thiếu dấu so sánh trong ba khoảng ràng buộc, liên quan 131/328 bài. Đầu vào Task 3 mẫu có đủ nhãn Task 2 ở 32/32 bài, trường này vắng ở public. Trên mẫu, hai cách bỏ sót một nhãn đúng có cùng Micro-F1 nhưng mức giảm Macro-F1 chênh 23 lần. Xem bằng chứng và cách khắc phục ở trang 2–4 của báo cáo. Chạy `py -3.10 eda_v9.py` sau khi tái lập để kiểm tra.
 
 [Thí nghiệm Task 1 V2 và Task 3 V5](DOI_CHIEU_TASK1_TASK3.md). Chạy `py -3.10 evaluate_task13.py` khi đã có cache. Chạy `py -3.12 audit_task3_drop.py` để đối chiếu hai tệp Task 3.
 

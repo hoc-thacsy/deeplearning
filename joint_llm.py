@@ -3,13 +3,26 @@ from pathlib import Path
 import argparse
 import hashlib
 import json
+import os
 import re
 import time
 from quickcheck import BASE, load, request, require
 
 SAMPLE = BASE / "sample_dataset/sample_dataset"
-PUBLIC = BASE / "public_test_release/public_test_release"
-WORK = Path("runs/rl")
+RELEASE = BASE / "public_test_release/public_test_release"
+PRIVATE = os.environ.get("COURSE_PRIVATE") == "1"
+PUBLIC = Path("private") if PRIVATE else RELEASE
+RUN = Path("runs/private") if PRIVATE else Path("runs")
+WORK = RUN / "rl"
+PINNED = "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668"
+
+
+def csv_for(exam):
+    name = exam.get("data_file") or "50-best-european-generals-cleaned-first-20.csv"
+    require(Path(name).name == name, "Unexpected CSV path")
+    source = PUBLIC if PRIVATE and exam["exam_id"] not in ("EX01","EX02") else RELEASE
+    path = source / "data_files" / name
+    return path if path.exists() else RELEASE / "data_files" / name
 SPEC = {
     "arm": "1<=n<=10^9. Print True iff sum of digits each raised to number of digits equals n, False otherwise. Calling pow is forbidden.",
     "uniq": "Read n (1..10000), n integers (-10^9..10^9). Print distinct count then distinct elements in order of first appearance.",
@@ -62,6 +75,8 @@ def main():
     parser.add_argument("--limit",type=int)
     args=parser.parse_args()
     model=next(x for x in request(args.port,"tags")["models"] if x["name"]==args.model and not x.get("remote_host"))
+    if args.model == "qwen2.5-coder:1.5b":
+        require(model["digest"] == PINNED, "Ollama weights differ from the recorded release")
     print("local",model["name"],model["digest"],flush=True)
     dest=WORK/"llm"
     dest.mkdir(parents=True,exist_ok=True)

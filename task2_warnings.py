@@ -6,11 +6,11 @@ from pathlib import Path
 import re
 import tempfile
 
-from joint_llm import PUBLIC, SAMPLE
+from joint_llm import PUBLIC, SAMPLE, RUN
 from probe_cpp import BWRAP, sandbox
 from quickcheck import load, require
 
-ROOT = Path("runs/task2_v2")
+ROOT = RUN / "task2_v2"
 FLAGS = ["-std=c++11", "-O2", "-Wall", "-Wextra", "-Wpedantic", "-Wshadow",
          "-Warray-bounds=2", "-Wduplicated-cond", "-Wduplicated-branches",
          "-Wlogical-op", "-Wmisleading-indentation", "-fmax-errors=5", "-c"]

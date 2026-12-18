@@ -7,12 +7,12 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from detail_probes import explain, extra_cases
-from joint_llm import PUBLIC, SAMPLE
+from joint_llm import PUBLIC, SAMPLE, RUN, csv_for
 from probe_cpp import build, cases, harness, sandbox
 from quickcheck import read, require
 from refined import infer, write
 
-OUT = Path("runs/task13")
+OUT = RUN / "task13"
 
 
 def unwrap(code):
@@ -96,8 +96,7 @@ def jobs(root, rows):
             continue
         inp = inputs[k]
         code = (root / inp["code_file"]).read_text(encoding="utf-8-sig")
-        csvfile = PUBLIC / "data_files" / (exams[inp["exam_id"]].get("data_file")
-                                           or "50-best-european-generals-cleaned-first-20.csv")
+        csvfile = csv_for(exams[inp["exam_id"]])
         digest = hashlib.sha256(("1" + x["kind"] + code).encode())
         if x["multi"]:
             digest.update(csvfile.read_bytes())

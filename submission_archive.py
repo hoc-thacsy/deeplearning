@@ -6,6 +6,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 INDEX = ROOT / "runs/KHO_KHONG_NOP/danh_muc.csv"
 BEST = "NOP_BAI/01_TOT_NHAT"
+EXPECTED = (
+    "94fb00e601960d75c41e28371b86af7efde78e00cfde221085c50a32725eecf6",
+    "a9e64cef96f912fc726e6cadec934b2b133185b44b6358ddd364dea5a50deed6",
+    "1910aca66d2a306a7ddaf676f34f4082f89683596dd3541ed4037b843896c59d",
+)
 
 
 def digest(path):

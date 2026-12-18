@@ -1,22 +1,31 @@
-"""Check the best confirmed files or identify a single file by task and full SHA-256."""
+"""Check confirmed files and the explicitly marked V9 trial."""
 import argparse
 from pathlib import Path
 
 from quickcheck import audit_levels, load, read, require, validate
 from refined import PUBLIC
-from submission_archive import ROOT, digest, entries
+from submission_archive import EXPECTED, INDEX, ROOT, digest, entries
 
 
 def catalog():
-    for row in entries():
-        if row["group"] == "BEST":
-            path = ROOT / row["current"]
-            yield int(path.parent.name[4]), path, row["sha256"], row["public_score"]
+    if INDEX.exists():
+        for row in entries():
+            if row["group"] == "BEST":
+                path = ROOT / row["current"]
+                task = int(path.parent.name[4])
+                require(task in (1, 2, 3) and row["sha256"] == EXPECTED[task-1], "Unrecognized release")
+                yield task, path, row["sha256"], row["public_score"]
+    else:
+        for task, expected in enumerate(EXPECTED, 1):
+            yield task, ROOT / f"runs/reproduced/task{task}/predictions.json", expected, "Reproduced"
+    trial = ROOT / "NOP_BAI/02_THU_NGHIEM/Task2_V9/predictions.json"
+    if trial.exists():
+        yield 2, trial, "43c5af99c66d41ac593f9cb2fcd5c25168aa5439bd1e6de515b47645ddf64408", "TRIAL - no public score"
 
 
 def verify(task=None, file=None):
     files = list(catalog())
-    require(sorted(t for t, _, _, _ in files) == [1, 2, 3]
+    require(sorted(t for t, _, _, s in files if not s.startswith("TRIAL")) == [1, 2, 3]
             and len({h for _, _, h, _ in files}) == len(files), "Incomplete catalog")
     if file is not None:
         current = digest(file)

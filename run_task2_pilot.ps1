@@ -1,4 +1,4 @@
-param([int]$Threads = 10, [int]$Length = 384, [switch]$Refresh)
+param([int]$Threads = 10, [int]$Length = 384, [switch]$Refresh, [switch]$WeightsOnly)
 $ErrorActionPreference = 'Stop'
 $env:PYTHONUTF8 = '1'
 Push-Location -LiteralPath $PSScriptRoot
@@ -14,6 +14,7 @@ try {
             Move-Item -LiteralPath "$path.part" -Destination $path
         }
     }
+    if ($WeightsOnly) { return }
     $flags = @()
     if ($Refresh) { $flags += '--refresh' }
     py -3.10 -u finetune_task2.py --threads $Threads --length $Length @flags

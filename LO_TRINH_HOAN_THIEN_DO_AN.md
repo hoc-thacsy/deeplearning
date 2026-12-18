@@ -1,5 +1,7 @@
 # Lộ trình hoàn thiện đồ án
 
+> Đây là kế hoạch lịch sử sau V5. Đến 18/12, V9 đã có đối chứng prompting, LoRA nạp lại được, EDA và ablation. Xem [báo cáo V9](docs/BAO_CAO_VI.md), [hướng dẫn tái lập](docs/REPRODUCE.md) và [bảng đóng góp](docs/DONG_GOP.md). Còn thiếu dữ liệu private và xác nhận của người thực hiện.
+
 Cập nhật ngày 17/12/2026, sau khi làm v5. Theo mục 6 của [đề bài](debai.md), thứ hạng private chiếm 30%. 70% còn lại gồm phương pháp (25%), ablation và phân tích lỗi (15%), báo cáo (20%) và tái lập (10%). Ngoài ra có tối đa +10% điểm thưởng cho phát hiện về dữ liệu hoặc metric.
 
 ## 1. Nộp leaderboard (2 lượt/ngày, mỗi lượt kiểm một giả thuyết)

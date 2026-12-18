@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import tempfile
 from contextlib import ExitStack
-from joint_llm import PUBLIC, SAMPLE, KINDS, WORK, clean
+from joint_llm import PUBLIC, SAMPLE, KINDS, WORK, clean, csv_for
 from quickcheck import load, require
 
 BWRAP = shutil.which('bwrap') or str(Path('runs/tools/usr/bin/bwrap').resolve())
@@ -259,7 +259,7 @@ def main():
         exams,_,_,tables,files=load(root)
         for k,c in files.items():
             e=exams[tables[0][k]["input"]["exam_id"]]
-            csvfile=PUBLIC/"data_files"/(e.get("data_file") or "50-best-european-generals-cleaned-first-20.csv")
+            csvfile=csv_for(e)
             items.append((k,KINDS[e["exam_id"]],c,csvfile))
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         for i,_ in enumerate(pool.map(probe,items),1):

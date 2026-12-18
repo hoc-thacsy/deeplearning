@@ -85,7 +85,7 @@ def encode(tok, texts, length):
     return enc["input_ids"].cuda(), enc["attention_mask"].cuda()
 
 
-def train_eval(train, test, codes, args, tag):
+def train_eval(train, test, codes, args, tag, checkpoint=None):
     seed_all(args.seed)
     tok, model = build(args)
     Y = torch.tensor([[float(i in r["y"]) for i in range(1, 11)] for r in train])
@@ -100,6 +100,7 @@ def train_eval(train, test, codes, args, tag):
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 20) * max(0.0, 1 - s / steps))
     order = list(range(len(train)))
     start = time.monotonic()
+    skipped = 0
     model.train()
     for epoch in range(args.epochs):
         random.Random(args.seed + epoch).shuffle(order)
@@ -121,11 +122,19 @@ def train_eval(train, test, codes, args, tag):
                 scaler.scale(loss * len(sub) / len(idx)).backward()
             scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_(params, 1.0)
+            scale = scaler.get_scale()
             scaler.step(opt)
             scaler.update()
-            sched.step()
+            if scaler.get_scale() < scale:
+                skipped += 1
+            else:
+                sched.step()
     train_seconds = time.monotonic() - start
     model.eval()
+    if checkpoint is not None:
+        from safetensors.torch import save_file
+        weights = {k:p.detach().cpu().contiguous() for k,p in model.named_parameters() if p.requires_grad}
+        save_file(weights, str(checkpoint), metadata={"base": MODEL_ID, "args": json.dumps(vars(args))})
     probs = []
     with torch.no_grad():
         for b in range(0, len(test), 4):
@@ -133,6 +142,7 @@ def train_eval(train, test, codes, args, tag):
             with torch.autocast("cuda", dtype=torch.float16):
                 probs += torch.sigmoid(model(ids, mask).float()).cpu().tolist()
     info = {"tag": tag, "train_rows": len(train), "train_seconds": round(train_seconds, 1),
+            "skipped_steps": skipped, "optimizer_steps": steps-skipped,
             "peak_vram_mb": round(torch.cuda.max_memory_allocated() / 2**20)}
     del model
     torch.cuda.empty_cache()
