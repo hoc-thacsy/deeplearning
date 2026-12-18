@@ -194,7 +194,9 @@ def slides(source, reports, path, en):
         box(slide,.67,6.13,11.97,.86,SOFT)
         label(slide,.9,6.15,11.47,.79,closing,16,NAVY,True)
         notes = slide.notes_slide.notes_text_frame
-        narrative = "\n\n".join(text for kind,text in blocks(reports[i-1]) if kind in ("text","lead"))
+        indices = {2: (2, 12), 10: (10, 13), 12: (14, 15)}.get(i, (i,))
+        narrative = "\n\n".join(text for j in indices for kind,text in blocks(reports[j-1])
+                                if kind in ("text","lead"))
         notes.text = f"{timing} s\n{narrative}\n\n{closing}"
     assert minutes==900 and len(deck.slides)==12
     deck.save(str(path))
@@ -205,7 +207,7 @@ if __name__=="__main__":
     en=lang=="EN"
     stem="REPORT_EN" if en else "BAO_CAO_VI"
     items=pages(stem+".md")
-    assert len(items)==12
+    assert len(items)==15
     pdf(items, ROOT/(stem+".pdf"),en)
     slides(ROOT/("deck_"+lang+".txt"),items,ROOT/("SLIDES_"+lang+".pptx"),en)
     print("Rendered",stem)

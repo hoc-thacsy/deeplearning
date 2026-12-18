@@ -1,5 +1,7 @@
 # Cài đặt và tái lập
 
+Bắt đầu với [hướng dẫn chuyển máy và kế hoạch thử nghiệm](KE_HOACH_TOP_1.md). Bộ V4, V9, V6 trùng bảng public sau lần nộp 17:08 ngày 18/12/2026.
+
 ## 1. Chuẩn bị máy
 
 Các lệnh PowerShell dưới đây chạy từ thư mục gốc. Môi trường đã kiểm tra gồm Windows, Python 3.10.11, WSL Ubuntu 22.04, GCC C++11, Bubblewrap, Ollama và RTX 2060. Máy chỉ chạy lại ba file tốt nhất từ cache không cần CUDA. Cài WSL và Ollama trước khi tạo lại bằng chứng. Cài g++ và bubblewrap bằng trình quản lý gói của Ubuntu. Không chạy mã sinh viên nếu bài tự kiểm tra sandbox thất bại.
@@ -38,12 +40,14 @@ Mỗi tập cần exams.json, label_space.json, ba JSON đầu vào task và sub
 ## 3. Một lệnh tái lập các bản tốt nhất
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -BestPublic
 ```
 
 Nếu thiếu thư mục kiểm thử, script gọi WSL tạo bằng chứng, Ollama tạo dự đoán và lượt xem xét tiếp theo, rồi chạy cảnh báo GCC, UBSan, ca bổ sung và sinh dữ liệu tổng hợp nếu thiếu. Khi đã có cache một phần, thêm `-Prepare` để hoàn thành các bước còn thiếu. Khi thay nguồn, công cụ hoặc phiên bản, dùng vùng làm việc sạch để tránh dùng lại kết quả cũ.
 
-Bước cuối tự tính điểm và nhãn, huấn luyện lại mô hình tuyến tính của Task 3, dựng phản hồi rồi kiểm tra ba tệp. Thư mục đích là `runs/reproduced/task1`, `task2` và `task3`, mỗi thư mục có predictions.json. SHA-256 phải trùng ba mã trong EXPECTED của submission_archive.py. Chạy `py -3.10 verify_submissions.py` để đối chiếu các tệp với danh mục trên máy hoặc với mã băm đã cố định khi thiếu danh mục. Tệp được tạo theo cách xuống dòng Windows. Không cần tệp dự đoán cũ hay danh mục lưu trữ để sinh kết quả.
+Bước cơ sở tự tính điểm và nhãn, huấn luyện lại mô hình tuyến tính của Task 3, dựng phản hồi rồi kiểm tra ba tệp. Thư mục cơ sở là `runs/reproduced/task1`, `task2` và `task3`, mỗi thư mục có predictions.json. SHA-256 phải trùng ba mã trong EXPECTED của submission_archive.py. Chạy `py -3.10 verify_submissions.py` để đối chiếu các tệp với danh mục trên máy hoặc với mã băm đã cố định khi thiếu danh mục. Tệp được tạo theo cách xuống dòng Windows. Không cần tệp dự đoán cũ hay danh mục lưu trữ để sinh kết quả.
+
+**Kết quả cần chọn khi dùng -BestPublic.** Tham số này chạy thêm ca đối chứng V9, bộ gọi hàm V4 trong WSL và kiểm tra mã băm ba bản. Các thư mục dưới `NOP_BAI/01_TOT_NHAT/` là `Task1_V4_0.8991`, `Task2_V9_0.3631` và `Task3_V6_0.4802`. Mỗi thư mục có predictions.json. Các đầu ra Task 1 và Task 2 ở runs/reproduced chỉ là mốc V2 và V7. Bản Task 3 V7 đạt 0,4611 được giữ trong kho điểm thấp.
 
 Đã kiểm tra trên máy hiện tại với dữ liệu và cache sẵn có. Chưa chạy lại toàn bộ từ một máy trắng. Khác phiên bản trình biên dịch, giới hạn thời gian hoặc Ollama có thể làm thay đổi kết quả. Không ghi đè file khác nội dung.
 
@@ -54,7 +58,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -V9
 py -3.10 compare_v9.py --prompt
 ```
 
-EDA lưu tại `runs/v9/eda.json`. V9 dùng ca thử đối chứng, không phụ thuộc V8. Tệp V9 nằm trong `NOP_BAI/02_THU_NGHIEM/Task2_V9/`. Lệnh so sánh dựng lại bốn phần chia, kiểm tra 64 prompt và gọi Mistral khi thiếu cache. Các bản ghi Mistral lịch sử chỉ lưu khóa prompt. Digest ở bảng là của phiên bản đang cài, không chứng minh được digest tại thời điểm tạo từng bản ghi cũ. Có thể dùng thư mục làm việc sạch để tái tạo.
+EDA lưu tại `runs/v9/eda.json`. V9 dùng ca thử đối chứng, không phụ thuộc V8. Tệp V9 nằm trong `NOP_BAI/01_TOT_NHAT/Task2_V9_0.3631/`. Lệnh so sánh dựng lại bốn phần chia, kiểm tra 64 prompt và gọi Mistral khi thiếu cache. Các bản ghi Mistral lịch sử chỉ lưu khóa prompt. Digest ở bảng là của phiên bản đang cài, không chứng minh được digest tại thời điểm tạo từng bản ghi cũ. Có thể dùng thư mục làm việc sạch để tái tạo.
 
 Cài GPU riêng. Lệnh tải trọng số chỉ tải từ phiên bản đã ghim. Tập huấn luyện LoRA V9 gồm 439 bài tổng hợp. Chọn ngưỡng 0,5 trước đánh giá, giữ seed 42, dùng CUBLAS_WORKSPACE_CONFIG và thuật toán xác định. Không học từ tập public.
 
@@ -67,6 +71,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -V9 -T
 ```
 
 Dùng `-Replay` thay `-Train` để nạp lại bộ trọng số và so xác suất. Thư mục `runs/v9/controlled/` gồm adapter_head.safetensors, training.json và inference.json. Sau khi chạy lại, so số liệu ở `runs/v9/comparison.json` với báo cáo. Phiên bản GPU và hạt giống giúp giảm biến thiên, không bảo đảm số thực giống tuyệt đối trên máy khác.
+
+### Tái lập phép so sánh Task 1 V4 và Task 3 V7
+
+Chạy `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -BestPublic -Trials13` để tái lập thêm Task 3 V7 đã giảm điểm. Tệp này được ghi riêng tại `runs/KHO_KHONG_NOP/DIEM_THAP/Task3_V7_0.4611.json`. Xem [số liệu và giới hạn](THU_NGHIEM_13.md).
 
 ## 5. Tập private
 

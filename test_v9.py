@@ -20,13 +20,21 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(constraint_audit(exams,rows), dict(exams=2, affected_exams=1,
             ranges_without_operators=2, affected_programs=2, explicit_armstrong_bounds=1))
 
-    def test_unavailable_archive(self):
-        with TemporaryDirectory() as tmp, patch.object(verify_submissions, "ROOT", Path(tmp)), \
-                patch.object(verify_submissions, "INDEX", Path(tmp)/"missing.csv"):
+    def test_public_best_only(self):
+        with TemporaryDirectory() as tmp, patch.object(verify_submissions,"ROOT",Path(tmp)):
             rows = list(verify_submissions.catalog())
             self.assertEqual([r[0] for r in rows], [1, 2, 3])
-            self.assertEqual(tuple(r[2] for r in rows), verify_submissions.EXPECTED)
-            self.assertTrue(all(r[1].is_relative_to(Path(tmp)/"runs/reproduced") for r in rows))
+            self.assertEqual([r[2] for r in rows], [verify_submissions.V4_SHA,
+                             verify_submissions.V9_SHA, verify_submissions.EXPECTED[2]])
+            self.assertTrue(all(r[1].is_relative_to(Path(tmp)/"NOP_BAI/01_TOT_NHAT") for r in rows))
+            bad = Path(tmp)/"runs/reproduced/task3/predictions.json"
+            bad.parent.mkdir(parents=True)
+            bad.write_bytes(b"[]")
+            with self.assertRaises(ValueError):
+                verify_submissions.restore_v6()
+            self.assertFalse(rows[2][1].exists())
+            with self.assertRaises(ValueError):
+                verify_submissions.verify(3,bad)
 
     def test_prompt_excludes_unrelated_fields(self):
         exam = dict(exam_id="EX02", exam_type="single_problem")

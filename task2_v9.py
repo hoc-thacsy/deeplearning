@@ -5,11 +5,12 @@ from pathlib import Path
 from probe_v9 import OUT, cases, key
 from quickcheck import read, require, validate
 from refined import PUBLIC, SAMPLE, infer, write
+from submission_archive import V9_PATH, V9_SHA
 from task2_v2 import compare
 from task2_v7 import save_candidate, synthetic, variants
 
-BASE = Path("NOP_BAI/01_TOT_NHAT/Task2_V7_0.3612/predictions.json")
-DEST = Path("NOP_BAI/02_THU_NGHIEM/Task2_V9/predictions.json")
+BASE = Path("runs/KHO_KHONG_NOP/DIEM_THAP/Task2_V7_0.3612.json")
+DEST = V9_PATH
 
 
 def drop_io(detail, counts):
@@ -60,7 +61,9 @@ def main():
     public,space = collect(PUBLIC)
     require(space==names and names[1]=="Lỗi nhập/xuất", "Label order")
     syn = synthetic(names, extra=extra)
-    path = BASE if BASE.exists() else Path("runs/reproduced/task2/predictions.json")
+    path = Path("runs/reproduced/task2/predictions.json")
+    if not path.exists():
+        path = BASE
     base = validate(read(path),set(public),2,{},names)
     output, changes = [], []
     for k,r in public.items():
@@ -78,6 +81,7 @@ def main():
         print(k,r["n"],r["changed"],[(s["macro"],s["micro"]) for s in r["scores"].values()])
     result["public"] = dict(n=len(public), checks=changes,
                             sha256=save_candidate(DEST, output, set(public), 2, {}, names))
+    require(result["public"]["sha256"] == V9_SHA, "Task 2 differs from the V9 public release")
     print(result["public"])
     write(OUT.parent/"task2_v9.json",result)
 

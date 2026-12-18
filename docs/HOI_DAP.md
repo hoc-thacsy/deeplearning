@@ -1,6 +1,6 @@
 # Hỏi đáp dự kiến • 10 phút
 
-Phần trình bày chính có 12 slide, tổng 900 giây. Ghi chú trong mỗi slide nêu thời lượng và nội dung gợi ý. Dành khoảng hai phút cho mỗi chủ đề dưới đây.
+[Hướng dẫn trình bày theo tiêu chí chấm](CACH_TRINH_BAY_VI.md). Phần trình bày chính có 12 slide, tổng 900 giây. Ghi chú trong mỗi slide nêu thời lượng và nội dung gợi ý. Dành khoảng hai phút cho mỗi chủ đề dưới đây.
 
 ## 1. LLM đóng góp gì khi luật đạt điểm cao hơn?
 
@@ -14,9 +14,11 @@ LoRA cập nhật 4.408.074 tham số và đã được lưu, nạp lại, kiể
 
 Có thể kiểm chứng rằng nhãn trong đầu vào Task 3 mẫu trùng đáp án Task 2 ở 32/32 bài và biến mất ở public. Đây là nguy cơ rò rỉ nếu dùng sai trường. Trần 0,90 chỉ đúng với mẫu và quy ước tính cục bộ chia cho 10, không đủ thông tin kết luận máy chủ dùng cùng quy ước. Đề xuất chuẩn hóa lược đồ và công bố cách xử lý nhãn không có mẫu dương.
 
-## 4. Vì sao chưa chọn V9 sau khi thấy điểm tăng?
+## 4. Vì sao V9 giúp lên hạng 1 và bằng chứng có đủ mạnh chưa?
 
-Chỉ ba biến thể từ cùng một chương trình gốc cải thiện. Khi bỏ cả nhóm, điểm bằng nhau trên 398 bài. Các bài mẫu thật không có đề loại trùng. Cần thêm ca thật có nhãn thuộc dạng đề này để kết luận. V9 được lưu riêng để tránh nhầm với V7.
+V9 hơn V7 0,0019 Macro-F1 khi bỏ đúng hai nhãn nhập/xuất trên 328 bài. V9 cao hơn V8 0,0119 vì còn gỡ bốn nhãn hard-code. Mức 0,3631 vừa vượt mốc 0,3630, đưa trung bình ba hạng về 2,00 khi Task 3 còn đứng thứ ba. Hiện Task 3 đứng thứ tư, trung bình 2,33 bằng nhóm đầu. Task 1 V4 đạt 0,8991. Nộp lại Task 3 V6 giúp tăng từ 0,4611 lên 0,4802. Hạng thành phần vẫn giữ nguyên vì còn dưới 0,4878. Bảng public là tập phát triển. Ba ca tổng hợp cải thiện cùng một gốc nên cần đánh giá riêng trên private.
+
+**Nếu giảng viên hỏi về Armstrong.** EX02 và Class03-Midterm-1 yêu cầu kiểm tra số có bằng tổng lũy thừa của các chữ số với số mũ là số chữ số hay không. 153 bằng 1³ + 5³ + 3³. Ca 1634 kiểm tra xem chương trình có thay đổi số mũ thành 4. Cải tiến V9 thuộc bài loại trùng, xem trang 12–13 của báo cáo.
 
 ## 5. Có thể dùng hệ thống chấm chính thức ngay không?
 

@@ -1,32 +1,35 @@
-"""Check confirmed files and the explicitly marked V9 trial."""
+"""Verify only the three highest-scoring confirmed public releases."""
 import argparse
 from pathlib import Path
 
 from quickcheck import audit_levels, load, read, require, validate
 from refined import PUBLIC
-from submission_archive import EXPECTED, INDEX, ROOT, digest, entries
+from submission_archive import BEST, EXPECTED, ROOT, V4_PATH, V4_SHA, V9_PATH, V9_SHA, digest
+
+V6_PATH = Path(BEST) / "Task3_V6_0.4802/predictions.json"
 
 
 def catalog():
-    if INDEX.exists():
-        for row in entries():
-            if row["group"] == "BEST":
-                path = ROOT / row["current"]
-                task = int(path.parent.name[4])
-                require(task in (1, 2, 3) and row["sha256"] == EXPECTED[task-1], "Unrecognized release")
-                yield task, path, row["sha256"], row["public_score"]
-    else:
-        for task, expected in enumerate(EXPECTED, 1):
-            yield task, ROOT / f"runs/reproduced/task{task}/predictions.json", expected, "Reproduced"
-    trial = ROOT / "NOP_BAI/02_THU_NGHIEM/Task2_V9/predictions.json"
-    if trial.exists():
-        yield 2, trial, "43c5af99c66d41ac593f9cb2fcd5c25168aa5439bd1e6de515b47645ddf64408", "TRIAL - no public score"
+    yield 1, ROOT / V4_PATH, V4_SHA, "V4 public 0.8991"
+    yield 2, ROOT / V9_PATH, V9_SHA, "V9 public 0.3631"
+    yield 3, ROOT / V6_PATH, EXPECTED[2], "V6 public 0.4802"
+
+
+def restore_v6():
+    source = ROOT / "runs/reproduced/task3/predictions.json"
+    data = source.read_bytes()
+    from hashlib import sha256
+    require(sha256(data).hexdigest() == EXPECTED[2], "Task 3 reconstruction mismatch")
+    dest = ROOT / V6_PATH
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    if not dest.exists():
+        with dest.open("xb") as stream:
+            stream.write(data)
+    require(digest(dest)==EXPECTED[2],"Existing V6 differs from verified file")
 
 
 def verify(task=None, file=None):
     files = list(catalog())
-    require(sorted(t for t, _, _, s in files if not s.startswith("TRIAL")) == [1, 2, 3]
-            and len({h for _, _, h, _ in files}) == len(files), "Incomplete catalog")
     if file is not None:
         current = digest(file)
         files = [row for row in files if row[0] == task and row[2] == current]
@@ -46,10 +49,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", type=int, choices=[1, 2, 3])
     parser.add_argument("--file", type=Path)
+    parser.add_argument("--restore-v6", action="store_true")
     args = parser.parse_args()
     if (args.file is None) != (args.task is None):
         parser.error("Use --task and --file together")
     try:
+        if args.restore_v6:
+            restore_v6()
         verify(args.task, args.file)
     except (OSError, ValueError) as error:
         raise SystemExit(str(error))

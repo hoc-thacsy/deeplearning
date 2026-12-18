@@ -1,6 +1,8 @@
 param(
     [switch]$Private,
     [switch]$V9,
+    [switch]$Trials13,
+    [switch]$BestPublic,
     [switch]$Prepare,
     [switch]$Train,
     [switch]$Replay,
@@ -25,7 +27,8 @@ function Invoke-SandboxJob {
 }
 Push-Location -LiteralPath $PSScriptRoot
 try {
-    if ($Private -and ($V9 -or $Train -or $Replay -or $Compare)) { throw 'Private uses frozen best configurations only.' }
+    if ($BestPublic) { $V9 = $true }
+    if ($Private -and ($V9 -or $Trials13 -or $Train -or $Replay -or $Compare)) { throw 'Private uses frozen best configurations only.' }
     Invoke-ProjectPython @('reproduce_best.py','--check-input')
     $cache = if ($Private) { 'runs/private/rl/tests' } else { 'runs/rl/tests' }
     if ($Prepare -or -not (Test-Path -LiteralPath $cache)) {
@@ -44,6 +47,13 @@ try {
         Invoke-ProjectPython @('eda_v9.py')
         Invoke-SandboxJob @('probe_v9.py')
         Invoke-ProjectPython @('task2_v9.py')
+    }
+    if ($Trials13 -or $BestPublic) {
+        if ($Trials13) { Invoke-ProjectPython @('task3_v7.py') }
+        Invoke-SandboxJob @('control_task1_v4.py')
+        Invoke-SandboxJob @('probe_task1_v4.py')
+        Invoke-ProjectPython @('task1_v4.py')
+        if ($BestPublic) { Invoke-ProjectPython @('verify_submissions.py','--restore-v6') }
     }
     if ($Train -or $Replay) {
         $options = @()

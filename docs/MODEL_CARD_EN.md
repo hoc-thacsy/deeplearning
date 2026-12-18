@@ -2,12 +2,15 @@
 
 **18 December 2026.** Research system for instructors. The unit of evaluation is one submission for one problem. The private test set remains unavailable. Grades and disciplinary decisions require independent review.
 
-| Component | Function | Best public result |
-|---|---|---:|
-| Task 1 V2 | Six rubric dimensions, total 0–10, P1 prerequisite | QWK 0.8973 |
-| Task 2 V7 | Ten error labels including the possibility of an empty set | Macro-F1 0.3612 |
-| Task 3 V6 | Separate label model, levels 1–3, solution disclosure checks | 0.4802 |
-| Task 2 V9 | Experimental test for dropped zeros and missing counts | Unsubmitted |
+**Second of seven on the public leaderboard, 18 December 2026.** Both leading entries have a mean rank of 2.33. After the V6 resubmission at 17:08, the leaderboard shows all three personal bests. Task 3 V7 remains an ablation.
+
+| Configuration | Method | Best public result | Additional result |
+|---|---|---:|---:|
+| Task 1 V4 | Six dimensions, independent checks after P1 | QWK 0.8991 | MAE 0.9848 |
+| Task 2 V9 | Ten error types, 18 pairs of tests | Macro-F1 0.3631 | Micro-F1 0.4867 |
+| Task 3 V6 | Separate label model and a focused level 3 hint | 0.4802 | +0.0191 vs V7 |
+
+Task 1 V4 gained 0.0018 over V2. Seven additional functions ran and two passed all checks. Task 2 V9 gained 0.0019 over V7 after removing two input/output labels in deduplication programs. Task 3 V7 revised 57 level 2 diagnoses and lost 0.0191 despite a small gain in word overlap on the sample. Retain V6 and avoid selecting feedback by lexical overlap alone.
 
 ## System and comparisons
 

@@ -4,12 +4,15 @@
 
 ## Các thành phần
 
-| Thành phần | Cách dùng | Điểm public từng đạt |
-|---|---|---:|
-| Task 1 V2 | Sáu chiều rubric, điểm 0–10, kiểm tra điều kiện P1 | QWK 0,8973 |
-| Task 2 V7 | Phân loại đa nhãn với 10 loại lỗi, cho phép tập rỗng | Macro-F1 0,3612 |
-| Task 3 V6 | Mô hình nhãn riêng, phản hồi theo mức 1–3, kiểm tra lộ lời giải | 0,4802 |
-| Task 2 V9 | Thử nghiệm tách lỗi bỏ số 0 khỏi thiếu số lượng | Chưa nộp |
+**Hạng 2/7 public ngày 18/12/2026.** Hai nhóm đầu có hạng trung bình 2,33. Sau lần nộp lại V6 lúc 17:08, bảng hiển thị cả ba bản tốt nhất. V7 của Task 3 được giữ làm đối chứng.
+
+| Cấu hình | Phương pháp | Điểm cao nhất | Chỉ số bổ sung |
+|---|---|---:|---:|
+| Task 1 V4 | Chấm sáu chiều, kiểm tra độc lập các hàm sau P1 | QWK 0,8991 | MAE 0,9848 |
+| Task 2 V9 | Phân loại 10 nhãn, kiểm thử 18 cặp dãy | Macro-F1 0,3631 | Micro-F1 0,4867 |
+| Task 3 V6 | Bộ nhãn riêng, một gợi ý ở mức 3 | 0,4802 | +0,0191 so với V7 |
+
+V4 của Task 1 tăng 0,0018 so với V2 khi gọi được thêm bảy hàm, trong đó hai hàm qua đủ ca thử. V9 của Task 2 tăng 0,0019 so với V7, bỏ hai lượt nhãn nhập/xuất ở bài loại trùng. V7 của Task 3 đổi 57 chẩn đoán Level 2, giảm 0,0191 dù độ trùng từ tăng nhẹ trên mẫu. Giữ V6 và không dùng riêng độ trùng từ để chọn phản hồi.
 
 **Mô hình dùng khi suy luận.** Qwen2.5-Coder 1.5B chạy cục bộ qua Ollama, đầu ra có cấu trúc và lượt phân loại bổ sung khi cần. Hệ thống kết hợp bằng chứng từ GCC, ca chạy cách ly và UBSan. Task 3 dùng thêm hồi quy logistic trên 86 đặc trưng và mẫu câu. Không truyền nhận xét, nhãn đầu vào Task 3 hoặc mức yêu cầu vào Task 1–2.
 

@@ -1,25 +1,17 @@
 # Chọn tệp nộp và theo dõi thí nghiệm
 
-**18/12/2026 · 14:44 · Task 2 tụt xuống hạng 3/7.** Ưu tiên [khôi phục Task 2 V7](01_TOT_NHAT/Task2_V7_0.3612/predictions.json) khi có lượt. [Bảng tổng ước tính](../BANG_XEP_HANG_3_TASK.md) vẫn ở hạng 2 nếu Task 1 và 3 giữ nguyên.
+**18/12/2026 · [Hạng 2/7 public](../BANG_XEP_HANG_3_TASK.md)**. Hạng trung bình 2,33 bằng nhóm dẫn đầu. Chưa rõ cách phá hòa. Ba hạng thành phần vẫn là 2, 1 và 4.
 
-| Task | Hiện tại | Hạng | Tệp tốt nhất đã có điểm public |
-|---|---:|---:|---|
-| 2 · Macro-F1 | V8 · 0,3512 | 3 | [V7 · 0,3612](01_TOT_NHAT/Task2_V7_0.3612/predictions.json) |
-| 1 · QWK | V3 · 0,8935 | 2 | [V2 · 0,8973](01_TOT_NHAT/Task1_V2_0.8973/predictions.json) |
-| 3 · phản hồi | V6 · 0,4802 | 3 | [V6 · 0,4802](01_TOT_NHAT/Task3_V6_0.4802/predictions.json) |
+| Task | Đang hiển thị | Hạng | Tệp có điểm cao nhất |
+|---|---|---:|---|
+| 1 · QWK | V4 · 0,8991 | 2 | [Giữ V4](01_TOT_NHAT/Task1_V4_0.8991/predictions.json) |
+| 2 · Macro-F1 | V9 · 0,3631 | 1 | [Giữ V9](01_TOT_NHAT/Task2_V9_0.3631/predictions.json) |
+| 3 · Phản hồi | V6 · 0,4802 | 4 | [Giữ V6](01_TOT_NHAT/Task3_V6_0.4802/predictions.json) |
 
-Ảnh lúc 14:44 chỉ cập nhật Task 2. Điểm Task 1 và 3 lấy từ ảnh trước. Mã SHA-256 dùng để đối chiếu các tệp cục bộ. Ảnh không hiển thị mã của tệp trên máy chủ.
-
-## Lượt nộp tiếp theo
-
-V7 đạt 0,3612 lúc 14:34, cao hơn mốc hạng 2 hiện tại 0,0007. Giữ nguyên Task 1 và 3 khi khôi phục Task 2. Kiểm tra lượt còn lại theo [đề bài](../debai.md). Chưa có bản mới được khuyến nghị thay V7.
-
-**[Task 2 V9](02_THU_NGHIEM/Task2_V9/predictions.json) chỉ là thí nghiệm.** V9 xuất phát từ V7. Bản này bỏ nhãn nhập/xuất ở hai bài loại trùng khi 36 ca đối chứng cho thấy cấu trúc đếm hợp lệ và có hiện tượng mất số 0. Chưa có điểm public.
-
-Chạy lệnh dưới đây từ thư mục gốc để xác minh tệp. Công cụ phân biệt ba bản tốt nhất đã ghi điểm với V9 có trạng thái `TRIAL`. Đầu SHA-256 của V7 là `a9e64cef96f9`, còn V9 là `43c5af99c66d`.
+Đã nộp lại V6 lúc 17:08, tăng 0,0191 so với V7. Cả ba bản đang hiển thị đều đạt điểm tốt nhất từng task. Giữ nguyên bộ này trong khi [thử nghiệm ngoại tuyến](../docs/KE_HOACH_TOP_1.md). [Phân tích hai lần nộp](../docs/THU_NGHIEM_13.md). Mã băm dùng để xác minh tệp cục bộ. Bảng tổng không có mã băm máy chủ.
 
 ```powershell
-py -3.12 verify_submissions.py --task 2 --file NOP_BAI/01_TOT_NHAT/Task2_V7_0.3612/predictions.json
+py -3.10 verify_submissions.py --task 3 --file NOP_BAI/01_TOT_NHAT/Task3_V6_0.4802/predictions.json
 ```
 
 ## Task 2 · Lịch sử và quyết định
@@ -32,9 +24,9 @@ py -3.12 verify_submissions.py --task 2 --file NOP_BAI/01_TOT_NHAT/Task2_V7_0.36
 | V4 | Chưa xác nhận | Bỏ 30 lượt nhãn hàm và toàn bộ 13 lượt nhãn biên so với V3. Mẫu thiếu nhãn biên nên chưa đủ căn cứ chọn. |
 | V5 | 0,3304 | Trộn luật và hồi quy logistic học cả dữ liệu tổng hợp. Mô hình thêm 103 nhãn trên 83 bài sau bước luật. Giảm 0,0180 so với V3. Có nguy cơ gán thừa. |
 | V6 | 0,3523 | Từ V3, phân biệt phần bỏ trống với lỗi hàm đã viết sau khi vượt P1. Đổi 10 bài, tăng 0,0039 so với V3. Micro-F1 0,4746. |
-| **V7** | **0,3612** | Từ V6, bỏ nhãn hàm ở 11 ca GCC báo thiếu giá trị khi biên dịch. Thêm nhãn hàm ở 3 ca chuyển đổi dữ liệu và 2 ca thiếu giá trị trả về khi chạy. Tăng 0,0089. Micro-F1 0,4852. |
+| V7 | 0,3612 | Từ V6, bỏ nhãn hàm ở 11 ca GCC báo thiếu giá trị khi biên dịch. Thêm nhãn hàm ở 3 ca chuyển đổi dữ liệu và 2 ca thiếu giá trị trả về khi chạy. Tăng 0,0089. Micro-F1 0,4852. |
 | V8 | 0,3512 | Thêm 4 nhãn hard-code. Macro-F1 giảm 0,0100 và Micro-F1 giảm 0,0030 xuống 0,4822. Đã lưu kho. |
-| V9 | Chưa nộp | 32 mẫu không đổi. Trên 439 bài tổng hợp, Macro-F1 tăng 0,64856 → 0,65039. Ba ca cải thiện cùng một gốc. Bỏ nhóm đó, cả hai bản đạt 0,65058 trên 398 bài. Giữ V7. |
+| **V9** | **0,3631** | Bỏ hai nhãn nhập/xuất so với V7, tăng 0,0019. So với V8 còn gỡ bốn nhãn hard-code, tăng tổng cộng 0,0119. 32 mẫu không đổi. Trên 439 bài tổng hợp, Macro-F1 tăng 0,64856 → 0,65039. Ba ca cải thiện cùng một gốc. Bỏ nhóm đó, cả hai bản đạt 0,65058 trên 398 bài. Micro-F1 public đạt 0,4867, tăng 0,0015 so với V7. |
 
 ### Vì sao V8 giảm?
 
@@ -53,7 +45,7 @@ py -3.12 verify_submissions.py --task 2 --file NOP_BAI/01_TOT_NHAT/Task2_V7_0.36
 
 **Kiểm tra bổ sung trong Bubblewrap.** Với hai bài biên dịch được, đã thử P1 lần lượt bằng tệp gốc, tệp đổi tên giữ nguyên nội dung, rồi tệp đổi tên có thứ tự bản ghi đảo ngược. Một bài khớp số lượng và thứ tự tên ở cả ba lần. Bài còn lại không xác nhận được ở cả ba lần. Phép thử này chỉ kiểm tra cách P1 đọc số lượng và tên, chưa kiểm tra mọi trường hay cách P2 gọi lại P1.
 
-**Lần sau.** Giữ V7 làm đối chứng. Đo riêng từng quy tắc, kiểm tra xem quy tắc đổi bài public có tác động lên mẫu có nhãn hay không. Tách lỗi biên dịch, lỗi lúc chạy và hàm phụ không được gọi. Dùng đường dẫn cố định như tín hiệu chẩn đoán cho đến khi kiểm chứng được với nhãn mẫu. Nhánh nhập/xuất thử riêng trước đây cũng chưa thay đổi bài mẫu thật nào nên chưa đề xuất nộp.
+**Kết luận sau V8.** Giữ V7 làm đối chứng. Đo riêng từng quy tắc, kiểm tra xem quy tắc đổi bài public có tác động lên mẫu có nhãn hay không. Tách lỗi biên dịch, lỗi lúc chạy và hàm phụ không được gọi. Dùng đường dẫn cố định như tín hiệu chẩn đoán cho đến khi kiểm chứng được với nhãn mẫu. Nhánh nhập/xuất thử riêng trước đây cũng chưa thay đổi bài mẫu thật nào nên chưa đề xuất nộp.
 
 [Kiểm tra đổi tên và đảo thứ tự tệp](../runs/improvements/task2_v8_readers.json) · [So sánh từng nhánh](../runs/improvements/task2_v8.json) · [Đối chứng tên tệp](../runs/improvements/task2_v8_filenames.json)
 
@@ -74,8 +66,9 @@ Mức tăng trên mẫu chỉ đến từ sửa một lần gán thừa. Khi l�
 | Bản | QWK public | Phương pháp và kết quả |
 |---|---:|---|
 | V1 | 0,8892 | Chấm theo luật và ca chạy. So đầu ra chặt có thể bỏ qua kết quả đúng một phần. |
-| **V2** | **0,8973** | Chạy bổ sung, tách lỗi trình bày và lỗi tính toán. Đổi 4 bài, tăng 0,0081. MAE public 0,9939. |
+| V2 | 0,8973 | Chạy bổ sung, tách lỗi trình bày và lỗi tính toán. Đổi 4 bài, tăng 0,0081. MAE public 0,9939. |
 | V3 | 0,8935 | Đo số lần thực thi khi tăng gấp đôi số phần tử phân biệt từ 256 đến 2.048. Giảm 0,0038 so với V2. |
+| **V4** | **0,8991** | Kiểm tra độc lập sau P1, thay đổi hai tổng điểm so với V2, tăng 0,0018. |
 
 Độ chính xác chiều complexity giảm 0,8720 → 0,8079, tương đương khoảng 21 lượt đúng trên 328 bài. Các chiều khác giữ nguyên. Không áp dụng lại quy tắc trừ điểm hàng loạt theo độ tăng số phép toán.
 
@@ -95,18 +88,19 @@ Mức tăng trên mẫu chỉ đến từ sửa một lần gán thừa. Khi l�
 | V4 | 0,4771 | Phân biệt bằng chứng P1 và lỗi ở từng phần, kết hợp nhãn với phản hồi có kiểm tra. Cao hơn V1 0,0015. |
 | V5 | 0,2835 | Bỏ 103 lượt nhãn trên 83 bài và sửa 202 phản hồi, gồm toàn bộ 115 Level 1. Giảm 0,1936. Cả nhãn và câu chữ đều đổi nên chưa tách được nguyên nhân. |
 | **V6** | **0,4802** | Giữ nhãn V4 và 278 phản hồi Level 1–2. Rút gọn 32/50 phản hồi Level 3. Tăng 0,0031 so với V4 và 0,1967 so với V5. |
+| V7 | 0,4611 | Giữ nguyên nhãn, sửa 57 phản hồi Level 2, giảm 0,0191. Đã lưu kho. |
 
 V6 giảm số phản hồi Level 3 có nhiều câu “Em thử” từ 32 xuống 0. Độ dài trung bình giảm từ 71,76 xuống 57,02 từ. Trên 10 mẫu Level 3 dùng cùng luật nhãn, độ trùng từ tăng từ 0,14392 lên 0,14824. Chỉ số này chỉ mô tả văn bản. Chưa có bằng chứng về ngưỡng độ dài hoặc công thức chấm thực tế.
 
-Sau V6, thử riêng một bản Level 2 chỉ nêu vị trí và biểu hiện có chứng cứ, giữ nguyên Level 1 và 3 của V6. Nếu cần đánh giá thay đổi nhãn, chỉ áp dụng ở bài mà phản hồi vẫn đúng với nhãn mới, giữ nguyên câu chữ và kiểm tra lại mức gợi ý. Tránh đổi đồng thời cả ba mức như V5.
+V7 tăng F1 tập từ từ 0,26005 lên 0,26268 trên 18 bài mẫu Level 2 nhưng giảm điểm public. Chỉ ba phản hồi mẫu thay đổi. Lần sau cần tách riêng việc thêm tên phần và rút gọn câu. Chưa có bằng chứng cho biết yếu tố nào làm giảm điểm.
 
 [Rà soát mức giảm V5](../RA_SOAT_TASK3_V5.md) · [Số liệu V6](../runs/improvements/task3_v6.json)
 
 ## Tra cứu và tái lập
 
-Để tái lập ba bản tốt nhất và dựng V9, chạy `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -V9`. Xem [cài đặt](../docs/REPRODUCE.md) và [phân tích V9](../docs/BAO_CAO_VI.md). Các lệnh bên dưới dành cho lịch sử trên máy có kho lưu trữ.
+Để tái lập ba bản tốt nhất và dựng V9, chạy `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -BestPublic`. Xem [cài đặt](../docs/REPRODUCE.md) và [phân tích V9](../docs/BAO_CAO_VI.md). Các lệnh bên dưới dành cho lịch sử trên máy có kho lưu trữ.
 
-[Danh mục 36 tệp gốc và SHA-256](../runs/KHO_KHONG_NOP/danh_muc.csv) lưu đường dẫn và điểm. Kho `runs/KHO_KHONG_NOP` chứa 11 bản có điểm thấp hơn, 8 bản chưa xác nhận điểm, 3 bản trùng, 9 mẫu và 2 nháp. Hai bản đối chứng cũ ở `runs/v6/task2` và `runs/v5/task3` còn được giữ cho các script so sánh. Các bản vừa nộp đã rời thư mục thử nghiệm. Khi chọn tệp hãy mở lại theo liên kết ở đầu trang.
+[Danh mục 36 tệp gốc](../runs/KHO_KHONG_NOP/danh_muc.csv) lưu lịch sử. Các mã băm mới ở submission_archive.py. Kho điểm thấp chứa Task 3 V7, Task 1 V2 và Task 2 V7. Lệnh verify_submissions.py chỉ nhận đúng ba bản trong bảng trên.
 
 Chạy từ thư mục gốc dự án với dữ liệu và bộ nhớ đệm đang có. Tệp dự đoán và danh mục chỉ lưu cục bộ. Lệnh đầu xác minh các tệp theo danh mục, tạo lại bản sao tốt nhất nếu thiếu.
 
@@ -136,3 +130,7 @@ Ghi mã bằng `Get-FileHash -Algorithm SHA256 -LiteralPath <đường-dẫn>`. 
 |---|---|---|---|---|---|---|
 | 18/12 14:34 | Task 2 V7 | `a9e64cef96f9` | Nhãn hàm | Đã chấm | 0,3612 / 0,4852 | Giữ |
 | 18/12 14:44 | Task 2 V8 | `f42b8cddbf0e` | Nhãn hard-code | Đã chấm | 0,3512 / 0,4822 | Quay lại V7 |
+| 18/12 15:33 | Task 2 V9 | `43c5af99c66d` | Kiểm thử nhập/xuất so với V7 | Hạng 1 | 0,3631 / 0,4867 | Giữ V9 |
+| 18/12 17:01 | Task 1 V4 | `0599058723da` | Bộ gọi hàm sau P1 so với V2 | Hạng 2 | 0,8991 / MAE 0,9848 | Giữ V4 |
+| 18/12 · chưa rõ giờ | Task 3 V7 | `b454487a884a` | Chẩn đoán Level 2 | Hạng 4 | 0,4611 | Đã quay lại V6 |
+| 18/12 17:08 | Task 3 V6 | `1910aca66d2a` | Nộp lại nguyên bản V6 | Hạng 4 | 0,4802 | Giữ V6 |

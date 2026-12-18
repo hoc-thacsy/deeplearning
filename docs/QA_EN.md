@@ -14,9 +14,11 @@ We trained 4,408,074 parameters, saved the adapters and classification head, the
 
 The Task 3 input contains the exact Task 2 target for all 32 sample programs and none of the 328 public inputs. Matching the schemas would prevent leakage. The 0.90 ceiling follows from the local ten-label average on this sample. We recommend publishing the zero-denominator convention alongside support counts.
 
-## Why hold back V9?
+## How did V9 reach first place, and how strong is the evidence?
 
-The three improved synthetic programs share one base solution. After excluding the group, scores tie on 398 examples. No labeled real program covers deduplication. We need independent examples of this type.
+V9 removed two I/O labels on 328 public programs relative to V7 and gained 0.0019 Macro-F1. The 0.0119 gain against V8 also includes removing four hard-coding labels. A score of 0.3631 narrowly exceeded 0.3630 and yielded a mean rank of 2.00 at that time. Task 3 subsequently ranked fourth, bringing the mean to 2.33, tied with the leader. Resubmitting Task 3 V6 raised its score from 0.4611 to 0.4802, still below 0.4878. We remain second overall. All three improved synthetic programs share a base solution. Independent private evaluation remains essential.
+
+**If asked about Armstrong numbers.** EX02 and Class03-Midterm-1 ask whether the sum of the digits raised to the number of digits equals the input. For 153 the exponent is three. For 1634 the exponent must change to four. V9 changes only deduplication diagnoses. See pages 12 and 13.
 
 ## Is the system ready to assign official grades?
 

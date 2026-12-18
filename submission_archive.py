@@ -6,6 +6,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 INDEX = ROOT / "runs/KHO_KHONG_NOP/danh_muc.csv"
 BEST = "NOP_BAI/01_TOT_NHAT"
+V4_PATH = Path(BEST) / "Task1_V4_0.8991/predictions.json"
+V4_SHA = "0599058723dacda81217dc4fbc1f591f3d3b3458bf2afb46f25eed8bb9911434"
+V7_LOW = Path("runs/KHO_KHONG_NOP/DIEM_THAP/Task3_V7_0.4611.json")
+V7_LOW_SHA = "b454487a884a359d0aa67b97bd228ac42407b1fddbe0a6197c55c9e9efc23ee9"
+V9_PATH = Path(BEST) / "Task2_V9_0.3631/predictions.json"
+V9_SHA = "43c5af99c66d41ac593f9cb2fcd5c25168aa5439bd1e6de515b47645ddf64408"
 EXPECTED = (
     "94fb00e601960d75c41e28371b86af7efde78e00cfde221085c50a32725eecf6",
     "a9e64cef96f912fc726e6cadec934b2b133185b44b6358ddd364dea5a50deed6",

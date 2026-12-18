@@ -1,27 +1,27 @@
 # Grading C++ with language models and tests
 > Trương Long  /  Large Language Model course  /  18 December 2026
 
-A program prints a single zero. Did it forget to print the number of elements, or did it discard every zero in its input? Both explanations fit the same observation. This project studies how controlled executions can help a language model distinguish between competing explanations.
+The system is currently second of seven on the public leaderboard on 18 December 2026. Both leading entries have a mean rank of 2.33. Task 2 V9 leads with 0.3631 Macro-F1, 0.0001 above the next score. The private set will determine official ranks.
 
-## Three decisions for each submission
-The system receives a problem statement and C++11 source code. Task 1 predicts six rubric scores and a total. Task 2 selects a subset of ten error categories. Task 3 diagnoses the program and writes feedback in Vietnamese at the level of assistance requested by the instructor. Each task produces a separate file and receives its own score.
+## Research question
+A program prints a single zero. Did it forget to print the number of elements, or did it discard every zero in its input? This project studies how controlled tests help distinguish competing explanations for the same output. The system combines local language model predictions with observations from isolated execution of C++11 programs.
 
-| Task | Selected configuration | Best public result |
-|---|---|---|
-| Grading | V2, additional tests for difficult cases | QWK 0.8973 |
-| Error classification | V7, separate function failure modes | Macro-F1 0.3612 |
-| Feedback | V6, one focused hint | Score 0.4802 |
+| Task | Version on leaderboard | Public result | Rank |
+|---|---|---|---:|
+| Grading six dimensions | V4 | QWK 0.8991 | 2 |
+| Classifying ten error types | V9 | Macro-F1 0.3631 | 1 |
+| Feedback in Vietnamese | V6 | Score 0.4802 | 4 |
 
 ## Main findings
-Retrieving examples raised Mistral's Macro-F1 from 0.07872 to 0.16410 on 32 labeled submissions. Disabling Qwen in the V7 classifier reduced Macro-F1 from 0.76340 to 0.73795. We developed the rules on these same examples. The public set covers a substantially different mix of problems, and the public score is lower.
+Resubmitting Task 3 V6 at 17:08 recovered 0.0191 points over V7. Both scores fell below 0.4878, leaving the mean rank at (2 + 1 + 4) / 3 = 2.33. The leader achieved (1 + 5 + 1) / 3 = 2.33. The assignment gives no tie-break rule. With other scores unchanged, exceeding 0.4878 in Task 3 would bring the mean rank to 2.00.
 
-The three results above are the best observed scores from separate submissions. Private scores remain unknown. We retained V7 as the baseline for V9 and documented unsuccessful experiments alongside improvements.
+On 32 labeled examples, retrieval raised Mistral's Macro-F1 from 0.07872 to 0.16410. LoRA fine-tuning of Qwen 0.5B reached 0.32516. Combining rules, Qwen 1.5B and execution evidence achieved 0.76340. Refining rules on these same examples favors the hybrid system. Four of six public problem types have no real labeled examples.
 
 ---
 # The sample covers only two problem types
 > Four types absent from the sample account for 239 of the 328 public submissions.
 
-Each submission ID links three JSON records to one C++ file. The audit checks that IDs are unique, problem identifiers and paths agree across tasks, and labels and rubric values are valid. All 32 reference totals equal the sum of the six dimensions. The three tasks have matching ID sets within each split.
+Each submission ID links three JSON records to one C++ file. The audit checks that IDs are unique, problem identifiers and paths agree across tasks, and labels and rubric values are valid. All 32 reference totals equal the sum of the six dimensions. The mean grade is 5.34 and the median is 7. Twelve of 32 grades fall in the 0–2 range, 18 in the 7–10 range and only two in the 3–6 range.
 
 | Problem type | Labeled | Public | Key behavior |
 |---|---:|---:|---|
@@ -96,7 +96,7 @@ We retain original code for GCC compilation under C++11 and remove comments from
 | Local Qwen | Rubric estimates, suggested causes | May misread intent |
 
 ## Prerequisite scoring
-For multi-question problems, P1 reads a file. The system checks record count, names, order and individual fields. If P1 fails, dependent questions receive no credit and the maximum total is one. For diagnosis, separate drivers may still call P2–P4 on synthetic data. Those results do not restore dependent credit. If a driver cannot invoke the interface, the uncertainty must be recorded separately.
+For multi-question problems, P1 reads a file. The system checks record count, names, order and individual fields. If P1 fails, dependent questions receive no credit and the maximum total is one. For diagnosis, separate drivers may still call P2–P4 on synthetic data. Those results do not restore dependent credit. Once P1 passes, P1–P4 carry weights of 1, 4, 2 and 3. Missing functions earn zero. V2 grants 65% partial credit for incorrect implementations, capped at 15% for crashes or timeouts. The rounded total maps to six dimensions through a table in evidence.py. These partial-credit rules are our estimates. If a driver cannot invoke the interface, the uncertainty must be recorded separately.
 
 ## Reproduction
 Intermediate artifacts are keyed by content or version. The reproduction command recomputes all three outputs from stored observations and verifies IDs, totals and SHA-256 digests. Previously scored prediction files are excluded from the inputs to this reconstruction.
@@ -156,7 +156,7 @@ V9 updates weights on the 439 synthetic programs alone. Real examples indirectly
 We disabled Qwen outputs and second-pass decisions while holding compiler and execution evidence fixed. Misses increased from four to six. False positives remained at ten. Both systems matched all labels for 21 programs. Predictions changed on 15 of 328 public examples. Without the reference labels the direction of the score change is unknown.
 
 ## When models and rules disagree
-LoRA V9 made 39 false positive and 18 false negative assignments. The union of V7 and LoRA achieved 0.56255 Macro-F1 with 41 false positives and four misses. The intersection achieved 0.42773 with eight false positives and 18 misses. Both scored below V7. We retain LoRA as a reloadable research baseline and select V7 for Task 2.
+LoRA V9 made 39 false positive and 18 false negative assignments. The union of V7 and LoRA achieved 0.56255 Macro-F1 with 41 false positives and four misses. The intersection achieved 0.42773 with eight false positives and 18 misses. Both scored below V7. LoRA V9 is a separate, reloadable research baseline. The submitted Task 2 V9 extends V7 with a testing rule and excludes LoRA predictions.
 
 ## Scope of the comparison
 The rules were refined on these 32 examples, which favors them in this comparison. Mistral retrieval has access to real training examples. LoRA learns from synthetic labels. An independent validation set is needed to compare generalization to new problems.
@@ -178,7 +178,7 @@ Task 1 uses quadratic weighted kappa on totals from zero to ten. The disagreemen
 Our driver blocked seven sample submissions at P1. Four received reference totals above one. Possible explanations include a disagreement about the calling convention, CSV formatting or partial credit. The observations do not establish annotation errors. We retain the specified prerequisite and recommend distributing an official driver with several scored examples.
 
 ## A change that reduced the public score
-V3 measured the growth of basic block execution counts as input size doubled. Penalizing complexity on 21 deduplication programs reduced exact agreement on that dimension from 0.8720 to 0.8079. QWK fell from 0.8973 to 0.8935. Accurate growth estimates can still produce incorrect grades if the rubric accepts quadratic solutions within the given input bounds.
+V3 measured the growth of basic block execution counts as input size doubled. For sizes of 256, 512, 1024 and 2048, ratios consistently at or above 3.5 suggest quadratic growth. Ratios consistently at or below 2.5 suggest linear growth. Ambiguous cases retain V2. Penalizing complexity on 21 deduplication programs reduced exact agreement on that dimension from 0.8720 to 0.8079. QWK fell from 0.8973 to 0.8935. Accurate growth estimates can still produce incorrect grades if the rubric accepts quadratic solutions within the given input bounds.
 
 ---
 # Task 2 • Testing competing explanations
@@ -190,7 +190,7 @@ V3 measured the growth of basic block execution counts as input size doubled. Pe
 | V5 | Rules plus logistic regression | 0.3304 |
 | V6 → V7 | Separate empty functions from execution failures | 0.3523 → 0.3612 |
 | V8 | Detect more fixed CSV file names | 0.3512 |
-| V9 | Check for dropped zeros during deduplication | Unsubmitted |
+| V9 | Check for dropped zeros during deduplication | 0.3631 |
 
 ## A mismatch in the V8 evaluation
 The local improvement came from five synthetic programs that read at most 20 rows. All four public changes came from the CSV filename rule, which changed no predictions on either the 32 real examples or the 439 synthetic programs. Public Micro-F1 fell from 0.4852 to 0.4822. An aggregate score had concealed the lack of validation for a syntax-based decision.
@@ -198,7 +198,9 @@ The local improvement came from five synthetic programs that read at most 20 row
 ## V9 tests two explanations
 On an all-zero input a single output of zero might look like a list missing its count. A program that drops zero may also be reporting a count of zero correctly. We create 18 positive sequences and replace their minimum value with zero, keeping the number of distinct values fixed. We remove the input/output label only when the count structure is valid across all 36 cases and separate evidence shows the program drops zero.
 
-V9 removes two public label assignments. Synthetic Macro-F1 rises from 0.64856 to 0.65039. All three improved mutations share one base program. Removing its entire group leaves 398 examples and both systems score 0.65058. The evidence cannot support a forecast of public or private improvement.
+The initial filter requires a deduplication submission with an input/output label, a strict majority of correct detailed checks and evidence of both missing and incorrect counts. Only correct, missing count, incorrect count and bounds outcomes are allowed at that stage. Execution failures or other mismatches in the new tests preserve the original prediction.
+
+The two affected programs produced 32 exact and four dropped-zero outputs, and 18 exact and 18 dropped-zero outputs respectively. V9 kept every other label. Page 13 examines the observed score change and its limitations.
 
 ---
 # Task 3 • Controlling the amount of help
@@ -221,8 +223,72 @@ When a program loses zeros, a level 1 hint might read “Try adding a case with 
 A filter checks structure and possible code disclosure. Two independent reviewers should assess correctness, educational usefulness and agreement on a sample stratified by level.
 
 ---
+# Where does the Armstrong problem appear?
+> EX02 in the sample and Class03-Midterm-1 in the public release both ask students to recognize Armstrong numbers.
+
+## Assignment context
+The course project is to build an automated grading system. Each dataset includes an exams.json file containing the programming problems students solved. Armstrong accounts for 17 sample and 58 public submissions. Both versions ask for an integer input and True or False output. Both prohibit calling pow.
+
+## Definition and examples
+Let n be a positive integer with d decimal digits. Raise each digit to the power d and add the results. If the sum equals n, then n is an Armstrong number. The exponent depends on the number of digits.
+
+| Input | Calculation | Output |
+|---|---|---|
+| 153 | 1³ + 5³ + 3³ = 1 + 125 + 27 = 153 | True |
+| 123 | 1³ + 2³ + 3³ = 1 + 8 + 27 = 36 | False |
+| 1634 | 1⁴ + 6⁴ + 3⁴ + 4⁴ = 1634 | True |
+
+## Turning a definition into a diagnosis
+The base suite in probe_cpp.py generates 28 tests and independently computes the expected answers using integer arithmetic. A program that always cubes each digit can still classify 153 and 123 correctly. For 1634 it computes 1 + 216 + 27 + 64 = 308. A four-digit test exposes this discrepancy. The system checks presentation, numerical behavior and signs of pow usage separately. This example was constructed to illustrate the test design.
+
+## Errors on real programs
+On the 17 sample Armstrong submissions, Task 1 V2 had a mean absolute error of 0.6471 points. Task 2 matched all labels on 8/17 programs, adding eight spurious labels and missing four, including two loop errors. On linked lists, 13/15 label sets matched. An incorrect Boolean output alone cannot distinguish a digit-counting mistake from a loop condition or power calculation error. Diagnosing the cause calls for separate tests of these hypotheses.
+
+---
+# From two label changes to first place
+> V9 exceeded V7 by 0.0019 Macro-F1 and V8 by 0.0119 on the public leaderboard.
+
+## Matching three submissions by ID
+Each file has 328 submissions. The same 85 submissions have empty label sets across versions. Each program may receive multiple labels. The counts below come from local files and the public scores come from the submitter's leaderboard screenshots.
+
+| Version | Assignments | I/O | Hard-coding | Macro-F1 | Micro-F1 |
+|---|---:|---:|---:|---:|---:|
+| V7 | 374 | 24 | 11 | 0.3612 | 0.4852 |
+| V8 | 378 | 24 | 15 | 0.3512 | 0.4822 |
+| V9 | 372 | 22 | 11 | 0.3631 | 0.4867 |
+
+## Choosing the right comparison
+V9 differs from V8 on six programs. It removes four hard-coding labels and two input/output labels. Against V7 only the two input/output assignments change. The 0.0019 difference isolates the observed effect of that decision. Micro-F1 rose by 0.0015 over V7 and 0.0045 over V8. Program-level references remain unavailable.
+
+## A worked example of the V9 decision
+For [31, 32, 31], the expected output is “2 31 32”. Replacing every 31 with zero changes the expected output to “2 0 32”. If the program prints “1 32”, the count agrees with the number of values printed, but zero is missing. When the paired tests confirm this pattern, V9 removes the input/output label and preserves the other diagnoses.
+
+## Robustness of the improvement
+On 439 synthetic programs, Macro-F1 rose from 0.64856 to 0.65039. All three improved variants share a base program. Removing its entire group leaves 398 programs and identical scores of 0.65058. Both systems score 0.76340 on the 32 real examples, which exclude deduplication. The public result adds evidence on the development set. A small margin and repeated submissions warrant independent evaluation on the private set.
+
+---
+# Public results of the two follow-up tests
+> Task 1 V4 reached a new personal best of 0.8991. Task 3 V7 scored 0.4611, down 0.0191 from V6.
+
+## Task 3 V7 • Level 2 compiler diagnoses
+V6 sometimes repeated the line number when quoting GCC and explaining the cause. V7 keeps the filtered diagnostic, mentions the line once and adds the relevant P1–P4 location when the function body can be identified. All 328 label sets, 115 level 1 comments and 50 level 3 comments remain unchanged. Of 163 level 2 comments, 57 changed and 25 now include the problem part.
+
+| Level 2 measurement | V6 | V7 |
+|---|---:|---:|
+| Public comments repeating a line number | 60 | 3 |
+| Mean words on public data | 40.23 | 36.89 |
+| Word-set F1 on 18 sample submissions | 0.26005 | 0.26268 |
+
+For each held-out type, the label model trained on the other type and synthetic programs. Only three sample comments changed. Word-set F1 rose by 0.00263 while the public score fell by 0.0191. Word overlap alone is insufficient for selection. We can localize the edits to 57 comments. The separate effects of shortening text and adding locations remain unknown. Future tests should vary one factor at a time. We retain V6.
+
+## Task 1 V4 • Isolated function tests after P1
+The original harness left eight of 45 public functions unmeasured. Adapting member references in the test driver to close spellings suggested by GCC allowed seven more functions to run. Student source files stayed unchanged. Two functions passed all five cases, increasing predicted totals from 3 to 6 and from 3 to 5. All P1 blocks remain in force. V4 and V2 both achieved 0.7678 QWK on the 32 labeled examples.
+
+V4 gained 0.0018 over V2 at 0.8973. The gain of 0.0056 over V3 at 0.8935 also includes reversing its complexity adjustment. V4 remains second, trailing 0.9286 by 0.0295. MAE fell from 0.9939 for V2 to 0.9848. The largest exact-match gaps to first place concern complexity (0.0732) and edge cases (0.0488). Individual scores remain unavailable.
+
+---
 # Cost, reproducibility and limits of use
-> The selected configurations are Task 1 V2, Task 2 V7 and Task 3 V6. Task 2 V9 remains experimental.
+> At 17:08 the public leaderboard showed our best observed versions for all three tasks, V4, V9 and V6.
 
 ## Environment and cost
 The machine has two Xeon E5-2680 v4 CPUs, about 64 GiB RAM and an RTX 2060 with 6 GiB. It runs Windows and WSL Ubuntu 22.04 with PyTorch 2.14.1+cu126, Transformers 4.52.4 and PEFT 0.21.3. Ollama serves local prompts. The 64 cached Mistral calls took 916.9 seconds in total. Commercial API charges for training and inference were USD 0. Electricity, equipment depreciation and development tools are excluded.
@@ -230,7 +296,7 @@ The machine has two Xeon E5-2680 v4 CPUs, about 64 GiB RAM and an RTX 2060 with 
 The first run achieved 0.29899 Macro-F1 and raised a scheduler warning. After correcting the schedule and enabling deterministic algorithms, the controlled run achieved 0.32516. Training took 393.7 seconds and peaked at 2,372 MiB allocated memory. There were 157 optimizer updates and eight steps skipped by gradient scaling. We verified probability agreement after reloading. One pass over 360 programs after loading took 19.33 seconds, excluding compilation and initial evidence collection.
 
 ## Reproduction and deployment
-Run run_project.ps1 from the project root. With the available data and checked caches, all three outputs match the best artifacts byte for byte. The private test set is unavailable. See docs/REPRODUCE.md for model versions, hashes and installation commands. Course data, checkpoints and predictions remain local.
+Run run_project.ps1 -BestPublic from the project root. With the available data and checked caches, all three outputs match the best artifacts byte for byte. The private test set is unavailable. See docs/REPRODUCE.md for model versions, hashes and installation commands. Course data, checkpoints and predictions remain local.
 
 Use this system to assist instructors. A single P1 failure can distort several grades. Four problem types lack labeled examples and rare labels make metrics unstable. A deployment needs an appeals process, explanations and access controls. Competition inference runs without manual changes to individual submissions.
 

@@ -10,7 +10,7 @@ from submission_archive import digest, historical
 from task2_v2 import compare, omit_main
 from task2_v7 import EXPERIMENTS, REPORTS, synthetic, variants
 
-BASE = Path("NOP_BAI/01_TOT_NHAT/Task2_V7_0.3612/predictions.json")
+BASE = Path("runs/KHO_KHONG_NOP/DIEM_THAP/Task2_V7_0.3612.json")
 DEST = EXPERIMENTS / "Task2_V8/predictions.json"
 HARD = 9
 CSV = r'"[^"\n]+\.csv"'

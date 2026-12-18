@@ -91,7 +91,9 @@ def analyze(root):
                 task2=f1([gold[k] for k in ids],[pred[k] for k in ids]),
                 task2_exact=sum(gold[k]==pred[k] for k in ids),
                 task2_fp=sum(len(pred[k]-gold[k]) for k in ids),
-                task2_fn=sum(len(gold[k]-pred[k]) for k in ids))
+                task2_fn=sum(len(gold[k]-pred[k]) for k in ids),
+                task2_fp_by_label=Counter(names[i-1] for k in ids for i in pred[k]-gold[k]),
+                task2_fn_by_label=Counter(names[i-1] for k in ids for i in gold[k]-pred[k]))
         info["breakdown"] = breakdown
     return info,set(digests)
 

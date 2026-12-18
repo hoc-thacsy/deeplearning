@@ -1,27 +1,27 @@
 # Chấm bài C++ bằng mô hình ngôn ngữ và kiểm thử
 > Trương Long  /  Học phần Large Language Model  /  18.12.2026
 
-Một chương trình in ra một số 0. Nó có quên in số lượng phần tử hay đã loại nhầm mọi phần tử bằng 0? Cùng một đầu ra có thể phù hợp với cả hai cách giải thích. Đồ án nghiên cứu cách kết hợp dự đoán của mô hình ngôn ngữ với các lần chạy có kiểm soát để phân biệt những tình huống như vậy.
+Hệ thống hiện đứng thứ 2/7 trên bảng public ngày 18/12/2026. Hai nhóm đầu cùng đạt hạng trung bình 2,33. Task 2 V9 dẫn đầu với Macro-F1 0,3631, hơn điểm kế tiếp 0,0001. Hạng chính thức sẽ do tập private quyết định.
 
-## Ba quyết định trong một lần chấm
-Hệ thống nhận đề bài và mã C++11. Task 1 dự đoán sáu điểm thành phần và tổng điểm. Task 2 chọn một tập con trong mười loại lỗi. Task 3 tự chẩn đoán và viết nhận xét tiếng Việt theo mức trợ giúp mà giảng viên yêu cầu. Từng task xuất tệp riêng và được chấm độc lập.
+## Câu hỏi nghiên cứu
+Khi chương trình chỉ in số 0, nó quên in số lượng phần tử hay đã vô tình bỏ mọi phần tử bằng 0? Đồ án khảo sát cách dùng kiểm thử để phân biệt các nguyên nhân mà một đầu ra đơn lẻ chưa giải thích được. Hệ thống nhận đề bài và mã C++11, kết hợp nhận định của LLM với kết quả chạy trong môi trường cách ly.
 
-| Bài toán | Cấu hình chọn | Chỉ số public tốt nhất |
-|---|---|---|
-| Chấm điểm | V2, thử lại các ca khó | QWK 0,8973 |
-| Phân loại lỗi | V7, tách lỗi hàm | Macro-F1 0,3612 |
-| Phản hồi | V6, một gợi ý trọng tâm | Điểm 0,4802 |
+| Nhiệm vụ | Bản trên bảng tổng | Điểm public | Hạng |
+|---|---|---|---:|
+| Chấm sáu chiều rubric | V4 | QWK 0,8991 | 2 |
+| Phân loại mười loại lỗi | V9 | Macro-F1 0,3631 | 1 |
+| Phản hồi tiếng Việt | V6 | Điểm 0,4802 | 4 |
 
 ## Kết quả chính
-Trên 32 bài mẫu, truy xuất ví dụ giúp Mistral tăng Macro-F1 từ 0,07872 lên 0,16410. Khi tắt tín hiệu Qwen trong hệ thống phân loại V7, Macro-F1 giảm từ 0,76340 xuống 0,73795. Các luật đã được phát triển trên chính tập này. Kết quả public thấp hơn và phản ánh một phân bố đề rất khác.
+Lúc 17:08, nộp lại Task 3 V6 giúp lấy lại 0,0191 điểm so với V7. Cả hai điểm đều dưới 0,4878 nên hạng trung bình vẫn là (2 + 1 + 4) / 3 = 2,33. Nhóm đầu đạt (1 + 5 + 1) / 3 = 2,33. Đề bài chưa nêu cách phá hòa. Nếu các điểm khác giữ nguyên, vượt 0,4878 ở Task 3 sẽ đưa hạng trung bình về 2,00.
 
-Ba điểm trong bảng là các mốc tốt nhất ở những lần nộp riêng biệt. Chúng chưa phải điểm private. Nhóm giữ V7 làm đối chứng khi nghiên cứu V9 và lưu lại cả các thí nghiệm làm giảm điểm.
+Trên 32 bài mẫu, Mistral tăng Macro-F1 từ 0,07872 lên 0,16410 khi truy xuất ví dụ. Qwen 0.5B fine-tune bằng LoRA đạt 0,32516. Hệ thống kết hợp luật, Qwen 1.5B và kiểm thử đạt 0,76340. Việc dùng chính các mẫu này để phát triển luật khiến kết quả thiên lệch. Bốn trong sáu dạng đề public chưa có mẫu thật được gán nhãn.
 
 ---
 # Dữ liệu mẫu chỉ bao phủ hai dạng đề
 > 239 trong 328 bài public thuộc bốn dạng đề vắng hoàn toàn ở tập mẫu.
 
-Mỗi mã bài liên kết ba bản ghi JSON với một tệp C++. Chương trình kiểm tra tính duy nhất của ID, đối chiếu đề và đường dẫn giữa ba task, sau đó kiểm tra tên nhãn và miền giá trị rubric. Tất cả 32 tổng điểm mẫu đều bằng tổng sáu chiều. Không phát hiện bản ghi thiếu ID giữa các task.
+Mỗi mã bài liên kết ba bản ghi JSON với một tệp C++. Chương trình kiểm tra tính duy nhất của ID, đối chiếu đề và đường dẫn giữa ba task, sau đó kiểm tra tên nhãn và miền giá trị rubric. Tất cả 32 tổng điểm mẫu đều bằng tổng sáu chiều. Điểm trung bình là 5,34 và trung vị là 7. Có 12/32 bài đạt 0–2 điểm, 18/32 bài đạt 7–10 điểm, chỉ 2/32 bài ở khoảng 3–6.
 
 | Dạng bài | Mẫu có nhãn | Public | Đặc trưng cần kiểm tra |
 |---|---:|---:|---|
@@ -96,7 +96,7 @@ Bước đầu giữ bản gốc để biên dịch bằng GCC theo C++11, đồ
 | Qwen cục bộ | Rubric, nguyên nhân gợi ý | Có thể đoán sai ý định |
 
 ## Điều kiện tiên quyết
-Với bài nhiều câu, P1 đọc tệp. Hệ thống so số lượng, tên, thứ tự và các trường chi tiết. Khi P1 bị xác định sai, điểm các câu phụ thuộc bị chặn và tổng tối đa là 1. Để tìm nguyên nhân, bộ kiểm tra vẫn có thể gọi riêng P2–P4 bằng dữ liệu giả lập. Kết quả đó chỉ hỗ trợ chẩn đoán. Khi không gọi được giao diện, trạng thái chưa rõ phải được ghi riêng.
+Với bài nhiều câu, P1 đọc tệp. Hệ thống so số lượng, tên, thứ tự và các trường chi tiết. Khi P1 bị xác định sai, điểm các câu phụ thuộc bị chặn và tổng tối đa là 1. Để tìm nguyên nhân, bộ kiểm tra vẫn có thể gọi riêng P2–P4 bằng dữ liệu giả lập. Kết quả đó chỉ hỗ trợ chẩn đoán. Khi P1 đạt, trọng số P1–P4 là 1, 4, 2, 3. Hàm thiếu nhận 0. Với hàm đã viết nhưng sai, V2 dùng mức điểm thành phần 65%, giảm xuống tối đa 15% khi lỗi chạy hoặc quá giờ. Tổng được làm tròn rồi ánh xạ sang sáu chiều theo bảng trong evidence.py. Đây là quy ước ước lượng của nhóm. Khi không gọi được giao diện, trạng thái chưa rõ phải được ghi riêng.
 
 ## Tái lập
 Tệp trung gian có khóa theo nội dung hoặc phiên bản. Lệnh tái lập dự đoán tính lại ba đầu ra từ các quan sát, kiểm tra toàn bộ ID, tổng điểm và SHA-256. Không lấy tệp dự đoán đã chấm làm đầu vào của bộ sinh ba bản tốt nhất.
@@ -156,7 +156,7 @@ V9 chỉ học trên 439 bài tổng hợp. Không dùng nhãn thật để cậ
 Tắt đầu ra của Qwen và quyết định xem xét lần hai, giữ nguyên bằng chứng GCC và ca thử. Số nhãn bỏ sót tăng từ 4 lên 6, số nhãn gán thừa giữ ở 10. Hai cấu hình đều đúng toàn bộ nhãn trên 21 bài. Trên public, dự đoán khác ở 15/328 bài. Chưa biết hướng thay đổi điểm của 15 bài đó khi thiếu đáp án.
 
 ## Khi mô hình và luật bất đồng
-LoRA V9 gán thừa 39 và bỏ sót 18 lượt nhãn. Lấy hợp V7 và LoRA cho Macro-F1 0,56255 với 41 lượt thừa, 4 lượt sót. Lấy giao cho 0,42773 với 8 lượt thừa, 18 lượt sót. Cả hai đều kém V7. Do đó nhóm dùng LoRA như mô hình đối chứng có thể nạp lại, giữ cấu hình V7 cho Task 2.
+LoRA V9 gán thừa 39 và bỏ sót 18 lượt nhãn. Lấy hợp V7 và LoRA cho Macro-F1 0,56255 với 41 lượt thừa, 4 lượt sót. Lấy giao cho 0,42773 với 8 lượt thừa, 18 lượt sót. Cả hai đều kém V7. Do đó nhóm dùng LoRA như mô hình đối chứng có thể nạp lại, dùng V7 làm nền cho quy tắc kiểm thử V9. LoRA V9 là thí nghiệm huấn luyện riêng. Bản V9 nộp lên bảng xếp hạng không ghép đầu ra của LoRA.
 
 ## Giới hạn so sánh
 Các luật được sửa sau khi đọc 32 mẫu. Đây là điểm phát triển nội bộ, có thiên lệch thuận lợi cho luật. Mistral truy xuất có ví dụ thật từ phần huấn luyện, LoRA V9 chỉ học nhãn tổng hợp. Việc so kết quả này giúp chọn cấu hình vận hành, chưa đủ để khẳng định mô hình nào tốt hơn trên đề mới. Cần thêm bộ kiểm định chưa dùng khi viết luật.
@@ -178,7 +178,7 @@ Task 1 dùng QWK trên tổng điểm 0–10, với trọng số phạt theo bì
 Bộ thử chặn 7 bài mẫu tại P1, trong đó 4 bài có tổng tham chiếu trên 1. Khác biệt có thể do hợp đồng gọi hàm, định dạng CSV hoặc quy ước cho điểm từng phần. Chưa đủ bằng chứng để gọi đây là lỗi nhãn. Giữ cơ chế chặn theo đề và đề nghị phát hành bộ gọi hàm chuẩn cùng vài ca đối chứng có mô tả cách cho điểm.
 
 ## Một thay đổi làm giảm điểm public
-V3 đo tăng trưởng số lần thực thi khối lệnh khi nhân đôi đầu vào. Giảm điểm độ phức tạp ở 21 bài loại trùng khiến độ khớp chiều này giảm từ 0,8720 còn 0,8079. QWK giảm từ 0,8973 còn 0,8935. Đo đúng tốc độ tăng chi phí vẫn có thể dẫn đến chấm sai nếu rubric chấp nhận cách làm bậc hai ở giới hạn đề.
+V3 đo tăng trưởng số lần thực thi khối lệnh khi nhân đôi đầu vào. Với các kích thước 256, 512, 1024 và 2048, mọi tỷ số tăng từ 3,5 trở lên cho tín hiệu bậc hai, còn mọi tỷ số không quá 2,5 cho tín hiệu tuyến tính. Trường hợp chưa rõ giữ nguyên V2. Giảm điểm độ phức tạp ở 21 bài loại trùng khiến độ khớp chiều này giảm từ 0,8720 còn 0,8079. QWK giảm từ 0,8973 còn 0,8935. Đo đúng tốc độ tăng chi phí vẫn có thể dẫn đến chấm sai nếu rubric chấp nhận cách làm bậc hai ở giới hạn đề.
 
 ---
 # Task 2 • Vì sao cần ca thử đối chứng?
@@ -190,7 +190,7 @@ V3 đo tăng trưởng số lần thực thi khối lệnh khi nhân đôi đầ
 | V5 | Trộn luật với hồi quy logistic | 0,3304 |
 | V6 → V7 | Tách hàm bỏ trống và lỗi lúc chạy | 0,3523 → 0,3612 |
 | V8 | Mở rộng nhận diện tên CSV cố định | 0,3512 |
-| V9 | Kiểm tra phần tử 0 khi loại trùng | Chưa nộp |
+| V9 | Kiểm tra phần tử 0 khi loại trùng | 0,3631 |
 
 ## Sai lệch trong phép thử V8
 Mức tăng cục bộ đến từ năm chương trình tổng hợp có giới hạn đọc 20 dòng. Bốn thay đổi public đều đến từ quy tắc tên CSV, vốn không đổi dự đoán nào trên 32 mẫu hay 439 bài tổng hợp. Micro-F1 public giảm từ 0,4852 xuống 0,4822. Thêm nhãn dựa vào cú pháp đã tạo rủi ro mà phép đo gộp che khuất.
@@ -198,7 +198,9 @@ Mức tăng cục bộ đến từ năm chương trình tổng hợp có giới 
 ## V9 kiểm tra hai giả thuyết cạnh tranh
 Một dãy chỉ chứa số 0 có thể làm đầu ra “0” bị hiểu là danh sách thiếu số lượng. Nếu chương trình bỏ qua số 0, nó cũng có thể đang in số lượng bằng 0. Tạo 18 dãy số dương rồi thay giá trị nhỏ nhất bằng 0, giữ nguyên số phần tử phân biệt. Chỉ bỏ nhãn nhập xuất khi cả 36 ca giữ cấu trúc đếm hợp lệ và có bằng chứng riêng về bỏ số 0.
 
-V9 bỏ đúng hai lượt nhãn public. Macro-F1 tổng hợp tăng 0,64856 → 0,65039. Cả ba biến thể cải thiện cùng một gốc. Loại gốc này, hai bản cùng đạt 0,65058 trên 398 bài. Chưa có cơ sở ngoại suy mức tăng sang public hoặc private.
+Điều kiện áp dụng ban đầu là bài loại trùng đã có nhãn nhập/xuất, đúng hơn một nửa ca kiểm tra chi tiết, đồng thời gặp cả triệu chứng thiếu và sai số lượng. Chỉ chấp nhận các trạng thái đúng, thiếu số lượng, sai số lượng hoặc vượt biên. Nếu bộ thử mới bị lỗi chạy hoặc xuất hiện dạng sai khác, V9 giữ dự đoán cũ.
+
+Trên hai bài thay đổi, số ca đúng hoàn toàn và ca bỏ số 0 lần lượt là 32 và 4, rồi 18 và 18. V9 giữ nguyên các nhãn còn lại. Trang 13 phân tích mức thay đổi điểm và độ tin cậy của bằng chứng.
 
 ---
 # Task 3 • Kiểm soát mức trợ giúp
@@ -221,8 +223,72 @@ Với lỗi làm mất số 0, ở Level 1 có thể gợi ý “Em thử thêm 
 Bộ lọc kiểm tra cấu trúc và dấu hiệu lộ mã. Cần thêm hai người đánh giá độc lập trên mẫu phân tầng theo mức để đo tính đúng, tính sư phạm và mức đồng thuận.
 
 ---
+# Số Armstrong có trong đề nào?
+> Mã EX02 trong tập mẫu và Class03-Midterm-1 trong public cùng yêu cầu nhận biết số Armstrong.
+
+## Vai trò của bài tập
+Đề đồ án yêu cầu xây hệ thống chấm chương trình. Tệp exams.json trong từng bộ dữ liệu chứa đề lập trình mà sinh viên đã giải. Bài Armstrong có 17 bài nộp mẫu và 58 bài public. Cả hai phiên bản yêu cầu đọc một số nguyên, in True hoặc False và cấm dùng hàm pow.
+
+## Định nghĩa và ví dụ
+Với số nguyên dương n có d chữ số, nâng từng chữ số lên lũy thừa d rồi cộng lại. Nếu tổng bằng n thì n là số Armstrong. Số mũ thay đổi theo độ dài của n.
+
+| Đầu vào | Phép tính | Kết quả |
+|---|---|---|
+| 153 | 1³ + 5³ + 3³ = 1 + 125 + 27 = 153 | True |
+| 123 | 1³ + 2³ + 3³ = 1 + 8 + 27 = 36 | False |
+| 1634 | 1⁴ + 6⁴ + 3⁴ + 4⁴ = 1634 | True |
+
+## Từ phép tính đến chẩn đoán
+Bộ thử cơ sở trong probe_cpp.py tạo 28 ca và tính đáp án độc lập bằng số học nguyên. Một chương trình luôn dùng số mũ 3 vẫn có thể đúng ở 153 và 123, nhưng sẽ tính 1 + 216 + 27 + 64 = 308 ở 1634. Ca bốn chữ số giúp phát hiện sai lệch đó. Hệ thống kiểm tra riêng cách in, kết quả số học và dấu hiệu gọi pow. Đây là ví dụ tự dựng để minh họa cơ chế kiểm tra.
+
+## Sai ở đâu trên dữ liệu thật?
+Trên 17 bài Armstrong mẫu, Task 1 V2 có MAE 0,6471. Task 2 đúng trọn tập nhãn ở 8/17 bài, gán thừa 8 và bỏ sót 4 lượt, trong đó có hai lỗi vòng lặp bị bỏ sót. Với đề danh sách, tỷ lệ đúng tập nhãn là 13/15. Một kết quả True hoặc False sai không đủ phân biệt lỗi đếm chữ số, điều kiện vòng lặp và phép tính lũy thừa. Cần thêm ca phân biệt từng giả thuyết trước khi khẳng định nguyên nhân.
+
+---
+# Từ hai thay đổi nhãn đến hạng 1 public
+> V9 vượt V7 đúng 0,0019 Macro-F1 và vượt V8 đúng 0,0119 trên bảng public.
+
+## Đối chiếu ba tệp theo mã bài
+Mỗi tệp có 328 mã bài. Có 85 bài nhận tập nhãn rỗng ở cả ba bản. Tổng lượt nhãn là số lần hệ thống gán nhãn, một bài có thể có nhiều nhãn. Các con số dưới đây được tính từ tệp cục bộ và điểm public do người nộp cung cấp.
+
+| Bản | Tổng lượt nhãn | Nhập/xuất | Hard-code | Macro-F1 | Micro-F1 |
+|---|---:|---:|---:|---:|---:|
+| V7 | 374 | 24 | 11 | 0,3612 | 0,4852 |
+| V8 | 378 | 24 | 15 | 0,3512 | 0,4822 |
+| V9 | 372 | 22 | 11 | 0,3631 | 0,4867 |
+
+## Vì sao chọn V7 làm đối chứng?
+So với V8, V9 thay đổi sáu bài, gồm bốn lần gỡ nhãn hard-code và hai lần gỡ nhãn nhập/xuất. So với V7 chỉ có hai lần gỡ nhãn nhập/xuất. Vì vậy, 0,0019 là mức tăng quan sát được khi tách riêng thay đổi V9. Micro-F1 tăng 0,0015 so với V7 và 0,0045 so với V8. Chưa có đáp án từng bài.
+
+## Ví dụ về quyết định của V9
+Với dãy [31, 32, 31], đầu ra đúng là “2 31 32”. Đổi mọi số 31 thành 0, đầu ra đúng trở thành “2 0 32”. Nếu chương trình in “1 32”, số lượng 1 khớp số phần tử đã in, nhưng giá trị 0 biến mất. Khi các ca đối chứng cùng xác nhận dạng sai này, V9 bỏ nhãn nhập/xuất và giữ nhãn về xử lý dữ liệu.
+
+## Độ bền của cải tiến
+Trên 439 bài tổng hợp, Macro-F1 tăng 0,64856 → 0,65039. Ba biến thể cải thiện đều cùng một gốc. Loại cả nhóm đó, hai bản cùng đạt 0,65058 trên 398 bài. Trên 32 mẫu thật, hai bản cùng đạt 0,76340 vì thiếu dạng loại trùng. Điểm public là bằng chứng mới trên tập phát triển. Chênh lệch nhỏ và việc thử nhiều phiên bản đòi hỏi kiểm tra độc lập trên private.
+
+---
+# Kết quả hai lần thử trên public
+> Task 1 V4 đạt 0,8991, cao nhất trong các bản đã nộp. Task 3 V7 đạt 0,4611, thấp hơn V6 là 0,0191.
+
+## Task 3 V7 • Chẩn đoán lỗi biên dịch ở Level 2
+V6 đôi khi nhắc lại cùng số dòng trong thông báo GCC và câu giải thích. V7 giữ thông báo đã lọc, nêu số dòng một lần và thêm vị trí P1–P4 khi có thể xác định từ thân hàm. Bộ sinh giữ nguyên 328 tập nhãn, toàn bộ 115 phản hồi Level 1 và 50 phản hồi Level 3. Có 57/163 phản hồi Level 2 thay đổi, trong đó 25 phản hồi nêu thêm phần bài làm.
+
+| Đo lường Level 2 | V6 | V7 |
+|---|---:|---:|
+| Số phản hồi public lặp số dòng | 60 | 3 |
+| Số từ trung bình trên public | 40,23 | 36,89 |
+| F1 tập từ trên 18 bài mẫu | 0,26005 | 0,26268 |
+
+Khi đánh giá trên mẫu, mô hình nhãn học từ dạng đề còn lại và dữ liệu tổng hợp. Chỉ ba phản hồi mẫu thay đổi. F1 tập từ tăng 0,00263 nhưng điểm public giảm 0,0191. Chỉ số trùng từ này không đủ để chọn bản nộp. Có thể khoanh vùng thay đổi ở 57 phản hồi, chưa thể tách tác động của việc rút gọn câu và thêm vị trí. Lần sau cần đánh giá riêng từng yếu tố. Giữ V6 làm mốc.
+
+## Task 1 V4 • Kiểm tra riêng các hàm sau P1
+Trong 45 hàm public cần thử, bộ gọi cũ chưa đo được tám hàm. Chỉ đổi cách gọi trường trong bộ thử theo tên gần đúng do GCC gợi ý, giữ nguyên mã sinh viên. Bảy hàm chạy được thêm. Hai hàm qua cả năm ca, làm tổng điểm dự đoán đổi từ 3 lên 6 và từ 3 lên 5. Những bài bị chặn P1 giữ nguyên. Trên 32 mẫu, V4 và V2 cùng đạt QWK 0,7678.
+
+So với V2 đạt 0,8973, V4 tăng 0,0018. So với V3 đạt 0,8935, mức tăng là 0,0056, bao gồm cả việc bỏ quy tắc trừ điểm độ phức tạp của V3. V4 vẫn đứng thứ hai, cách 0,9286 là 0,0295. MAE giảm từ 0,9939 ở V2 xuống 0,9848. Hai khoảng cách tỷ lệ đúng lớn nhất so với hạng đầu là độ phức tạp (0,0732) và ca biên (0,0488). Chưa có nhãn từng bài.
+
+---
 # Chi phí, tái lập và giới hạn sử dụng
-> Cấu hình tốt nhất hiện tại là Task 1 V2, Task 2 V7 và Task 3 V6. V9 vẫn là thí nghiệm.
+> Bảng public lúc 17:08 ghi nhận ba bản có điểm cao nhất từng task của nhóm là V4, V9 và V6.
 
 ## Môi trường và chi phí
 Hai CPU Xeon E5-2680 v4, RAM khoảng 64 GiB, RTX 2060 6 GiB, Windows và WSL Ubuntu 22.04. PyTorch 2.14.1+cu126, Transformers 4.52.4, PEFT 0.21.3. Ollama phục vụ suy luận nội bộ. Tổng thời gian 64 lượt Mistral lưu trong bộ nhớ đệm là 916,9 giây. Chi phí API thương mại cho huấn luyện và suy luận là 0 USD. Chưa tính điện, khấu hao và phí công cụ hỗ trợ phát triển.
@@ -230,7 +296,7 @@ Hai CPU Xeon E5-2680 v4, RAM khoảng 64 GiB, RTX 2060 6 GiB, Windows và WSL Ub
 Lần đầu đạt 0,29899 Macro-F1 với cảnh báo về lịch tốc độ học. Sau khi sửa lịch và bật thuật toán xác định, lần chạy chính đạt 0,32516. Huấn luyện mất 393,7 giây, đỉnh bộ nhớ cấp phát 2.372 MiB. Có 157 bước cập nhật, 8 bước bị bộ điều chỉnh độ lớn gradient bỏ qua. Lần nạp lại và tính xác suất đã được kiểm tra. Pha xử lý 360 bài sau nạp mất 19,33 giây, chưa gồm biên dịch và tạo bằng chứng ban đầu.
 
 ## Tái lập và phạm vi sử dụng
-Từ thư mục dự án chạy run_project.ps1. Khi có dữ liệu và bộ nhớ đệm đã kiểm tra, ba đầu ra khớp từng byte với các bản tốt nhất. Chưa có tập private để kiểm tra trọn quy trình trên dữ liệu cuối. Tên mô hình, mã băm và lệnh cài đặt nằm trong docs/REPRODUCE.md. Dữ liệu lớp, checkpoint và dự đoán chỉ lưu cục bộ.
+Từ thư mục dự án chạy run_project.ps1 -BestPublic. Khi có dữ liệu và bộ nhớ đệm đã kiểm tra, ba đầu ra khớp từng byte với các bản tốt nhất. Chưa có tập private để kiểm tra trọn quy trình trên dữ liệu cuối. Tên mô hình, mã băm và lệnh cài đặt nằm trong docs/REPRODUCE.md. Dữ liệu lớp, checkpoint và dự đoán chỉ lưu cục bộ.
 
 Nên dùng hệ thống để hỗ trợ giảng viên rà soát. Một lỗi chạy tại P1 có thể kéo sai điểm nhiều câu. Thiếu mẫu cho bốn dạng đề và độ nhạy với nhãn hiếm giới hạn độ tin cậy. Khi triển khai thật cần cơ chế phúc khảo, nhật ký giải thích và phân quyền truy cập. Quá trình suy luận thi không có bước sửa từng bài bằng tay.
 
