@@ -2,7 +2,7 @@
 
 ## 1. Mô hình ngôn ngữ đóng vai trò gì?
 
-Qwen2.5-Coder 1.5B đưa ra tín hiệu chẩn đoán bên cạnh kết quả chạy. Trong phép tắt và bật lại tín hiệu này của V7, số nhãn bỏ sót giảm từ 6 xuống 4. Cả hai cấu hình đều đúng toàn bộ nhãn ở 21/32 bài. Chưa có đối chứng ẩn cho riêng thành phần này ở V11.
+Qwen2.5-Coder 1.5B đưa ra tín hiệu chẩn đoán bên cạnh kết quả chạy. Trong phép tắt và bật lại tín hiệu này của V7, số nhãn bỏ sót giảm từ 6 xuống 4. Cả hai cấu hình đều đúng toàn bộ nhãn ở 21/32 bài. Chưa có đối chứng ẩn cho riêng thành phần này ở các bản mới.
 
 ## 2. Tinh chỉnh mô hình nào và tại sao không chọn nó cho bản cuối?
 
@@ -28,9 +28,9 @@ F1 ở đây là trung bình theo bài trên 32 mẫu đã dùng phát triển. 
 
 Hiện tại chưa thể chứng minh hoàn toàn. Bộ hồi quy được kiểm tra khi giữ riêng từng đề hoặc từng chương trình gốc. Tuy nhiên nhóm đã xem mẫu khi thiết kế luật. Bước tiếp theo là khóa cấu hình, gom bài tương tự rồi đánh giá trên đề chưa sử dụng.
 
-## 8. Giải thích thời gian 45,95 giây và chi phí.
+## 8. Giải thích thời gian 64,00 giây và chi phí.
 
-Đây là một lần tính lại ba tệp public từ phiên bản nền và bằng chứng đã lưu. Phép đo gồm thử bổ sung của Task 2. Chưa gồm huấn luyện hoặc tạo toàn bộ bằng chứng từ đầu. Huấn luyện LoRA trước đây mất 393,7 giây. API dùng cho thí nghiệm cục bộ có chi phí 0 USD. Còn thiếu chi phí điện, công kiểm duyệt và chuẩn bị đề.
+Đây là một lần tính lại ba tệp public từ phiên bản nền và bằng chứng đã lưu. Hai bước Task 2 mất 30,49 và 18,78 giây. Cả ba tệp khớp SHA-256 với mốc 20:21. Chưa gồm huấn luyện hoặc tạo toàn bộ bằng chứng từ đầu. Huấn luyện LoRA trước đây mất 393,7 giây. API dùng cho thí nghiệm cục bộ có chi phí 0 USD. Còn thiếu chi phí điện, công kiểm duyệt và chuẩn bị đề.
 
 ## 9. Có thể sử dụng ngay để cho điểm chính thức không?
 
@@ -39,3 +39,12 @@ Nên chạy thử song song với người chấm, tách môi trường thực t
 ## 10. Có thể trình diễn gì mà không tiết lộ bài sinh viên?
 
 Dùng cặp dãy 31, 32, 31 và 0, 32, 0 ở slide 5. Hiển thị bộ số liệu [kiểm toán](KIEM_TOAN_DU_LIEU.md) và kết quả `python -m src.verify_submissions --current`. Khi trình chiếu, đóng các tệp chứa mã bài và dự đoán cá nhân.
+
+
+## Câu hỏi dự phòng cho phần trao đổi
+
+**Vì sao hai nhánh đều tăng điểm tổng hợp nhưng V12 lại giảm trên public?** V12 và V13 chỉ thêm một nhãn ở hai bài khác nhau so với V11. Dữ liệu tổng hợp quy ước nhãn theo phép tạo lỗi. Mỗi luật chỉ có bốn ca cải thiện từ một chương trình gốc. Khi bỏ gốc đó mức tăng biến mất. Một thay đổi giúp đầu ra đúng hơn chưa chứng minh được nhãn giảng viên chọn. V12 giảm 0,0006, V13 tăng 0,0053 so với V11.
+
+**Có nên thay toàn bộ nhãn Task 3 bằng Task 2?** Hai nhánh bất đồng ở 66/328 bài public. Trong tám bài mẫu bất đồng có nhãn, năm bài chỉ Task 2 đúng, một bài chỉ Task 3 đúng và hai bài đều sai. Đánh giá thêm độ khớp giữa câu phản hồi, nhãn và bằng chứng chạy trước khi đổi.
+
+**Có thể kết luận mức 2 khó nhất không?** Cả 124 bài nhiều câu đều ở mức 2. Mức 1 và 3 chỉ có bài một câu. Cần chấm mù nhiều mức trên cùng bài để tách độ khó của đề khỏi độ khó của yêu cầu sư phạm.

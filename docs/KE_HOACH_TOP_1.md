@@ -1,5 +1,7 @@
 # Kế hoạch lên hạng 1 · 19/12/2026
 
+[Máy mới và kế hoạch cải tiến](BAN_GIAO_PC.md) · Chạy `python -m src.handoff` để tìm đúng tệp local.
+
 [Ảnh đã chép thành bảng](../results/BANG_XEP_HANG_3_TASK.md) · [Nhật ký nộp](../results/NOP_BAI/README.md) · [Kiểm tra hai môi trường](../results/runs/experiments/stability/report.json)
 
 **Trương Long đang hạng 1/9 public** với hạng trung bình 1,67 lúc 20:21. Đã lưu [bộ V15/V13/V15b](../results/NOP_BAI/01_TOT_NHAT/). [Chuyển máy](REPRODUCE.md) không cần chạy lại mô hình.

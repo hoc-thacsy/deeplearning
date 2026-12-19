@@ -1,5 +1,7 @@
 # Chọn tệp nộp và theo dõi thí nghiệm
 
+[Máy mới và kế hoạch cải tiến](../../docs/BAN_GIAO_PC.md) · Chạy `python -m src.handoff` để tìm đúng tệp local.
+
 ## Task 2 V13 đang dẫn đầu
 
 [**V13 · 0,3718**](01_TOT_NHAT/Task2_V13_0.3718/predictions.json) là bản cần giữ. Lần nộp 20:21 ngày 19/12/2026 đạt 0,4938 Micro-F1, hơn hạng 2 là 0,0088 Macro-F1. V11 và V12 được giữ để đối chiếu. [So sánh từng lượt](../../docs/TASK2_V12.md).

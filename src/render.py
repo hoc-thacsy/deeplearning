@@ -63,15 +63,15 @@ sections = [
     "Thẻ mô hình",
 ]
 sources = [
-    "Bảng public · 19/12/2026   /   32 bài mẫu và 328 bài public",
+    "Bảng public · 20:21 ngày 19/12/2026   /   32 bài mẫu và 328 bài public",
     "Kiểm toán dữ liệu · Đếm theo mã bài trong từng tập",
     "Kiểm toán dữ liệu · Đối chiếu trường đầu vào, đề và mức yêu cầu",
     "Thử nghiệm giả lập · Mười lớp, quy ước F1 bằng 0 khi vắng lớp",
     "Quy trình suy luận · C++11, GCC và Bubblewrap",
-    "Cấu hình đã lưu · Mistral f974a74358d6, Qwen d7372fd82851 và 8123ea2e9354",
+    "Cấu hình đã lưu · Mistral f974a74358d6, Qwen d7372fd82851, 8123ea2e9354 và 845dbda0ea48",
     "Đối chứng · Nhật ký V7, V9 và báo cáo Task 2 V11",
-    "Task 1 · Bảng public và đối chiếu tệp dự đoán V6, V8, V11",
-    "Task 2 · Bộ thử đầu vào và đối chứng điều kiện",
+    "Task 1 · Bảng public và đối chiếu tệp dự đoán V6, V8, V11, V15",
+    "Task 2 · Hai nhánh V12 và V13 thử riêng trên V11",
     "Task 3 · Kết quả V13 và V15b, bảng public",
     "Phân tích lỗi · 32 bài có điểm tham chiếu",
     "Độ nhạy · Kiểm toán dữ liệu và đánh giá mù V13, V15b",
@@ -82,7 +82,7 @@ sources = [
 widths = {
     1: [0.38, 0.16, 0.27, 0.19],
     2: [0.25, 0.09, 0.10, 0.56],
-    3: [0.35, 0.15, 0.5],
+    3: [0.32, 0.17, 0.17, 0.17, 0.17],
     4: [0.61, 0.20, 0.19],
     5: [0.33, 0.18, 0.49],
     6: [0.34, 0.66],
@@ -161,7 +161,7 @@ def fig(c, tag, y):
             else list(
                 zip(
                     ["Biên dịch", "Nhập xuất", "Logic", "Ca biên", "Độ phức tạp", "Chất lượng"],
-                    [0.9085, 0.8506, 0.7744, 0.8110, 0.8902, 0.9299],
+                    [0.9085, 0.8537, 0.7652, 0.8049, 0.8994, 0.9299],
                 )
             )
         )
@@ -172,7 +172,7 @@ def fig(c, tag, y):
             (
                 "LƯỢT NHÃN THẬT    /    32 BÀI MẪU"
                 if labels
-                else "TỶ LỆ KHỚP TỪNG CHIỀU    /    V11 TRÊN 328 BÀI PUBLIC"
+                else "TỶ LỆ KHỚP TỪNG CHIỀU    /    V15 TRÊN 328 BÀI PUBLIC"
             ),
             9,
             ACCENT,

@@ -3,7 +3,7 @@ import unittest
 
 from src.experiments.course_audit import (
     LABELS, check_export, csv_pattern, constraint_audit, feedback_checks, gate_stats, grade_stats,
-    overlap, sensitivity,
+    overlap, sensitivity, label_comparison,
 )
 
 
@@ -91,3 +91,19 @@ class CourseAuditTests(unittest.TestCase):
         self.assertEqual(info[1]["audit_flags"],1)
         for token in ("id-a","private_phrase","#include"):
             self.assertNotIn(token,json.dumps(info))
+
+    def test_different_labels_are_not_errors_without_truth(self):
+        a = {"x":dict(taxonomy_error=LABELS[:2]), "y":dict(taxonomy_error=[])}
+        b = {"x":dict(taxonomy_error=LABELS[:2][::-1]), "y":dict(taxonomy_error=LABELS[:1])}
+        kinds = {"x":"arm", "y":"list"}
+        levels = {"x":1, "y":2}
+        out = label_comparison(a,b,kinds,levels)
+        self.assertEqual(out["all"]["different"],1)
+        self.assertEqual(out["all"]["only_task3_nonempty"],1)
+        self.assertNotIn("task3_exact",out["all"])
+        check_export(out, {"x","y"})
+        scored = label_comparison(a,b,kinds,levels,{"x":{1},"y":{1}})
+        self.assertEqual(scored["all"]["task3_exact"],1)
+        self.assertEqual(scored["all"]["agree_but_wrong"],1)
+        with self.assertRaises(ValueError):
+            label_comparison(a,b,kinds,{"x":1})

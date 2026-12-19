@@ -8,7 +8,9 @@ import re
 from src.experiments.eda_v9 import constraint_audit
 from src.experiments.evaluate_v5 import metrics
 from src.experiments.task2_protocol import NEAR, grams, similarity
-from src.experiments.task2_v11 import real
+from src.experiments import task2_v12
+from src.experiments.task3_v16a import QUOTE
+from src.verify_submissions import current_files, CURRENT, check_bundle
 from src.grading.evidence import features
 from src.grading.feedback_audit import audit
 from src.grading.guided_feedback import leakage
@@ -22,8 +24,8 @@ from src.reproduce_best import feedback_level
 from src.submission_archive import digest
 
 ROOT = RUNS / "experiments"
-OUT = ROOT / "course_audit/report_1509.json"
-VERSIONS = {1: "task1_v11", 2: "task2_v11", 3: "task3_v15b"}
+OUT = ROOT / "course_audit/report_2021.json"
+VERSIONS = {1: "task1_v15", 2: "task2_v13", 3: "task3_v15b"}
 GCC11 = ROOT / "gcc11"
 
 
@@ -206,17 +208,51 @@ def feedback_checks(rows, levels):
 
 
 def predictions(task, split, ids, limits):
-    path = ROOT / VERSIONS[task]
-    file = path / ("sample.json" if split == "sample" else "predictions.json")
-    if task == 2 and split == "sample" and not file.is_file():
-        # Replay the released classifier in memory. Its prompt probe uses Bubblewrap.
-        rows = real(GCC11, SAMPLE)
+    if split == "public":
+        file = current_files()[task - 1]
+        require(CURRENT[task - 1][0].lower() == VERSIONS[task], "Unexpected release")
+        require(digest(file) == CURRENT[task - 1][-1], "Prediction is not the frozen submission")
+    elif task == 2:
+        # Use the exact V13 rule, with no public annotations and no ground truth in its decisions.
+        rows = task2_v12.sources(GCC11, "sample", {})
+        task2_v12.proposals(rows)
         require(rows.keys() == ids, "Unexpected sample replay")
-        return {k:dict(taxonomy_error=[LABELS[i-1] for i in sorted(r["v11"])]) for k,r in rows.items()}
-    summary = read(path/"report.json")
-    if "sha256" in summary.get(split, {}):
-        require(digest(file) == summary[split]["sha256"], "Prediction file differs from experiment")
+        return {k:dict(taxonomy_error=[LABELS[i-1] for i in sorted(r["V13"])]) for k,r in rows.items()}
+    else:
+        path = ROOT / VERSIONS[task]
+        file = path / "sample.json"
+        require(digest(file) == read(path/"report.json")["sample"]["sha256"], "Sample checksum failed")
     return validate(read(file), ids, task, limits, LABELS)
+
+
+def label_comparison(second, third, kinds, levels, truth=None):
+    """Compare unordered label sets. Only the labeled sample can tell which branch is right."""
+    require(second.keys() == third.keys() == kinds.keys() == levels.keys(), "Mismatched split")
+    a = {k:ids_of(row["taxonomy_error"]) for k,row in second.items()}
+    b = {k:ids_of(row["taxonomy_error"]) for k,row in third.items()}
+    def subset(keys):
+        differing = [k for k in keys if a[k] != b[k]]
+        result = dict(n=len(keys), different=len(differing),
+                      only_task2_nonempty=sum(not b[k] for k in differing),
+                      only_task3_nonempty=sum(not a[k] for k in differing),
+                      both_nonempty=sum(bool(a[k] and b[k]) for k in differing))
+        if truth is not None:
+            result.update(task2_exact=sum(a[k]==truth[k] for k in differing),
+                          task3_exact=sum(b[k]==truth[k] for k in differing),
+                          neither_exact=sum(a[k]!=truth[k] and b[k]!=truth[k] for k in differing),
+                          agree_but_wrong=sum(a[k]==b[k]!=truth[k] for k in keys))
+        return result
+    def groups(mapping):
+        return {key:subset([k for k in a if mapping[k]==key]) for key in sorted(set(mapping.values()))}
+    return dict(all=subset(list(a)), by_kind=groups(kinds), by_level=groups(levels),
+                differences={label:sum((i in a[k]) != (i in b[k]) for k in a)
+                             for i,label in enumerate(LABELS,1)})
+
+
+def output_counts(rows):
+    return dict(empty=sum(not r["taxonomy_error"] for r in rows.values()),
+                total=sum(len(r["taxonomy_error"]) for r in rows.values()),
+                labels=Counter(t for row in rows.values() for t in row["taxonomy_error"]))
 
 
 def compact(m):
@@ -225,6 +261,7 @@ def compact(m):
 
 def main():
     require(not PRIVATE, "The course audit only analyses the provided sample and public release")
+    check_bundle()
     train, test = load(SAMPLE), load(RELEASE)
     sample, kinds, levels = split_info(train)
     public, pkinds, plevels = split_info(test)
@@ -260,10 +297,19 @@ def main():
     q1,q2,q3 = [predictions(t,"public",set(test_src),limits) for t in VERSIONS]
     public["prediction_rows"] = {task:len(table) for task,table in zip(VERSIONS.values(),(q1,q2,q3))}
     public["label_disagreements_t2_t3"] = sum(set(q2[k]["taxonomy_error"])!=set(q3[k]["taxonomy_error"]) for k in q2)
+    public["label_comparison"] = label_comparison(q2,q3,pkinds,plevels)
+    sample["label_comparison"] = label_comparison(p2,p3,kinds,levels,truth)
+    public["task2_output"] = output_counts(q2)
+    public["task3_output"] = output_counts(q3)
+    public["blocked_above_one"] = sum(q1[k]["total_score"] > 1 for k in public_blocked)
+    public["level2_gcc_quotes"] = Counter(pkinds[k] for k in q3
+                                          if plevels[k] == 2 and QUOTE.search(q3[k]["feedback"]))
+    public["level_by_kind"] = {kind:Counter(plevels[k] for k in pkinds if pkinds[k]==kind)
+                               for kind in sorted(set(pkinds.values()))}
     sample["feedback_checks"] = feedback_checks(p3,levels)
     public["feedback_checks"] = feedback_checks(q3,plevels)
     sample["blocked_errors"] = gate_stats(grades,p1,blocked)
-    sample["task2_source"] = ("sample_file" if (ROOT/VERSIONS[2]/"sample.json").exists() else "gcc11_replay")
+    sample["task2_source"] = "gcc11_replay"
     sample["evaluation"] = {}
     groups = dict(all=list(a), without_near=[k for k in a if k not in flagged])
     for kind in sorted(set(kinds.values())):
@@ -273,8 +319,8 @@ def main():
         for task, table in ((2,p2),(3,p3)):
             scores = metrics([truth[k] for k in ids],[ids_of(table[k]["taxonomy_error"]) for k in ids])
             if name=="all":
-                reference = read(ROOT/VERSIONS[task]/"report.json")
-                target = (reference["gcc11_cache"]["sample"]["scores"]["v11"] if task==2
+                reference = read(task2_v12.REPORT if task == 2 else ROOT/VERSIONS[task]/"report.json")
+                target = (reference["gcc11_cache"]["sample"]["scores"]["V13"] if task==2
                           else reference["sample"]["v15b"])
                 require(all(scores[key]==target[key] for key in ("macro","micro")), "Label metrics differ")
             m[VERSIONS[task]] = scores if name=="all" else compact(scores)

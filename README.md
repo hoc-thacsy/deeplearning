@@ -1,14 +1,18 @@
 # Chấm bài C++ và phản hồi tiếng Việt
 
+**Máy mới** · [Đọc bàn giao và kế hoạch cho từng task](docs/BAN_GIAO_PC.md). Chạy `python -m src.handoff` từ gốc dự án để xác minh bộ kết quả và xem đường dẫn trên máy này. Chỉ cần Python 3.10 trở lên.
+
 > **19/12/2026 lúc 20:21 · Hạng 1/9.** Task 2 [V13](results/NOP_BAI/01_TOT_NHAT/Task2_V13_0.3718/predictions.json) dẫn đầu với Macro-F1 0,3718 và Micro-F1 0,4938. Giữ V13. [Đối chiếu V11, V12 và V13](docs/TASK2_V12.md).
 >
-> **Ngày 20/12/2026 · Chỉ nộp Task 3 V16a khi đã có lượt mới.** [Mở predictions.json của V16a](results/NOP_BAI/02_THU_NGHIEM/Task3_V16a/predictions.json) → **Download raw file**. Tệp đã tạo sẵn, chưa có điểm máy chủ.
+> **Thử nghiệm tiếp theo** · [Task 3 V16a](results/NOP_BAI/02_THU_NGHIEM/Task3_V16a/predictions.json) đã tạo sẵn, chưa có điểm máy chủ trong nhật ký. Chỉ cân nhắc thử khi còn lượt khôi phục V15b.
 >
 > [Hướng dẫn trên PC khác](results/NOP_BAI/README.md#task-3-v16a) · [V15b dự phòng, 0,5198](results/NOP_BAI/01_TOT_NHAT/Task3_V15b_0.5198/predictions.json). Đây là lịch riêng cho Task 3.
 
 [Đề bài](data/debai.md) · [Chuẩn bị dữ liệu](data/README.md) · [Tái lập](docs/REPRODUCE.md) · [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Kế hoạch tiếp theo](docs/KE_HOACH_TOP_1.md)
 
-[Bộ báo cáo theo mốc 15:09 ngày 19/12](docs/BO_NOP.zip) · [Báo cáo 14 trang](docs/BAO_CAO_VI.pdf) · [PowerPoint](docs/SLIDES_VI.pptx) · [Thẻ mô hình](docs/MODEL_CARD_VI.pdf) · [Bảng đóng góp riêng](docs/DONG_GOP.docx)
+[Bộ báo cáo theo mốc 20:21 ngày 19/12](docs/BO_NOP.zip) · [Báo cáo 14 trang](docs/BAO_CAO_VI.pdf) · [PowerPoint](docs/SLIDES_VI.pptx) · [PDF slide](docs/SLIDES_VI.pdf) · [Thẻ mô hình](docs/MODEL_CARD_VI.pdf) · [Bảng đóng góp riêng](docs/DONG_GOP.docx)
+
+[Kiểm toán dữ liệu](docs/KIEM_TOAN_DU_LIEU.md) · [Bảng số liệu tổng hợp](results/runs/experiments/course_audit/report_2021.json) · [Kịch bản 15 phút](docs/CACH_TRINH_BAY_VI.md) · [Hỏi đáp](docs/HOI_DAP.md)
 
 ## Tìm tệp
 

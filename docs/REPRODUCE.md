@@ -1,5 +1,7 @@
 # Cài đặt và tái lập
 
+[Máy mới và kế hoạch cải tiến](BAN_GIAO_PC.md) · Chạy `python -m src.handoff` để tìm đúng tệp local.
+
 ## Một lệnh tính lại kết quả 20:21 ngày 19/12
 
 Môi trường đã kiểm tra dùng Linux, Python 3.12.14, g++ 15.2 với C++11, Bubblewrap và các gói trong `src/requirements.txt`. Trên Debian hoặc Ubuntu, cài g++ và bubblewrap bằng trình quản lý gói, sau đó tạo môi trường Python và đặt [dữ liệu lớp](../data/README.md) đúng vị trí.
@@ -39,6 +41,10 @@ Hai bản đã chấm [Task 2 V12 và V13](TASK2_V12.md) có thể kiểm tra đ
 
 Các mục sau hướng dẫn tái lập thí nghiệm lịch sử. V4/V9/V6 là bộ ngày 18/12. Tệp gốc của bộ này không còn trên máy và hai lần dựng lại khác mã băm cũ. Bộ đã chấm lúc 11:40 ngày 19/12 là V8/V11/V12.
 
+## Bằng chứng của bộ nộp lúc 20:21
+
+[Nhật ký chạy](../results/REPLAY_2021.md) ghi một lần tạo lại ba tệp trên máy CPU. Khi chạy lại, thời gian thay đổi theo máy. SHA-256 của ba đầu ra phải khớp, mỗi tệp có 328 mã bài. [Báo cáo kiểm toán](KIEM_TOAN_DU_LIEU.md) giải thích các nhóm bất đồng giữa hai bộ nhãn và cách phân tích mà không xuất mã bài. Có thể đọc trực tiếp [số liệu tổng hợp](../results/runs/experiments/course_audit/report_2021.json) trong Git.
+
 ## 1. Chuẩn bị máy
 
 Các lệnh PowerShell dưới đây chạy từ thư mục gốc. Môi trường đã kiểm tra gồm Windows, Python 3.10.11, WSL Ubuntu 22.04, GCC C++11, Bubblewrap, Ollama và RTX 2060. Máy chỉ chạy lại ba file tốt nhất từ cache không cần CUDA. Cài WSL và Ollama trước khi tạo lại bằng chứng. Cài g++ và bubblewrap bằng trình quản lý gói của Ubuntu. Không chạy mã sinh viên nếu bài tự kiểm tra sandbox thất bại.
@@ -55,6 +61,7 @@ Nếu thiếu mô hình, lấy bản cục bộ bằng `ollama pull qwen2.5-code
 
 | Thành phần | Phiên bản đã kiểm tra |
 |---|---|
+| Qwen2.5 7B, hai lượt đánh giá | `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e` |
 | Qwen2.5-Coder 1.5B | `d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668` |
 | Mistral 7B | `f974a74358d62a017b37c6f424fcdf2744ca02926c4f952513ddf474b2fa5091` |
 | Qwen/Qwen2.5-Coder-0.5B | `8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301` |

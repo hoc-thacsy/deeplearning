@@ -1,27 +1,27 @@
 # Chấm bài C++ và phản hồi tiếng Việt
-> Kết hợp mô hình ngôn ngữ với kiểm thử chương trình để chấm điểm, nhận diện lỗi và đưa ra gợi ý phù hợp với người học.
+> Một chương trình lọc trùng in thiếu phần tử đầu tiên. Hệ thống cần xác định bài được bao nhiêu điểm, mắc lỗi gì và nên gợi ý đến đâu.
 
 ## Câu hỏi nghiên cứu
 
-Một chương trình in thiếu một số khi liệt kê các phần tử phân biệt. Chỉ nhìn độ dài đầu ra, ta chưa biết chương trình quên in số lượng hay đã bỏ qua phần tử có giá trị 0. Khi đã có kết quả kiểm thử, việc bổ sung mô hình ngôn ngữ giúp giảm bỏ sót lỗi đến mức nào?
+Kiểm thử chương trình giúp mô hình ngôn ngữ phân biệt các lỗi có cùng biểu hiện đến mức nào? Nhóm so sánh lời nhắc trực tiếp, truy xuất ví dụ, tinh chỉnh mô hình mở bằng LoRA và phương pháp kết hợp kết quả chạy với chẩn đoán của mô hình.
 
-Đồ án so sánh ba hướng cho bài C++11 gồm dùng lời nhắc, tinh chỉnh mô hình mở bằng LoRA và kết hợp mô hình với kết quả chạy cách ly. Ba đầu ra dùng chung bằng chứng nhưng có tiêu chí riêng. Nhóm lưu các phiên bản dự đoán kèm kết quả kiểm tra để so sánh trên cùng tập bài.
+Với bài lọc trùng, nhóm thử đổi riêng cận đầu của vòng lặp trên một bản sao tạm. Đầu ra đúng tăng từ 0 lên 70 trong 70 lượt chạy. Khi thêm nhãn vòng lặp cho bài thỏa quy tắc, Macro-F1 public tăng từ 0,3665 lên 0,3718. Một phép thử tương tự với chuỗi lại làm điểm giảm. Phát hiện lỗi thực thi và dự đoán cách giảng viên phân loại lỗi là hai bước cần đánh giá riêng.
+
+## Kết quả public lúc 20:21 ngày 19/12/2026
 
 | Nhiệm vụ | Phiên bản | Chỉ số chính | Hạng public |
 |---|---|---|---|
-| Chấm theo sáu tiêu chí | V11 | QWK 0,9146 | 2/8 |
-| Phân loại mười nhóm lỗi | V11 | Macro-F1 0,3665 | 1/8 |
-| Phản hồi theo mức | V15b | Điểm 0,5198 | 2/8 |
+| Chấm theo sáu tiêu chí | V15 | QWK 0,9180 | 2/9 |
+| Phân loại mười nhóm lỗi | V13 | Macro-F1 0,3718 | 1/9 |
+| Phản hồi theo mức | V15b | Điểm 0,5198 | 2/9 |
 
-## Kết quả và giới hạn
+Trên 328 bài public, trung bình thứ hạng là 1,67, đứng đầu trong chín tài khoản. Nhóm đã dùng kết quả public để điều chỉnh hệ thống. Đánh giá chính thức cần tập private độc lập.
 
-Trên 328 bài public, ba thứ hạng cho trung bình 1,67, đứng đầu trong tám tài khoản. Điểm chính thức do tập private quyết định. Trên 32 bài mẫu có nhãn, hệ thống chấm đúng tổng điểm của 25 bài. Riêng tám bài bị chặn ở câu đọc tệp chiếm 21 trong 26 điểm sai số tuyệt đối.
+## Ba giới hạn của phép đo
 
-Phát hiện quan trọng nhất về dữ liệu là cả 32 đầu vào phản hồi mẫu chứa sẵn bộ nhãn cần dự đoán ở nhiệm vụ phân loại. Nếu dùng chung nguyên bản ghi, phép đo trên mẫu có thể hoàn hảo ngay cả khi hệ thống chưa đọc chương trình. Đồ án tách trường này khỏi đầu vào suy luận. Các phép đo trên mẫu phục vụ phát triển và được báo cáo riêng với điểm máy chủ.
+Trong 32 mẫu phát triển, đầu vào phản hồi có sẵn nhãn cần dự đoán ở 32 bài. Bốn dạng đề chiếm 72,9% số bài public lại vắng mặt trên mẫu. Cả 124 bài nhiều câu trên public đều yêu cầu mức 2, nên khác biệt giữa các mức có thể phản ánh cả độ khó của đề.
 
-## Phạm vi đánh giá
-
-Nhóm phân tích dữ liệu ở trang 2–4, trình bày phương pháp và đối chứng ở trang 5–7, rồi xem xét kết quả và sai số ở trang 8–12. Hai trang cuối thảo luận chi phí, điều kiện triển khai và giới hạn. Mọi ví dụ minh họa đều được tạo riêng để tránh công bố bài làm của sinh viên.
+Nhóm tách nhãn khỏi đầu vào suy luận, báo cáo riêng kết quả theo dạng đề và kiểm tra lại các trường hợp sai lớn. Các ví dụ minh họa được tạo riêng để bảo vệ bài làm của sinh viên.
 
 ---
 # Dữ liệu và độ phủ theo dạng đề
@@ -62,15 +62,17 @@ Trong hai đề public, ba khoảng giá trị chỉ còn các số và tên bi�
 
 Đây là số bài có nguy cơ bị diễn giải sai. Chưa có cơ sở nói cả 131 bài bị chấm sai. Nên lưu riêng cận dưới, cận trên và hai cờ bao hàm. Khi xuất đề, cần kiểm tra lại công thức và so với đề gốc trước khi sinh ca biên.
 
-## 3. Tệp yêu cầu mức rộng hơn tập public
+## 3. Mức phản hồi phụ thuộc vào dạng đề
 
-| Kiểm tra trên 700 mã | Số lượng | Quyết định |
-|---|---:|---|
-| Khớp mã và mức của public | 328 | Tạo đúng một đầu ra mỗi mã |
-| Ngoài tập public đang xét | 372 | Giữ ngoài lần suy luận này |
-| Mức mâu thuẫn giữa hai tệp | 0 | Nếu có, dừng để kiểm tra |
+Trong 700 mã yêu cầu, 328 mã khớp mức của tập public, 372 mã nằm ngoài phạm vi. Nhóm chỉ tạo đầu ra cho 328 bài được cấp. Không có yêu cầu mức 4.
 
-Phần dư không đủ để suy ra danh tính của tập private. Ghép theo mã thay vì vị trí dòng giúp tránh gán nhầm mức và sinh thừa dự đoán.
+| Dạng bài public | Mức 1 | Mức 2 | Mức 3 | Tổng |
+|---|---:|---:|---:|---:|
+| Một câu | 115 | 39 | 50 | 204 |
+| Nhiều câu | 0 | 124 | 0 | 124 |
+| Tổng | 115 | 163 | 50 | 328 |
+
+Bài nhiều câu chiếm 76,1% mức 2 và vắng hẳn ở hai mức kia. Để tách ảnh hưởng của mức trợ giúp, nên yêu cầu nhiều mức cho cùng một chương trình và chấm mù từng phản hồi.
 
 ---
 # Macro-F1 nhạy với nhãn hiếm
@@ -106,11 +108,11 @@ Giữ Macro-F1 theo đề, công bố thêm số ca dương, số gán thừa v�
 
 Không có nhật ký biên dịch hay báo cáo kiểm thử hữu dụng trong 360 bản ghi phân loại. Hệ thống tự biên dịch bản gốc theo C++11. Với bài một câu, chương trình đọc đầu vào chuẩn và hệ thống so kết quả với đáp án tính độc lập. Với bài nhiều câu, hệ thống kiểm cú pháp và dùng một chương trình riêng để gọi từng hàm.
 
-Bubblewrap tách tiến trình, không cấp mạng và giới hạn thời gian CPU, bộ nhớ, kích thước đầu ra. Nếu không thể khởi tạo môi trường cách ly, quy trình dừng. Bộ kiểm tra hành vi không xác định UBSan giúp phát hiện truy cập vượt biên, tràn số và đường chạy thiếu giá trị trả về. Cảnh báo đơn lẻ chưa chứng minh chương trình sai trên mọi đầu vào.
+Bubblewrap tách tiến trình, không cấp mạng và giới hạn thời gian CPU, bộ nhớ, kích thước đầu ra. Nếu không thể khởi tạo môi trường cách ly, quy trình dừng. Nhóm dùng UBSan để phát hiện một số hành vi không xác định như tràn số có dấu và thiếu giá trị trả về. Cảnh báo đơn lẻ chưa chứng minh chương trình sai trên mọi đầu vào.
 
 ## Câu tiên quyết và điểm thành phần
 
-Bài nhiều câu bắt đầu bằng P1 đọc tệp. Bộ chấm so số bản ghi, tên và thứ tự, rồi kiểm tra sâu hơn các trường ngày tháng và danh sách lồng khi giao diện cho phép. Nếu P1 bị xác định sai, các câu phụ thuộc không được cộng điểm. Hệ thống có thể gọi riêng chúng với dữ liệu giả lập để chẩn đoán.
+Bài nhiều câu bắt đầu bằng P1 đọc tệp. Bộ chấm so số bản ghi, tên và thứ tự. Nhóm kiểm tra thêm ngày tháng và danh sách lồng trong thí nghiệm riêng khi giao diện cho phép. Nếu P1 bị xác định sai, các câu phụ thuộc không được cộng điểm. Hệ thống có thể gọi riêng chúng với dữ liệu giả lập để chẩn đoán.
 
 | Chiều rubric | Miền | Quan sát sử dụng |
 |---|---:|---|
@@ -129,7 +131,7 @@ Cách ánh xạ kết quả các câu sang sáu chiều là quy tắc ước lư
 
 Mistral 7B [1] nhận đề, mã nguồn, kết quả kiểm thử và định nghĩa mười nhãn. Đầu ra là mười quyết định nhị phân theo lược đồ JSON. Mốc không có ví dụ dùng cùng thông tin đầu vào với mốc truy xuất, ngoại trừ hai ví dụ được thêm vào lời nhắc. Nhiệt độ bằng 0, seed 42.
 
-Trong thí nghiệm truy xuất, 32 bài được chia bốn phần theo nhóm mã và đề. Khi dự đoán một phần, hệ thống chỉ lấy ví dụ từ ba phần còn lại. Hai bài gần nhất được chọn theo tổng độ lệch tuyệt đối giữa các đặc trưng kiểm thử. Trong cấu hình kết hợp, Qwen2.5-Coder 1.5B [2] ước lượng điểm và nguyên nhân chính, rồi xem xét lại trường hợp mơ hồ dựa trên quan sát.
+Trong thí nghiệm truy xuất, 32 bài được chia bốn phần theo nhóm mã và đề. Khi dự đoán một phần, hệ thống chỉ lấy ví dụ từ ba phần còn lại. Hai bài gần nhất được chọn theo tổng độ lệch tuyệt đối giữa các đặc trưng kiểm thử. Qwen2.5-Coder 1.5B [2] ước lượng điểm và nguyên nhân chính. V15 còn dùng hai lượt đánh giá của Qwen2.5 7B, một lượt đọc đề và mã, một lượt có thêm bằng chứng chạy. Cả hai dùng seed 42, nhiệt độ 0.
 
 ## Tinh chỉnh bằng LoRA
 
@@ -161,7 +163,7 @@ Theo nhật ký huấn luyện, bộ điều chỉnh và đầu phân loại có
 
 Khi thêm ví dụ, số lượt Mistral bỏ sót giảm từ 38 xuống 28, còn số lượt gán thừa tăng từ 14 lên 21. Khi bật lại Qwen trong V7 và giữ nguyên kết quả chạy, số lượt bỏ sót giảm từ 6 xuống 4, số lượt gán thừa vẫn là 10. Đây là hai so sánh có đối chứng theo từng cặp. So sánh giữa các họ mô hình chịu ảnh hưởng của dữ liệu và cách phát triển luật khác nhau.
 
-## Thí nghiệm loại bỏ thành phần của Task 2 V11
+## Ablation của mốc V11 trước khi thử V12 và V13
 
 Từ cùng mốc V10, bật riêng từng quy tắc rồi bật cả hai. Các giá trị là Macro-F1 trên bộ bằng chứng GCC 11. Một quy tắc phân biệt lời nhắc nhập với đầu ra sai. Quy tắc còn lại kiểm tra điều kiện chọn người lớn tuổi nhất.
 
@@ -172,60 +174,63 @@ Từ cùng mốc V10, bật riêng từng quy tắc rồi bật cả hai. Các g
 | Chỉ kiểm tra điều kiện | 0,76340 | 0,65159 |
 | Cả hai quy tắc | 0,77674 | 0,65159 |
 
-Một bài thật và ba bài tổng hợp thay đổi so với V10. Nhóm đã xem mẫu khi đặt luật. Các hàng V7 và LoRA lấy từ nhật ký thí nghiệm trước. Các hàng V10 và V11 được đối chiếu với báo cáo chạy hiện có. Chưa thể suy ra thứ tự các phương pháp trên đề chưa từng gặp.
+Một bài thật và ba bài tổng hợp thay đổi so với V10. Các hàng mô hình, V7 và LoRA lấy từ nhật ký lịch sử. Nhóm đã xem mẫu khi đặt luật. Trang 9 kiểm tra riêng hai thay đổi tiếp theo trên cùng mốc V11.
 
 ---
 # Chấm điểm theo sáu tiêu chí
-> QWK public tăng từ 0,9029 lên 0,9146 qua hai lần cập nhật. Độ chính xác theo từng tiêu chí thay đổi theo các hướng khác nhau.
+> V15 tăng QWK thêm 0,0034 và giảm MAE 0,0244 so với V11. Độ khớp của logic và ca biên lại giảm nhẹ.
 
-QWK phạt sai lệch theo bình phương khoảng cách và hiệu chỉnh theo mức bất đồng kỳ vọng từ hai phân phối điểm. MAE cho biết độ lệch tuyệt đối trung bình theo đơn vị điểm. Hai chỉ số cùng được tính trên tổng 0–10. Tỷ lệ khớp từng chiều giúp nhận diện nơi cần kiểm tra nhưng không cộng trực tiếp thành QWK.
+QWK đo mức đồng thuận có điều chỉnh theo phân phối điểm, với mức phạt tăng theo bình phương sai lệch. MAE cho biết số điểm lệch tuyệt đối trung bình trên thang 10. Nhóm xem cả hai chỉ số và tỷ lệ khớp từng tiêu chí để nhận ra các đánh đổi.
 
-Theo nhật ký trên cùng 32 mẫu, Qwen chấm trực tiếp đạt QWK 0,0309, MAE 3,3438. Bản kết hợp V2 đạt 0,7678 và 1,1562. V11 hiện đạt 0,8375 và 0,8125. Nhiều thành phần thay đổi đồng thời nên chưa thể gán toàn bộ mức tăng cho một kỹ thuật.
+| Bản public | QWK | MAE | Số bài đổi tổng so với hàng trên |
+|---|---:|---:|---|
+| V6 | 0,9029 | 0,9512 | Mốc so sánh |
+| V8 | 0,9090 | 0,9055 | 21/328 |
+| V11 | 0,9146 | 0,8567 | 25/328 |
+| V15 | 0,9180 | 0,8323 | 20/328 |
 
-| Task 1 trên public | QWK | MAE | Số bài đổi so với mốc trước |
-|---|---:|---:|---:|
-| V6, 11:05 | 0,9029 | 0,9512 | Mốc so sánh |
-| V8, 11:40 | 0,9090 | 0,9055 | 21/328 |
-| V11, 12:01 | 0,9146 | 0,8567 | 25/328 |
+## Kiểm thử có đối chứng
 
-## Kiểm tra bằng cặp đầu vào có cùng đáp án
+Với bài ghép tên, hệ thống duyệt các cặp tiền tố để tìm tên nhỏ nhất theo thứ tự từ điển. Với bài loại trùng, thêm một bản sao phía sau lần xuất hiện đầu tiên phải giữ nguyên kết quả. Bộ thử có số âm, số 0 và dãy dài 10.000 phần tử.
 
-Với bài loại trùng, thêm bản sao sau lần xuất hiện đầu tiên phải giữ nguyên danh sách kết quả. Với bài ghép tên, chỉ thay hậu tố của từ thứ hai không làm đổi tiền tố tối ưu. Bộ thử dùng 12 cặp cho mỗi chương trình được chọn và một bộ xác nhận độc lập. Một bài in đúng số lượng và tập giá trị nhưng sai thứ tự chỉ được ghi nhận phần logic đã làm được.
+Trong 74 chương trình được chọn để kiểm tra sâu, 64 có đủ kết quả trùng giữa hai mức tối ưu của GCC. Nhóm đối chiếu dấu hiệu lỗi với hai lượt đánh giá của Qwen2.5 7B. V15 thay đổi một điểm ở 10 bài ghép tên và 10 bài loại trùng, gồm 15 bài tăng và 5 bài giảm. Cả 124 bài nhiều câu giữ nguyên.
 
 !rubric
 
-## Đọc kết quả thận trọng
+## Độ ổn định và đánh đổi
 
-So với V8, V11 khớp thêm khoảng bảy lượt logic nhưng mất khoảng hai lượt độ phức tạp. Ở thí nghiệm V3 trước đó, trừ điểm 21 bài loại trùng có dấu hiệu chi phí bậc hai khiến QWK giảm từ 0,8973 xuống 0,8935. Giới hạn đầu vào và quy ước chấm quan trọng khi diễn giải độ phức tạp. V11 vẫn giữ nguyên các bài bị chặn P1. Trong 25 bài đổi tổng điểm, 19 bài tăng và 6 bài giảm. Bảng điểm gộp chưa cho biết bài nào được sửa đúng.
+Với cặp seed thứ hai, 17/20 quyết định vẫn lặp lại. Ba trường hợp sát ngưỡng chênh đúng một ca thử. Đây là độ ổn định của luật. Không có đáp án từng bài public để đếm số lần sửa đúng. Tỷ lệ khớp độ phức tạp tăng từ 89,02% lên 89,94% trong khi logic giảm từ 77,44% xuống 76,52%.
 
-Trên 17 bài mẫu biên dịch được và đủ điều kiện kiểm tra, V11 có MAE 0,0588. Giữ điểm biên dịch và chất lượng mã, giao bốn chiều còn lại cho Qwen2.5 7B làm MAE tăng lên 1,5882 cả khi có và khi thiếu kết quả chạy. Tập con này loại các bài bị chặn P1 nên không đại diện cho cả lớp.
+Trên 32 bài mẫu, V15 và V11 cho cùng kết quả vì thiếu cả hai dạng đề được điều chỉnh. Ở 17 mẫu biên dịch được và qua điều kiện tiên quyết, nếu giao bốn chiều cho Qwen thay cho luật, MAE tăng từ 0,0588 lên 1,5882. Nhóm giữ mô hình ở vai trò cung cấp tín hiệu.
 
 ---
 # Phân loại lỗi đa nhãn
-> Một định dạng khác đáp án có thể do lời nhắc nhập, do thuật toán làm mất phần tử, hoặc do cả hai cùng xuất hiện.
+> Hai luật đều cải thiện kết quả trên dữ liệu tổng hợp. Khi chấm public, chỉ luật về vòng lặp làm Macro-F1 tăng so với V11.
 
-## Đối chứng bằng hai dãy số
+## Cùng một triệu chứng, nhiều nguyên nhân
 
-Xét ví dụ tự tạo dưới đây. Chương trình đếm và liệt kê các giá trị khác nhau theo thứ tự gặp đầu tiên. Thay số nhỏ nhất bằng 0, giữ nguyên số phần tử phân biệt. Mục tiêu là xác định khi nào lỗi dữ liệu bị gán nhầm thành lỗi trình bày.
+Với bài loại trùng, đầu ra phải gồm số phần tử phân biệt và dãy giữ thứ tự xuất hiện đầu tiên. Hai ví dụ tự tạo dưới đây cho thấy vì sao độ dài đầu ra chưa đủ để chẩn đoán.
 
-| Ca thử | Đầu vào sau số lượng | Kết quả đúng | Kết quả giả định |
+| Dãy đầu vào | Kỳ vọng | Quan sát | Giả thuyết cần kiểm tra |
 |---|---|---|---|
-| Cơ sở | 31 32 31 | 2 31 32 | 2 31 32 |
-| Thay 31 bằng 0 | 0 32 0 | 2 0 32 | 1 32 |
+| 31, 32, 31 | 2 31 32 | 2 31 32 | In đúng khi vắng số 0 |
+| 0, 32, 0 | 2 0 32 | 1 32 | Kiểm tra số 0 ở vị trí khác |
 
-Đầu ra thứ hai vẫn có cấu trúc đếm hợp lệ. Phần tử 0 bị mất. V9 dùng 18 cặp như vậy để phân biệt hai nguyên nhân. V11 kiểm tra thêm lời nhắc xuất hiện trước khi đọc dữ liệu. Chỉ khi bỏ đúng lời nhắc và toàn bộ kết quả còn lại khớp, hệ thống mới xem xét gỡ nhãn nhập xuất.
+V11 kiểm tra lời nhắc nhập và điều kiện trong hàm chọn người lớn tuổi nhất. Từ V11, hai nhánh độc lập chạy trên bản sao tạm ở hai mức tối ưu, giữ nguyên mọi nhãn cũ. Mỗi nhánh chỉ thêm một nhãn cho một bài public khác nhau.
 
-## Kiểm tra giả thuyết ở bài danh sách
+V12 thay cận cuối trong vòng lặp đọc chuỗi. Ký tự NUL biến mất ở 64/64 ca, chỉ 48 ca cho đúng toàn bộ đầu ra. V13 đổi vị trí bắt đầu vòng lặp in từ 1 về 0 cho bài loại trùng. Cả 70 lượt trên 62 đầu vào khác nhau chuyển từ sai thành đúng. Mã gốc của sinh viên luôn được giữ nguyên.
 
-Khi đọc dữ liệu, tạo danh sách và xóa nút đều đúng nhưng hàm chọn người lớn tuổi nhất sai, hệ thống thử một thay đổi điều kiện trên bản sao tạm. Mã gốc phải sai ít nhất 5/10 ca và bản sao phải đúng 10/10. Mười chương trình đối chứng kiểm tra cả những trường hợp có thêm lỗi khác. Kết quả này phục vụ chẩn đoán, không chỉnh mã nộp của sinh viên.
+## Ablation trên cùng mốc V11
 
-| Task 2 | Macro-F1 | Micro-F1 | Phạm vi |
+| Bản | Tổng hợp | Public | Thay đổi so với V11 |
 |---|---:|---:|---|
-| V11, mẫu | 0,77674 | 0,85057 | 32 bài đã dùng phát triển |
-| V9, public | 0,3631 | 0,4867 | Lịch sử bảng điểm |
-| V11, public | 0,3665 | 0,4914 | 328 bài, hạng 1/8 |
+| V11 | 0,65159 | 0,3665 | Mốc so sánh |
+| V12 | 0,65731 | 0,3659 | Thêm nhãn mảng/chuỗi |
+| V13 | 0,65769 | 0,3718 | Thêm nhãn vòng lặp |
 
-V11 dự đoán 370 lượt nhãn, trong đó có 115 lượt logic và 79 lượt biên dịch. Có 87 bài nhận tập nhãn rỗng. Đây là phân bố đầu ra của mô hình. Chưa có phân bố nhãn thật để xác định tỷ lệ lỗi public.
+Bảng ghi Macro-F1 của 439 bài tổng hợp với bằng chứng GCC 11 và 328 bài public. V13 đạt Micro-F1 public 0,4938. Có 371 lượt nhãn và 87 bộ nhãn rỗng trong dự đoán. Đây là số liệu đầu ra, chưa biết tần suất lỗi thật của public.
+
+Mỗi luật thêm đúng bốn nhãn tổng hợp, nhưng bốn trường hợp đó cùng xuất phát từ một chương trình gốc. Bỏ gốc tương ứng thì mức tăng bằng 0. Cả ba bản đều đạt Macro-F1 0,77674 trên 32 mẫu. Việc chọn V13 dựa vào bảng public nên cần đánh giá lại trên private.
 
 ---
 # Phản hồi đúng mức trợ giúp
@@ -245,7 +250,7 @@ Khi đánh giá nội bộ, nhóm lần lượt giữ riêng một dạng đề 
 
 ## Tách điểm nhãn khỏi chất lượng văn bản
 
-So với V13, V15b thay 70 nhận xét và 15 bộ nhãn, trong đó 12 bài đổi cả hai. Khi chương trình in thêm lời nhắc trước lúc đọc, hệ thống kiểm tra tiền tố có cố định và phần trả lời có khớp qua nhiều ca thử hay không. Với lỗi đọc tệp, hệ thống chỉ thu hẹp chẩn đoán khi phát hiện tên tham số được đặt trong dấu nháy và được dùng như tên tệp cố định.
+So với V13 của Task 3, V15b thay 70 nhận xét và 15 bộ nhãn, trong đó 12 bài đổi cả hai. Khi chương trình in thêm lời nhắc trước lúc đọc, hệ thống kiểm tra tiền tố có cố định và phần trả lời có khớp qua nhiều ca thử hay không. Với lỗi đọc tệp, hệ thống chỉ thu hẹp chẩn đoán khi phát hiện tên tham số được đặt trong dấu nháy và được dùng như tên tệp cố định.
 
 | Phép đo | V13 | V15b |
 |---|---:|---:|
@@ -254,7 +259,7 @@ So với V13, V15b thay 70 nhận xét và 15 bộ nhãn, trong đó 12 bài đ�
 | Lượt gán thừa / bỏ sót trên mẫu | 19 / 3 | 14 / 3 |
 | Điểm Task 3 do máy chủ trả về | 0,5114 | 0,5198 |
 
-F1 từng bài bằng 1 khi cả hai tập nhãn đều rỗng. Điểm public tăng 0,0084. Vì lời nhận xét và nhãn cùng thay đổi, chưa thể tách đóng góp từng phần. Bộ lọc tĩnh không gắn cờ câu nào trong 328 bài nhưng có thể bỏ sót câu tiết lộ cách giải bằng lời.
+F1 từng bài bằng 1 khi cả hai tập nhãn đều rỗng. Điểm public tăng 0,0084. Vì lời nhận xét và nhãn cùng thay đổi, chưa thể tách đóng góp từng phần. Bộ lọc tĩnh không gắn cờ bài nào. Có 38 nhận xét mức 2 trích dẫn GCC, trong đó 35 bài nhiều câu. Cần người duyệt phân biệt trích dẫn lỗi với việc lộ cách sửa.
 
 ---
 # Sai số tập trung ở câu đọc tệp
@@ -279,7 +284,7 @@ Trong 15 bài danh sách, 3 bài không biên dịch, 4 bài vượt qua bước
 
 ## Đầu ra giống nhau có thể do lỗi khác nhau
 
-Bốn lượt bỏ sót của Task 2 đều ở Armstrong, gồm hai lỗi vòng lặp, một lỗi hàm và một lỗi logic. Dùng sai số mũ và dừng vòng lặp sớm đều có thể in False với số 153. Để phân biệt, nên đối chiếu thêm số một chữ số, số có chữ số 0 ở giữa và số có bốn chữ số. Với Task 3, riêng nhãn logic chiếm 7/14 lượt gán thừa trên mẫu.
+Bốn lượt bỏ sót của Task 2 đều ở Armstrong, gồm hai lỗi vòng lặp, một lỗi hàm và một lỗi logic. Dùng sai số mũ và dừng vòng lặp sớm đều có thể in False với số 153. Để phân biệt, nên đối chiếu thêm số một chữ số, số có chữ số 0 ở giữa và số có bốn chữ số. Ở Task 3, nhãn logic chiếm 7/14 lượt gán thừa. Khi bằng chứng chỉ cho thấy sai đầu ra, lời gợi ý nên nêu triệu chứng và yêu cầu kiểm tra thêm trước khi kết luận sai thuật toán.
 
 ---
 # Độ ổn định của kết luận
@@ -299,7 +304,7 @@ Bỏ chú thích và tệp không còn mã, sau đó so tập các cụm năm to
 
 ## Quyết định P1 có lặp lại trên môi trường khác?
 
-Trong 124 bài public nhiều câu, 63 bài không biên dịch ở cả hai môi trường. Với 61 bài còn lại, số bài bị chặn thay đổi từ 40 ở GCC 11 sang 38 ở GCC 15. Hai bài đổi trạng thái. Vì thư viện và điều kiện chạy cũng có thể khác, cần lưu phiên bản môi trường và chuyển các trường hợp bất đồng cho người chấm kiểm tra.
+Trong 124 bài public nhiều câu, 63 bài không biên dịch ở cả hai môi trường. Với 61 bài còn lại, số bài bị chặn thay đổi từ 40 ở GCC 11 sang 38 ở GCC 15. Hai bài đổi trạng thái. Trong 38 bài cùng bị chặn, V15 không cho bài nào quá 1 điểm. Trong 20 bài trên 1 điểm, phép thử sâu chỉ xác nhận đủ trường ở 7 bài. Khi siết điều kiện P1, hai bài mẫu bị hạ điểm và QWK giảm từ 0,8375 xuống 0,7156. Cần xác minh giao diện gọi hàm với giảng viên trước khi đổi luật.
 
 ## Mô hình đọc phản hồi có nhất quán?
 
@@ -318,20 +323,20 @@ Khi chấm riêng từng nhận xét trên thang 0–3, mô hình cho V15b đi�
 
 ## Hai môi trường đo
 
-Thí nghiệm LLM ban đầu dùng hai Xeon E5-2680 v4, RAM 64 GiB, RTX 2060 6 GiB, Windows và WSL Ubuntu 22.04. Nhật ký ghi PyTorch 2.14.1+cu126, Transformers 4.52.4 và PEFT 0.21.3. Ba dòng đầu của bảng lấy từ nhật ký này. Dòng cuối đo lại trên Linux, Core i5-14400, RAM 32 GiB và Python 3.12.14.
+Thí nghiệm LLM ban đầu dùng hai Xeon E5-2680 v4, RAM 64 GiB, RTX 2060 6 GiB, Windows và WSL Ubuntu 22.04. Nhật ký ghi PyTorch 2.14.1+cu126, Transformers 4.52.4 và PEFT 0.21.3. Ba dòng đầu của bảng lấy từ nhật ký này. Dòng cuối đo lại trên Linux, Core i5-14400, RAM 32 GB và Python 3.12.14.
 
 | Công đoạn | Khối lượng | Thời gian | Phạm vi |
 |---|---|---:|---|
 | Mistral 7B | 64 lượt | 916,9 s | Hai cấu hình lời nhắc |
 | Huấn luyện LoRA | 3 vòng | 393,7 s | Đỉnh cấp phát 2.372 MiB |
 | Suy luận LoRA | 360 bài | 19,33 s | Sau khi nạp, đã có đặc trưng |
-| Tái lập ba tệp | 328 bài | 45,95 s | Có cache và các phiên bản nền |
+| Tái lập ba tệp | 328 bài | 64,00 s | Có cache và các phiên bản nền |
 
 LoRA có 157 bước cập nhật, 8 bước bị bỏ qua khi điều chỉnh độ lớn gradient. Chi phí API thương mại cho các lần huấn luyện và suy luận cục bộ là 0 USD. Chưa đo điện năng, thời gian xây bộ thử cho đề mới, khấu hao, phí công cụ phát triển và thời gian kiểm duyệt. Bảng không đo độ trễ từ lúc nhận một bài mới.
 
 ## Tái lập và vận hành
 
-Lệnh python -m src.replay_1201 --current chạy trong thư mục tạm với dữ liệu lớp, các phiên bản nền và bằng chứng đã lưu. Ba tệp kết quả trùng SHA-256 với bộ lưu lúc 15:09. Bước phân loại mất 31,57 giây, chủ yếu do chạy lại các phép thử bổ sung. Kho hiện tại không có bộ điều chỉnh LoRA đã huấn luyện và toàn bộ nhật ký thô của thí nghiệm cũ. Muốn kiểm chứng độc lập giai đoạn này phải huấn luyện lại.
+Lệnh python -m src.replay_1201 --current chạy trong thư mục tạm với dữ liệu lớp, các phiên bản nền và bằng chứng đã lưu. Ba tệp trùng SHA-256 với bộ lúc 20:21. Hai bước của Task 2 mất 30,49 và 18,78 giây. Đây là một lần đo trên máy đã có cache. Kho hiện tại không có bộ điều chỉnh LoRA đã huấn luyện và toàn bộ nhật ký thô của thí nghiệm cũ. Muốn kiểm chứng độc lập giai đoạn này phải huấn luyện lại.
 
 ## Điều kiện trước khi dùng để chấm thật
 
@@ -345,7 +350,7 @@ Chỉ chạy mã sinh viên trong môi trường cách ly dùng một lần, gi�
 
 Ở bài chấm điểm, kiểm thử theo từng phần giúp phân biệt kết quả đúng một phần với sai hoàn toàn. Sai số vẫn tập trung ở quyết định đọc tệp. Ở phân loại, tín hiệu Qwen giúp giảm bỏ sót trong đối chứng V7, nhưng lớp hiếm làm kết quả mẫu dễ dao động. Ở phản hồi, số nhãn thừa giảm sau lọc, còn chất lượng diễn đạt cần đánh giá độc lập.
 
-Có 3/6 bài mẫu không đạt điểm biên dịch nhưng vẫn được điểm chất lượng mã. Một trong năm bài tròn 10 có nhãn phong cách. Trong 328 bài public, hai bộ nhãn của Task 2 và 3 khác nhau ở 65 bài. Trước khi triển khai, cần kiểm tra lý do cho các chênh lệch này và giữ riêng tiêu chí cho điểm, chẩn đoán và trợ giúp.
+Hai nhánh chẩn đoán khác nhau ở 66/328 bài public. Trong 8 bài mẫu có bất đồng, chỉ Task 2 khớp trọn bộ nhãn ở 5 bài, chỉ Task 3 khớp ở 1 bài và cả hai đều sai ở 2 bài. Ngay cả khi hai nhánh đồng ý, 7/24 bài vẫn sai bộ nhãn. Có thể dùng bất đồng để chọn bài cần duyệt, nhưng đồng thuận chưa bảo đảm đúng.
 
 ## Hướng kiểm chứng tiếp theo
 
@@ -361,7 +366,7 @@ Có 3/6 bài mẫu không đạt điểm biên dịch nhưng vẫn được đi�
 
 [4] Mitchell, M. và cộng sự (2019). Model Cards for Model Reporting. arXiv:1810.03993.
 
-Số liệu lấy từ đề và dữ liệu lớp, nhật ký thí nghiệm, kiểm toán course_audit và bảng public ngày 19/12/2026. Thẻ mô hình riêng trình bày phạm vi sử dụng theo [4]. Mã nguồn và dự đoán chỉ lưu trong kho học phần có kiểm soát truy cập.
+Số liệu lấy từ đề và dữ liệu lớp, nhật ký thí nghiệm, kiểm toán course_audit và bảng public lúc 20:21 ngày 19/12/2026. Thẻ mô hình riêng trình bày phạm vi sử dụng theo [4]. Mã nguồn và dự đoán chỉ lưu trong kho học phần có kiểm soát truy cập.
 
 ## Công cụ AI đã sử dụng
 

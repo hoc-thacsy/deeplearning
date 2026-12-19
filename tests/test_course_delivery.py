@@ -7,7 +7,8 @@ import unittest
 from zipfile import ZipFile
 
 from src.paths import PROJECT_ROOT, RESULTS_DIR
-from src.verify_submissions import check_bundle, files_1140, BASE_1140, CURRENT, BASE_1201, BASE_1509
+from src.handoff import check_documents
+from src.verify_submissions import check_bundle, files_1140, BASE_1140, CURRENT, BASE_1201, current_files
 from src.experiments.score_ceiling import compare
 
 
@@ -40,13 +41,46 @@ class CourseDelivery(unittest.TestCase):
             self.assertIn(name.split("_")[1] + " · " + score.replace(".", ","), scoreboard)
             self.assertIn(expected[:12], guide)
 
+    def test_latest_audit_matches_scored_files(self):
+        report = json.loads((RESULTS_DIR / "runs/experiments/course_audit/report_2021.json").read_bytes())
+        public = report["public"]
+        self.assertEqual(public["prediction_rows"], {name.lower():328 for name,*_ in CURRENT})
+        labels = [{r["sample_id"]:set(r["output"]["taxonomy_error"]) for r in json.loads(p.read_bytes())}
+                  for p in current_files()[1:]]
+        different = sum(labels[0][k] != labels[1][k] for k in labels[0])
+        self.assertEqual(different,66)
+        self.assertEqual(public["label_comparison"]["all"]["different"],different)
+        for group in ("by_kind","by_level"):
+            cases = public["label_comparison"][group].values()
+            self.assertEqual(sum(r["n"] for r in cases),328)
+            self.assertEqual(sum(r["different"] for r in cases),different)
+        for i, items in enumerate(labels,2):
+            counts = public[f"task{i}_output"]
+            self.assertEqual(counts["empty"],sum(not x for x in items.values()))
+            self.assertEqual(counts["total"],sum(map(len,items.values())))
+        for name in ("battle","tree","list"):
+            self.assertEqual(public["level_by_kind"][name],{"2": public["by_kind"][name]})
+        self.assertEqual(sum(public["level2_gcc_quotes"].values()),38)
+        self.assertEqual(public["blocked_above_one"],0)
+        self.assertEqual(report["sample"]["third_matches_second"],32)
+
     def test_course_documents(self):
         docs = PROJECT_ROOT / "docs"
         text = (docs / "BAO_CAO_VI.md").read_text(encoding="utf8")
         self.assertEqual(len(text.split("\n---\n")), 14)
-        # The archived course documents cover the 15:09 snapshot.
-        for _, score, _, _ in BASE_1509:
-            self.assertIn(score.replace(".", ","), text)
+        check_documents()
+        with ZipFile(docs / "SLIDES_VI.pptx") as deck:
+            title = deck.read("ppt/slides/slide1.xml").decode()
+            end = deck.read("ppt/slides/slide14.xml").decode()
+            self.assertIn("1/9", end)
+            for name, score, rank, _ in CURRENT:
+                shown = score.replace(".", ",")
+                self.assertIn(shown, title)
+                self.assertIn(name.split("_")[1], title)
+                self.assertIn(f"{shown} | {rank}/9 |", text.split("\n---\n")[0])
+        guide = (docs / "CACH_TRINH_BAY_VI.md").read_text(encoding="utf8")
+        self.assertEqual(guide.count("## "), 14)
+        self.assertIn("15:00", guide)
         with ZipFile(docs / "BO_NOP.zip") as bundle:
             self.assertEqual(set(bundle.namelist()), {
                 "BAO_CAO_VI.pdf", "SLIDES_VI.pdf", "SLIDES_VI.pptx", "MODEL_CARD_VI.pdf"
