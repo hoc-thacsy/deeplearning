@@ -12,7 +12,7 @@ from src.paths import RESULTS_DIR
 from src.probes.round17 import complete, evaluate_array, evaluate_name, panel
 from src.probes.round17_multi import classify
 from src.quickcheck import read
-from src.verify_submissions import current_files
+from src.verify_submissions import files_1201
 
 
 class TrialEvidence(TestCase):
@@ -89,7 +89,7 @@ class QwkBound(TestCase):
         self.assertIsNone(report["public_score"])
         self.assertEqual(sha256(trial.read_bytes()).hexdigest(), report["sha256"])
         a, b = [
-            {r["sample_id"]: r["output"]["total_score"] for r in read(p)} for p in (current_files()[0], trial)
+            {r["sample_id"]: r["output"]["total_score"] for r in read(p)} for p in (files_1201()[0], trial)
         ]
         self.assertEqual(set(a), set(b))
         self.assertEqual(Counter(b[k] - a[k] for k in a), {0: 308, 1: 19, -1: 1})

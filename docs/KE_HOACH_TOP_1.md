@@ -2,15 +2,15 @@
 
 [Ảnh đã chép thành bảng](../results/BANG_XEP_HANG_3_TASK.md) · [Nhật ký nộp](../results/NOP_BAI/README.md) · [Kiểm tra hai môi trường](../results/runs/experiments/stability/report.json)
 
-**Trương Long đang hạng 1/8 public** với hạng trung bình 1,67 lúc 15:09. Đã lưu [bộ V11/V11/V15b](../results/NOP_BAI/01_TOT_NHAT/). [Chuyển máy](REPRODUCE.md) không cần chạy lại mô hình.
+**Trương Long đang hạng 1/9 public** với hạng trung bình 1,67 lúc 20:03. Đã lưu [bộ V15/V11/V15b](../results/NOP_BAI/01_TOT_NHAT/). [Chuyển máy](REPRODUCE.md) không cần chạy lại mô hình.
 
-Ngày 19/12 còn một lượt Task 1 theo người nộp. [V15](TASK1_V15.md) đã sẵn sàng nếu chấp nhận giảm điểm để thử lên đầu. Cận dưới có điều kiện vượt hạng 3 trong ảnh, còn mục tiêu hạng 1 đòi hỏi sai số rất lớn tập trung ở đúng 20 bài thay đổi. V11 là bản giữ điểm.
+[Task 1 V15](TASK1_V15.md) đã đạt 0,9180. Task 2 V11 đang hơn hạng 2 là 0,0035. Giữ V11 nếu cần bảo toàn điểm. Nếu muốn thử, ưu tiên [V12](TASK2_V12.md) khi còn lượt nộp lại V11. Hạng trung bình chỉ đổi khi thứ hạng từng task thay đổi.
 
-Ngày 20/12/2026, ưu tiên [Task 3 V16a](../results/NOP_BAI/README.md#task-3-v16a) sau khi đã có lượt mới. Bản này tách riêng tác động của việc bỏ 38 trích dẫn GCC ở Level 2. Dành một lượt cho V15b nếu kết quả kém hơn. Giữ nguyên Task 2.
+Ngày 20/12/2026, ưu tiên [Task 3 V16a](../results/NOP_BAI/README.md#task-3-v16a) sau khi đã có lượt mới. Bản này tách riêng tác động của việc bỏ 38 trích dẫn GCC ở Level 2. Dành một lượt cho V15b nếu kết quả kém hơn. Kiểm tra hạn mức trước khi thử từng task.
 
 | Task | Điểm hiện tại | Mốc hiển thị để dẫn đầu | Mức cần tăng |
 |---|---:|---:|---:|
-| 1 | 0,9146 | 0,9287 | +0,0141 |
+| 1 | 0,9180 | 0,9287 | +0,0107 |
 | 3 | 0,5198 | 0,5199 | +0,0001 |
 | 2 | 0,3665 | Đã dẫn đầu | Giữ nguyên |
 

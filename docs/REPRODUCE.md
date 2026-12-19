@@ -1,6 +1,6 @@
 # Cài đặt và tái lập
 
-## Một lệnh tính lại kết quả 15:09 ngày 19/12
+## Một lệnh tính lại kết quả 20:03 ngày 19/12
 
 Môi trường đã kiểm tra dùng Linux, Python 3.12.14, g++ 15.2 với C++11, Bubblewrap và các gói trong `src/requirements.txt`. Trên Debian hoặc Ubuntu, cài g++ và bubblewrap bằng trình quản lý gói, sau đó tạo môi trường Python và đặt [dữ liệu lớp](../data/README.md) đúng vị trí.
 
@@ -16,13 +16,13 @@ Lệnh tái lập ba kết quả public đã chọn là
 python -m src.replay_1201 --current
 ```
 
-Lệnh giải nén bằng chứng trong thư mục tạm, bỏ bản sao các đầu ra cần tính rồi chạy Task 1 V9–V11, Task 2 V11 và Task 3 V13–V15b. Bỏ `--current` để tái lập mốc 12:01. Cả ba phải khớp từng byte với SHA-256 ở [manifest](../results/NOP_BAI/01_TOT_NHAT/manifest.json). Khi thiếu cách ly, hệ thống dừng. Thí nghiệm dùng dữ liệu có sẵn, kết quả kiểm thử, phiên bản nền và một số bước kiểm thử bổ sung. Lệnh không huấn luyện LoRA hay tạo lại mọi lượt LLM. Bản sao hiện tại thiếu adapter LoRA và nhật ký thô đầy đủ từ lần huấn luyện cũ.
+Lệnh giải nén bằng chứng trong thư mục tạm, bỏ bản sao các đầu ra cần tính rồi chạy Task 1 V9–V11 và V15, Task 2 V11 và Task 3 V13–V15b. Bỏ `--current` để tái lập mốc 12:01. Cả ba phải khớp từng byte với SHA-256 ở [manifest](../results/NOP_BAI/01_TOT_NHAT/manifest.json). Khi thiếu cách ly, hệ thống dừng. Thí nghiệm dùng dữ liệu có sẵn, kết quả kiểm thử, phiên bản nền và một số bước kiểm thử bổ sung. Lệnh không huấn luyện LoRA hay tạo lại mọi lượt LLM. Bản sao hiện tại thiếu adapter LoRA và nhật ký thô đầy đủ từ lần huấn luyện cũ.
 
 Để chạy [kiểm toán](KIEM_TOAN_DU_LIEU.md), dùng `python -m src.portable_results restore` rồi `python -m src.experiments.course_audit`. Phép đo lấy 32 mẫu và 328 bài public. Các mô hình trong đối chứng đã ghim mã băm Mistral ở `src/experiments/compare_v9.py`, Qwen Coder ở `src/models/joint_llm.py` và `src/models/finetune_v5.py`, Qwen đánh giá mù ở `src/experiments/review_round14.py`. Seed 42.
 
 ## Lấy tệp nộp trên máy mới
 
-Dùng tài khoản đã có quyền truy cập kho riêng tư. Sau khi clone, [ba tệp đạt hạng 1 tổng](../results/NOP_BAI/01_TOT_NHAT/) và [ZIP dự phòng](../results/NOP_BAI/01_TOT_NHAT/V11_V11_V15b.zip) dùng được ngay. Hai lệnh kiểm tra bên dưới chỉ dùng Python 3.10+ và thư viện chuẩn.
+Dùng tài khoản đã có quyền truy cập kho riêng tư. Sau khi clone, [ba tệp đạt hạng 1 tổng](../results/NOP_BAI/01_TOT_NHAT/) và [ZIP dự phòng](../results/NOP_BAI/01_TOT_NHAT/V15_V11_V15b.zip) dùng được ngay. Hai lệnh kiểm tra bên dưới chỉ dùng Python 3.10+ và thư viện chuẩn.
 
 ```bash
 git clone --branch main https://github.com/hoc-thacsy/deeplearning.git
@@ -34,6 +34,8 @@ python -m src.portable_results check
 Lệnh đầu với Python xác minh SHA-256, nội dung ZIP và 328 mã bài cho mỗi task. Lệnh sau kiểm tra [danh mục](../results/portable/index.json) và từng mục trong [kho thí nghiệm](../results/portable/experiments.zip). Trên Windows có thể dùng `py -3` thay cho `python`. Không gửi ZIP cho cổng chấm, mỗi task nhận một tệp JSON.
 
 Khi cần xem báo cáo JSON và dùng lại bằng chứng, chạy `python -m src.portable_results restore`. Lệnh giải nén vào `results/runs/`, chỉ thêm tệp còn thiếu. Nếu đã có tệp cùng tên khác nội dung, lệnh dừng trước khi ghi. Dùng thư mục clone mới để giữ riêng từng đợt. Bên trong có kết quả các ca thử GCC 11 và 15, dữ liệu tổng hợp do nhóm tạo, dự đoán trung gian, số liệu, phiếu so sánh và lịch sử thí nghiệm. Cần bổ sung [dữ liệu gốc](../data/README.md) nếu muốn chạy chương trình chấm hoặc huấn luyện lại. Kho không chứa bài nộp C++ gốc của sinh viên, trọng số tải từ Ollama, khóa đăng nhập hay môi trường Python.
+
+Hai bản [Task 2 V12 và V13](TASK2_V12.md) có thể kiểm tra độc lập bằng `python -m src.experiments.task2_v12` ngay sau khi clone.
 
 Các mục sau hướng dẫn tái lập thí nghiệm lịch sử. V4/V9/V6 là bộ ngày 18/12. Tệp gốc của bộ này không còn trên máy và hai lần dựng lại khác mã băm cũ. Bộ đã chấm lúc 11:40 ngày 19/12 là V8/V11/V12.
 

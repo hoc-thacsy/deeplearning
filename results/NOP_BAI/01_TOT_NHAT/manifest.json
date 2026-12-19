@@ -1,11 +1,11 @@
 {
-  "Task1_V11": {
-    "file": "Task1_V11_0.9146/predictions.json",
-    "public_score": 0.9146,
+  "Task1_V15": {
+    "file": "Task1_V15_0.9180/predictions.json",
+    "public_score": 0.918,
     "rank": 2,
-    "sha256": "75464324e1047542cbf60c9155099ef940004816725bf3825c1108e8582bedec",
+    "sha256": "1a077c1536b8f5f3478c2e7f7cad7465c1741b642d907ff861742074f86f5759",
     "rows": 328,
-    "submitted_at": "2026-12-19T12:01:00+07:00"
+    "submitted_at": "2026-12-19T20:03:00+07:00"
   },
   "Task2_V11": {
     "file": "Task2_V11_0.3665/predictions.json",

@@ -50,7 +50,7 @@ def main(current=False):
         # Discard only the temporary copies of the outputs under test.
         modules = ["task1_v9", "task1_v10", "task1_v11", "task2_v11", "task3_v13"]
         if current:
-            modules.extend(["task3_v14", "task3_v15"])
+            modules.extend(["task1_v15", "task3_v14", "task3_v15"])
         for name in modules + (["task3_v15b"] if current else []):
             (runs / name / "predictions.json").unlink()
         for name, *_ in targets:
@@ -69,5 +69,5 @@ def main(current=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--current", action="store_true", help="Include the 15:09 Task 3 V15b release")
+    parser.add_argument("--current", action="store_true", help="Include Task 1 V15 and Task 3 V15b as of 20:03")
     main(parser.parse_args().current)

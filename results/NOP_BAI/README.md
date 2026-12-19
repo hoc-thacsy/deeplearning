@@ -1,10 +1,20 @@
 # Chọn tệp nộp và theo dõi thí nghiệm
 
+## Task 2 V11 đang dẫn đầu
+
+[**V11 · 0,3665**](01_TOT_NHAT/Task2_V11_0.3665/predictions.json) là tệp đang tính điểm lúc 11:05 ngày 19/12/2026. Giữ bản này nếu cần bảo toàn điểm. Hơn hạng 2 là 0,0035 Macro-F1.
+
+| Tệp Task 2 | Dùng khi nào | Đầu SHA-256 |
+|---|---|---|
+| [V11 · dự phòng](01_TOT_NHAT/Task2_V11_0.3665/predictions.json) | Khôi phục nếu bản thử giảm điểm | `672d3fa415c7` |
+| [V12 · chưa nộp](02_THU_NGHIEM/Task2_V12/predictions.json) | Ưu tiên thử nếu còn ít nhất hai lượt | `2c0a28cbc85d` |
+| [V13 · chưa nộp](02_THU_NGHIEM/Task2_V13/predictions.json) | Chỉ cân nhắc nếu V12 giảm và vẫn còn ít nhất hai lượt | `e1bb446a533e` |
+
+V12 và V13 đều xuất phát từ V11, mỗi bản thêm đúng một nhãn cho một bài khác nhau. Nếu V12 tăng, dừng. Nếu giảm, ưu tiên nộp lại V11. Chạy `python -m src.experiments.task2_v12` tại thư mục dự án để xem đường dẫn và kiểm tra cả ba tệp. [Bằng chứng, cận rủi ro và số lượt](../../docs/TASK2_V12.md).
+
 ## Task 1 V15
 
-**Ngày 19/12/2026 còn một lượt Task 1 theo người nộp.** [V15 · predictions.json](02_THU_NGHIEM/Task1_V15/predictions.json) đã sẵn sàng để thử và chưa có điểm máy chủ. Tệp đã chấm [V11 · 0,9146](01_TOT_NHAT/Task1_V11_0.9146/predictions.json) vẫn được lưu riêng. Nếu cần bảo toàn điểm, giữ V11. Bảng tính lần nộp mới nhất nên không có lượt dự phòng ngay sau đó.
-
-Nếu quyết định thử V15, mở liên kết V15, chọn **Download raw file** và tải đúng tệp lên **Task 1**. Trên máy khác có bản sao dự án, chạy `git pull --ff-only origin main` rồi `python -m src.experiments.task1_v15_bounds` để xác minh. Đầu mã SHA-256 là `1a077c1536b8`. [Xem kết quả, các giả định và giới hạn](../../docs/TASK1_V15.md).
+[**V15 · 0,9180**](01_TOT_NHAT/Task1_V15_0.9180/predictions.json) đã nộp lúc 20:03 ngày 19/12, tăng 0,0034 QWK so với V11. [Xem chi tiết](../../docs/TASK1_V15.md).
 
 ## Task 3 V16a
 
@@ -38,21 +48,21 @@ V16a bỏ trích dẫn GCC ở cuối 38/163 phản hồi Level 2. Vị trí dò
 
 ## Bộ đã chấm ngày 19/12/2026
 
-**[Hạng 1/8 public ngày 19/12 lúc 15:09](../BANG_XEP_HANG_3_TASK.md)**. Trung bình 1,67. Cả ba tệp có sẵn sau khi clone kho riêng tư. Mỗi task dùng đúng một `predictions.json`.
+**[Hạng 1/9 public ngày 19/12 lúc 20:03](../BANG_XEP_HANG_3_TASK.md)**. Trung bình 1,67. Cả ba tệp có sẵn sau khi clone kho riêng tư. Mỗi task dùng đúng một `predictions.json`.
 
 | Tệp đang tính điểm | Điểm public | Chênh lệch | Hạng | Đầu SHA-256 |
 |---|---:|---:|---:|---|
-| [Task 1 V11](01_TOT_NHAT/Task1_V11_0.9146/predictions.json) | 0,9146 | Giữ nguyên | 2 | `75464324e104` |
+| [Task 1 V15](01_TOT_NHAT/Task1_V15_0.9180/predictions.json) | 0,9180 | +0,0034 | 2 | `1a077c1536b8` |
 | [Task 2 V11](01_TOT_NHAT/Task2_V11_0.3665/predictions.json) | 0,3665 | Giữ nguyên | 1 | `672d3fa415c7` |
-| [Task 3 V15b](01_TOT_NHAT/Task3_V15b_0.5198/predictions.json) | 0,5198 | +0,0084 | 2 | `f2855ec37a9a` |
+| [Task 3 V15b](01_TOT_NHAT/Task3_V15b_0.5198/predictions.json) | 0,5198 | Giữ nguyên | 2 | `f2855ec37a9a` |
 
-[ZIP cả ba tệp](01_TOT_NHAT/V11_V11_V15b.zip) · [Điểm, giờ nộp và SHA-256](01_TOT_NHAT/manifest.json) · [Bản sao 15:09](03_DA_NOP/2026-12-19_1509/) · [Bản sao 12:01](03_DA_NOP/2026-12-19_1201/) · [Bản sao 11:40](03_DA_NOP/2026-12-19_1140/) · [Bản sao 11:05](03_DA_NOP/2026-12-19/). Task 2 giữ kết quả lúc 11:05. Các mã băm kiểm tra tệp trên máy. Ảnh người học gửi xác nhận điểm và thứ hạng.
+[ZIP cả ba tệp](01_TOT_NHAT/V15_V11_V15b.zip) · [Điểm, giờ nộp và SHA-256](01_TOT_NHAT/manifest.json) · [Bản sao 20:03](03_DA_NOP/2026-12-19_2003/) · [Bản sao 15:09](03_DA_NOP/2026-12-19_1509/) · [Bản sao 12:01](03_DA_NOP/2026-12-19_1201/) · [Bản sao 11:40](03_DA_NOP/2026-12-19_1140/) · [Bản sao 11:05](03_DA_NOP/2026-12-19/). Task 2 giữ kết quả lúc 11:05. Các mã băm kiểm tra tệp trên máy. Ảnh người học gửi xác nhận điểm và thứ hạng.
 
 Chạy `python -m src.verify_submissions --current` để kiểm tra trên máy mới. Chỉ cần Python 3.10 trở lên. Khi có dữ liệu lớp, lệnh kiểm tra thêm định dạng và các mức yêu cầu. Xem [cách lấy lại kết quả thí nghiệm](../../docs/REPRODUCE.md).
 
-## Kiểm tra sau lần nộp 15:09
+## Lịch sử lúc 15:09
 
-[Task 1 V14](02_THU_NGHIEM/Task1_V14/predictions.json) chỉ dùng để nghiên cứu. [Phân tích sai số và cận QWK](../../docs/TASK1_V14.md) cho thấy tệp này chưa đủ để bắt kịp 0,9286 theo giả định chấm trên toàn bộ 328 bài. Giữ V11.
+[Task 1 V14](02_THU_NGHIEM/Task1_V14/predictions.json) chỉ dùng để nghiên cứu. [Phân tích sai số và cận QWK](../../docs/TASK1_V14.md) cho thấy tệp này chưa đủ để bắt kịp 0,9286 theo giả định chấm trên toàn bộ 328 bài. Tại mốc này nhóm giữ V11.
 
 [Task 3 V15b](02_THU_NGHIEM/Task3_V15b/predictions.json) đã được nộp. Hai vị trí đầu cùng hiển thị 0,5198. Chưa rõ quy tắc phân hạng khi điểm hiển thị bằng nhau. [Thử nghiệm trước lần nộp](../../docs/THU_NGHIEM_16.md).
 
@@ -167,7 +177,7 @@ V7 tăng F1 tập từ từ 0,26005 lên 0,26268 trên 18 bài mẫu Level 2 nh�
 
 Để tái lập bộ cũ V4/V9/V6 trên máy có cache gốc, chạy `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\scripts\run_project.ps1 -BestPublic`. Xem [cài đặt](../../docs/REPRODUCE.md) và [phân tích V9](../../docs/BAO_CAO_VI.md). Các lệnh bên dưới dành cho lịch sử trên máy có kho lưu trữ.
 
-Danh mục 36 tệp gốc thuộc đợt cũ và không có trong bản sao này. Lệnh verify_submissions.py mặc định kiểm tra V4/V9/V6. Thêm `--current` để kiểm tra V8/V11/V12.
+Danh mục 36 tệp gốc thuộc đợt cũ và không có trong bản sao này. Lệnh verify_submissions.py mặc định kiểm tra V4/V9/V6. Thêm `--current` để kiểm tra V15/V11/V15b.
 
 Chạy từ thư mục gốc dự án với dữ liệu và bộ nhớ đệm đang có. Tệp dự đoán và danh mục chỉ lưu cục bộ. Lệnh đầu xác minh các tệp theo danh mục, tạo lại bản sao tốt nhất nếu thiếu.
 
@@ -206,3 +216,7 @@ Ghi mã bằng `Get-FileHash -Algorithm SHA256 -LiteralPath <đường-dẫn>`. 
 | 19/12 11:05 | Task 3 V9b | `ea9b5959106e` | Bổ sung chi tiết kiểm chứng được | Hạng 4 | 0,4634 | Lưu V9b làm mốc |
 | 19/12 11:40 | Task 1 V8 | `75464324e104` | Kiểm chứng logic, độ phức tạp và ca biên | Hạng 2 | 0,9090 / MAE 0,9055 | Giữ V8 |
 | 19/12 11:40 | Task 3 V12 | `bf531176d2f1` | Phản hồi có bằng chứng và lọc nhãn phụ | Hạng 2 | 0,5099 | Giữ V12 |
+| 19/12 12:01 | Task 1 V11 | `75464324e104` | Hiệu chỉnh rubric | Hạng 2 | 0,9146 / MAE 0,8567 | Lưu V11 |
+| 19/12 12:01 | Task 3 V13 | `bf531176d2f1` | Phản hồi | Hạng 2 | 0,5114 | Lưu V13 |
+| 19/12 15:09 | Task 3 V15b | `f2855ec37a9a` | Phản hồi | Hạng 2 | 0,5198 | Giữ V15b |
+| 19/12 20:03 | Task 1 V15 | `1a077c1536b8` | Kiểm tra cận và lỗi C++ | Hạng 2 | 0,9180 / MAE 0,8323 | Giữ V15 |

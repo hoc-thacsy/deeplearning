@@ -1,6 +1,8 @@
 # Task 1 V15 · Quyết định cho lượt cuối ngày 19/12/2026
 
-**V15 chưa nộp.** [Tải V15](../results/NOP_BAI/02_THU_NGHIEM/Task1_V15/predictions.json) nếu chấp nhận rủi ro giảm điểm để thử lên hạng nhất Task 1. [V11](../results/NOP_BAI/01_TOT_NHAT/Task1_V11_0.9146/predictions.json) vẫn là bản đã xác nhận đạt 0,9146. [Bảng điểm](../results/BANG_XEP_HANG_3_TASK.md) xếp nhóm hạng 1/8 tổng, hạng 2 ở Task 1. [Đề bài](../data/debai.md) tính bài mới nhất, kể cả khi lỗi. Khi chỉ còn một lượt, không thể dự phòng nộp lại ngay.
+**Kết quả lúc 20:03 ngày 19/12/2026.** [V15](../results/NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) đạt 0,9180 QWK, tăng 0,0034 so với V11. MAE giảm 0,0244 còn 0,8323. [Bảng điểm](../results/BANG_XEP_HANG_3_TASK.md) xếp hạng 2/9 Task 1, hạng 1/9 tổng. Phần dưới giữ phân tích trước khi nộp.
+
+## Nhận định tại mốc 15:09
 
 **Khả năng lên đầu còn thấp.** Để hiện 0,9287, cần tăng 0,0141 so với điểm hiển thị. V15 chỉ có thể đạt mục tiêu nếu 20 bài thay đổi đang sai rất nhiều theo đúng hướng sửa. Chưa có dữ liệu nhãn chứng minh điều này. Nếu muốn bảo toàn 0,9146, nên giữ V11. Nếu chỉ quan tâm thứ hạng và chấp nhận các giả định dưới đây, V15 là phương án để thử. Khi hạng 1 Task 1 đổi chủ và hai task kia đứng yên, trung bình hạng của nhóm sẽ từ 1,67 xuống 1,33.
 

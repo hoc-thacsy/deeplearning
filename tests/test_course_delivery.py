@@ -7,7 +7,7 @@ import unittest
 from zipfile import ZipFile
 
 from src.paths import PROJECT_ROOT, RESULTS_DIR
-from src.verify_submissions import check_bundle, files_1140, BASE_1140, CURRENT, BASE_1201
+from src.verify_submissions import check_bundle, files_1140, BASE_1140, CURRENT, BASE_1201, BASE_1509
 from src.experiments.score_ceiling import compare
 
 
@@ -32,11 +32,20 @@ class CourseDelivery(unittest.TestCase):
             self.assertEqual(updated["previous"], BASE_1201[2][-1])
             self.assertEqual(updated["candidate"], CURRENT[2][-1])
 
+    def test_current_scores_and_paths(self):
+        scoreboard = (RESULTS_DIR / "BANG_XEP_HANG_3_TASK.md").read_text(encoding="utf8")
+        guide = (RESULTS_DIR / "NOP_BAI/README.md").read_text(encoding="utf8")
+        for name, score, rank, expected in CURRENT:
+            self.assertIn("01_TOT_NHAT/" + name + "_" + score + "/predictions.json", guide)
+            self.assertIn(name.split("_")[1] + " · " + score.replace(".", ","), scoreboard)
+            self.assertIn(expected[:12], guide)
+
     def test_course_documents(self):
         docs = PROJECT_ROOT / "docs"
         text = (docs / "BAO_CAO_VI.md").read_text(encoding="utf8")
         self.assertEqual(len(text.split("\n---\n")), 14)
-        for _, score, _, _ in CURRENT:
+        # The archived course documents cover the 15:09 snapshot.
+        for _, score, _, _ in BASE_1509:
             self.assertIn(score.replace(".", ","), text)
         with ZipFile(docs / "BO_NOP.zip") as bundle:
             self.assertEqual(set(bundle.namelist()), {

@@ -1,6 +1,6 @@
 # Chấm bài C++ và phản hồi tiếng Việt
 
-> **Task 1 · Còn một lượt ngày 19/12/2026.** [V15 thử nghiệm](results/NOP_BAI/02_THU_NGHIEM/Task1_V15/predictions.json) đã kiểm tra, chưa nộp. [Rủi ro và điều kiện vượt 0,9286](docs/TASK1_V15.md). Giữ V11 nếu ưu tiên bảo toàn điểm.
+> **19/12/2026 lúc 20:03 · Hạng 1/9.** Task 1 V15 tăng lên 0,9180. Task 2 [V11](results/NOP_BAI/01_TOT_NHAT/Task2_V11_0.3665/predictions.json) dẫn đầu với 0,3665. [Hướng dẫn thử Task 2 V12, V13 và khôi phục V11](docs/TASK2_V12.md). Cả hai bản thử chưa nộp.
 >
 > **Ngày 20/12/2026 · Chỉ nộp Task 3 V16a khi đã có lượt mới.** [Mở predictions.json của V16a](results/NOP_BAI/02_THU_NGHIEM/Task3_V16a/predictions.json) → **Download raw file**. Tệp đã tạo sẵn, chưa có điểm máy chủ.
 >
@@ -8,7 +8,7 @@
 
 [Đề bài](data/debai.md) · [Chuẩn bị dữ liệu](data/README.md) · [Tái lập](docs/REPRODUCE.md) · [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Kế hoạch tiếp theo](docs/KE_HOACH_TOP_1.md)
 
-[Tải bộ báo cáo 19/12](docs/BO_NOP.zip) · [Báo cáo 14 trang](docs/BAO_CAO_VI.pdf) · [PowerPoint](docs/SLIDES_VI.pptx) · [Thẻ mô hình](docs/MODEL_CARD_VI.pdf) · [Bảng đóng góp riêng](docs/DONG_GOP.docx)
+[Bộ báo cáo theo mốc 15:09 ngày 19/12](docs/BO_NOP.zip) · [Báo cáo 14 trang](docs/BAO_CAO_VI.pdf) · [PowerPoint](docs/SLIDES_VI.pptx) · [Thẻ mô hình](docs/MODEL_CARD_VI.pdf) · [Bảng đóng góp riêng](docs/DONG_GOP.docx)
 
 ## Tìm tệp
 
@@ -25,15 +25,15 @@
 
 | Task | Mã nguồn | Điểm đã ghi nhận | Hạng |
 |---|---|---|---|
-| Chấm rubric | [V11](src/experiments/task1_v11.py) | QWK 0,9146 (+0,0056) | 2 |
+| Chấm rubric | [V15](src/experiments/task1_v15.py) | QWK 0,9180 (+0,0034) | 2 |
 | Phân loại lỗi | [V11](src/experiments/task2_v11.py) | Macro-F1 0,3665 | 1 |
 | Phản hồi tiếng Việt | [V15b](src/experiments/task3_v15.py) | 0,5198 (+0,0084) | 2 |
 
-**Hạng 1/8 public**, trung bình 1,67. Hạng chính thức phụ thuộc tập private. [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Task 1 V11](docs/TASK1_V11.md) · [Task 3 V15b](docs/THU_NGHIEM_16.md).
+**Hạng 1/9 public**, trung bình 1,67. Hạng chính thức phụ thuộc tập private. [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Task 1 V15](docs/TASK1_V15.md) · [Task 3 V15b](docs/THU_NGHIEM_16.md).
 
 ## Lấy kết quả ngay sau khi clone
 
-[Task 1 V11](results/NOP_BAI/01_TOT_NHAT/Task1_V11_0.9146/predictions.json) · [Task 2 V11](results/NOP_BAI/01_TOT_NHAT/Task2_V11_0.3665/predictions.json) · [Task 3 V15b](results/NOP_BAI/01_TOT_NHAT/Task3_V15b_0.5198/predictions.json) · [ZIP cả ba](results/NOP_BAI/01_TOT_NHAT/V11_V11_V15b.zip). Các tệp có sẵn trong Git. Có thể kiểm tra bằng Python 3.10+ mà không cài thêm thư viện hoặc chạy mô hình.
+[Task 1 V15](results/NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) · [Task 2 V11](results/NOP_BAI/01_TOT_NHAT/Task2_V11_0.3665/predictions.json) · [Task 3 V15b](results/NOP_BAI/01_TOT_NHAT/Task3_V15b_0.5198/predictions.json) · [ZIP cả ba](results/NOP_BAI/01_TOT_NHAT/V15_V11_V15b.zip). Các tệp có sẵn trong Git. Có thể kiểm tra bằng Python 3.10+ mà không cài thêm thư viện hoặc chạy mô hình.
 
 ```bash
 python -m src.verify_submissions --current
@@ -42,11 +42,7 @@ python -m src.portable_results check
 
 Chỉ khi muốn xem lại các tệp trung gian, dùng `python -m src.portable_results restore`. Lệnh giữ nguyên các tệp đã có và dừng nếu nội dung khác. Kho này phải giữ riêng tư do chứa dự đoán của nhóm.
 
-## Kiểm tra sau lần nộp 15:09
-
-Task 3 V15b đạt 0,5198, bằng mức hiển thị cao nhất và được xếp hạng 2. [Đối chứng Task 1 V14](docs/TASK1_V14.md) thay đổi 20 tổng điểm. Dưới các giả định nêu trong thí nghiệm, QWK của tệp này dưới 0,9284. Bộ đã được chấm là V11/V11/V15b.
-
-## Tái lập bộ public 15:09 bằng một lệnh
+## Tái lập bộ public 20:03 bằng một lệnh
 
 Trên Linux đã cài g++, Bubblewrap, thư viện Python và [dữ liệu lớp](data/README.md), chạy `python -m src.replay_1201 --current`. Lệnh dùng cache trong Git và phiên bản nền, tính lại các bước cuối trong thư mục tạm và kiểm tra ba mã SHA-256. Không cần tải mô hình. Các lệnh `--best-public` và `-BestPublic` dưới đây thuộc đợt cũ 18/12.
 
