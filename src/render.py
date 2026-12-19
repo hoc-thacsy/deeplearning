@@ -1,213 +1,342 @@
-"""Build the reports and editable slide decks locally on Windows."""
-from html import escape
-import sys
+"""Render the Vietnamese report, model card and editable talk. Run from the repository root."""
 
-from reportlab.pdfgen import canvas
+from pathlib import Path
+from html import escape
+import re
+from zipfile import ZipFile, ZIP_DEFLATED
+from tempfile import TemporaryDirectory
+import subprocess
+from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.colors import HexColor
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph, Table, TableStyle
-from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase import pdfmetrics as fm
 from reportlab.pdfbase.ttfonts import TTFont
-
-from pptx import Presentation
-from pptx.util import Inches, Pt
-from pptx.enum.shapes import MSO_SHAPE
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
-from pptx.dml.color import RGBColor
-
 from src.paths import PROJECT_ROOT
 
-ROOT = PROJECT_ROOT / "docs"
-NAVY, INK, TEAL, SOFT, WHITE, ORANGE = "12324A","213C50","007568","E7F4F1","FFFFFF","F2AE50"
-for font, file in [("body","arial"),("bold","arialbd")]:
-    pdfmetrics.registerFont(TTFont(font, "C:/Windows/Fonts/"+file+".ttf"))
+DOC = PROJECT_ROOT / "docs"
+DARK, INK, ACCENT, SUB, LIGHT, WASH, ORANGE, WHITE = (
+    "112E43",
+    "18384B",
+    "007465",
+    "466375",
+    "E1F3EF",
+    "F1F5F7",
+    "D47030",
+    "FFFFFF",
+)
+L = 45
+W, H = A4
+B = W - 2 * L
 
 
-def color(v):
-    return HexColor("#"+v)
+def color(hex_):
+    return HexColor("#" + hex_)
 
 
-def pages(name):
-    return (ROOT/name).read_text(encoding="utf8").strip().split("\n---\n")
+def register():
+    for name, style in zip(("R", "B", "H"), ("Regular", "Bold", "Heavy")):
+        path = Path("/usr/share/fonts/truetype/lato") / f"Lato-{style}.ttf"
+        if not path.exists():
+            path = Path(
+                subprocess.check_output(["fc-match", "-f", "%{file}", f"Lato:style={style}"], text=True)
+            )
+        fm.registerFont(TTFont(name, str(path)))
 
 
-def blocks(page):
-    title,lead,body = page.strip().split("\n",2)
-    yield "title",title[2:]
-    yield "lead",lead[2:]
-    for block in body.strip().split("\n\n"):
-        if block.startswith("|"):
-            rows = [[x.strip() for x in l.strip("|").split("|")] for l in block.splitlines()]
-            yield "table",[rows[0],*rows[2:]]
+sections = [
+    "Tổng quan",
+    "Dữ liệu",
+    "Kiểm toán",
+    "Thước đo",
+    "Kiến trúc",
+    "Thí nghiệm",
+    "Ablation",
+    "Task 1",
+    "Task 2",
+    "Task 3",
+    "Phân tích lỗi",
+    "Độ nhạy",
+    "Vận hành",
+    "Thảo luận",
+    "Thẻ mô hình",
+]
+sources = [
+    "Bảng public · 19/12/2026   /   32 bài mẫu và 328 bài public",
+    "Kiểm toán dữ liệu · Đếm theo mã bài trong từng tập",
+    "Kiểm toán dữ liệu · Đối chiếu trường đầu vào, đề và mức yêu cầu",
+    "Thử nghiệm giả lập · Mười lớp, quy ước F1 bằng 0 khi vắng lớp",
+    "Quy trình suy luận · C++11, GCC và Bubblewrap",
+    "Cấu hình đã lưu · Mistral f974a74358d6, Qwen d7372fd82851 và 8123ea2e9354",
+    "Đối chứng · Nhật ký V7, V9 và báo cáo Task 2 V11",
+    "Task 1 · Bảng public và đối chiếu tệp dự đoán V6, V8, V11",
+    "Task 2 · Bộ thử đầu vào và đối chứng điều kiện",
+    "Task 3 · Kết quả V12 và V13, bảng public",
+    "Phân tích lỗi · 32 bài có điểm tham chiếu",
+    "Độ nhạy · Kiểm toán dữ liệu và đánh giá mù V12, V13",
+    "Tái lập · Nhật ký huấn luyện và lần chạy ba tệp ngày 19/12/2026",
+    "Học phần Large Language Model · 19/12/2026",
+    "Thẻ mô hình · Bản dành cho giảng viên và trợ giảng",
+]
+widths = {
+    1: [0.38, 0.16, 0.27, 0.19],
+    2: [0.25, 0.09, 0.10, 0.56],
+    3: [0.35, 0.15, 0.5],
+    4: [0.61, 0.20, 0.19],
+    5: [0.33, 0.18, 0.49],
+    6: [0.34, 0.66],
+    7: [0.46, 0.16, 0.16, 0.22],
+    8: [0.25, 0.14, 0.15, 0.46],
+    9: [0.22, 0.19, 0.21, 0.38],
+    10: [0.30, 0.70],
+    11: [0.44, 0.19, 0.20, 0.17],
+    12: [0.48, 0.21, 0.31],
+    13: [0.28, 0.19, 0.15, 0.38],
+    15: [0.19, 0.33, 0.24, 0.24],
+}
+
+
+def txt(c, x, y, s, z=10, fg=INK, font="R", align="left"):
+    c.setFillColor(color(fg))
+    c.setFont(font, z)
+    {"left": c.drawString, "right": c.drawRightString, "center": c.drawCentredString}[align](x, y, s)
+
+
+def block(c, x, y, w, h, fill, r=0):
+    c.setFillColor(color(fill))
+    c.roundRect(x, y, w, h, r, fill=1, stroke=0)
+
+
+def fig(c, tag, y):
+    if tag in ("!coverage", "!errors"):
+        cov = tag == "!coverage"
+        a, b, frac = (
+            ("239  ·  Các dạng chưa có mẫu", "89  ·  Đã có mẫu", 239 / 328)
+            if cov
+            else ("127  ·  Tám bài bị chặn ở P1", "17  ·  Bài khác", 127 / 144)
+        )
+        w = B * frac
+        block(c, L, y - 23, w, 23, ACCENT)
+        block(c, L + w, y - 23, B - w, 23, DARK)
+        txt(c, L + 9, y - 15, a, 10.3, WHITE, "B")
+        txt(c, L + B - 6, y - 15, b if cov else "17", 10.3, WHITE, "B", "right")
+        note = (
+            "Tỷ trọng trên public   /   Bốn dạng thiếu mẫu chiếm 72,9%."
+            if cov
+            else "Sai số bình phương   /   Nhóm bị chặn chiếm 88,2%. 24 bài còn lại đóng góp 17 đơn vị."
+        )
+        txt(c, L, y - 39, note, 9.7, SUB, "B")
+    if tag == "!flow":
+        for j, (a, b) in enumerate(
+            [
+                ("Đề và mã", "C++11"),
+                ("Chạy cách ly", "GCC và UBSan"),
+                ("Chẩn đoán", "Qwen và luật"),
+                ("Kết quả", "Điểm, lỗi, gợi ý"),
+            ]
+        ):
+            x = L + j * (B + 15) / 4
+            block(c, x, y - 49, 115, 49, ACCENT if j == 3 else DARK, 5)
+            txt(c, x + 57.5, y - 19, a, 11, WHITE, "B", "center")
+            txt(c, x + 57.5, y - 35, b, 9.8, LIGHT, "R", "center")
+            if j < 3:
+                txt(c, x + 122.5, y - 31, "›", 18, ACCENT, "H", "center")
+    if tag in ("!labels", "!rubric"):
+        labels = tag == "!labels"
+        ds = (
+            [
+                ("Logic", 12),
+                ("Biên dịch", 6),
+                ("Vòng lặp", 6),
+                ("Hàm", 5),
+                ("Thuật toán", 4),
+                ("Gán cứng", 3),
+                ("Nhập xuất", 2),
+                ("Phong cách", 2),
+                ("Mảng, chuỗi", 1),
+                ("Ca biên", 0),
+            ]
+            if labels
+            else list(
+                zip(
+                    ["Biên dịch", "Nhập xuất", "Logic", "Ca biên", "Độ phức tạp", "Chất lượng"],
+                    [0.9085, 0.8506, 0.7744, 0.8110, 0.8902, 0.9299],
+                )
+            )
+        )
+        txt(
+            c,
+            L,
+            y - 10,
+            (
+                "LƯỢT NHÃN THẬT    /    32 BÀI MẪU"
+                if labels
+                else "TỶ LỆ KHỚP TỪNG CHIỀU    /    V11 TRÊN 328 BÀI PUBLIC"
+            ),
+            9,
+            ACCENT,
+            "H",
+        )
+        rows = len(ds) // 2
+        for j, (name, val) in enumerate(ds):
+            x = L + (j // rows) * (B + 17) / 2
+            yy = y - 31 - j % rows * 19
+            txt(c, x, yy, name, 10, INK, "B")
+            block(c, x + 72, yy, 128, 7, "DFE9ED", 2)
+            if val:
+                block(c, x + 72, yy, 128 * val / (12 if labels else 1), 7, ACCENT, 2)
+            txt(
+                c, x + 241, yy, str(val) if labels else f"{val:.2%}".replace(".", ","), 10, DARK, "H", "right"
+            )
+
+
+def para(s, size, font="R", fg=INK, lead=1.35):
+    body = re.sub(
+        r"arXiv:([0-9.]+[0-9])",
+        r'<link href="https://arxiv.org/abs/\1" color="#007465">arXiv:\1</link>',
+        escape(s),
+    )
+    return Paragraph(
+        body,
+        ParagraphStyle(
+            "p", fontName=font, fontSize=size, leading=size * lead, textColor=color(fg), splitLongWords=0
+        ),
+    )
+
+
+def make_table(i, t, n, size):
+    data = [[v.strip() for v in row.strip("|").split("|")] for row in t.splitlines()]
+    data.pop(1)
+    ww = widths[i]
+    if n == 1:
+        ww = {
+            7: [0.52, 0.20, 0.28],
+            9: [0.19, 0.17, 0.16, 0.48],
+            10: [0.60, 0.20, 0.20],
+            12: [0.32, 0.2, 0.2, 0.28],
+        }[i]
+    grid = []
+    for j, row in enumerate(data):
+        grid.append(
+            [
+                para(v, size - 0.9, "B" if j * k == 0 else "R", WHITE if not j else INK, 1.22)
+                for k, v in enumerate(row)
+            ]
+        )
+    tt = Table(grid, colWidths=[x * B for x in ww])
+    tt.setStyle(
+        TableStyle(
+            [
+                ("ROWBACKGROUNDS", (0, 1), (-1, -1), [color(WASH), color("F9FBFC")]),
+                ("BACKGROUND", (0, 0), (-1, 0), color(DARK)),
+                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ("TOPPADDING", (0, 0), (-1, -1), 4),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                ("LINEBELOW", (0, -1), (-1, -1), 0.45, color("BACDD3")),
+            ]
+        )
+    )
+    return tt
+
+
+def layout(page, i, size):
+    header, *body = re.split(r"\n{2,}", page.strip())
+    title, lead = header.split("\n> ")
+    title = title[2:]
+    z = min(25, 25 * (B - 0.5) / fm.stringWidth(title, "H", 25))
+    items = []
+    num = 0
+    for t in (title, lead, *body):
+        gap = 1
+        if t.startswith("!"):
+            items.append(
+                (t, {"!coverage": 42, "!errors": 42, "!labels": 114, "!rubric": 78, "!flow": 51}[t], 1)
+            )
+            continue
+        if t.startswith("|"):
+            obj = make_table(i, t, num, size)
+            num += 1
+        elif t.startswith("## "):
+            gap = 1.28
+            obj = para(t[3:], size + 2, "H", DARK, 1.17)
+        elif t == title:
+            obj = para(t, z, "H", DARK, 1.13)
+            gap = 0
+        elif t == lead:
+            obj = para(t, size + 1.35, "B", ACCENT, 1.28)
+        elif t.startswith("["):
+            obj = para(t, size - 0.7, "R", INK, 1.25)
+            gap = 0.53
         else:
-            if block.startswith("## "):
-                h,_,block = block.partition("\n")
-                yield "sub",h[3:]
-            if block:
-                yield "text",block
+            obj = para(t, size)
+        h = obj.wrap(B, 1000)[1]
+        items.append((obj, h, gap))
+    return items, (H - 119 - sum(e[1] for e in items)) / sum(e[2] for e in items)
 
 
-def para(s, size, font="body", fg=INK, leading=1.33):
-    return Paragraph(escape(s),ParagraphStyle("p",fontName=font,fontSize=size,
-                     leading=size*leading,textColor=color(fg)))
-
-
-def table(rows,width,fs):
-    lengths = [min(35,max(map(len,c)))**0.70 for c in zip(*rows)]
-    widths = [width*x/sum(lengths) for x in lengths]
-    data = [[para(x,fs-.85,"bold" if not i else "body", WHITE if not i else INK,1.21)
-             for x in row] for i,row in enumerate(rows)]
-    t = Table(data, colWidths=widths)
-    t.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),color(NAVY)),
-                           ("ROWBACKGROUNDS",(0,1),(-1,-1),[color(SOFT),color("F3F7FA")]),
-                           ("VALIGN",(0,0),(-1,-1),"MIDDLE"),
-                           ("TOPPADDING",(0,0),(-1,-1),5),("BOTTOMPADDING",(0,0),(-1,-1),5)]))
-    return t
-
-
-def flow(page, fs, width):
-    elements=[]
-    for kind,text in blocks(page):
-        if kind=="title":
-            obj = para(text,23.5,"bold",NAVY,1.13)
-        elif kind=="lead":
-            obj = para(text,fs+1,"bold",TEAL,1.28)
-        elif kind=="sub":
-            obj = para(text,fs+1.4,"bold",NAVY,1.22)
-        elif kind=="table":
-            obj = table(text,width,fs)
-        else:
-            obj = para(text,fs)
-        _,h = obj.wrap(width,2000)
-        elements.append((kind,obj,h,5 if kind=="sub" else 11))
-    return elements
-
-
-def pdf(pageset, path, en):
-    w,h = A4
-    c = canvas.Canvas(str(path),pagesize=A4)
-    c.setTitle(pageset[0].strip().split("\n")[0][2:])
-    margin=43
-    for i,page in enumerate(pageset,1):
-        c.setFillColor(color(TEAL))
-        c.rect(0,h-7,w,7,fill=1,stroke=0)
-        c.setFont("bold",9.2)
-        c.drawString(margin,h-35,"LLM    /    C++11     •     " + ("EXPERIMENTAL REPORT" if en else "BÁO CÁO THỰC NGHIỆM"))
-        c.drawRightString(w-margin,h-35,f"V9     /     {i:02d}")
-        c.setStrokeColor(color("B9D6D4"))
-        c.line(margin,45,w-margin,45)
-        c.setFont("body",9)
-        c.drawString(margin,28,"Trương Long     /     Large Language Model")
-        c.drawRightString(w-margin,28,f"{i:02d}   /   {len(pageset):02d}")
-        charts = {
-            2: ("Public • "+("share of submissions" if en else "tỷ lệ bài theo độ phủ đề"),
-                [("Seen types" if en else "Đã có đề mẫu",89/328),
-                 ("Unseen types" if en else "Chưa có đề mẫu",239/328)]),
-            4: ("Macro-F1 • "+("sensitivity" if en else "độ nhạy"),
-                [("Perfect" if en else "Khớp toàn bộ",0.9),
-                 ("Miss one logic" if en else "Bỏ một lỗi logic",0.89565),
-                 ("Miss one array" if en else "Bỏ một lỗi mảng",0.8)]),
-            6: ("Micro-F1 • Mistral 7B",[("Zero-shot",0.10345),("RAG",0.34667)]),
-            8: ("Macro-F1 • "+("fusion" if en else "kết hợp nhãn"),
-                [("V7",0.76340),("V7 OR LoRA",0.56255),("V7 AND LoRA",0.42773)]),
-            9: ("QWK • Task 1",[("Qwen",0.0309),("V2",0.7678)]),
-            11: ("Public • Task 3",[("V4",0.4771),("V5",0.2835),("V6",0.4802)])}
-        graph=charts.get(i)
-        reserve=34+len(graph[1])*16 if graph else 0
-        for step in range(24):
-            fs=13.1-step*.2
-            elements=flow(page,fs,w-2*margin)
-            full=sum(x[2]+x[3] for x in elements)
-            if full<=h-112-reserve:
+def report(name, num):
+    pages = (DOC / (name + ".md")).read_text().strip().split("\n---\n")
+    assert len(pages) == num
+    c = Canvas(str(DOC / (name + ".pdf")), pagesize=A4, invariant=True)
+    c.setTitle(pages[0].splitlines()[0][2:])
+    c.setAuthor("Nhóm đồ án Large Language Model")
+    for idx, page in enumerate(pages, 1):
+        i = idx if num > 1 else 15
+        block(c, L, H - 42, 8, 10, ACCENT)
+        txt(c, L + 16, H - 41, "LARGE  LANGUAGE  MODEL     /     ĐỒ ÁN CAO HỌC", 9, DARK, "H")
+        txt(c, W - L, H - 41, sections[i - 1].upper(), 9, ACCENT, "H", "right")
+        block(c, L, H - 53, B, 0.7, "B5D0D2")
+        for k in range(122, 94, -1):
+            items, space = layout(page, i, k / 10)
+            if space >= 7:
                 break
-        else:
-            raise ValueError(f"Page {i} is too dense")
-        y=h-59
-        extra=min(12,(h-112-full-reserve)/len(elements))
-        for kind,obj,height,pad in elements:
-            y-=height
-            obj.drawOn(c,margin,y)
-            y-=pad+extra
-        if graph:
-            y-=7
-            c.setFont("bold",10.5)
-            c.setFillColor(color(NAVY))
-            c.drawString(margin,y,graph[0])
-            for name,v in graph[1]:
-                y-=16
-                c.setFont("body",10)
-                c.setFillColor(color(INK))
-                c.drawString(margin,y,name)
-                c.drawRightString(w-margin,y,format(v,".4f").replace(".", "." if en else ","))
-                for frac,clr in [(1,SOFT),(v,TEAL)]:
-                    c.setFillColor(color(clr))
-                    c.rect(margin+112,y+1,frac*(w-2*margin-164),8,fill=1,stroke=0)
+        assert space >= 4, (i, k, space)
+        y = H - 68
+        for obj, h, gap in items:
+            y -= min(18, space) * gap
+            if isinstance(obj, str):
+                fig(c, obj, y)
+            else:
+                obj.drawOn(c, L, y - h)
+            y -= h
+        print(name, idx, "body", k / 10, "bottom", round(y, 1), "gap", round(space, 1))
+        block(c, L, 39, B, 0.7, "B5D0D2")
+        txt(c, L, 23, sources[i - 1], 8.4, SUB, "B")
+        txt(c, W - L, 23, f"{idx:02}   /   {num:02}", 9, DARK, "H", "right")
         c.showPage()
     c.save()
 
 
-def box(slide,x,y,w,h,fill):
-    s=slide.shapes.add_shape(MSO_SHAPE.RECTANGLE,*map(Inches,(x,y,w,h)))
-    s.fill.solid()
-    s.fill.fore_color.rgb=RGBColor.from_string(fill)
-    s.line.fill.background()
+def package():
+    if not (DOC / "SLIDES_VI.pdf").is_file():
+        raise FileNotFoundError("PowerPoint PDF export failed")
+    with ZipFile(DOC / "BO_NOP.zip", "w", ZIP_DEFLATED) as z:
+        for filename in ("BAO_CAO_VI.pdf", "MODEL_CARD_VI.pdf", "SLIDES_VI.pptx", "SLIDES_VI.pdf"):
+            z.write(DOC / filename, filename)
 
 
-def label(slide,x,y,w,h,text,size,fg=INK,bold=False,right=False):
-    tb=slide.shapes.add_textbox(*map(Inches,(x,y,w,h))).text_frame
-    tb.word_wrap=True
-    tb.margin_left=tb.margin_right=tb.margin_top=tb.margin_bottom=0
-    tb.vertical_anchor=MSO_ANCHOR.MIDDLE
-    p=tb.paragraphs[0]
-    p.text=text
-    p.alignment=PP_ALIGN.RIGHT if right else PP_ALIGN.LEFT
-    p.font.name="Arial"
-    p.font.size=Pt(size)
-    p.font.bold=bold
-    p.font.color.rgb=RGBColor.from_string(fg)
+if __name__ == "__main__":
+    register()
+    report("BAO_CAO_VI", 14)
+    report("MODEL_CARD_VI", 1)
+    from src.presentation import deck, contribution
 
-
-def slides(source, reports, path, en):
-    deck = Presentation()
-    deck.slide_width=Inches(13.333)
-    deck.slide_height=Inches(7.5)
-    minutes=0
-    for i,line in enumerate(source.read_text(encoding="utf8").strip().splitlines(),1):
-        timing,title,headline,why,rows,closing = line.split("|")
-        minutes+=int(timing)
-        slide=deck.slides.add_slide(deck.slide_layouts[6])
-        box(slide,0,0,13.34,7.5,"F8FAFC")
-        box(slide,0,0,13.34,.1,TEAL)
-        label(slide,.68,.36,10,.36,"TRƯƠNG LONG     /     LARGE LANGUAGE MODEL     /     C++11",12,TEAL,True)
-        label(slide,11,.36,1.6,.35,f"{i:02d}   /   12",13,TEAL,True,True)
-        label(slide,.65,.9,12,1.05,title,30,NAVY,True)
-        box(slide,.67,2.2,4.22,3.56,NAVY)
-        box(slide,.67,2.2,.085,3.56,ORANGE)
-        label(slide,1,2.52,3.67,1.16,headline,34 if len(headline)<=10 else 25,WHITE,True)
-        label(slide,1,3.82,3.5,1.5,why,18,"D8EFEA")
-        for k,row in enumerate(rows.split("~")):
-            term,body=row.split("=",1)
-            y=2.17+1.22*k
-            label(slide,5.33,y,7.24,.4,term,17,TEAL,True)
-            label(slide,5.33,y+.37,7.26,.69,body,16,NAVY)
-        box(slide,.67,6.13,11.97,.86,SOFT)
-        label(slide,.9,6.15,11.47,.79,closing,16,NAVY,True)
-        notes = slide.notes_slide.notes_text_frame
-        indices = {2: (2, 12), 10: (10, 13), 12: (14, 15)}.get(i, (i,))
-        narrative = "\n\n".join(text for j in indices for kind,text in blocks(reports[j-1])
-                                if kind in ("text","lead"))
-        notes.text = f"{timing} s\n{narrative}\n\n{closing}"
-    assert minutes==900 and len(deck.slides)==12
-    deck.save(str(path))
-
-
-if __name__=="__main__":
-    lang=sys.argv[1] if len(sys.argv)>1 else "VI"
-    en=lang=="EN"
-    stem="REPORT_EN" if en else "BAO_CAO_VI"
-    items=pages(stem+".md")
-    assert len(items)==15
-    pdf(items, ROOT/(stem+".pdf"),en)
-    slides(ROOT/("deck_"+lang+".txt"),items,ROOT/("SLIDES_"+lang+".pptx"),en)
-    print("Rendered",stem)
+    deck(DOC)
+    contribution(DOC)
+    with TemporaryDirectory() as d:
+        subprocess.run(
+            [
+                "libreoffice",
+                "-env:UserInstallation=" + Path(d).as_uri(),
+                "--headless",
+                "--convert-to",
+                "pdf",
+                "--outdir",
+                d,
+                str(DOC / "SLIDES_VI.pptx"),
+            ],
+            check=True,
+        )
+        (DOC / "SLIDES_VI.pdf").write_bytes((Path(d) / "SLIDES_VI.pdf").read_bytes())
+    package()

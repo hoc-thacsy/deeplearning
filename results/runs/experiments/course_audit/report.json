@@ -1,0 +1,672 @@
+{
+  "sample": {
+    "n": 32,
+    "by_kind": {
+      "list": 15,
+      "arm": 17
+    },
+    "levels": {
+      "2": 18,
+      "1": 4,
+      "3": 10
+    },
+    "empty": 0,
+    "comment_only": 1,
+    "duplicate_nonempty_excess": 0,
+    "median_lines": 56.0,
+    "task1_missing": {
+      "compile_log": 32,
+      "test_report": 32
+    },
+    "task2_missing": {
+      "compile_log": 32,
+      "test_report": 32
+    },
+    "task3_labels_supplied": 32,
+    "constraints": {
+      "exams": 2,
+      "affected_exams": 0,
+      "ranges_without_operators": 0,
+      "affected_programs": 0,
+      "explicit_armstrong_bounds": 17
+    },
+    "affected_kinds": {},
+    "p1": {
+      "gcc11": {
+        "passed": 4,
+        "compile_failed": 3,
+        "blocked": 8
+      },
+      "gcc15": {
+        "passed": 4,
+        "compile_failed": 3,
+        "blocked": 8
+      },
+      "different_status": 0
+    },
+    "blocked_csv": {
+      "n": 8,
+      "prefilled_only": 0,
+      "counts": {
+        "other_failures": 1,
+        "both_ok": 1,
+        "conversion": 3,
+        "count": 1,
+        "count_crash": 1,
+        "unmeasured": 1
+      }
+    },
+    "sensitivity": {
+      "support": {
+        "Lỗi biên dịch": 6,
+        "Lỗi nhập/xuất": 2,
+        "Lỗi logic": 12,
+        "Lỗi vòng lặp": 6,
+        "Lỗi mảng/chuỗi": 1,
+        "Lỗi hàm": 5,
+        "Lỗi edge case": 0,
+        "Lỗi thuật toán": 4,
+        "Lỗi hard-code": 3,
+        "Lỗi style": 2
+      },
+      "total": 41,
+      "cardinality": {
+        "1": 16,
+        "2": 11,
+        "0": 4,
+        "3": 1
+      },
+      "perfect_macro": 0.9,
+      "perfect_micro": 1.0,
+      "perfect_minus_one": {
+        "Lỗi biên dịch": {
+          "macro": 0.89091,
+          "micro": 0.98765
+        },
+        "Lỗi nhập/xuất": {
+          "macro": 0.86667,
+          "micro": 0.98765
+        },
+        "Lỗi logic": {
+          "macro": 0.89565,
+          "micro": 0.98765
+        },
+        "Lỗi vòng lặp": {
+          "macro": 0.89091,
+          "micro": 0.98765
+        },
+        "Lỗi mảng/chuỗi": {
+          "macro": 0.8,
+          "micro": 0.98765
+        },
+        "Lỗi hàm": {
+          "macro": 0.88889,
+          "micro": 0.98765
+        },
+        "Lỗi thuật toán": {
+          "macro": 0.88571,
+          "micro": 0.98765
+        },
+        "Lỗi hard-code": {
+          "macro": 0.88,
+          "micro": 0.98765
+        },
+        "Lỗi style": {
+          "macro": 0.86667,
+          "micro": 0.98765
+        }
+      }
+    },
+    "third_matches_second": 32,
+    "scores": {
+      "8": 1,
+      "9": 4,
+      "0": 3,
+      "1": 6,
+      "2": 3,
+      "6": 1,
+      "7": 8,
+      "10": 5,
+      "3": 1
+    },
+    "cross_checks": {
+      "zero_compilable": 6,
+      "zero_compilable_quality_only": 3,
+      "full_score_with_style": 1
+    },
+    "feedback_checks": {
+      "1": {
+        "n": 4,
+        "audit_flags": 0,
+        "leakage_flags": 0,
+        "median_words": 18.0
+      },
+      "2": {
+        "n": 18,
+        "audit_flags": 0,
+        "leakage_flags": 0,
+        "median_words": 52.5
+      },
+      "3": {
+        "n": 10,
+        "audit_flags": 0,
+        "leakage_flags": 0,
+        "median_words": 70.5
+      }
+    },
+    "blocked_errors": {
+      "n": 8,
+      "above_one_gold": 5,
+      "above_one_pred": 0,
+      "pred_is_one": 8,
+      "abs_sum": 21,
+      "squared_sum": 127,
+      "abs_ge3": 3
+    },
+    "task2_source": "gcc11_replay",
+    "evaluation": {
+      "all": {
+        "task1_v11": {
+          "n": 32,
+          "qwk": 0.8375,
+          "mae": 0.8125,
+          "abs>=3": 4,
+          "exact": 25,
+          "under": 7,
+          "over": 0,
+          "abs_sum": 26,
+          "squared_sum": 144,
+          "error_histogram": {
+            "0": 25,
+            "-1": 3,
+            "-5": 1,
+            "-6": 1,
+            "-8": 1,
+            "-4": 1
+          },
+          "exact_dimensions": {
+            "compilable": 31,
+            "io_format": 28,
+            "logic": 26,
+            "edge_case": 27,
+            "complexity": 29,
+            "code_quality": 29
+          }
+        },
+        "task2_v11": {
+          "macro": 0.77674,
+          "micro": 0.85057,
+          "macro_present": 0.86306,
+          "exact": 22,
+          "hamming": 0.04063,
+          "sample_f1": 0.88854,
+          "fp": 9,
+          "fn": 4,
+          "per_label": {
+            "Lỗi biên dịch": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "Lỗi nhập/xuất": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.6667,
+              "recall": 1.0,
+              "f1": 0.8,
+              "support": 2
+            },
+            "Lỗi logic": {
+              "tp": 11,
+              "fp": 3,
+              "fn": 1,
+              "precision": 0.7857,
+              "recall": 0.9167,
+              "f1": 0.8462,
+              "support": 12
+            },
+            "Lỗi vòng lặp": {
+              "tp": 4,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.8,
+              "recall": 0.6667,
+              "f1": 0.7273,
+              "support": 6
+            },
+            "Lỗi mảng/chuỗi": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "Lỗi hàm": {
+              "tp": 4,
+              "fp": 2,
+              "fn": 1,
+              "precision": 0.6667,
+              "recall": 0.8,
+              "f1": 0.7273,
+              "support": 5
+            },
+            "Lỗi edge case": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            },
+            "Lỗi thuật toán": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "Lỗi hard-code": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 3
+            },
+            "Lỗi style": {
+              "tp": 2,
+              "fp": 2,
+              "fn": 0,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6667,
+              "support": 2
+            }
+          }
+        },
+        "task3_v13": {
+          "macro": 0.70027,
+          "micro": 0.77551,
+          "macro_present": 0.77809,
+          "exact": 15,
+          "hamming": 0.06875,
+          "sample_f1": 0.75417,
+          "fp": 19,
+          "fn": 3,
+          "per_label": {
+            "Lỗi biên dịch": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "Lỗi nhập/xuất": {
+              "tp": 2,
+              "fp": 2,
+              "fn": 0,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6667,
+              "support": 2
+            },
+            "Lỗi logic": {
+              "tp": 11,
+              "fp": 8,
+              "fn": 1,
+              "precision": 0.5789,
+              "recall": 0.9167,
+              "f1": 0.7097,
+              "support": 12
+            },
+            "Lỗi vòng lặp": {
+              "tp": 5,
+              "fp": 2,
+              "fn": 1,
+              "precision": 0.7143,
+              "recall": 0.8333,
+              "f1": 0.7692,
+              "support": 6
+            },
+            "Lỗi mảng/chuỗi": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6667,
+              "support": 1
+            },
+            "Lỗi hàm": {
+              "tp": 4,
+              "fp": 3,
+              "fn": 1,
+              "precision": 0.5714,
+              "recall": 0.8,
+              "f1": 0.6667,
+              "support": 5
+            },
+            "Lỗi edge case": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            },
+            "Lỗi thuật toán": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "Lỗi hard-code": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571,
+              "support": 3
+            },
+            "Lỗi style": {
+              "tp": 2,
+              "fp": 2,
+              "fn": 0,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6667,
+              "support": 2
+            }
+          }
+        }
+      },
+      "without_near": {
+        "task1_v11": {
+          "n": 31,
+          "qwk": 0.8311,
+          "mae": 0.8387,
+          "abs>=3": 4,
+          "exact": 24,
+          "under": 7,
+          "over": 0,
+          "abs_sum": 26,
+          "squared_sum": 144,
+          "error_histogram": {
+            "0": 24,
+            "-1": 3,
+            "-5": 1,
+            "-6": 1,
+            "-8": 1,
+            "-4": 1
+          },
+          "exact_dimensions": {
+            "compilable": 30,
+            "io_format": 27,
+            "logic": 25,
+            "edge_case": 26,
+            "complexity": 28,
+            "code_quality": 28
+          }
+        },
+        "task2_v11": {
+          "macro": 0.7634,
+          "micro": 0.84706,
+          "macro_present": 0.84824,
+          "exact": 21,
+          "hamming": 0.04194,
+          "sample_f1": 0.88495,
+          "fp": 9,
+          "fn": 4
+        },
+        "task3_v13": {
+          "macro": 0.68597,
+          "micro": 0.77895,
+          "macro_present": 0.76219,
+          "exact": 15,
+          "hamming": 0.06774,
+          "sample_f1": 0.75699,
+          "fp": 18,
+          "fn": 3
+        }
+      },
+      "arm": {
+        "task1_v11": {
+          "n": 17,
+          "qwk": 0.9535,
+          "mae": 0.2353,
+          "abs>=3": 1,
+          "exact": 16,
+          "under": 1,
+          "over": 0,
+          "abs_sum": 4,
+          "squared_sum": 16,
+          "error_histogram": {
+            "0": 16,
+            "-4": 1
+          },
+          "exact_dimensions": {
+            "compilable": 16,
+            "io_format": 17,
+            "logic": 16,
+            "edge_case": 16,
+            "complexity": 17,
+            "code_quality": 17
+          }
+        },
+        "task2_v11": {
+          "macro": 0.55429,
+          "micro": 0.77551,
+          "macro_present": 0.79183,
+          "exact": 9,
+          "hamming": 0.06471,
+          "sample_f1": 0.82941,
+          "fp": 7,
+          "fn": 4
+        },
+        "task3_v13": {
+          "macro": 0.54548,
+          "micro": 0.72727,
+          "macro_present": 0.68185,
+          "exact": 5,
+          "hamming": 0.08824,
+          "sample_f1": 0.64314,
+          "fp": 12,
+          "fn": 3
+        }
+      },
+      "list": {
+        "task1_v11": {
+          "n": 15,
+          "qwk": 0.7139,
+          "mae": 1.4667,
+          "abs>=3": 3,
+          "exact": 9,
+          "under": 6,
+          "over": 0,
+          "abs_sum": 22,
+          "squared_sum": 128,
+          "error_histogram": {
+            "0": 9,
+            "-1": 3,
+            "-5": 1,
+            "-6": 1,
+            "-8": 1
+          },
+          "exact_dimensions": {
+            "compilable": 15,
+            "io_format": 11,
+            "logic": 10,
+            "edge_case": 11,
+            "complexity": 12,
+            "code_quality": 12
+          }
+        },
+        "task2_v11": {
+          "macro": 0.69091,
+          "micro": 0.94737,
+          "macro_present": 0.86364,
+          "exact": 13,
+          "hamming": 0.01333,
+          "sample_f1": 0.95556,
+          "fp": 2,
+          "fn": 0
+        },
+        "task3_v13": {
+          "macro": 0.62264,
+          "micro": 0.83721,
+          "macro_present": 0.77829,
+          "exact": 10,
+          "hamming": 0.04667,
+          "sample_f1": 0.88,
+          "fp": 7,
+          "fn": 0
+        }
+      }
+    }
+  },
+  "public": {
+    "n": 328,
+    "by_kind": {
+      "name": 73,
+      "arm": 58,
+      "uniq": 73,
+      "list": 31,
+      "tree": 43,
+      "battle": 50
+    },
+    "levels": {
+      "2": 163,
+      "3": 50,
+      "1": 115
+    },
+    "empty": 2,
+    "comment_only": 2,
+    "duplicate_nonempty_excess": 1,
+    "median_lines": 44.0,
+    "task1_missing": {
+      "compile_log": 328,
+      "test_report": 328
+    },
+    "task2_missing": {
+      "compile_log": 328,
+      "test_report": 328
+    },
+    "task3_labels_supplied": 0,
+    "constraints": {
+      "exams": 6,
+      "affected_exams": 2,
+      "ranges_without_operators": 3,
+      "affected_programs": 131,
+      "explicit_armstrong_bounds": 0
+    },
+    "affected_kinds": {
+      "arm": {
+        "exams": 1,
+        "affected_exams": 1,
+        "ranges_without_operators": 1,
+        "affected_programs": 58,
+        "explicit_armstrong_bounds": 0
+      },
+      "uniq": {
+        "exams": 1,
+        "affected_exams": 1,
+        "ranges_without_operators": 2,
+        "affected_programs": 73,
+        "explicit_armstrong_bounds": 0
+      }
+    },
+    "unseen_kind": 239,
+    "p1": {
+      "gcc11": {
+        "compile_failed": 63,
+        "blocked": 40,
+        "passed": 21
+      },
+      "gcc15": {
+        "compile_failed": 63,
+        "blocked": 38,
+        "passed": 23
+      },
+      "different_status": 2
+    },
+    "blocked_csv": {
+      "n": 38,
+      "prefilled_only": 0,
+      "counts": {
+        "conversion": 4,
+        "count_crash": 5,
+        "other_failures": 12,
+        "unavailable": 4,
+        "count": 1,
+        "unmeasured": 2,
+        "no_count_parameter": 10
+      }
+    },
+    "prediction_rows": {
+      "task1_v11": 328,
+      "task2_v11": 328,
+      "task3_v13": 328
+    },
+    "label_disagreements_t2_t3": 65,
+    "feedback_checks": {
+      "1": {
+        "n": 115,
+        "audit_flags": 0,
+        "leakage_flags": 0,
+        "median_words": 15
+      },
+      "2": {
+        "n": 163,
+        "audit_flags": 0,
+        "leakage_flags": 0,
+        "median_words": 31
+      },
+      "3": {
+        "n": 50,
+        "audit_flags": 0,
+        "leakage_flags": 0,
+        "median_words": 47.5
+      }
+    }
+  },
+  "requests": {
+    "requested": 700,
+    "matched": 328,
+    "extra": 372,
+    "all_levels": {
+      "1": 177,
+      "2": 376,
+      "3": 147
+    },
+    "extra_levels": {
+      "1": 62,
+      "2": 213,
+      "3": 97
+    }
+  },
+  "overlap": {
+    "exact_clean": 0,
+    "near_threshold": 0.85,
+    "flagged_sample_rows": 1,
+    "max_cross_jaccard": 0.88485,
+    "near_sample_pairs": 0
+  }
+}

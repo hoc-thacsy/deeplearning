@@ -2,6 +2,8 @@
 
 [Đề bài](data/debai.md) · [Chuẩn bị dữ liệu](data/README.md) · [Tái lập](docs/REPRODUCE.md) · [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Kế hoạch tiếp theo](docs/KE_HOACH_TOP_1.md)
 
+[Tải bộ báo cáo 19/12](docs/BO_NOP.zip) · [Báo cáo 14 trang](docs/BAO_CAO_VI.pdf) · [PowerPoint](docs/SLIDES_VI.pptx) · [Thẻ mô hình](docs/MODEL_CARD_VI.pdf) · [Bảng đóng góp riêng](docs/DONG_GOP.docx)
+
 ## Tìm tệp
 
 | Thư mục | Nội dung |
@@ -17,15 +19,15 @@
 
 | Task | Mã nguồn | Điểm đã ghi nhận | Hạng |
 |---|---|---|---|
-| Chấm rubric | [V8](src/experiments/task1_v8.py) | QWK 0,9090 (+0,0061) | 2 |
+| Chấm rubric | [V11](src/experiments/task1_v11.py) | QWK 0,9146 (+0,0056) | 2 |
 | Phân loại lỗi | [V11](src/experiments/task2_v11.py) | Macro-F1 0,3665 | 1 |
-| Phản hồi tiếng Việt | [V12](src/experiments/task3_v11.py) | 0,5099 (+0,0465) | 2 |
+| Phản hồi tiếng Việt | [V13](src/experiments/task3_v13.py) | 0,5114 (+0,0015) | 2 |
 
-**Hạng 1/8 public**, trung bình 1,67. Hạng chính thức phụ thuộc tập private. [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Thí nghiệm V8 và V12](docs/CAI_TIEN_V8_V12.md).
+**Hạng 1/8 public**, trung bình 1,67. Hạng chính thức phụ thuộc tập private. [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Task 1 V11](docs/TASK1_V11.md) · [Task 3 V13](docs/TASK3_V13.md).
 
 ## Lấy kết quả ngay sau khi clone
 
-[Task 1 V8](results/NOP_BAI/01_TOT_NHAT/Task1_V8_0.9090/predictions.json) · [Task 2 V11](results/NOP_BAI/01_TOT_NHAT/Task2_V11_0.3665/predictions.json) · [Task 3 V12](results/NOP_BAI/01_TOT_NHAT/Task3_V12_0.5099/predictions.json) · [ZIP cả ba](results/NOP_BAI/01_TOT_NHAT/V8_V11_V12.zip). Các tệp có sẵn trong Git. Có thể kiểm tra bằng Python 3.10+ mà không cài thêm thư viện hoặc chạy mô hình.
+[Task 1 V11](results/NOP_BAI/01_TOT_NHAT/Task1_V11_0.9146/predictions.json) · [Task 2 V11](results/NOP_BAI/01_TOT_NHAT/Task2_V11_0.3665/predictions.json) · [Task 3 V13](results/NOP_BAI/01_TOT_NHAT/Task3_V13_0.5114/predictions.json) · [ZIP cả ba](results/NOP_BAI/01_TOT_NHAT/V11_V11_V13.zip). Các tệp có sẵn trong Git. Có thể kiểm tra bằng Python 3.10+ mà không cài thêm thư viện hoặc chạy mô hình.
 
 ```bash
 python -m src.verify_submissions --current
@@ -36,7 +38,11 @@ Chỉ khi muốn xem lại các tệp trung gian, dùng `python -m src.portable_
 
 ## Ứng viên chưa nộp
 
-Ưu tiên [Task 3 V13](docs/TASK3_V13.md), sau đó cân nhắc [Task 1 V11](docs/TASK1_V11.md). [ZIP hai tệp thử](results/NOP_BAI/02_THU_NGHIEM/V11_V13.zip) nằm riêng với các tệp đã đạt điểm. [Kế hoạch](docs/KE_HOACH_TOP_1.md).
+[Task 3 V14](docs/TASK3_V14.md) tăng F1 nhãn trên một mẫu thật. [Task 1 V12](docs/TASK1_V12.md) chỉ thay bảy bài, cận trên có điều kiện thấp hơn hạng nhất. [Kế hoạch](docs/KE_HOACH_TOP_1.md) đề xuất giữ bộ 12:01.
+
+## Tái lập bộ public 12:01 bằng một lệnh
+
+Trên Linux đã cài g++, Bubblewrap, thư viện Python và [dữ liệu lớp](data/README.md), chạy `python -m src.replay_1201`. Lệnh dùng cache trong Git và phiên bản nền, tính lại các bước cuối trong thư mục tạm và kiểm tra ba mã SHA-256. Không cần tải mô hình. Các lệnh `--best-public` và `-BestPublic` dưới đây thuộc đợt cũ 18/12.
 
 ## Chạy từ thư mục gốc
 
@@ -58,10 +64,8 @@ python -m unittest -q
 
 Xem [hướng dẫn tái lập](docs/REPRODUCE.md) để chạy từng bước, huấn luyện LoRA và xử lý tập private. Mã nguồn dùng [đường dẫn chung](src/paths.py). Git lưu các kết quả đã chọn và bản nén thí nghiệm. Mã nguồn sinh viên, dữ liệu gốc của lớp và trọng số mô hình nằm ngoài Git.
 
-## Hồ sơ báo cáo ngày 18/12
+## Hồ sơ báo cáo ngày 19/12
 
-Các bản PDF và slide ghi nhận đợt trước. [Kết quả ngày 19/12](results/BANG_XEP_HANG_3_TASK.md) được cập nhật riêng.
-
-- Tiếng Việt · [Báo cáo](docs/BAO_CAO_VI.pdf) · [Slide](docs/SLIDES_VI.pptx) · [Thẻ mô hình](docs/MODEL_CARD_VI.md) · [Hỏi đáp](docs/HOI_DAP.md) · [Cách trình bày](docs/CACH_TRINH_BAY_VI.md)
-- English · [Report](docs/REPORT_EN.pdf) · [Slides](docs/SLIDES_EN.pptx) · [Model card](docs/MODEL_CARD_EN.md) · [Q&A](docs/QA_EN.md)
-- [Bảng đóng góp](docs/DONG_GOP.md) · [Bản thảo tiếng Việt](docs/BAO_CAO_VI.md) · [English draft](docs/REPORT_EN.md)
+- [Bản thảo](docs/BAO_CAO_VI.md) · [Slide PDF](docs/SLIDES_VI.pdf) · [Kịch bản 15 phút](docs/CACH_TRINH_BAY_VI.md) · [Hỏi đáp 10 phút](docs/HOI_DAP.md)
+- [Kiểm toán dữ liệu và thước đo](docs/KIEM_TOAN_DU_LIEU.md) · [Số liệu tổng hợp](results/runs/experiments/course_audit/report.json)
+- [Hồ sơ 18/12, bao gồm bản tiếng Anh cũ](archive/docs/2026-12-18/). Các tài liệu trong thư mục này dùng số liệu của đợt trước.

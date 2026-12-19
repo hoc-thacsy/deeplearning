@@ -1,6 +1,6 @@
 # Task 1 V8 và Task 3 V12 · Thử nghiệm ngày 19/12/2026
 
-**Cập nhật sau khi nộp lúc 11:40.** [Task 1 V8](../results/NOP_BAI/01_TOT_NHAT/Task1_V8_0.9090/predictions.json) đạt 0,9090 (+0,0061) và [Task 3 V12](../results/NOP_BAI/01_TOT_NHAT/Task3_V12_0.5099/predictions.json) đạt 0,5099 (+0,0465). Task 2 V11 giữ 0,3665. Tổng hạng chuyển từ 2/8 lên 1/8. [Bảng public](../results/BANG_XEP_HANG_3_TASK.md) · [Bản sao ba tệp](../results/NOP_BAI/01_TOT_NHAT/V8_V11_V12.zip). Các phân tích bên dưới ghi nhận thí nghiệm trước lần nộp này.
+**Cập nhật sau khi nộp lúc 11:40.** [Task 1 V8](../results/NOP_BAI/03_DA_NOP/2026-12-19_1140/Task1_V8_0.9090/predictions.json) đạt 0,9090 (+0,0061) và [Task 3 V12](../results/NOP_BAI/03_DA_NOP/2026-12-19_1140/Task3_V12_0.5099/predictions.json) đạt 0,5099 (+0,0465). Task 2 V11 giữ 0,3665. Tổng hạng chuyển từ 2/8 lên 1/8. [Bảng public](../results/BANG_XEP_HANG_3_TASK.md) · [Bản sao ba tệp](../results/NOP_BAI/03_DA_NOP/2026-12-19_1140/V8_V11_V12.zip). Các phân tích bên dưới ghi nhận thí nghiệm trước lần nộp này.
 
 | Tệp | Thay đổi so với bản đã nộp | Đầu SHA-256 |
 |---|---|---|

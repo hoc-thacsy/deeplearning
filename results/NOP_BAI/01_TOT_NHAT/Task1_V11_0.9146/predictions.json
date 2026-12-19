@@ -19,12 +19,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 2,
+        "logic": 1,
         "edge_case": 1,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 7
+      "total_score": 6
     }
   },
   {
@@ -186,13 +186,13 @@
     "output": {
       "rubric": {
         "compilable": 1,
-        "io_format": 1,
-        "logic": 0,
-        "edge_case": 0,
+        "io_format": 0,
+        "logic": 2,
+        "edge_case": 1,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 4
+      "total_score": 6
     }
   },
   {
@@ -285,12 +285,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 2,
+        "logic": 1,
         "edge_case": 0,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 6
+      "total_score": 5
     }
   },
   {
@@ -341,12 +341,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 0,
-        "logic": 2,
+        "logic": 3,
         "edge_case": 1,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 6
+      "total_score": 7
     }
   },
   {
@@ -649,12 +649,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 3,
+        "logic": 4,
         "edge_case": 1,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 8
+      "total_score": 9
     }
   },
   {
@@ -705,12 +705,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 2,
+        "logic": 3,
         "edge_case": 1,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 7
+      "total_score": 8
     }
   },
   {
@@ -761,12 +761,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 2,
+        "logic": 1,
         "edge_case": 1,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 7
+      "total_score": 6
     }
   },
   {
@@ -1867,12 +1867,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 3,
+        "logic": 4,
         "edge_case": 1,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 8
+      "total_score": 9
     }
   },
   {
@@ -1909,12 +1909,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 3,
+        "logic": 4,
         "edge_case": 1,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 8
+      "total_score": 9
     }
   },
   {
@@ -1953,10 +1953,10 @@
         "io_format": 1,
         "logic": 4,
         "edge_case": 1,
-        "complexity": 0,
+        "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 8
+      "total_score": 9
     }
   },
   {
@@ -2091,12 +2091,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 3,
+        "logic": 4,
         "edge_case": 1,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 8
+      "total_score": 9
     }
   },
   {
@@ -2120,11 +2120,11 @@
         "compilable": 1,
         "io_format": 1,
         "logic": 4,
-        "edge_case": 1,
+        "edge_case": 2,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 9
+      "total_score": 10
     }
   },
   {
@@ -2190,11 +2190,11 @@
         "compilable": 1,
         "io_format": 1,
         "logic": 4,
-        "edge_case": 1,
+        "edge_case": 2,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 9
+      "total_score": 10
     }
   },
   {
@@ -2371,12 +2371,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 3,
+        "logic": 4,
         "edge_case": 1,
         "complexity": 0,
         "code_quality": 1
       },
-      "total_score": 7
+      "total_score": 8
     }
   },
   {
@@ -2525,12 +2525,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 3,
+        "logic": 4,
         "edge_case": 1,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 8
+      "total_score": 9
     }
   },
   {
@@ -2581,12 +2581,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 2,
+        "logic": 1,
         "edge_case": 1,
-        "complexity": 1,
+        "complexity": 0,
         "code_quality": 1
       },
-      "total_score": 7
+      "total_score": 5
     }
   },
   {
@@ -2595,12 +2595,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 2,
+        "logic": 1,
         "edge_case": 1,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 7
+      "total_score": 6
     }
   },
   {
@@ -2623,12 +2623,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 2,
+        "logic": 3,
         "edge_case": 1,
         "complexity": 0,
         "code_quality": 1
       },
-      "total_score": 6
+      "total_score": 7
     }
   },
   {
@@ -2637,12 +2637,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 3,
+        "logic": 4,
         "edge_case": 1,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 8
+      "total_score": 9
     }
   },
   {
@@ -2693,12 +2693,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 0,
-        "logic": 2,
+        "logic": 1,
         "edge_case": 0,
         "complexity": 0,
         "code_quality": 1
       },
-      "total_score": 4
+      "total_score": 3
     }
   },
   {
@@ -2833,12 +2833,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 2,
+        "logic": 3,
         "edge_case": 1,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 7
+      "total_score": 8
     }
   },
   {
@@ -4081,10 +4081,10 @@
         "io_format": 1,
         "logic": 2,
         "edge_case": 0,
-        "complexity": 0,
+        "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 5
+      "total_score": 6
     }
   },
   {
@@ -4108,11 +4108,11 @@
         "compilable": 1,
         "io_format": 1,
         "logic": 2,
-        "edge_case": 0,
+        "edge_case": 1,
         "complexity": 0,
         "code_quality": 1
       },
-      "total_score": 5
+      "total_score": 6
     }
   },
   {
@@ -4221,10 +4221,10 @@
         "io_format": 1,
         "logic": 1,
         "edge_case": 0,
-        "complexity": 0,
+        "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 4
+      "total_score": 5
     }
   },
   {
@@ -4415,12 +4415,12 @@
       "rubric": {
         "compilable": 1,
         "io_format": 1,
-        "logic": 2,
-        "edge_case": 1,
+        "logic": 3,
+        "edge_case": 2,
         "complexity": 1,
         "code_quality": 1
       },
-      "total_score": 7
+      "total_score": 9
     }
   },
   {

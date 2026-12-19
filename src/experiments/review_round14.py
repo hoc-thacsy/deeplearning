@@ -9,15 +9,15 @@ from src.paths import RELEASE, RUNS
 from src.quickcheck import load, read, require, validate
 from src.reproduce_best import feedback_level
 from src.submission_archive import digest
-from src.verify_submissions import CURRENT, current_files
+from src.verify_submissions import BASE_1140, files_1140, CURRENT, current_files
 
 OUT = RUNS / "experiments/round14"
 MODEL_HASH = "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
 
 
-def prepare(trial):
-    prev = current_files()[2]
-    require(digest(prev) == CURRENT[2][3], "Wrong V12")
+def prepare(trial, latest=False):
+    prev = (current_files() if latest else files_1140())[2]
+    require(digest(prev) == (CURRENT if latest else BASE_1140)[2][3], "Wrong comparison")
     exams, _, space, tables, files = load(RELEASE)
     old, new = [validate(read(p), set(files), 3, {}, space["taxonomy_error"]) for p in (prev,trial)]
     inputs = list(pairs.controls())
@@ -49,13 +49,16 @@ def prepare(trial):
                                                        excluded=skipped)
 
 
-def main(port,draft):
+def main(port,draft,latest=False):
     trial = (OUT/"draft" if draft else OUT.parent/"task3_v13")/"predictions.json"
-    data, manifest = prepare(trial)
+    if latest:
+        require(not draft, "V14 has no draft comparison")
+        trial = OUT.parent/"task3_v14/predictions.json"
+    data, manifest = prepare(trial, latest)
     prompt = pairs.SYSTEM.replace("Hai phản hồi A và B có cùng nhãn dự đoán.",
                                   "Chỉ so sánh lời nhận xét A và B, không đánh giá nhãn.")
     for teaching in ([False] if draft else [False,True]):
-        out = OUT/("draft_review" if draft else "teaching" if teaching else "review")
+        out = (OUT.with_name("round15") if latest else OUT)/("draft_review" if draft else "teaching" if teaching else "review")
         out.mkdir(exist_ok=True, parents=True)
         with patch.object(pairs, "SYSTEM", prompt):
             pairs.evaluate(port,dict(data,teaching=teaching),out)
@@ -67,5 +70,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=11583)
     parser.add_argument("--draft", action="store_true")
+    parser.add_argument("--v14",action="store_true",help="Compare V13 and V14")
     args = parser.parse_args()
-    main(args.port,args.draft)
+    main(args.port,args.draft,args.v14)

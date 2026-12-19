@@ -1,0 +1,66 @@
+"""Recompute the last decision stages from frozen earlier baselines in a fresh folder."""
+
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from time import perf_counter
+
+from src.paths import PROJECT_ROOT, RELEASE, SAMPLE, LEVELS_FILE, RESULTS_DIR
+from src.quickcheck import require
+from src.verify_submissions import CURRENT, check_bundle
+
+
+def main():
+    check_bundle()
+    require(all(p.exists() for p in (RELEASE, SAMPLE, LEVELS_FILE)), "Supply the course inputs first")
+    require(shutil.which("g++") and shutil.which("bwrap"), "C++11 and Bubblewrap required")
+    start = perf_counter()
+    with TemporaryDirectory(prefix="replay_1201_") as tmp:
+        root = Path(tmp)
+        env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", COURSE_PRIVATE="0")
+        env.pop("PYTHONPATH", None)
+        shutil.copytree(PROJECT_ROOT / "src", root / "src", ignore=shutil.ignore_patterns("__pycache__"))
+        (root / "data").symlink_to(PROJECT_ROOT / "data", target_is_directory=True)
+        for folder in ("portable", "NOP_BAI"):
+            shutil.copytree(RESULTS_DIR / folder, root / "results" / folder)
+
+        def call(module, *args):
+            t = perf_counter()
+            proc = subprocess.run(
+                [sys.executable, "-m", "src." + module, *args],
+                cwd=root,
+                env=env,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+            )
+            if proc.returncode:
+                raise RuntimeError(module + " failed\n" + proc.stdout[-1800:])
+            print(module, round(perf_counter() - t, 2), "s", flush=True)
+
+        call("portable_results", "restore")
+        runs = root / "results/runs/experiments"
+        # Discard only the temporary copies of the outputs under test.
+        for name in ("task1_v9", "task1_v10", "task1_v11", "task2_v11", "task3_v13"):
+            (runs / name / "predictions.json").unlink()
+        for name, *_ in CURRENT:
+            (root / "results/NOP_BAI/02_THU_NGHIEM" / name / "predictions.json").unlink()
+        for name in ("task1_v9", "task1_v10", "task1_v11", "task2_v11", "task3_v13"):
+            call("experiments." + name)
+        for name, _, _, expected in CURRENT:
+            payload = (runs / name.lower() / "predictions.json").read_bytes()
+            require(
+                len(json.loads(payload)) == 328 and sha256(payload).hexdigest() == expected,
+                "Mismatched result " + name,
+            )
+            print("OK", name, expected)
+    print("Total elapsed", round(perf_counter() - start, 2), "s")
+
+
+if __name__ == "__main__":
+    main()

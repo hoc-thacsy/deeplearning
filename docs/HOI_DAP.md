@@ -1,25 +1,41 @@
-# Hỏi đáp dự kiến • 10 phút
+# Hỏi đáp dự kiến trong 10 phút
 
-[Hướng dẫn trình bày theo tiêu chí chấm](CACH_TRINH_BAY_VI.md). Phần trình bày chính có 12 slide, tổng 900 giây. Ghi chú trong mỗi slide nêu thời lượng và nội dung gợi ý. Dành khoảng hai phút cho mỗi chủ đề dưới đây.
+## 1. Mô hình ngôn ngữ đóng vai trò gì?
 
-## 1. LLM đóng góp gì khi luật đạt điểm cao hơn?
+Qwen2.5-Coder 1.5B đưa ra tín hiệu chẩn đoán bên cạnh kết quả chạy. Trong phép tắt và bật lại tín hiệu này của V7, số nhãn bỏ sót giảm từ 6 xuống 4. Cả hai cấu hình đều đúng toàn bộ nhãn ở 21/32 bài. Chưa có đối chứng ẩn cho riêng thành phần này ở V11.
 
-Khi giữ nguyên bằng chứng thực thi và tắt tín hiệu Qwen, Macro-F1 giảm từ 0,76340 còn 0,73795 trên 32 mẫu. Có 15 bài public đổi dự đoán. Chưa có điểm public của nhánh tắt LLM. Qwen giúp đề xuất nguyên nhân, còn bộ kiểm thử xác nhận triệu chứng quan sát được.
+## 2. Tinh chỉnh mô hình nào và tại sao không chọn nó cho bản cuối?
 
-## 2. Vì sao fine-tune mà không chọn LoRA làm bộ chấm cuối?
+Qwen2.5-Coder 0.5B với LoRA hạng 8 và đầu phân loại học trên 439 biến thể tổng hợp của 15 chương trình gốc. Theo nhật ký, Macro-F1 trên mẫu đạt 0,32516. Hệ thống kết hợp V7 đạt 0,76340 nhưng luật đã được phát triển trên mẫu. Không thể suy rộng kết quả này thành ưu thế chung của luật. Chưa có tệp trọng số LoRA ở bản sao hiện tại.
 
-LoRA cập nhật 4.408.074 tham số và đã được lưu, nạp lại, kiểm tra xác suất. Macro-F1 đạt 0,32516 trên bài thật khi chỉ học tổng hợp. Ghép nhãn theo phép hợp làm số lượt gán thừa tăng lên 41, phép giao làm số lượt bỏ sót tăng lên 18. Kết quả này chưa hỗ trợ thay V7.
+## 3. Phát hiện nào trong dữ liệu có thể kiểm chứng trực tiếp?
 
-## 3. Hai phát hiện về dữ liệu và chỉ số có chắc là lỗi hệ thống chấm?
+Ở 32/32 bài mẫu, trường nhãn đầu vào Task 3 khớp đáp án Task 2. Trên public trường này vắng mặt. Phép thử sao chép chỉ dùng để kiểm toán. Bộ dự đoán tự chẩn đoán nhãn từ đề và mã. Hai đề public cũng mất dấu so sánh ở ba khoảng số. 131 là số bài dùng hai đề này, chưa biết bao nhiêu bài thực sự bị ảnh hưởng khi chấm.
 
-Có thể kiểm chứng rằng nhãn trong đầu vào Task 3 mẫu trùng đáp án Task 2 ở 32/32 bài và biến mất ở public. Đây là nguy cơ rò rỉ nếu dùng sai trường. Trần 0,90 chỉ đúng với mẫu và quy ước tính cục bộ chia cho 10, không đủ thông tin kết luận máy chủ dùng cùng quy ước. Đề xuất chuẩn hóa lược đồ và công bố cách xử lý nhãn không có mẫu dương.
+## 4. Vì sao dự đoán đúng hết vẫn chỉ đạt Macro-F1 bằng 0,9?
 
-## 4. Vì sao V9 giúp lên hạng 1 và bằng chứng có đủ mạnh chưa?
+Theo bộ đo cục bộ, lớp ca biên không có mẫu dương và cũng không được dự đoán thì có F1 bằng 0. Chín lớp khác đạt 1. Điểm trung bình mười lớp bằng 0,9. Cần công bố số mẫu dương và cách xử lý mẫu số bằng 0. Chưa xác minh mã chấm của máy chủ.
 
-V9 hơn V7 0,0019 Macro-F1 khi bỏ đúng hai nhãn nhập/xuất trên 328 bài. V9 cao hơn V8 0,0119 vì còn gỡ bốn nhãn hard-code. Mức 0,3631 vừa vượt mốc 0,3630, đưa trung bình ba hạng về 2,00 khi Task 3 còn đứng thứ ba. Hiện Task 3 đứng thứ tư, trung bình 2,33 bằng nhóm đầu. Task 1 V4 đạt 0,8991. Nộp lại Task 3 V6 giúp tăng từ 0,4611 lên 0,4802. Hạng thành phần vẫn giữ nguyên vì còn dưới 0,4878. Bảng public là tập phát triển. Ba ca tổng hợp cải thiện cùng một gốc nên cần đánh giá riêng trên private.
+## 5. Tại sao không cộng điểm các câu sau khi P1 sai?
 
-**Nếu giảng viên hỏi về Armstrong.** EX02 và Class03-Midterm-1 yêu cầu kiểm tra số có bằng tổng lũy thừa của các chữ số với số mũ là số chữ số hay không. 153 bằng 1³ + 5³ + 3³. Ca 1634 kiểm tra xem chương trình có thay đổi số mũ thành 4. Cải tiến V9 thuộc bài loại trùng, xem trang 12–13 của báo cáo.
+Đề quy định P1 là điều kiện bắt buộc. Nhóm vẫn có thể kiểm thử các hàm sau độc lập để chẩn đoán. Tám bài mẫu bị chặn chiếm 127/144 tổng sai số bình phương. Thử hai giá trị khởi tạo biến đếm trên ba tệp không giúp bài nào chuyển từ sai sang đúng ở cả ba tệp. Cần thống nhất giao diện và kiểm tra thêm các trường bên trong.
 
-## 5. Có thể dùng hệ thống chấm chính thức ngay không?
+## 6. Vì sao F1 nhãn phản hồi cao nhưng điểm public thấp?
 
-Bốn trong bảy bài mẫu bị bộ thử chặn P1 có điểm tham chiếu trên 1. Một lỗi tích hợp có thể làm mất nhiều điểm. Hệ thống nên hỗ trợ chẩn đoán, cung cấp bằng chứng cùng quyền phúc khảo. Tập private chưa phát hành. Không dùng điểm public để suy ra chất lượng trên sinh viên khác.
+F1 ở đây là trung bình theo bài trên 32 mẫu đã dùng phát triển. Điểm máy chủ đo 328 bài và còn xét mức trợ giúp cùng chất lượng chẩn đoán. Hai tập, đơn vị đo và mục tiêu khác nhau. Với V13, đánh giá tự động đổi lựa chọn ở 25/38 cặp về chẩn đoán khi đảo thứ tự. Cần chấm mù độc lập.
+
+## 7. Làm sao chứng minh hệ thống không chỉ ghi nhớ mẫu?
+
+Hiện tại chưa thể chứng minh hoàn toàn. Bộ hồi quy được kiểm tra khi giữ riêng từng đề hoặc từng chương trình gốc. Tuy nhiên nhóm đã xem mẫu khi thiết kế luật. Bước tiếp theo là khóa cấu hình, gom bài tương tự rồi đánh giá trên đề chưa sử dụng.
+
+## 8. Giải thích thời gian 36,47 giây và chi phí.
+
+Đây là một lần tính lại ba tệp public từ phiên bản nền và bằng chứng đã lưu. Phép đo gồm thử bổ sung của Task 2. Chưa gồm huấn luyện hoặc tạo toàn bộ bằng chứng từ đầu. Huấn luyện LoRA trước đây mất 393,7 giây. API dùng cho thí nghiệm cục bộ có chi phí 0 USD. Còn thiếu chi phí điện, công kiểm duyệt và chuẩn bị đề.
+
+## 9. Có thể sử dụng ngay để cho điểm chính thức không?
+
+Nên chạy thử song song với người chấm, tách môi trường thực thi, lưu chứng cứ và cho phép phúc khảo. Bất đồng P1, timeout, đề thiếu điều kiện hoặc dạng đề mới phải được giảng viên xem lại. Hạng public chưa xác định kết quả private.
+
+## 10. Có thể trình diễn gì mà không tiết lộ bài sinh viên?
+
+Dùng cặp dãy 31, 32, 31 và 0, 32, 0 ở slide 5. Hiển thị bộ số liệu [kiểm toán](KIEM_TOAN_DU_LIEU.md) và kết quả `python -m src.verify_submissions --current`. Khi trình chiếu, đóng các tệp chứa mã bài và dự đoán cá nhân.

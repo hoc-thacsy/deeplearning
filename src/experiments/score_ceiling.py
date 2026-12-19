@@ -4,7 +4,7 @@ from statistics import mean
 
 from src.paths import RESULTS_DIR
 from src.quickcheck import read, require
-from src.verify_submissions import check_bundle, current_files, CURRENT
+from src.verify_submissions import check_bundle, files_1140, BASE_1140, CURRENT, current_files
 
 
 def ceiling(before, after, displayed_qwk, displayed_mae, maximum=10):
@@ -50,14 +50,16 @@ def ceiling(before, after, displayed_qwk, displayed_mae, maximum=10):
 def compare(version):
     check_bundle()
     trial = RESULTS_DIR/"NOP_BAI/02_THU_NGHIEM"/version/"predictions.json"
+    baseline, qwk, mae = ((current_files()[0], CURRENT[0][1], .8567) if version == "Task1_V12"
+                          else (files_1140()[0], BASE_1140[0][1], .9055))
     rows = [{r["sample_id"]:r["output"]["total_score"] for r in read(p)}
-            for p in (current_files()[0],trial)]
+            for p in (baseline,trial)]
     require(rows[0].keys()==rows[1].keys() and len(rows[0])==len(read(trial))==328, "Different IDs")
     scores = [[row[k] for k in rows[0]] for row in rows]
-    return ceiling(*scores,float(CURRENT[0][1]),.9055)
+    return ceiling(*scores,float(qwk),mae)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("version",choices=["Task1_V9","Task1_V10","Task1_V11"])
+    parser.add_argument("version",choices=["Task1_V9","Task1_V10","Task1_V11","Task1_V12"])
     print(compare(parser.parse_args().version))

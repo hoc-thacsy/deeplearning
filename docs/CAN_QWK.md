@@ -1,5 +1,7 @@
 # Giới hạn tăng QWK khi đã có MAE
 
+**Đợt 12:01.** Chạy `python -m src.experiments.score_ceiling Task1_V12` để đối chiếu V12 với mốc V11 đã nộp, QWK 0,9146 và MAE 0,8567. Cận trên có điều kiện làm tròn lên là 0,919725. Với các bản thử trước đó chương trình dùng mốc V8 như bên dưới.
+
 Kết quả Task 1 V8 trên bảng public là QWK 0,9090, MAE 0,9055. Nếu hệ thống dùng QWK chuẩn trên thang 0–10, 328 bài trọng số đều, không đổi tập chấm và làm tròn tới bốn chữ số, **V9 có QWK dưới 0,9268 và V10 dưới 0,9280**. Cả hai mức đều thấp hơn 0,9286 của người dẫn đầu. Phép tính chỉ dùng hai vectơ dự đoán, hai chỉ số tổng hợp và thang điểm. Không cần biết điểm thật từng bài.
 
 Chạy `python -m src.experiments.score_ceiling Task1_V9` từ bản clone. Thay tham số cuối bằng tên phiên bản để kiểm tra một bản khác. [Mã tính](../src/experiments/score_ceiling.py) và [kiểm thử trên ví dụ giả lập](../tests/test_portable_results.py) chỉ dùng thư viện chuẩn.

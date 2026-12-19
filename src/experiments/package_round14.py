@@ -7,7 +7,7 @@ from src.paths import LEVELS_FILE, RELEASE, RUNS
 from src.quickcheck import audit_levels, load, read, require, validate
 from src.reproduce_best import feedback_level
 from src.submission_archive import digest
-from src.verify_submissions import check_bundle, current_files
+from src.verify_submissions import check_bundle, files_1140
 
 
 def main():
@@ -20,7 +20,7 @@ def main():
               read(EXPERIMENTS/"stability"/(cc+"_checks.json")).items() if not all(checks)}
     bundle = {}
     for task,ver in ((1,"Task1_V11"),(3,"Task3_V13")):
-        previous=current_files()[task-1]
+        previous=files_1140()[task-1]
         path=DEST/ver/"predictions.json"
         run=EXPERIMENTS/ver.lower()
         summary=read(run/"report.json")["public"]

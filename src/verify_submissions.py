@@ -50,14 +50,25 @@ def snapshot_1105():
 
 
 # A new snapshot never changes inputs used to reproduce a previous experiment.
-CURRENT = (
+BASE_1140 = (
     ("Task1_V8", "0.9090", 2, "c913034213ad7631e6e0a150a9a78b3ba7d0a302d141be5874a86a6af858376a"),
     BASE_1105[1],
     ("Task3_V12", "0.5099", 2, "7f3c24e7ef2f443a2f8ff1ccd7cbab1c7c506b6ca664a16983f84f3dbd09c5ee"),
 )
-SNAPSHOT = Path("NOP_BAI/03_DA_NOP/2026-12-19_1140")
+
+def files_1140():
+    return [RESULTS_DIR / "NOP_BAI/03_DA_NOP/2026-12-19_1140" / f"{name}_{score}/predictions.json"
+            for name, score, _, _ in BASE_1140]
+
+
+CURRENT = (
+    ("Task1_V11", "0.9146", 2, "75464324e1047542cbf60c9155099ef940004816725bf3825c1108e8582bedec"),
+    BASE_1105[1],
+    ("Task3_V13", "0.5114", 2, "bf531176d2f1df462735a29f0881b83ced002a4758ea1c5ad20d5b6c11569291"),
+)
+SNAPSHOT = Path("NOP_BAI/03_DA_NOP/2026-12-19_1201")
 BEST = Path("NOP_BAI/01_TOT_NHAT")
-BUNDLE = "V8_V11_V12.zip"
+BUNDLE = "V11_V11_V13.zip"
 
 
 def current_files():
@@ -72,14 +83,14 @@ def snapshot():
     for task, (name, score, rank, expected) in enumerate(CURRENT, 1):
         key = name + "/predictions.json"
         payload = (src / key).read_bytes()
-        with ZipFile(src / ("V6_V11_V9b.zip" if task == 2 else "V8_V12.zip")) as original:
+        with ZipFile(src / ("V6_V11_V9b.zip" if task == 2 else "V11_V13.zip")) as original:
             require(original.read(key) == payload and sha256(payload).hexdigest() == expected,
                     f"Invalid pre-submission file {name}")
         dest = f"{name}_{score}/predictions.json"
         files[dest] = payload
         manifest[name] = dict(file=dest, public_score=float(score), rank=rank, sha256=expected,
                               rows=len(json.loads(payload)), submitted_at="2026-12-19T" +
-                              ("11:05" if task == 2 else "11:40") + ":00+07:00")
+                              ("11:05" if task == 2 else "12:01") + ":00+07:00")
     files["manifest.json"] = (json.dumps(manifest, indent=2)+"\n").encode()
     files[BUNDLE] = archive(files)
     publish(RESULTS_DIR / SNAPSHOT, files)

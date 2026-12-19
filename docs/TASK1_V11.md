@@ -1,6 +1,6 @@
 # Task 1 V11 · Kiểm tra từng phần của kết quả
 
-[Tệp V11](../results/NOP_BAI/02_THU_NGHIEM/Task1_V11/predictions.json) chưa nộp. [Bản V8](../results/NOP_BAI/01_TOT_NHAT/Task1_V8_0.9090/predictions.json) đang đạt 0,9090, hạng 2. Mốc cần vượt là 0,9286. Các bản dùng cùng 328 mã bài.
+**Đã nộp lúc 12:01 ngày 19/12.** [V11](../results/NOP_BAI/02_THU_NGHIEM/Task1_V11/predictions.json) đạt **0,9146**, hạng 2. [Bảng điểm](../results/BANG_XEP_HANG_3_TASK.md). Các so sánh sau dùng V8 làm mốc.
 
 | Phiên bản | QWK trên 32 mẫu | MAE trên 32 mẫu | Số bài public thay đổi so với V8 | Cận trên QWK có điều kiện, làm tròn lên |
 |---|---:|---:|---:|---:|
@@ -9,7 +9,7 @@
 | [V10](TASK1_V10.md) | 0,8375 | 0,8125 | 23 | 0,927936 |
 | V11 | 0,8375 | 0,8125 | 25 | 0,929227 |
 
-**Mức trần 0,929227 chỉ hơn điểm người dẫn đầu khoảng 0,00063.** Phép tính [dùng QWK và MAE đã công bố](CAN_QWK.md) cho phép các thay đổi diễn ra theo hướng thuận lợi nhất. Chưa có bằng chứng cho thấy V11 đạt gần mức này. Nên dùng V11 để đo hiệu quả khi còn lượt sau Task 3 và có thể quay lại V8.
+**Mức trần 0,929227 chỉ hơn điểm người dẫn đầu khoảng 0,00063.** Phép tính [dùng QWK và MAE đã công bố](CAN_QWK.md) cho phép các thay đổi diễn ra theo hướng thuận lợi nhất. Điểm máy chủ sau khi nộp thấp hơn mức trần này.
 
 ## Kiểm tra bổ sung
 

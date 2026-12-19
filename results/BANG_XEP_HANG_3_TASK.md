@@ -2,13 +2,13 @@
 
 **Trương Long hạng 1/8 public**, trung bình (2 + 1 + 2) / 3 = 1,67. Nhóm tiếp theo có trung bình 2,00. Hạng chính thức phụ thuộc tập private.
 
-[Ba tệp đang dẫn đầu](NOP_BAI/01_TOT_NHAT/) · [Bản sao lúc 11:40](NOP_BAI/03_DA_NOP/2026-12-19_1140/manifest.json) · [Bản sao lúc 11:05](NOP_BAI/03_DA_NOP/2026-12-19/manifest.json). Điểm và hạng lấy từ ảnh người học gửi. Tên phiên bản dựa trên hai tệp mới nhất đã bàn giao và xác nhận nộp Task 1, Task 3. Máy chủ không hiển thị mã băm.
+[Ba tệp đang dẫn đầu](NOP_BAI/01_TOT_NHAT/) · [Bản sao lúc 12:01](NOP_BAI/03_DA_NOP/2026-12-19_1201/manifest.json) · [Bản sao lúc 11:40](NOP_BAI/03_DA_NOP/2026-12-19_1140/manifest.json) · [Bản sao lúc 11:05](NOP_BAI/03_DA_NOP/2026-12-19/manifest.json). Điểm và hạng lấy từ ảnh người học gửi. Tên phiên bản dựa trên hai tệp mới nhất đã bàn giao và xác nhận nộp Task 1, Task 3. Máy chủ không hiển thị mã băm.
 
-| Task | Lúc 11:40 | Lúc 11:05 | Chênh lệch | Hạng mới | Điểm cao nhất bảng |
+| Task | Lúc 12:01 | Lúc 11:40 | Chênh lệch | Hạng mới | Điểm cao nhất bảng |
 |---|---|---|---:|---:|---:|
-| 1 · QWK | V8 · 0,9090 | V6 · 0,9029 | +0,0061 | 2 | 0,9286 |
+| 1 · QWK | V11 · 0,9146 | V8 · 0,9090 | +0,0056 | 2 | 0,9286 |
 | 2 · Macro-F1 | V11 · 0,3665 | V11 · 0,3665 | 0 | 1 | 0,3665 |
-| 3 · Phản hồi | V12 · 0,5099 | V9b · 0,4634 | +0,0465 | 2 | 0,5198 |
+| 3 · Phản hồi | V13 · 0,5114 | V12 · 0,5099 | +0,0015 | 2 | 0,5198 |
 
 ## Bảng tổng theo ảnh
 
@@ -32,22 +32,22 @@ QWK càng cao càng tốt. MAE là sai số tuyệt đối trung bình của t�
 | Hạng | Người nộp | QWK | MAE | Biên dịch | Nhập/xuất | Logic | Ca biên | Độ phức tạp | Chất lượng mã |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | Nhóm 4 | 0,9286 | 0,7744 | 0,9177 | 0,8598 | 0,7500 | 0,8445 | 0,9482 | 0,9299 |
-| **2** | **Trương Long** | **0,9090** | 0,9055 | 0,9085 | 0,8537 | 0,7530 | 0,8079 | 0,8963 | 0,9299 |
+| **2** | **Trương Long** | **0,9146** | 0,8567 | 0,9085 | 0,8506 | 0,7744 | 0,8110 | 0,8902 | 0,9299 |
 | 3 | Nhóm 3 | 0,8924 | 1,1067 | 0,9146 | 0,8750 | 0,6829 | 0,7409 | 0,9177 | 0,9207 |
 | 4 | Nhóm 1 | 0,8917 | 1,0427 | 0,9177 | 0,8506 | 0,7134 | 0,7470 | 0,8872 | 0,9024 |
 | 5 | Nhóm 5 | 0,8668 | 1,2652 | 0,9207 | 0,8567 | 0,6738 | 0,7012 | 0,8811 | 0,8262 |
 | 6 | Nhóm 6 | 0,8330 | 1,4055 | 0,8628 | 0,8628 | 0,6982 | 0,7896 | 0,8354 | 0,7043 |
 
-V8 cách hạng nhất 0,0196 QWK. MAE giảm 0,0457 so với V6. Tổng sai số tuyệt đối ước tính giảm từ 312 xuống 297, còn cao hơn 43 điểm so với người dẫn đầu. Số lượt khớp dưới đây dựa trên tỷ lệ hiển thị nhân 328, làm tròn tới số nguyên.
+V11 cách hạng nhất 0,0140 QWK. MAE giảm 0,0488 so với V8. Tổng sai số tuyệt đối ước tính giảm từ 297 xuống 281, cao hơn 27 điểm so với người dẫn đầu. Số lượt khớp dưới đây dựa trên tỷ lệ hiển thị nhân 328, làm tròn tới số nguyên.
 
-| Tiêu chí | V4 | V6 | V8 | Đầu bảng | V8 so với đầu bảng |
-|---|---:|---:|---:|---:|---:|
-| Biên dịch | 298 | 298 | 298 | 301 | −3 |
-| Nhập/xuất | 277 | 279 | 280 | 282 | −2 |
-| Logic | 239 | 240 | 247 | 246 | +1 |
-| Ca biên | 261 | 262 | 265 | 277 | −12 |
-| Độ phức tạp | 287 | 291 | 294 | 311 | −17 |
-| Chất lượng mã | 306 | 305 | 305 | 305 | 0 |
+| Tiêu chí | V4 | V6 | V8 | V11 | Đầu bảng | V11 so với đầu bảng |
+|---|---:|---:|---:|---:|---:|---:|
+| Biên dịch | 298 | 298 | 298 | 298 | 301 | −3 |
+| Nhập/xuất | 277 | 279 | 280 | 279 | 282 | −3 |
+| Logic | 239 | 240 | 247 | 254 | 246 | +8 |
+| Ca biên | 261 | 262 | 265 | 266 | 277 | −11 |
+| Độ phức tạp | 287 | 291 | 294 | 292 | 311 | −19 |
+| Chất lượng mã | 306 | 305 | 305 | 305 | 305 | 0 |
 
 Một bài có thể lệch nhiều chiều. Không thể cộng các chênh lệch thành số bài sai hoặc chuyển trực tiếp sang QWK. [Thử nghiệm V7](../docs/TASK1_V7.md).
 
@@ -71,7 +71,7 @@ V11 hơn hạng hai 0,0035 Macro-F1. Micro-F1 tăng 0,0047 so với V9, vẫn th
 | Hạng | Người nộp | Điểm | Lúc nộp |
 |---:|---|---:|---|
 | 1 | Nhóm 4 | 0,5198 | 15:37 ngày 18/12 |
-| **2** | **Trương Long** | **0,5099** | 11:40 ngày 19/12 |
+| **2** | **Trương Long** | **0,5114** | 12:01 ngày 19/12 |
 | 3 | Nhóm 1 | 0,5023 | 12:25 ngày 18/12 |
 | 4 | Nhóm 5 | 0,4878 | 16:24 ngày 17/12 |
 | 5 | Nhóm 3 | 0,3727 | 13:09 ngày 18/12 |
@@ -83,8 +83,8 @@ Giữ nguyên điểm của các đối thủ và Task 2. Mốc hiển thị nh�
 
 | Kịch bản | Mức tăng cần đạt | Hạng từng task | Trung bình | Trung bình Nhóm 4 |
 |---|---:|---:|---:|---:|
-| Chỉ Task 3 đạt 0,5199 | +0,0100 | 2 / 1 / 1 | 1,33 | 2,33 |
-| Chỉ Task 1 đạt 0,9287 | +0,0197 | 1 / 1 / 2 | 1,33 | 2,33 |
+| Chỉ Task 3 đạt 0,5199 | +0,0085 | 2 / 1 / 1 | 1,33 | 2,33 |
+| Chỉ Task 1 đạt 0,9287 | +0,0141 | 1 / 1 / 2 | 1,33 | 2,33 |
 | Cả hai đạt mục tiêu | Cả hai mức trên | 1 / 1 / 1 | 1,00 | 2,67 |
 
-Khoảng cách với hạng sau ở Task 3 chỉ là 0,0076. Nếu mất một bậc ở bất kỳ task nào và các hạng của Nhóm 4 giữ nguyên thì hai bên cùng đạt 2,00. [Thí nghiệm và kế hoạch](../docs/KE_HOACH_TOP_1.md).
+Khoảng cách với hạng sau ở Task 3 chỉ là 0,0091. Nếu mất một bậc ở bất kỳ task nào và các hạng của Nhóm 4 giữ nguyên thì hai bên cùng đạt 2,00. [Thí nghiệm và kế hoạch](../docs/KE_HOACH_TOP_1.md).

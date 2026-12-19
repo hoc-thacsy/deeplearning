@@ -1,0 +1,10 @@
+portable_results 0.57 s
+experiments.task1_v9 0.41 s
+experiments.task1_v10 0.33 s
+experiments.task1_v11 0.16 s
+experiments.task2_v11 32.42 s
+experiments.task3_v13 2.55 s
+OK Task1_V11 75464324e1047542cbf60c9155099ef940004816725bf3825c1108e8582bedec
+OK Task2_V11 672d3fa415c752f0a452769c9e90e2b7eeaf45c009e01f3b77f6294c51178d3a
+OK Task3_V13 bf531176d2f1df462735a29f0881b83ced002a4758ea1c5ad20d5b6c11569291
+Total elapsed 36.47 s

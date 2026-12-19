@@ -1,6 +1,6 @@
 # Task 3 V13 · 19/12/2026
 
-[V12](../results/NOP_BAI/02_THU_NGHIEM/Task3_V12/predictions.json) đạt **0,5099**, hạng 2 theo bảng người dùng cung cấp. Mốc hạng nhất là 0,5198. [V13](../results/NOP_BAI/02_THU_NGHIEM/Task3_V13/predictions.json) chưa nộp.
+**Đã nộp lúc 12:01 ngày 19/12.** [V13](../results/NOP_BAI/02_THU_NGHIEM/Task3_V13/predictions.json) đạt **0,5114**, hạng 2. [Bảng điểm](../results/BANG_XEP_HANG_3_TASK.md). Các so sánh sau dùng V12 làm mốc.
 
 ## Thay đổi
 

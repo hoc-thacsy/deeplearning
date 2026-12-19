@@ -1,11 +1,11 @@
 {
-  "Task1_V8": {
-    "file": "Task1_V8_0.9090/predictions.json",
-    "public_score": 0.909,
+  "Task1_V11": {
+    "file": "Task1_V11_0.9146/predictions.json",
+    "public_score": 0.9146,
     "rank": 2,
-    "sha256": "c913034213ad7631e6e0a150a9a78b3ba7d0a302d141be5874a86a6af858376a",
+    "sha256": "75464324e1047542cbf60c9155099ef940004816725bf3825c1108e8582bedec",
     "rows": 328,
-    "submitted_at": "2026-12-19T11:40:00+07:00"
+    "submitted_at": "2026-12-19T12:01:00+07:00"
   },
   "Task2_V11": {
     "file": "Task2_V11_0.3665/predictions.json",
@@ -15,12 +15,12 @@
     "rows": 328,
     "submitted_at": "2026-12-19T11:05:00+07:00"
   },
-  "Task3_V12": {
-    "file": "Task3_V12_0.5099/predictions.json",
-    "public_score": 0.5099,
+  "Task3_V13": {
+    "file": "Task3_V13_0.5114/predictions.json",
+    "public_score": 0.5114,
     "rank": 2,
-    "sha256": "7f3c24e7ef2f443a2f8ff1ccd7cbab1c7c506b6ca664a16983f84f3dbd09c5ee",
+    "sha256": "bf531176d2f1df462735a29f0881b83ced002a4758ea1c5ad20d5b6c11569291",
     "rows": 328,
-    "submitted_at": "2026-12-19T11:40:00+07:00"
+    "submitted_at": "2026-12-19T12:01:00+07:00"
   }
 }

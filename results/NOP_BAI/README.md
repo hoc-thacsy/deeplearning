@@ -1,23 +1,27 @@
 # Chọn tệp nộp và theo dõi thí nghiệm
 
-**[Hạng 1/8 public ngày 19/12 lúc 11:40](../BANG_XEP_HANG_3_TASK.md)**. Trung bình 1,67. Cả ba tệp có sẵn sau khi clone kho riêng tư. Mỗi task dùng đúng một `predictions.json`.
+**[Hạng 1/8 public ngày 19/12 lúc 12:01](../BANG_XEP_HANG_3_TASK.md)**. Trung bình 1,67. Cả ba tệp có sẵn sau khi clone kho riêng tư. Mỗi task dùng đúng một `predictions.json`.
 
 | Tệp đang tính điểm | Điểm public | Chênh lệch | Hạng | Đầu SHA-256 |
 |---|---:|---:|---:|---|
-| [Task 1 V8](01_TOT_NHAT/Task1_V8_0.9090/predictions.json) | 0,9090 | +0,0061 | 2 | `c913034213ad` |
+| [Task 1 V11](01_TOT_NHAT/Task1_V11_0.9146/predictions.json) | 0,9146 | +0,0056 | 2 | `75464324e104` |
 | [Task 2 V11](01_TOT_NHAT/Task2_V11_0.3665/predictions.json) | 0,3665 | Giữ nguyên | 1 | `672d3fa415c7` |
-| [Task 3 V12](01_TOT_NHAT/Task3_V12_0.5099/predictions.json) | 0,5099 | +0,0465 | 2 | `7f3c24e7ef2f` |
+| [Task 3 V13](01_TOT_NHAT/Task3_V13_0.5114/predictions.json) | 0,5114 | +0,0015 | 2 | `bf531176d2f1` |
 
-[ZIP cả ba tệp](01_TOT_NHAT/V8_V11_V12.zip) · [Điểm, giờ nộp và SHA-256](01_TOT_NHAT/manifest.json) · [Bản sao 11:40](03_DA_NOP/2026-12-19_1140/) · [Bản sao 11:05](03_DA_NOP/2026-12-19/). Task 2 giữ kết quả lúc 11:05. Các mã băm kiểm tra tệp trên máy. Ảnh người học gửi xác nhận điểm và thứ hạng.
+[ZIP cả ba tệp](01_TOT_NHAT/V11_V11_V13.zip) · [Điểm, giờ nộp và SHA-256](01_TOT_NHAT/manifest.json) · [Bản sao 12:01](03_DA_NOP/2026-12-19_1201/) · [Bản sao 11:40](03_DA_NOP/2026-12-19_1140/) · [Bản sao 11:05](03_DA_NOP/2026-12-19/). Task 2 giữ kết quả lúc 11:05. Các mã băm kiểm tra tệp trên máy. Ảnh người học gửi xác nhận điểm và thứ hạng.
 
 Chạy `python -m src.verify_submissions --current` để kiểm tra trên máy mới. Chỉ cần Python 3.10 trở lên. Khi có dữ liệu lớp, lệnh kiểm tra thêm định dạng và các mức yêu cầu. Xem [cách lấy lại kết quả thí nghiệm](../../docs/REPRODUCE.md).
 
 ## Ứng viên chưa nộp
 
-1. [Task 3 V13](02_THU_NGHIEM/Task3_V13/predictions.json) · [Đánh giá nhãn và nhận xét](../../docs/TASK3_V13.md). Ưu tiên ở lượt tiếp theo.
-2. [Task 1 V11](02_THU_NGHIEM/Task1_V11/predictions.json) · [Đánh giá khả năng tăng điểm](../../docs/TASK1_V11.md). Mức tăng trên mẫu đến từ hai bài. Rủi ro cao hơn.
+Giữ bộ 12:01 làm mốc. Các tệp dưới đây chưa có điểm máy chủ.
 
-[ZIP hai bản thử](02_THU_NGHIEM/V11_V13.zip). Không cần thay tệp Task 2.
+1. [Task 3 V14](02_THU_NGHIEM/Task3_V14/predictions.json) · [Đối chứng](../../docs/TASK3_V14.md). F1 nhãn tăng trên một bài thật. 33/47 cặp văn bản có đánh giá phụ thuộc thứ tự ở mỗi tiêu chí.
+2. [Task 1 V12](02_THU_NGHIEM/Task1_V12/predictions.json) · [Cận trên có điều kiện](../../docs/TASK1_V12.md) dưới mục tiêu. Không khuyến nghị thay V11.
+
+## Lịch sử 11:40 ngày 19/12
+
+[Bộ V8, V11, V12](03_DA_NOP/2026-12-19_1140/) đạt 0,9090 / 0,3665 / 0,5099. Hạng tổng 1/8. Bản sao này giữ nguyên ba dự đoán và ZIP đã xác minh.
 
 ## Lịch sử 11:05 ngày 19/12
 
@@ -44,6 +48,8 @@ Chạy `python -m src.verify_submissions --current` để kiểm tra trên máy 
 | V9 | 0,3631 | Bỏ hai nhãn nhập/xuất so với V7, tăng 0,0019. So với V8 còn gỡ bốn nhãn hard-code, tăng tổng cộng 0,0119. 32 mẫu không đổi. Trên 439 bài tổng hợp, Macro-F1 tăng 0,64856 → 0,65039. Ba ca cải thiện cùng một gốc. Bỏ nhóm đó, cả hai bản đạt 0,65058 trên 398 bài. Micro-F1 public đạt 0,4867, tăng 0,0015 so với V7. |
 | **V11** | **0,3665** | [Phân biệt lời nhắc và lỗi điều kiện](../../docs/TASK2_V11.md). Tăng 0,0034 so với V9. |
 
+Các thống kê bên dưới tóm tắt đợt cũ. Một số tệp trong thư mục improvements của máy cũ chỉ còn tên và số liệu trích dẫn.
+
 ### Vì sao V8 giảm?
 
 **Đã kiểm tra theo ID và tái tạo cả hai tệp từ cache.** Cùng 328 bài, tổng nhãn từ 374 lên 378. Nhãn hard-code từ 11 lên 15. Chín loại nhãn khác giữ nguyên trên từng bài, kể cả 114 lượt nhãn logic. Không có nhãn nào bị bỏ.
@@ -63,7 +69,7 @@ Chạy `python -m src.verify_submissions --current` để kiểm tra trên máy 
 
 **Kết luận sau V8.** Giữ V7 làm đối chứng. Đo riêng từng quy tắc, kiểm tra xem quy tắc đổi bài public có tác động lên mẫu có nhãn hay không. Tách lỗi biên dịch, lỗi lúc chạy và hàm phụ không được gọi. Dùng đường dẫn cố định như tín hiệu chẩn đoán cho đến khi kiểm chứng được với nhãn mẫu. Nhánh nhập/xuất thử riêng trước đây cũng chưa thay đổi bài mẫu thật nào nên chưa đề xuất nộp.
 
-[Kiểm tra đổi tên và đảo thứ tự tệp](../runs/improvements/task2_v8_readers.json) · [So sánh từng nhánh](../runs/improvements/task2_v8.json) · [Đối chứng tên tệp](../runs/improvements/task2_v8_filenames.json)
+Kiểm tra đổi tên và đảo thứ tự tệp (`task2_v8_readers.json`) · So sánh từng nhánh (`task2_v8.json`) · Đối chứng tên tệp (`task2_v8_filenames.json`)
 
 ### Đối chiếu V6 và V7
 
@@ -75,7 +81,7 @@ Chạy `python -m src.verify_submissions --current` để kiểm tra trên máy 
 
 Mức tăng trên mẫu chỉ đến từ sửa một lần gán thừa. Khi lần lượt loại tất cả biến thể của từng chương trình gốc, Macro-F1 vẫn tăng ở 15/15 lần, từ +0,04728 đến +0,06506. Đây là phép kiểm tra độ nhạy trên dữ liệu tổng hợp. Luật đã được xem xét trên các tập này nên chưa có ước lượng độc lập cho public. Nhánh chuyển đổi có thêm 7 dương tính giả trên tập tổng hợp khi thử riêng.
 
-[Đối chiếu V1–V6](../../archive/docs/DOI_CHIEU_TASK2.md) · [Số liệu từng nhãn và từng thay đổi V7](../runs/improvements/task2_v7.json)
+[Đối chiếu V1–V6](../../archive/docs/DOI_CHIEU_TASK2.md) · Số liệu từng nhãn và từng thay đổi V7 (`task2_v7.json`)
 
 ## Task 1 · Độ phức tạp và câu tiên quyết
 
@@ -94,7 +100,7 @@ Mức tăng trên mẫu chỉ đến từ sửa một lần gán thừa. Khi l�
 
 **Kiểm tra P1.** Ba bài mẫu chênh 5–8 điểm khi P1 bị chặn. Thử CSV gốc và tên tệp thay thế xác nhận đúng số lượng, tên và thứ tự ở 27/27 bài đối chứng, chưa xác nhận được 7 bài mẫu và 30 bài public bị chặn có hàm để kiểm tra. Giữ điều kiện tiên quyết. Hướng tiếp theo là kiểm tra quy ước truyền số bản ghi và định dạng từng trường theo đề, sau đó đo lại trên mẫu có nhãn.
 
-[Đối chiếu V1–V2](../../archive/docs/DOI_CHIEU_TASK1_TASK3.md) · [Thống kê V3](../runs/improvements/task1_v3.json) · [Kiểm tra P1](../runs/improvements/p1_files.json)
+[Đối chiếu V1–V2](../../archive/docs/DOI_CHIEU_TASK1_TASK3.md) · Thống kê V3 (`task1_v3.json`) · Kiểm tra P1 (`p1_files.json`)
 
 ## Task 3 · Thay từng yếu tố
 
@@ -114,13 +120,13 @@ V6 giảm số phản hồi Level 3 có nhiều câu “Em thử” từ 32 xu�
 
 V7 tăng F1 tập từ từ 0,26005 lên 0,26268 trên 18 bài mẫu Level 2 nhưng giảm điểm public. Chỉ ba phản hồi mẫu thay đổi. Lần sau cần tách riêng việc thêm tên phần và rút gọn câu. Chưa có bằng chứng cho biết yếu tố nào làm giảm điểm.
 
-[Rà soát mức giảm V5](../../archive/docs/RA_SOAT_TASK3_V5.md) · [Số liệu V6](../runs/improvements/task3_v6.json)
+[Rà soát mức giảm V5](../../archive/docs/RA_SOAT_TASK3_V5.md) · Số liệu V6 (`task3_v6.json`)
 
 ## Tra cứu và tái lập
 
 Để tái lập bộ cũ V4/V9/V6 trên máy có cache gốc, chạy `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\scripts\run_project.ps1 -BestPublic`. Xem [cài đặt](../../docs/REPRODUCE.md) và [phân tích V9](../../docs/BAO_CAO_VI.md). Các lệnh bên dưới dành cho lịch sử trên máy có kho lưu trữ.
 
-[Danh mục 36 tệp gốc](../runs/KHO_KHONG_NOP/danh_muc.csv) lưu lịch sử. Các mã băm mới ở submission_archive.py. Kho điểm thấp chứa Task 3 V7, Task 1 V2 và Task 2 V7. Lệnh verify_submissions.py mặc định kiểm tra V4/V9/V6. Thêm `--current` để kiểm tra V8/V11/V12.
+Danh mục 36 tệp gốc thuộc đợt cũ và không có trong bản sao này. Lệnh verify_submissions.py mặc định kiểm tra V4/V9/V6. Thêm `--current` để kiểm tra V8/V11/V12.
 
 Chạy từ thư mục gốc dự án với dữ liệu và bộ nhớ đệm đang có. Tệp dự đoán và danh mục chỉ lưu cục bộ. Lệnh đầu xác minh các tệp theo danh mục, tạo lại bản sao tốt nhất nếu thiếu.
 
@@ -157,5 +163,5 @@ Ghi mã bằng `Get-FileHash -Algorithm SHA256 -LiteralPath <đường-dẫn>`. 
 | 19/12 11:05 | Task 1 V6 | `a7a72546be34` | Ca biên và hiệu năng | Hạng 2 | 0,9029 / MAE 0,9512 | Giữ V6 |
 | 19/12 11:05 | Task 2 V11 | `672d3fa415c7` | Lời nhắc và điều kiện | Hạng 1 | 0,3665 / 0,4914 | Giữ V11 |
 | 19/12 11:05 | Task 3 V9b | `ea9b5959106e` | Bổ sung chi tiết kiểm chứng được | Hạng 4 | 0,4634 | Lưu V9b làm mốc |
-| 19/12 11:40 | Task 1 V8 | `c913034213ad` | Kiểm chứng logic, độ phức tạp và ca biên | Hạng 2 | 0,9090 / MAE 0,9055 | Giữ V8 |
-| 19/12 11:40 | Task 3 V12 | `7f3c24e7ef2f` | Phản hồi có bằng chứng và lọc nhãn phụ | Hạng 2 | 0,5099 | Giữ V12 |
+| 19/12 11:40 | Task 1 V8 | `75464324e104` | Kiểm chứng logic, độ phức tạp và ca biên | Hạng 2 | 0,9090 / MAE 0,9055 | Giữ V8 |
+| 19/12 11:40 | Task 3 V12 | `bf531176d2f1` | Phản hồi có bằng chứng và lọc nhãn phụ | Hạng 2 | 0,5099 | Giữ V12 |

@@ -2,19 +2,25 @@
 
 [Ảnh đã chép thành bảng](../results/BANG_XEP_HANG_3_TASK.md) · [Nhật ký nộp](../results/NOP_BAI/README.md) · [Kiểm tra hai môi trường](../results/runs/experiments/stability/report.json)
 
-**Trương Long đang hạng 1/8 public**. Lúc 11:40, kết quả V8/V11/V12 lần lượt là 0,9090, 0,3665 và 0,5099. Các hạng 2, 1, 2 cho trung bình 1,67. [Bản dự phòng](../results/NOP_BAI/01_TOT_NHAT/) đã có trong kho riêng tư. [Chuyển máy](REPRODUCE.md) không cần chạy lại mô hình.
+**Trương Long đang hạng 1/8 public**. Lúc 12:01, kết quả V11/V11/V13 lần lượt là 0,9146, 0,3665 và 0,5114. Các hạng 2, 1, 2 cho trung bình 1,67. [Bản dự phòng](../results/NOP_BAI/01_TOT_NHAT/) đã có trong kho riêng tư. [Chuyển máy](REPRODUCE.md) không cần chạy lại mô hình.
 
 | Task | Điểm hiện tại | Mốc hiển thị để dẫn đầu | Mức cần tăng |
 |---|---:|---:|---:|
-| 3 | 0,5099 | 0,5199 | +0,0100 |
-| 1 | 0,9090 | 0,9287 | +0,0197 |
+| 3 | 0,5114 | 0,5199 | +0,0085 |
+| 1 | 0,9146 | 0,9287 | +0,0141 |
 | 2 | 0,3665 | Đã dẫn đầu | Giữ nguyên |
 
 Nếu các điểm khác giữ nguyên, giành thêm một hạng nhất sẽ đưa trung bình về 1,33. Dẫn đầu cả ba đạt 1,00. Hai mốc này phụ thuộc vào cách làm tròn và bảng hiện tại. Điểm private quyết định hạng chính thức.
 
-- Ưu tiên [Task 3 V13](TASK3_V13.md) ở lượt thử tiếp theo. Tăng F1 nhãn trên cả hai tập nội bộ nhưng chưa có điểm máy chủ. Nếu V13 xuống dưới 0,5023 và các đối thủ đứng yên, có thể mất vị trí dẫn đầu riêng về trung bình.
-- [Task 1 V11](TASK1_V11.md) đổi 25 bài so với V8. Mức tăng trên mẫu nhỏ và cận rất sát điểm dẫn đầu. Chỉ thử nếu có lượt dự phòng. Trước đó đã thử [V9](TASK1_V9.md) rồi [V10](TASK1_V10.md). [Giới hạn theo QWK và MAE](CAN_QWK.md) giúp loại các bản không thể vượt ngưỡng hiện tại.
-- [Đề](../data/debai.md) ghi giới hạn 2 lượt mỗi ngày mỗi nhóm. Ngày 19/12 đã có hai đợt chấm. Kiểm tra số lượt còn lại trước khi dùng ứng viên và giữ bản dự phòng cho lần nộp sau.
+## Khuyến nghị ở mốc 12:01
+
+1. Giữ bộ đang dẫn đầu. [Task 3 V14](TASK3_V14.md) là ứng viên đáng kiểm chứng trước. F1 nhãn mẫu tăng 0,01041 nhưng chỉ một bài thật tốt hơn. Bảy cải thiện tổng hợp đều thuộc dạng ghép tên. Mỗi tiêu chí của Qwen đổi ý ở 33/47 cặp khi đảo thứ tự. Không có căn cứ quy đổi mức tăng F1 thành mức tăng điểm máy chủ. Để giảm rủi ro, cần đối chứng độc lập chỉ sửa văn bản, giữ nhãn cố định và kiểm tra mức 2 trên các ca do nhóm tự tạo.
+2. [Task 1 V12](TASK1_V12.md) đổi bảy điểm logic. Cận có điều kiện 0,919725 thấp hơn mục tiêu. Nhóm đang hơn người dẫn đầu khoảng 8 lượt logic nhưng kém 19 lượt độ phức tạp và 11 lượt ca biên. V3 từng trừ điểm 21 bài loại trùng có chi phí gần bậc hai và QWK giảm 0,0038. Trước khi thử lại, cần phân biệt cách làm có thể chấp nhận ở cận đề với lỗi vượt thời gian thật. Kiểm tra cận trên bằng chương trình đối chứng. Cần kiểm tra giao diện P1 vì lỗi tập trung ở đó trên mẫu. Không bỏ quy tắc tiên quyết.
+3. Giữ Task 2 V11. [Đề](../data/debai.md) ghi hai lượt mỗi ngày mỗi nhóm. Không suy ra số lượt thực tế còn lại từ ảnh. Bản chính và các đợt cũ nằm trong [nhật ký](../results/NOP_BAI/README.md).
+
+## Lịch sử đợt 11:40 ngày 19/12
+
+[Bản lưu](../results/NOP_BAI/03_DA_NOP/2026-12-19_1140/) V8/V11/V12 đạt 0,9090, 0,3665 và 0,5099.
 
 ## Lịch sử đợt 11:05 ngày 19/12
 
@@ -64,13 +70,15 @@ Mỗi lượt giữ lại một đề để đo, học mô hình trên đề cò
 
 ## Ba tệp thử sau khi đối chiếu hai môi trường
 
+Những tệp trung gian của đợt cũ trong thư mục stability có thể xem sau khi chạy `python -m src.portable_results restore`.
+
 Chọn bộ GCC 11.4 làm nền vì gần cấu hình Ubuntu 22.04 trong báo cáo và tái lập được Macro-F1 mẫu lẫn tổng hợp của V9. Chỉ giữ thay đổi nếu hai môi trường cho cùng đầu ra trước sửa và cùng đầu ra sau sửa trên cùng mã bài. Những hàng còn lại giữ dự đoán GCC 11.4. Đây là cách chọn bảo thủ nhằm kiểm soát chênh lệch giữa hai lần chạy. Cả hai đều khác bản đã chấm.
 
 | Tệp thử cục bộ | Số bài khác giữa hai bản nền | Sửa trên GCC 11 / 15 | Giữ sau đối chiếu | Đầu SHA-256 |
 |---|---:|---:|---:|---|
-| [Task 1 V5](../results/runs/experiments/stability/task1/predictions.json) | 7 | 6 / 6 | 6 | `3fd2c67d93c1` |
-| [Task 2 V10](../results/runs/experiments/stability/task2/predictions.json) | 15 | 2 / 2 | 2 | `1607ed4d6a3a` |
-| [Task 3 V8 đã lọc](../results/runs/experiments/stability/task3/predictions.json) | 40 | 28 / 30 | 23 | `a447b98f0123` |
+| Task 1 V5 (`task1/predictions.json`) | 7 | 6 / 6 | 6 | `3fd2c67d93c1` |
+| Task 2 V10 (`task2/predictions.json`) | 15 | 2 / 2 | 2 | `1607ed4d6a3a` |
+| Task 3 V8 đã lọc (`task3/predictions.json`) | 40 | 28 / 30 | 23 | `a447b98f0123` |
 
 Mỗi tệp hợp lệ cho đủ 328 mã. Task 3 giữ 328 bộ nhãn, 115 phản hồi Level 1 và 50 phản hồi Level 3 của V6 dựng trên GCC 11.4. Chỉ 23 phản hồi Level 2 đổi, gồm 11 bài ghép tên, 7 bài trận đánh, 3 bài cây và 2 bài danh sách. Không có cảnh báo từ bộ kiểm tra mức và lộ lời giải. So với V6 trên máy chủ, chưa biết có bao nhiêu hàng khác.
 
@@ -86,7 +94,7 @@ Không còn ba tệp cũ V4/V9/V6. SHA-256 trong [danh mục](../src/submission_
 | Task 2 V9 | `43c5af99c66d` | `4a22c1b06cdd` | `929f1150202b` |
 | Task 3 V6 | `1910aca66d2a` | `04fdaa40f8b5` | `bd6a53212259` |
 
-Cả hai môi trường biên dịch thành công 247/328 bài. Trong 19 bài public có kết quả khác nhau ở bước kiểm thử C++ đầu tiên, đã chạy lại mỗi bài thêm hai lần trong thư mục tạm, không dùng lại kết quả cũ. [GCC 11](../results/runs/experiments/stability/gcc11_checks.json) lặp đúng cả hai lượt trên 12/19 bài. [GCC 15](../results/runs/experiments/stability/gcc15_checks.json) đạt 14/19. Tổng cộng 8 bài dao động ở ít nhất một môi trường. Không bài nào trong 8 bài này được sửa bởi ba bản thử đã lọc. Chưa thể quy mọi khác biệt cho phiên bản GCC. Trên Task 3, giữa hai lần dựng V6 có 37 bộ nhãn và 31 phản hồi khác nhau, hợp lại là 40 bài.
+Cả hai môi trường biên dịch thành công 247/328 bài. Trong 19 bài public có kết quả khác nhau ở bước kiểm thử C++ đầu tiên, đã chạy lại mỗi bài thêm hai lần trong thư mục tạm, không dùng lại kết quả cũ. GCC 11 (`gcc11_checks.json`) lặp đúng cả hai lượt trên 12/19 bài. GCC 15 (`gcc15_checks.json`) đạt 14/19. Tổng cộng 8 bài dao động ở ít nhất một môi trường. Không bài nào trong 8 bài này được sửa bởi ba bản thử đã lọc. Chưa thể quy mọi khác biệt cho phiên bản GCC. Trên Task 3, giữa hai lần dựng V6 có 37 bộ nhãn và 31 phản hồi khác nhau, hợp lại là 40 bài.
 
 - Nếu hệ thống cho phép tải lại lịch sử, ưu tiên V6 lúc 17:08 ngày 18/12, rồi đối chiếu SHA-256 trước khi tính tới lượt thử. Bộ V6/V11/V9b đã có bản sao riêng.
 - Hữu ích nhất cho bước phát triển là mẫu bổ sung đã chấm hợp lệ cho ghép tên, loại trùng, cây và trận đánh. Cần ưu tiên mẫu Level 2, cách cho điểm khi P1 đọc thiếu hoặc sai trường, và quy tắc phân biệt nhãn logic với thuật toán. Không cần gửi lại bộ public hiện có.
