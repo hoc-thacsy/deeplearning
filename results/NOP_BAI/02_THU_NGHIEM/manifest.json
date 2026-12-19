@@ -1,0 +1,26 @@
+{
+  "Task1_V6": {
+    "file": "Task1_V6/predictions.json",
+    "rows": 328,
+    "changed": 10,
+    "sha256": "a7a72546be343c2739de4b696a0e03053978a0340d0faad00c048bf1410c6243",
+    "baseline_sha256": "3fd2c67d93c1cc0d32acfe27ef197ba9eac7627df3e8814ee21bd870fc6986bd",
+    "public_score": null
+  },
+  "Task2_V11": {
+    "file": "Task2_V11/predictions.json",
+    "rows": 328,
+    "changed": 3,
+    "sha256": "672d3fa415c752f0a452769c9e90e2b7eeaf45c009e01f3b77f6294c51178d3a",
+    "baseline_sha256": "1607ed4d6a3adfea1797999b2f3aaa2eb1783d6273b8c84916d6193f5fb045a8",
+    "public_score": null
+  },
+  "Task3_V9b": {
+    "file": "Task3_V9b/predictions.json",
+    "rows": 328,
+    "changed": 23,
+    "sha256": "ea9b5959106e5d3f22f8154b0db2671068ae5fcdae8d5826a01a4a2873a99ec1",
+    "baseline_sha256": "a447b98f01231f5a8812bfe6599a16fe8b80a9c177594fc3ac2478d77c428e2a",
+    "public_score": null
+  }
+}

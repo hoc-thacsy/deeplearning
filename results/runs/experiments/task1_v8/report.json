@@ -1,0 +1,92 @@
+{
+  "sample": {
+    "n": 32,
+    "changed": 2,
+    "by_rule": {
+      "p2": 1,
+      "comment_partial": 1
+    },
+    "delta": {
+      "1": 1,
+      "2": 1
+    },
+    "baseline_sha256": "7975276949c2e9acb59af9223717ecd067ef2083fc9025ccdeed4e37063889d3",
+    "sha256": "befcc8ce62c612fc3188caf89cc81869e3dc40db9637425dad5c9f064e78dcb6",
+    "v6": {
+      "qwk": 0.805,
+      "mae": 0.9688,
+      "abs>=3": 4,
+      "exact": {
+        "compilable": 31,
+        "io_format": 27,
+        "logic": 26,
+        "edge_case": 26,
+        "complexity": 27,
+        "code_quality": 29
+      }
+    },
+    "v8": {
+      "qwk": 0.8314,
+      "mae": 0.875,
+      "abs>=3": 4,
+      "exact": {
+        "compilable": 31,
+        "io_format": 28,
+        "logic": 26,
+        "edge_case": 26,
+        "complexity": 29,
+        "code_quality": 29
+      }
+    },
+    "by_rule_alone": {
+      "comment_partial": {
+        "qwk": 0.8275,
+        "mae": 0.9062,
+        "abs>=3": 4,
+        "exact": {
+          "compilable": 31,
+          "io_format": 28,
+          "logic": 26,
+          "edge_case": 26,
+          "complexity": 28,
+          "code_quality": 29
+        }
+      },
+      "p2": {
+        "qwk": 0.8089,
+        "mae": 0.9375,
+        "abs>=3": 4,
+        "exact": {
+          "compilable": 31,
+          "io_format": 27,
+          "logic": 26,
+          "edge_case": 26,
+          "complexity": 28,
+          "code_quality": 29
+        }
+      }
+    }
+  },
+  "public": {
+    "n": 328,
+    "changed": 21,
+    "by_rule": {
+      "logic_name": 2,
+      "no_result": 7,
+      "comment_complete": 1,
+      "no_boundary": 2,
+      "logic_arm": 2,
+      "logic_uniq": 6,
+      "p2": 1
+    },
+    "delta": {
+      "1": 11,
+      "-1": 9,
+      "3": 1
+    },
+    "baseline_sha256": "a7a72546be343c2739de4b696a0e03053978a0340d0faad00c048bf1410c6243",
+    "sha256": "c913034213ad7631e6e0a150a9a78b3ba7d0a302d141be5874a86a6af858376a",
+    "conditional_upper": 0.9271437562712431,
+    "public_score": null
+  }
+}

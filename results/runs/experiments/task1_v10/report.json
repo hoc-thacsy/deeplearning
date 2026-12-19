@@ -1,0 +1,62 @@
+{
+  "sample": {
+    "n": 32,
+    "changed": 1,
+    "by_rule": {
+      "p3_logic": 1
+    },
+    "stats": {
+      "tested": 3,
+      "agreement": 3,
+      "all_p1_fields": 2,
+      "all_p3_queries": 1
+    },
+    "baseline_sha256": "73eaf01e8114cbbdd952c755e4594eb35fb57d4a042f4365f26c0873d32101d7",
+    "sha256": "95e30b10b1e1189b26247765216354c8939a970518926808db35ab3f833491bd",
+    "v9": {
+      "qwk": 0.8333,
+      "mae": 0.8438,
+      "abs>=3": 4,
+      "exact": {
+        "compilable": 31,
+        "io_format": 28,
+        "logic": 26,
+        "edge_case": 27,
+        "complexity": 29,
+        "code_quality": 29
+      }
+    },
+    "v10": {
+      "qwk": 0.8375,
+      "mae": 0.8125,
+      "abs>=3": 4,
+      "exact": {
+        "compilable": 31,
+        "io_format": 28,
+        "logic": 26,
+        "edge_case": 27,
+        "complexity": 29,
+        "code_quality": 29
+      }
+    }
+  },
+  "public": {
+    "n": 328,
+    "changed": 2,
+    "by_rule": {
+      "p3_limits": 1,
+      "p3_logic": 1
+    },
+    "stats": {
+      "tested": 13,
+      "agreement": 13,
+      "all_p1_fields": 9,
+      "all_p3_queries": 5
+    },
+    "baseline_sha256": "339830ae3a902ea96e072b37432b6c3e9a9a91cc8eb99dc67ad63f528ab14fdb",
+    "sha256": "94afc91ceaea3281824f103921dd290d6424f04484637a645e9eb09f69ed4062",
+    "public_score": null,
+    "changes_from_v8": 23,
+    "conditional_upper": 0.9439631348076424
+  }
+}

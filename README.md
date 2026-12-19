@@ -1,58 +1,67 @@
 # Chấm bài C++ và phản hồi tiếng Việt
 
-**[Bắt đầu trên máy khác và kế hoạch lên hạng 1](docs/KE_HOACH_TOP_1.md)** · **[Cài đặt và tái lập](docs/REPRODUCE.md)** · [Báo cáo 15 trang](docs/BAO_CAO_VI.pdf) · [Thẻ mô hình](docs/MODEL_CARD_VI.md) · [Slide 15 phút](docs/SLIDES_VI.pptx) · [Hỏi đáp 10 phút](docs/HOI_DAP.md)
+[Đề bài](data/debai.md) · [Chuẩn bị dữ liệu](data/README.md) · [Tái lập](docs/REPRODUCE.md) · [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Kế hoạch tiếp theo](docs/KE_HOACH_TOP_1.md)
 
-**English** · [Report](docs/REPORT_EN.pdf) · [Model card](docs/MODEL_CARD_EN.md) · [Slides](docs/SLIDES_EN.pptx) · [Q&A](docs/QA_EN.md)
+## Tìm tệp
 
-[Cách trình bày theo tiêu chí chấm](docs/CACH_TRINH_BAY_VI.md) · [Bảng đóng góp cần xác nhận](docs/DONG_GOP.md) · [Báo cáo dạng văn bản](docs/BAO_CAO_VI.md) · [Text version](docs/REPORT_EN.md)
+| Thư mục | Nội dung |
+|---|---|
+| [data/](data/) | Đề bài, dữ liệu do lớp cấp, mức phản hồi và mẫu định dạng |
+| [src/](src/) | [Ba task](src/tasks/), [luật chấm](src/grading/), [kiểm thử C++](src/probes/), [mô hình](src/models/), [thí nghiệm](src/experiments/) và [lệnh PowerShell](src/scripts/) |
+| [tests/](tests/) | Kiểm thử đơn vị |
+| [results/](results/) | [Nhật ký nộp bài](results/NOP_BAI/README.md), bản đã đối chiếu SHA-256 trong `NOP_BAI/01_TOT_NHAT/`, cache và kết quả chạy trong `runs/` |
+| [docs/](docs/) | Báo cáo, slide, thẻ mô hình, hướng dẫn và kế hoạch |
+| [archive/](archive/README.md) | Mã, lệnh chạy và tài liệu các thử nghiệm cũ |
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -BestPublic
+## Kết quả public theo ảnh ngày 19/12/2026
+
+| Task | Mã nguồn | Điểm đã ghi nhận | Hạng |
+|---|---|---|---|
+| Chấm rubric | [V8](src/experiments/task1_v8.py) | QWK 0,9090 (+0,0061) | 2 |
+| Phân loại lỗi | [V11](src/experiments/task2_v11.py) | Macro-F1 0,3665 | 1 |
+| Phản hồi tiếng Việt | [V12](src/experiments/task3_v11.py) | 0,5099 (+0,0465) | 2 |
+
+**Hạng 1/8 public**, trung bình 1,67. Hạng chính thức phụ thuộc tập private. [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Thí nghiệm V8 và V12](docs/CAI_TIEN_V8_V12.md).
+
+## Lấy kết quả ngay sau khi clone
+
+[Task 1 V8](results/NOP_BAI/01_TOT_NHAT/Task1_V8_0.9090/predictions.json) · [Task 2 V11](results/NOP_BAI/01_TOT_NHAT/Task2_V11_0.3665/predictions.json) · [Task 3 V12](results/NOP_BAI/01_TOT_NHAT/Task3_V12_0.5099/predictions.json) · [ZIP cả ba](results/NOP_BAI/01_TOT_NHAT/V8_V11_V12.zip). Các tệp có sẵn trong Git. Có thể kiểm tra bằng Python 3.10+ mà không cài thêm thư viện hoặc chạy mô hình.
+
+```bash
+python -m src.verify_submissions --current
+python -m src.portable_results check
 ```
 
-**[Hạng 2/7 public](BANG_XEP_HANG_3_TASK.md)** với Task 1 V4 (0,8991, hạng 2), Task 2 V9 (0,3631, hạng 1) và Task 3 V6 (0,4802, hạng 4, đã nộp lại lúc 17:08 ngày 18/12/2026). Hạng trung bình 2,33 bằng nhóm dẫn đầu. [Bộ tệp nên giữ](NOP_BAI/README.md) gồm V4, V9 và V6. [Task 3 V7 giảm 0,0191](docs/THU_NGHIEM_13.md) so với V6. Mục tiêu gần nhất là vượt 0,4878 ở Task 3 trong khi giữ hai hạng còn lại. JSON, dữ liệu lớp và trọng số chỉ có trên máy được cấp quyền. Lệnh trên tính lại cả ba bản và đối chiếu SHA-256. Xem [hướng dẫn](docs/REPRODUCE.md) để chạy từ cache, tạo mới bằng chứng, fine-tune, nạp lại LoRA và xử lý tập private khi được cấp.
+Chỉ khi muốn xem lại các tệp trung gian, dùng `python -m src.portable_results restore`. Lệnh giữ nguyên các tệp đã có và dừng nếu nội dung khác. Kho này phải giữ riêng tư do chứa dự đoán của nhóm.
 
-**Đánh giá V9 ngày 18/12/2026.** Qwen 0.5B fine-tune trên 439 bài tổng hợp đạt Macro-F1 0,32516 trên 32 bài thật. Mistral zero-shot đạt 0,07872, truy xuất ngoài fold đạt 0,16410. V7 đạt 0,76340 trên chính các mẫu phát triển luật. V9 sửa cách chẩn đoán khi giá trị 0 biến mất ở bài loại trùng. V9 bỏ hai lượt nhãn nhập/xuất so với V7 và tăng 0,0019 Macro-F1 trên public. LoRA là thí nghiệm riêng. Chưa có điểm private.
+## Ứng viên chưa nộp
 
-### Lịch sử phát triển
+Ưu tiên [Task 3 V13](docs/TASK3_V13.md), sau đó cân nhắc [Task 1 V11](docs/TASK1_V11.md). [ZIP hai tệp thử](results/NOP_BAI/02_THU_NGHIEM/V11_V13.zip) nằm riêng với các tệp đã đạt điểm. [Kế hoạch](docs/KE_HOACH_TOP_1.md).
 
-**Kiểm toán dữ liệu V9.** Hai đề public thiếu dấu so sánh trong ba khoảng ràng buộc, liên quan 131/328 bài. Đầu vào Task 3 mẫu có đủ nhãn Task 2 ở 32/32 bài, trường này vắng ở public. Trên mẫu, hai cách bỏ sót một nhãn đúng có cùng Micro-F1 nhưng mức giảm Macro-F1 chênh 23 lần. Xem bằng chứng và cách khắc phục ở trang 2–4 của báo cáo. Chạy `py -3.10 eda_v9.py` sau khi tái lập để kiểm tra.
+## Chạy từ thư mục gốc
 
-[Thí nghiệm Task 1 V2 và Task 3 V5](DOI_CHIEU_TASK1_TASK3.md). Chạy `py -3.10 evaluate_task13.py` khi đã có cache. Chạy `py -3.12 audit_task3_drop.py` để đối chiếu hai tệp Task 3.
+Trong môi trường Python đã kích hoạt, cài thư viện và kiểm thử trước khi nạp dữ liệu.
 
-[Đối chiếu Task 2 V1–V6 trước lần cập nhật bảng mới nhất](DOI_CHIEU_TASK2.md). Chạy `py -3.10 compare_task2_versions.py` với dữ liệu và cache hiện có để kiểm tra lại.
-
-[Task 2 V5 và Task 3 V4](BAO_CAO_THUC_NGHIEM_V5.md) gồm bộ sinh dữ liệu C++ tổng hợp được kiểm chứng bằng sandbox, mô hình học từ bằng chứng kết hợp với luật, kiểm tra phản hồi nhiều lớp và LoRA trên GPU. Đọc thêm [phản biện Codex và Claude](PHAN_BIEN_CODEX_VA_CLAUDE.md) và [lộ trình hoàn thiện](LO_TRINH_HOAN_THIEN_DO_AN.md). Chạy `.\run_v5.ps1` để tái lập thí nghiệm cũ.
-
-Thí nghiệm cũ [Task 2 V4 và Task 3 V3](CAI_TIEN_V4.md). Chạy `.\run_v4.ps1 -FromCache` để tái lập. Trên 32 bài mẫu, Task 2 đạt Macro-F1 0,7634 so với 0,7522 của V3.
-
-Đọc [báo cáo chuẩn hóa và so sánh LoRA với RL](BAO_CAO_TASK2_LORA_RL.md) để xem kết quả trên 32 bài có nhãn và lộ trình cho ba task. Với dữ liệu và cache trên máy hiện tại, chạy `.\run_task2_joint.ps1` để tái lập. Dùng `.\run_task2_joint.ps1 -CheckOnly` để kiểm tra lại kết quả đã lưu.
-
-**Task 2 v3 đạt 0,3484 trên public.** Xem [phân tích lỗi, thí nghiệm LoRA và kế hoạch tiếp theo](KE_HOACH_TASK2_FINETUNE.md). Hai cấu hình LoRA được đánh giá cục bộ và chưa dùng để nộp.
-
-Xem [thử nghiệm Task 2 V3 và Task 3 V2](CAI_TIEN_TASK_2_3.md). Các đường dẫn `runs/` trong tài liệu cũ mô tả lúc sinh tệp. Tra vị trí lưu hiện tại bằng [danh mục SHA-256](runs/KHO_KHONG_NOP/danh_muc.csv).
-
-Các mốc trước gồm [thử nghiệm bandit cho ba task](KET_QUA_RL.md) và [Task 2 v2](TASK2_V2.md).
-
-Đọc [hướng giải và số liệu thực nghiệm](HUONG_GIAI_QUYET.md). Đi thẳng tới [mục 7 để chạy thử](HUONG_GIAI_QUYET.md#7-chạy-nhanh-kiểm-thử-từng-bước-và-quyết-định-đổi-hướng) hoặc [mục 8 để xem kết quả](HUONG_GIAI_QUYET.md#8-kết-quả-chạy-thử-cục-bộ).
-
-**Task 3** có bảng 700 mức phản hồi trong gói `t3-feedback/`. Cả 328 bài public đều khớp mức yêu cầu. Xem [mục 1.1](HUONG_GIAI_QUYET.md#11-gói-bổ-sung-t3-feedback) để phân biệt số yêu cầu với số bài có mã nguồn và bước 1 ở mục 7 để chạy kiểm tra `--levels`.
-
-### Kiểm tra nhanh trên Windows
-
-```powershell
-py -3.12 -m unittest -v
-py -3.12 quickcheck.py --help
+```bash
+python -m pip install -r src/requirements.txt
+python -m unittest -q
 ```
 
-Hai lệnh trên chỉ cần thư viện chuẩn Python. Để chạy mô hình, chuẩn bị dữ liệu được cấp riêng theo mục 1, mở Ollama cục bộ với `mistral:latest`, rồi chạy từ thư mục gốc của repo.
+| Khi đã có | Lệnh |
+|---|---|
+| Dữ liệu trong [data/](data/README.md) | `python -m src.reproduce_best --check-input` |
+| Cache được tạo mới, thiếu bản nộp cũ | `python -m src.experiments.rebuild_public` để đối chiếu từng mã băm |
+| Dữ liệu và bản sao ngày 19/12 | `python -m src.verify_submissions --current` |
+| Dữ liệu và ba tệp nộp cũ V4/V9/V6 | `python -m src.verify_submissions` |
+| Dữ liệu và cache đầy đủ từ máy cũ | `python -m src.reproduce_best --best-public` |
+| Dữ liệu và môi trường Windows, WSL, Ollama để tạo lại cache | `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\scripts\run_project.ps1 -BestPublic` |
 
-```powershell
-py -3.12 quickcheck.py audit
-$run = "runs/" + (Get-Date -Format "yyyyMMdd-HHmmss")
-py -3.12 quickcheck.py run --task 1 --variant checklist --per-exam 1 --file "$run/demo.json"
-```
+Xem [hướng dẫn tái lập](docs/REPRODUCE.md) để chạy từng bước, huấn luyện LoRA và xử lý tập private. Mã nguồn dùng [đường dẫn chung](src/paths.py). Git lưu các kết quả đã chọn và bản nén thí nghiệm. Mã nguồn sinh viên, dữ liệu gốc của lớp và trọng số mô hình nằm ngoài Git.
 
-Lệnh cuối tạo dự đoán thử trên hai bài mẫu để kiểm tra luồng chạy. Quy trình đầy đủ có kiểm thử C++ cách ly và chạy Qwen cục bộ. Chạy `.\run_task2_pilot.ps1` riêng cho thí nghiệm fine-tune khi có dữ liệu và môi trường ở mục 5 của kế hoạch.
+## Hồ sơ báo cáo ngày 18/12
 
-Repo riêng tư. Giữ bộ dữ liệu, bài làm sinh viên, kết quả và log ngoài Git. Xem [đề bài](debai.md) để biết các yêu cầu về bảo mật và liêm chính học thuật.
+Các bản PDF và slide ghi nhận đợt trước. [Kết quả ngày 19/12](results/BANG_XEP_HANG_3_TASK.md) được cập nhật riêng.
+
+- Tiếng Việt · [Báo cáo](docs/BAO_CAO_VI.pdf) · [Slide](docs/SLIDES_VI.pptx) · [Thẻ mô hình](docs/MODEL_CARD_VI.md) · [Hỏi đáp](docs/HOI_DAP.md) · [Cách trình bày](docs/CACH_TRINH_BAY_VI.md)
+- English · [Report](docs/REPORT_EN.pdf) · [Slides](docs/SLIDES_EN.pptx) · [Model card](docs/MODEL_CARD_EN.md) · [Q&A](docs/QA_EN.md)
+- [Bảng đóng góp](docs/DONG_GOP.md) · [Bản thảo tiếng Việt](docs/BAO_CAO_VI.md) · [English draft](docs/REPORT_EN.md)

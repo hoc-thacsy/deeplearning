@@ -296,7 +296,7 @@ Hai CPU Xeon E5-2680 v4, RAM khoảng 64 GiB, RTX 2060 6 GiB, Windows và WSL Ub
 Lần đầu đạt 0,29899 Macro-F1 với cảnh báo về lịch tốc độ học. Sau khi sửa lịch và bật thuật toán xác định, lần chạy chính đạt 0,32516. Huấn luyện mất 393,7 giây, đỉnh bộ nhớ cấp phát 2.372 MiB. Có 157 bước cập nhật, 8 bước bị bộ điều chỉnh độ lớn gradient bỏ qua. Lần nạp lại và tính xác suất đã được kiểm tra. Pha xử lý 360 bài sau nạp mất 19,33 giây, chưa gồm biên dịch và tạo bằng chứng ban đầu.
 
 ## Tái lập và phạm vi sử dụng
-Từ thư mục dự án chạy run_project.ps1 -BestPublic. Khi có dữ liệu và bộ nhớ đệm đã kiểm tra, ba đầu ra khớp từng byte với các bản tốt nhất. Chưa có tập private để kiểm tra trọn quy trình trên dữ liệu cuối. Tên mô hình, mã băm và lệnh cài đặt nằm trong docs/REPRODUCE.md. Dữ liệu lớp, checkpoint và dự đoán chỉ lưu cục bộ.
+Từ thư mục dự án chạy .\src\scripts\run_project.ps1 -BestPublic. Khi có dữ liệu và bộ nhớ đệm đã kiểm tra, ba đầu ra khớp từng byte với các bản tốt nhất. Chưa có tập private để kiểm tra trọn quy trình trên dữ liệu cuối. Tên mô hình, mã băm và lệnh cài đặt nằm trong docs/REPRODUCE.md. Dữ liệu lớp, checkpoint và dự đoán chỉ lưu cục bộ.
 
 Nên dùng hệ thống để hỗ trợ giảng viên rà soát. Một lỗi chạy tại P1 có thể kéo sai điểm nhiều câu. Thiếu mẫu cho bốn dạng đề và độ nhạy với nhãn hiếm giới hạn độ tin cậy. Khi triển khai thật cần cơ chế phúc khảo, nhật ký giải thích và phân quyền truy cập. Quá trình suy luận thi không có bước sửa từng bài bằng tay.
 

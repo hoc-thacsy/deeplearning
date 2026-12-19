@@ -296,7 +296,7 @@ The machine has two Xeon E5-2680 v4 CPUs, about 64 GiB RAM and an RTX 2060 with 
 The first run achieved 0.29899 Macro-F1 and raised a scheduler warning. After correcting the schedule and enabling deterministic algorithms, the controlled run achieved 0.32516. Training took 393.7 seconds and peaked at 2,372 MiB allocated memory. There were 157 optimizer updates and eight steps skipped by gradient scaling. We verified probability agreement after reloading. One pass over 360 programs after loading took 19.33 seconds, excluding compilation and initial evidence collection.
 
 ## Reproduction and deployment
-Run run_project.ps1 -BestPublic from the project root. With the available data and checked caches, all three outputs match the best artifacts byte for byte. The private test set is unavailable. See docs/REPRODUCE.md for model versions, hashes and installation commands. Course data, checkpoints and predictions remain local.
+Run .\src\scripts\run_project.ps1 -BestPublic from the project root. With the available data and checked caches, all three outputs match the best artifacts byte for byte. The private test set is unavailable. See docs/REPRODUCE.md for model versions, hashes and installation commands. Course data, checkpoints and predictions remain local.
 
 Use this system to assist instructors. A single P1 failure can distort several grades. Four problem types lack labeled examples and rare labels make metrics unstable. A deployment needs an appeals process, explanations and access controls. Competition inference runs without manual changes to individual submissions.
 

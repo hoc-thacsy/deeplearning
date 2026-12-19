@@ -1,0 +1,123 @@
+{
+  "sample": {
+    "n": 32,
+    "p1": {
+      "blocked": 8,
+      "tested": 8,
+      "names_only_pass": 1
+    },
+    "changes": {
+      "p4_partial": 1,
+      "local_pow": 1
+    },
+    "qwen_cross_checked": 32,
+    "v4": {
+      "sha256": "9afa1425db7401bf881d53d45114689faf918b9e29e63f4518c2df83975e021f",
+      "all": {
+        "qwk": 0.766,
+        "mae": 1.2188,
+        "abs>=3": 6,
+        "exact": {
+          "compilable": 31,
+          "io_format": 24,
+          "logic": 26,
+          "edge_case": 26,
+          "complexity": 25,
+          "code_quality": 29
+        }
+      },
+      "single_problem": {
+        "qwk": 0.8357,
+        "mae": 0.7059,
+        "abs>=3": 1,
+        "exact": {
+          "compilable": 16,
+          "io_format": 13,
+          "logic": 16,
+          "edge_case": 16,
+          "complexity": 14,
+          "code_quality": 17
+        }
+      },
+      "multi_problem": {
+        "qwk": 0.6577,
+        "mae": 1.8,
+        "abs>=3": 5,
+        "exact": {
+          "compilable": 15,
+          "io_format": 11,
+          "logic": 10,
+          "edge_case": 10,
+          "complexity": 11,
+          "code_quality": 12
+        }
+      },
+      "large_blocked": 3
+    },
+    "v5": {
+      "sha256": "6537e8db8cce17985d9298af31c74b0f58429f360c8ebac84174030d6ecf8cd2",
+      "all": {
+        "qwk": 0.776,
+        "mae": 1.1562,
+        "abs>=3": 5,
+        "exact": {
+          "compilable": 31,
+          "io_format": 24,
+          "logic": 26,
+          "edge_case": 26,
+          "complexity": 26,
+          "code_quality": 29
+        }
+      },
+      "single_problem": {
+        "qwk": 0.8438,
+        "mae": 0.6471,
+        "abs>=3": 1,
+        "exact": {
+          "compilable": 16,
+          "io_format": 13,
+          "logic": 16,
+          "edge_case": 16,
+          "complexity": 15,
+          "code_quality": 17
+        }
+      },
+      "multi_problem": {
+        "qwk": 0.6729,
+        "mae": 1.7333,
+        "abs>=3": 4,
+        "exact": {
+          "compilable": 15,
+          "io_format": 11,
+          "logic": 10,
+          "edge_case": 10,
+          "complexity": 11,
+          "code_quality": 12
+        }
+      },
+      "large_blocked": 3
+    }
+  },
+  "public": {
+    "n": 328,
+    "p1": {
+      "blocked": 38,
+      "tested": 29,
+      "names_only_pass": 0
+    },
+    "changes": {
+      "compiler_compat": 1,
+      "local_pow": 1,
+      "array_partial": 4
+    },
+    "qwen_cross_checked": 328,
+    "v4": {
+      "sha256": "d3d7ee28fcf13e2234809de0141bf1bd31e64c233f4f53ff2f83b2d4f21ff69c"
+    },
+    "v5": {
+      "sha256": "afe46585389d4e716c9925779d60b10c535596b0fb8563dd78a5f41263ad6351"
+    },
+    "matches_archived_v4": false,
+    "if_rerun_scored_0.8991_upper": 0.9267676111363894
+  }
+}

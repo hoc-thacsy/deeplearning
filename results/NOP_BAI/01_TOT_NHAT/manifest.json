@@ -1,0 +1,26 @@
+{
+  "Task1_V8": {
+    "file": "Task1_V8_0.9090/predictions.json",
+    "public_score": 0.909,
+    "rank": 2,
+    "sha256": "c913034213ad7631e6e0a150a9a78b3ba7d0a302d141be5874a86a6af858376a",
+    "rows": 328,
+    "submitted_at": "2026-12-19T11:40:00+07:00"
+  },
+  "Task2_V11": {
+    "file": "Task2_V11_0.3665/predictions.json",
+    "public_score": 0.3665,
+    "rank": 1,
+    "sha256": "672d3fa415c752f0a452769c9e90e2b7eeaf45c009e01f3b77f6294c51178d3a",
+    "rows": 328,
+    "submitted_at": "2026-12-19T11:05:00+07:00"
+  },
+  "Task3_V12": {
+    "file": "Task3_V12_0.5099/predictions.json",
+    "public_score": 0.5099,
+    "rank": 2,
+    "sha256": "7f3c24e7ef2f443a2f8ff1ccd7cbab1c7c506b6ca664a16983f84f3dbd09c5ee",
+    "rows": 328,
+    "submitted_at": "2026-12-19T11:40:00+07:00"
+  }
+}

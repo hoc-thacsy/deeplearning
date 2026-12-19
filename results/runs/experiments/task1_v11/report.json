@@ -1,0 +1,33 @@
+{
+  "sample": {
+    "sha256": "95e30b10b1e1189b26247765216354c8939a970518926808db35ab3f833491bd",
+    "baseline_sha256": "95e30b10b1e1189b26247765216354c8939a970518926808db35ab3f833491bd",
+    "n": 32,
+    "stats": {},
+    "changed": 0,
+    "by_rule": {},
+    "v11": {
+      "qwk": 0.8375,
+      "mae": 0.8125,
+      "abs>=3": 4
+    }
+  },
+  "public": {
+    "sha256": "75464324e1047542cbf60c9155099ef940004816725bf3825c1108e8582bedec",
+    "baseline_sha256": "94afc91ceaea3281824f103921dd290d6424f04484637a645e9eb09f69ed4062",
+    "n": 328,
+    "stats": {
+      "eligible": 71,
+      "same_complete": 60,
+      "replicated": 10
+    },
+    "changed": 2,
+    "by_rule": {
+      "prefix_logic": 1,
+      "distinct_set": 1
+    },
+    "changes_from_v8": 25,
+    "conditional_upper": 0.9292267583022458,
+    "public_score": null
+  }
+}

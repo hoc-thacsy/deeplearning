@@ -8,7 +8,7 @@
 | Kiểm thử C++ và quy tắc chấm | probe_cpp.py, probe_v9.py, task2_v9.py | | |
 | Prompting và ablation | joint_llm.py, compare_v9.py | | |
 | Fine-tune và kiểm tra nạp lại | finetune_v9.py, báo cáo trang 7–8 | | |
-| Tái lập và kiểm tra tập nộp | run_project.ps1, reproduce_best.py | | |
+| Tái lập và kiểm tra tập nộp | .\src\scripts\run_project.ps1, reproduce_best.py | | |
 | Báo cáo, thẻ mô hình và trình bày | docs/ | | |
 
 Phần công cụ AI hỗ trợ được ghi ở cuối hai bản báo cáo. Người thực hiện cần kiểm tra kết quả, thống nhất phân công và xác nhận theo quy định của lớp.

@@ -1,0 +1,22 @@
+{
+  "n": 328,
+  "baseline_sha256": "ea9b5959106e5d3f22f8154b0db2671068ae5fcdae8d5826a01a4a2873a99ec1",
+  "changed": 15,
+  "threshold": 0.95,
+  "removed": {
+    "Lỗi thuật toán": 4,
+    "Lỗi vòng lặp": 12
+  },
+  "changed_by_level": {
+    "1": 7,
+    "3": 1,
+    "2": 7
+  },
+  "counts": {
+    "proposals": 20,
+    "text_changed": 8,
+    "specific_or_unsafe": 5
+  },
+  "sha256": "0266ef407ae8f54e91a8b4319481d567f5a7e60ff79bead4d6d27b3f19ed9963",
+  "public_score": null
+}

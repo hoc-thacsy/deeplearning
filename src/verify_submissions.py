@@ -1,0 +1,186 @@
+"""Verify the historical V4/V9/V6 replay or the confirmed 19 December submissions."""
+import argparse
+import json
+from hashlib import sha256
+from pathlib import Path
+from zipfile import ZipFile
+
+from src.paths import LEVELS_FILE, RESULTS_DIR
+from src.quickcheck import audit_levels, load, read, require, validate
+from src.paths import RELEASE as PUBLIC
+from src.submission_archive import EXPECTED, V6_PATH, V4_PATH, V4_SHA, V9_PATH, V9_SHA, digest
+
+
+# The scores come from the user's public leaderboard. Hashes are local, before upload.
+BASE_1105 = (
+    ("Task1_V6", "0.9029", 2, "a7a72546be343c2739de4b696a0e03053978a0340d0faad00c048bf1410c6243"),
+    ("Task2_V11", "0.3665", 1, "672d3fa415c752f0a452769c9e90e2b7eeaf45c009e01f3b77f6294c51178d3a"),
+    ("Task3_V9b", "0.4634", 4, "ea9b5959106e5d3f22f8154b0db2671068ae5fcdae8d5826a01a4a2873a99ec1"),
+)
+SNAPSHOT_1105 = Path("NOP_BAI/03_DA_NOP/2026-12-19")
+
+
+def files_1105():
+    return [RESULTS_DIR / SNAPSHOT_1105 / f"{name}_{score}/predictions.json"
+            for name, score, _, _ in BASE_1105]
+
+
+def snapshot_1105():
+    """Preserve user-confirmed bytes independently of experiments and their manifest."""
+    from src.experiments.package_trials import archive, publish
+    src = RESULTS_DIR / "NOP_BAI/02_THU_NGHIEM"
+    dest = RESULTS_DIR / SNAPSHOT_1105
+    files, manifest, best = {}, {}, {}
+    with ZipFile(src / "V6_V11_V9b.zip") as original:
+        for task, (name, score, rank, expected) in enumerate(BASE_1105, 1):
+            filename = f"{name}/predictions.json"
+            payload = (src / filename).read_bytes()
+            require(original.read(filename) == payload and sha256(payload).hexdigest() == expected,
+                    f"Trial was edited after packaging: {name}")
+            target = f"{name}_{score}/predictions.json"
+            files[target] = payload
+            manifest[name] = dict(file=target, public_score=float(score), rank=rank, sha256=expected,
+                                  rows=len(json.loads(payload)), source="user_report_and_leaderboard")
+            if task in (1, 2):
+                best[target] = payload
+    files["manifest.json"] = (json.dumps(manifest, indent=2)+"\n").encode()
+    files["2026-12-19.zip"] = archive(files)
+    publish(dest, files)
+    publish(RESULTS_DIR / "NOP_BAI/01_TOT_NHAT", best)
+
+
+# A new snapshot never changes inputs used to reproduce a previous experiment.
+CURRENT = (
+    ("Task1_V8", "0.9090", 2, "c913034213ad7631e6e0a150a9a78b3ba7d0a302d141be5874a86a6af858376a"),
+    BASE_1105[1],
+    ("Task3_V12", "0.5099", 2, "7f3c24e7ef2f443a2f8ff1ccd7cbab1c7c506b6ca664a16983f84f3dbd09c5ee"),
+)
+SNAPSHOT = Path("NOP_BAI/03_DA_NOP/2026-12-19_1140")
+BEST = Path("NOP_BAI/01_TOT_NHAT")
+BUNDLE = "V8_V11_V12.zip"
+
+
+def current_files():
+    return [RESULTS_DIR / BEST / f"{name}_{score}/predictions.json" for name, score, _, _ in CURRENT]
+
+
+def snapshot():
+    """Check all three pre-submission files against their original ZIPs before publishing."""
+    from src.experiments.package_trials import archive, publish
+    src = RESULTS_DIR / "NOP_BAI/02_THU_NGHIEM"
+    manifest, files = {}, {}
+    for task, (name, score, rank, expected) in enumerate(CURRENT, 1):
+        key = name + "/predictions.json"
+        payload = (src / key).read_bytes()
+        with ZipFile(src / ("V6_V11_V9b.zip" if task == 2 else "V8_V12.zip")) as original:
+            require(original.read(key) == payload and sha256(payload).hexdigest() == expected,
+                    f"Invalid pre-submission file {name}")
+        dest = f"{name}_{score}/predictions.json"
+        files[dest] = payload
+        manifest[name] = dict(file=dest, public_score=float(score), rank=rank, sha256=expected,
+                              rows=len(json.loads(payload)), submitted_at="2026-12-19T" +
+                              ("11:05" if task == 2 else "11:40") + ":00+07:00")
+    files["manifest.json"] = (json.dumps(manifest, indent=2)+"\n").encode()
+    files[BUNDLE] = archive(files)
+    publish(RESULTS_DIR / SNAPSHOT, files)
+    publish(RESULTS_DIR / BEST, files)
+
+
+def check_bundle():
+    """Check the Git checkout with just Python, even without the source dataset."""
+    paths = current_files()
+    ids = None
+    best = RESULTS_DIR / BEST
+    saved = RESULTS_DIR / SNAPSHOT
+    manifest = read(best / "manifest.json")
+    require(set(manifest) == {x[0] for x in CURRENT}, "Unexpected manifest entries")
+    for filename in ("manifest.json", BUNDLE):
+        require(digest(best / filename) == digest(saved / filename), "Snapshot mismatch")
+    with ZipFile(best / BUNDLE) as z:
+        keys = ["manifest.json", *(p.relative_to(best).as_posix() for p in paths)]
+        require(sorted(z.namelist()) == sorted(keys), "Wrong ZIP members")
+        require(z.read("manifest.json") == (best / "manifest.json").read_bytes(), "Wrong manifest")
+        for path, (name, score, rank, expected) in zip(paths, CURRENT, strict=True):
+            key = path.relative_to(best).as_posix()
+            entry = manifest[name]
+            require(entry["file"] == key and entry["rank"] == rank and
+                    entry["public_score"] == float(score) and entry["sha256"] == expected,
+                    f"Wrong public metadata {name}")
+            require(digest(path) == digest(saved / key) == expected and z.read(key) == path.read_bytes(),
+                    f"Damaged result {name}")
+            rows = read(path)
+            keys_in_file = {r["sample_id"] for r in rows}
+            require(len(rows) == len(keys_in_file) == entry["rows"] == 328, "Wrong row count")
+            require(ids is None or ids == keys_in_file, "Task IDs disagree")
+            ids = keys_in_file
+
+
+def current_catalog():
+    for i, (path, (name, score, rank, expected)) in enumerate(zip(current_files(), CURRENT), 1):
+        yield i, path, expected, f"{name} public {score} rank {rank}"
+
+
+def catalog():
+    yield 1, RESULTS_DIR / V4_PATH, V4_SHA, "V4 public 0.8991"
+    yield 2, RESULTS_DIR / V9_PATH, V9_SHA, "V9 public 0.3631"
+    yield 3, RESULTS_DIR / V6_PATH, EXPECTED[2], "V6 public 0.4802"
+
+
+def restore_v6():
+    source = RESULTS_DIR / "runs/reproduced/task3/predictions.json"
+    data = source.read_bytes()
+    require(sha256(data).hexdigest() == EXPECTED[2], "Task 3 reconstruction mismatch")
+    dest = RESULTS_DIR / V6_PATH
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    if not dest.exists():
+        with dest.open("xb") as stream:
+            stream.write(data)
+    require(digest(dest)==EXPECTED[2],"Existing V6 differs from verified file")
+
+
+def verify(task=None, file=None, *, current=False):
+    files = list(current_catalog() if current else catalog())
+    if file is not None:
+        supplied = digest(file)
+        files = [row for row in files if row[0] == task and row[2] == supplied]
+        require(len(files) == 1, "STOP: wrong task, archived, unknown or changed file")
+    if current:
+        check_bundle()
+        if not PUBLIC.exists() and not LEVELS_FILE.exists():
+            for number, path, expected, status in files:
+                print("OK", path.parent.name, status, expected[:12])
+            print("Verified ZIP, IDs and original file hashes offline. Source dataset absent.")
+            return
+    _, limits, space, tables, codes = load(PUBLIC)
+    require(len(codes) == 328, "Unexpected public dataset")
+    for number, path, expected, status in files:
+        candidate = file or path
+        require(digest(candidate) == expected, f"STOP: file changed {candidate}")
+        validate(read(candidate), set(codes), number, limits, space["taxonomy_error"])
+        if number == 3:
+            audit_levels(read(LEVELS_FILE), tables[2], space["feedback_level"])
+        print("OK", path.parent.name, status, expected[:12])
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--task", type=int, choices=[1, 2, 3])
+    parser.add_argument("--file", type=Path)
+    parser.add_argument("--restore-v6", action="store_true")
+    parser.add_argument("--current", action="store_true", help="Verify the 19 December snapshot")
+    parser.add_argument("--snapshot", action="store_true", help="Save and verify the 19 December snapshot")
+    args = parser.parse_args()
+    if (args.current or args.snapshot) and args.restore_v6:
+        parser.error("Restore V6 separately from the current releases")
+    if args.snapshot and args.file:
+        parser.error("Snapshot always checks all three submissions")
+    if (args.file is None) != (args.task is None):
+        parser.error("Use --task and --file together")
+    try:
+        if args.restore_v6:
+            restore_v6()
+        if args.snapshot:
+            snapshot()
+        verify(args.task, args.file, current=args.current or args.snapshot)
+    except (OSError, ValueError) as error:
+        raise SystemExit(str(error))

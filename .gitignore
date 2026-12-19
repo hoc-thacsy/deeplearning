@@ -2,7 +2,12 @@
 /public-test*/
 /sample_dataset*/
 /public_test*/
-/data*/
+/data/*
+!/data/README.md
+!/data/debai.md
+!/data/debai2.md
+/t3-feedback/
+/NOP_BAI/
 /train*/
 /dev*/
 /test_release*/
@@ -26,6 +31,11 @@ metadata.txt
 *.log
 
 # Local runs, models and machine-specific settings
+/results/*
+!/results/BANG_XEP_HANG_3_TASK.md
+!/results/NOP_BAI/
+/results/NOP_BAI/*
+!/results/NOP_BAI/README.md
 /runs/
 /outputs/
 /artifacts/
@@ -47,3 +57,19 @@ __pycache__/
 
 # Isolated GPU environment
 /.venv*/
+
+# Reviewed releases in the private course repository only.
+!/results/NOP_BAI/01_TOT_NHAT/
+!/results/NOP_BAI/02_THU_NGHIEM/
+!/results/NOP_BAI/03_DA_NOP/
+!/results/NOP_BAI/01_TOT_NHAT/Task*/predictions.json
+!/results/NOP_BAI/02_THU_NGHIEM/Task*/predictions.json
+!/results/NOP_BAI/03_DA_NOP/2026-12-19*/Task*/predictions.json
+!/results/NOP_BAI/**/manifest.json
+!/results/NOP_BAI/01_TOT_NHAT/V8_V11_V12.zip
+!/results/NOP_BAI/02_THU_NGHIEM/V*.zip
+!/results/NOP_BAI/03_DA_NOP/2026-12-19*/*.zip
+!/results/portable/
+/results/portable/*
+!/results/portable/experiments.zip
+!/results/portable/index.json

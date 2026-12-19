@@ -1,0 +1,161 @@
+{
+  "n": 328,
+  "changed": 23,
+  "changed_by_level": {
+    "2": 2,
+    "3": 21
+  },
+  "changed_by_issue": {
+    "bounds": 15,
+    "overflow": 3,
+    "pow": 1,
+    "wrong_count": 3,
+    "different_values": 1
+  },
+  "controls": {
+    "clean": 6,
+    "clean_false_positives": 0,
+    "faults": 16,
+    "property_before": 4,
+    "property_after": 16,
+    "cases": [
+      {
+        "family": "armA",
+        "fault": "clean",
+        "before": false,
+        "after": false
+      },
+      {
+        "family": "armA",
+        "fault": "multiply",
+        "before": false,
+        "after": true
+      },
+      {
+        "family": "armA",
+        "fault": "pow",
+        "before": false,
+        "after": true
+      },
+      {
+        "family": "armB",
+        "fault": "clean",
+        "before": false,
+        "after": false
+      },
+      {
+        "family": "armB",
+        "fault": "multiply",
+        "before": false,
+        "after": true
+      },
+      {
+        "family": "armB",
+        "fault": "pow",
+        "before": false,
+        "after": true
+      },
+      {
+        "family": "nameA",
+        "fault": "clean",
+        "before": false,
+        "after": false
+      },
+      {
+        "family": "nameA",
+        "fault": "silent",
+        "before": true,
+        "after": true
+      },
+      {
+        "family": "nameA",
+        "fault": "prefix",
+        "before": true,
+        "after": true
+      },
+      {
+        "family": "nameB",
+        "fault": "clean",
+        "before": false,
+        "after": false
+      },
+      {
+        "family": "nameB",
+        "fault": "silent",
+        "before": true,
+        "after": true
+      },
+      {
+        "family": "nameB",
+        "fault": "prefix",
+        "before": true,
+        "after": true
+      },
+      {
+        "family": "uniqA",
+        "fault": "clean",
+        "before": false,
+        "after": false
+      },
+      {
+        "family": "uniqA",
+        "fault": "overcount",
+        "before": false,
+        "after": true
+      },
+      {
+        "family": "uniqA",
+        "fault": "undercount",
+        "before": false,
+        "after": true
+      },
+      {
+        "family": "uniqA",
+        "fault": "negative",
+        "before": false,
+        "after": true
+      },
+      {
+        "family": "uniqA",
+        "fault": "upper",
+        "before": false,
+        "after": true
+      },
+      {
+        "family": "uniqB",
+        "fault": "clean",
+        "before": false,
+        "after": false
+      },
+      {
+        "family": "uniqB",
+        "fault": "overcount",
+        "before": false,
+        "after": true
+      },
+      {
+        "family": "uniqB",
+        "fault": "undercount",
+        "before": false,
+        "after": true
+      },
+      {
+        "family": "uniqB",
+        "fault": "negative",
+        "before": false,
+        "after": true
+      },
+      {
+        "family": "uniqB",
+        "fault": "upper",
+        "before": false,
+        "after": true
+      }
+    ]
+  },
+  "labels_unchanged": 328,
+  "baseline_sha256": "a447b98f01231f5a8812bfe6599a16fe8b80a9c177594fc3ac2478d77c428e2a",
+  "v9_sha256": "263278cb3cc0f56ab86686755227c0c92ad15e927e1872a177319a2eb7dc9553",
+  "sha256": "ea9b5959106e5d3f22f8154b0db2671068ae5fcdae8d5826a01a4a2873a99ec1",
+  "public_score": null
+}

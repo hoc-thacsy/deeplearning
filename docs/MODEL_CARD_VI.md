@@ -22,7 +22,7 @@ V4 của Task 1 tăng 0,0018 so với V2 khi gọi được thêm bảy hàm, tr
 
 32 bài mẫu có nhãn thuộc 2 dạng đề, 328 bài public thuộc 6 dạng đề. Tập tổng hợp giữ 439 chương trình từ 15 lời giải gốc. Nhãn tổng hợp được gán theo biến đổi có chủ đích. LoRA V9 chỉ học từ dữ liệu tổng hợp. Mô hình nhãn Task 3 học từ tổng hợp và 32 bài thật. Khóa seed 42. Hệ thống không học từ nhãn thật của public.
 
-Mistral zero-shot đạt Macro-F1 0,07872, truy xuất đạt 0,16410. V7 đạt 0,76340 trên chính 32 bài đã dùng phát triển luật. Thiếu bốn dạng đề và một nhãn không có ví dụ dương làm giảm giá trị ngoại suy của phép đo này. LoRA V9 đạt Macro-F1 0,32516 và Micro-F1 0,44660 trên 32 bài mẫu. Có 157 bước cập nhật hữu hiệu, 8 bước bị bỏ qua do điều chỉnh thang gradient. Đã so xác suất trước và sau nạp tại dung sai 0,00001. Bộ trọng số kèm đầu phân loại ở `runs/v9/controlled/adapter_head.safetensors`, SHA-256 `a14b95c215a2d64ced85448a4b3cfe81c9ca03525ed3664461dc2afabcd984fc`.
+Mistral zero-shot đạt Macro-F1 0,07872, truy xuất đạt 0,16410. V7 đạt 0,76340 trên chính 32 bài đã dùng phát triển luật. Thiếu bốn dạng đề và một nhãn không có ví dụ dương làm giảm giá trị ngoại suy của phép đo này. LoRA V9 đạt Macro-F1 0,32516 và Micro-F1 0,44660 trên 32 bài mẫu. Có 157 bước cập nhật hữu hiệu, 8 bước bị bỏ qua do điều chỉnh thang gradient. Đã so xác suất trước và sau nạp tại dung sai 0,00001. Bộ trọng số kèm đầu phân loại ở `results/runs/v9/controlled/adapter_head.safetensors`, SHA-256 `a14b95c215a2d64ced85448a4b3cfe81c9ca03525ed3664461dc2afabcd984fc`.
 
 ## Giới hạn và biện pháp bảo vệ
 

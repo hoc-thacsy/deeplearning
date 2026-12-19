@@ -1,0 +1,492 @@
+{
+  "Class03-Final-1-S01": {
+    "branch": "secondary",
+    "level": 2,
+    "kind": "name",
+    "removed": [
+      8
+    ],
+    "text_change": true
+  },
+  "Class03-Final-1-S04": {
+    "branch": "secondary",
+    "level": 1,
+    "kind": "name",
+    "removed": [
+      8
+    ],
+    "text_change": false
+  },
+  "Class03-Final-1-S09": {
+    "branch": "compiler",
+    "level": 3,
+    "kind": "name",
+    "removed": [],
+    "text_change": true
+  },
+  "Class03-Final-1-S10": {
+    "branch": "secondary",
+    "level": 2,
+    "kind": "name",
+    "removed": [
+      4
+    ],
+    "text_change": true
+  },
+  "Class03-Final-1-S14": {
+    "branch": "secondary",
+    "level": 1,
+    "kind": "name",
+    "removed": [
+      8
+    ],
+    "text_change": false
+  },
+  "Class03-Final-1-S19": {
+    "branch": "secondary",
+    "level": 1,
+    "kind": "name",
+    "removed": [
+      5
+    ],
+    "text_change": false
+  },
+  "Class03-Final-1-S25": {
+    "branch": "secondary",
+    "level": 1,
+    "kind": "name",
+    "removed": [
+      4
+    ],
+    "text_change": false
+  },
+  "Class03-Final-1-S47": {
+    "branch": "secondary",
+    "level": 1,
+    "kind": "name",
+    "removed": [
+      8
+    ],
+    "text_change": false
+  },
+  "Class03-Final-1-S61": {
+    "branch": "secondary",
+    "level": 1,
+    "kind": "name",
+    "removed": [
+      4
+    ],
+    "text_change": false
+  },
+  "Class03-Final-1-S63": {
+    "branch": "compiler",
+    "level": 2,
+    "kind": "name",
+    "removed": [],
+    "text_change": true
+  },
+  "Class03-Final-1-S69": {
+    "branch": "compiler",
+    "level": 2,
+    "kind": "name",
+    "removed": [],
+    "text_change": true
+  },
+  "Class03-Midterm-1-S11": {
+    "branch": "secondary",
+    "level": 3,
+    "kind": "arm",
+    "removed": [
+      4
+    ],
+    "text_change": false
+  },
+  "Class03-Midterm-1-S27": {
+    "branch": "compiler",
+    "level": 2,
+    "kind": "arm",
+    "removed": [],
+    "text_change": true
+  },
+  "Class03-Midterm-1-S36": {
+    "branch": "compiler",
+    "level": 3,
+    "kind": "arm",
+    "removed": [],
+    "text_change": true
+  },
+  "Class03-Midterm-1-S63": {
+    "branch": "secondary",
+    "level": 1,
+    "kind": "arm",
+    "removed": [
+      9
+    ],
+    "text_change": false
+  },
+  "Class03-Midterm-1-S66": {
+    "branch": "secondary",
+    "level": 1,
+    "kind": "arm",
+    "removed": [
+      5
+    ],
+    "text_change": false
+  },
+  "Class03-Midterm-2-S05": {
+    "branch": "secondary",
+    "level": 3,
+    "kind": "uniq",
+    "removed": [
+      4
+    ],
+    "text_change": false
+  },
+  "Class03-Midterm-2-S09": {
+    "branch": "secondary",
+    "level": 1,
+    "kind": "uniq",
+    "removed": [
+      5
+    ],
+    "text_change": false
+  },
+  "Class03-Midterm-2-S14": {
+    "branch": "secondary",
+    "level": 3,
+    "kind": "uniq",
+    "removed": [
+      4
+    ],
+    "text_change": false
+  },
+  "Class03-Midterm-2-S21": {
+    "branch": "secondary",
+    "level": 1,
+    "kind": "uniq",
+    "removed": [
+      8
+    ],
+    "text_change": false
+  },
+  "Class03-Midterm-2-S22": {
+    "branch": "secondary",
+    "level": 3,
+    "kind": "uniq",
+    "removed": [
+      4
+    ],
+    "text_change": false
+  },
+  "Class03-Midterm-2-S23": {
+    "branch": "secondary",
+    "level": 1,
+    "kind": "uniq",
+    "removed": [
+      4
+    ],
+    "text_change": false
+  },
+  "Class03-Midterm-2-S24": {
+    "branch": "compiler",
+    "level": 2,
+    "kind": "uniq",
+    "removed": [],
+    "text_change": true
+  },
+  "Class03-Midterm-2-S25": {
+    "branch": "compiler",
+    "level": 2,
+    "kind": "uniq",
+    "removed": [],
+    "text_change": true
+  },
+  "Class03-Midterm-2-S28": {
+    "branch": "secondary",
+    "level": 3,
+    "kind": "uniq",
+    "removed": [
+      4
+    ],
+    "text_change": false
+  },
+  "Class03-Midterm-2-S32": {
+    "branch": "compiler",
+    "level": 2,
+    "kind": "uniq",
+    "removed": [],
+    "text_change": true
+  },
+  "Class03-Midterm-2-S34": {
+    "branch": "compiler",
+    "level": 3,
+    "kind": "uniq",
+    "removed": [],
+    "text_change": true
+  },
+  "Class03-Midterm-2-S46": {
+    "branch": "compiler",
+    "level": 2,
+    "kind": "uniq",
+    "removed": [],
+    "text_change": true
+  },
+  "Class03-Midterm-2-S48": {
+    "branch": "secondary",
+    "level": 3,
+    "kind": "uniq",
+    "removed": [
+      4
+    ],
+    "text_change": false
+  },
+  "Class03-Midterm-2-S51": {
+    "branch": "secondary",
+    "level": 2,
+    "kind": "uniq",
+    "removed": [
+      4
+    ],
+    "text_change": false
+  },
+  "Class03-Midterm-2-S60": {
+    "branch": "secondary",
+    "level": 3,
+    "kind": "uniq",
+    "removed": [
+      4
+    ],
+    "text_change": false
+  },
+  "Class03-Midterm-2-S63": {
+    "branch": "secondary",
+    "level": 3,
+    "kind": "uniq",
+    "removed": [
+      4
+    ],
+    "text_change": false
+  },
+  "Class03-Midterm-2-S70": {
+    "branch": "secondary",
+    "level": 3,
+    "kind": "uniq",
+    "removed": [
+      4
+    ],
+    "text_change": false
+  },
+  "Class01-Test1-S17": {
+    "branch": "secondary",
+    "level": 2,
+    "kind": "list",
+    "removed": [
+      6
+    ],
+    "text_change": false
+  },
+  "Class01-Test1-S27": {
+    "branch": "secondary",
+    "level": 2,
+    "kind": "list",
+    "removed": [
+      9
+    ],
+    "text_change": true
+  },
+  "Class01-Test1-S28": {
+    "branch": "missing_p1",
+    "level": 2,
+    "kind": "list",
+    "removed": [],
+    "text_change": true
+  },
+  "Class01-Test1-S29": {
+    "branch": "missing_p1",
+    "level": 2,
+    "kind": "list",
+    "removed": [],
+    "text_change": true
+  },
+  "Class01-Test1-S38": {
+    "branch": "secondary",
+    "level": 2,
+    "kind": "list",
+    "removed": [
+      6
+    ],
+    "text_change": false
+  },
+  "Class01-Test1-S46": {
+    "branch": "part_contrast",
+    "level": 2,
+    "kind": "list",
+    "removed": [],
+    "text_change": true
+  },
+  "Class01-Test2-S02": {
+    "branch": "part_contrast",
+    "level": 2,
+    "kind": "tree",
+    "removed": [],
+    "text_change": true
+  },
+  "Class01-Test2-S04": {
+    "branch": "compiler",
+    "level": 2,
+    "kind": "tree",
+    "removed": [],
+    "text_change": true
+  },
+  "Class01-Test2-S17": {
+    "branch": "compiler",
+    "level": 2,
+    "kind": "tree",
+    "removed": [
+      9
+    ],
+    "text_change": true
+  },
+  "Class01-Test2-S20": {
+    "branch": "secondary",
+    "level": 2,
+    "kind": "tree",
+    "removed": [
+      8
+    ],
+    "text_change": true
+  },
+  "Class01-Test2-S26": {
+    "branch": "missing_p1",
+    "level": 2,
+    "kind": "tree",
+    "removed": [],
+    "text_change": true
+  },
+  "Class01-Test2-S29": {
+    "branch": "part_contrast",
+    "level": 2,
+    "kind": "tree",
+    "removed": [],
+    "text_change": true
+  },
+  "Class01-Test2-S31": {
+    "branch": "part_contrast",
+    "level": 2,
+    "kind": "tree",
+    "removed": [],
+    "text_change": true
+  },
+  "Class01-Test2-S36": {
+    "branch": "part_contrast",
+    "level": 2,
+    "kind": "tree",
+    "removed": [],
+    "text_change": true
+  },
+  "Class01-Test2-S41": {
+    "branch": "part_contrast",
+    "level": 2,
+    "kind": "tree",
+    "removed": [],
+    "text_change": true
+  },
+  "Class02-Test1-S02": {
+    "branch": "part_contrast",
+    "level": 2,
+    "kind": "battle",
+    "removed": [],
+    "text_change": true
+  },
+  "Class02-Test1-S04": {
+    "branch": "secondary",
+    "level": 2,
+    "kind": "battle",
+    "removed": [
+      9
+    ],
+    "text_change": true
+  },
+  "Class02-Test1-S06": {
+    "branch": "part_contrast",
+    "level": 2,
+    "kind": "battle",
+    "removed": [],
+    "text_change": true
+  },
+  "Class02-Test1-S11": {
+    "branch": "compiler",
+    "level": 2,
+    "kind": "battle",
+    "removed": [
+      9,
+      10
+    ],
+    "text_change": true
+  },
+  "Class02-Test1-S14": {
+    "branch": "part_contrast",
+    "level": 2,
+    "kind": "battle",
+    "removed": [],
+    "text_change": true
+  },
+  "Class02-Test1-S15": {
+    "branch": "compiler",
+    "level": 2,
+    "kind": "battle",
+    "removed": [],
+    "text_change": true
+  },
+  "Class02-Test1-S24": {
+    "branch": "part_contrast",
+    "level": 2,
+    "kind": "battle",
+    "removed": [],
+    "text_change": true
+  },
+  "Class02-Test1-S27": {
+    "branch": "compiler",
+    "level": 2,
+    "kind": "battle",
+    "removed": [
+      6
+    ],
+    "text_change": true
+  },
+  "Class02-Test1-S30": {
+    "branch": "missing_p1",
+    "level": 2,
+    "kind": "battle",
+    "removed": [],
+    "text_change": true
+  },
+  "Class02-Test1-S32": {
+    "branch": "compiler",
+    "level": 2,
+    "kind": "battle",
+    "removed": [],
+    "text_change": true
+  },
+  "Class02-Test1-S35": {
+    "branch": "missing_p1",
+    "level": 2,
+    "kind": "battle",
+    "removed": [],
+    "text_change": true
+  },
+  "Class02-Test1-S39": {
+    "branch": "missing_p1",
+    "level": 2,
+    "kind": "battle",
+    "removed": [],
+    "text_change": true
+  },
+  "Class02-Test1-S40": {
+    "branch": "part_contrast",
+    "level": 2,
+    "kind": "battle",
+    "removed": [],
+    "text_change": true
+  }
+}

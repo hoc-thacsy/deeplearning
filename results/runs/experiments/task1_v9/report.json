@@ -1,0 +1,105 @@
+{
+  "sample": {
+    "n": 32,
+    "changed": 1,
+    "by_rule": {
+      "p2_limits": 1
+    },
+    "stats": {
+      "probed": 3,
+      "reproducible": 3,
+      "p1_blocked": 8
+    },
+    "baseline_sha256": "befcc8ce62c612fc3188caf89cc81869e3dc40db9637425dad5c9f064e78dcb6",
+    "sha256": "73eaf01e8114cbbdd952c755e4594eb35fb57d4a042f4365f26c0873d32101d7",
+    "delta": {
+      "1": 1
+    },
+    "rubric_changes": {
+      "edge_case": 1
+    },
+    "v8": {
+      "qwk": 0.8314,
+      "mae": 0.875,
+      "abs>=3": 4,
+      "exact": {
+        "compilable": 31,
+        "io_format": 28,
+        "logic": 26,
+        "edge_case": 26,
+        "complexity": 29,
+        "code_quality": 29
+      }
+    },
+    "v9": {
+      "qwk": 0.8333,
+      "mae": 0.8438,
+      "abs>=3": 4,
+      "exact": {
+        "compilable": 31,
+        "io_format": 28,
+        "logic": 26,
+        "edge_case": 27,
+        "complexity": 29,
+        "code_quality": 29
+      }
+    },
+    "individual": {
+      "p2_limits": {
+        "qwk": 0.8333,
+        "mae": 0.8438,
+        "abs>=3": 4,
+        "exact": {
+          "compilable": 31,
+          "io_format": 28,
+          "logic": 26,
+          "edge_case": 27,
+          "complexity": 29,
+          "code_quality": 29
+        }
+      }
+    }
+  },
+  "public": {
+    "n": 328,
+    "changed": 22,
+    "by_rule": {
+      "invalid_prefix": 3,
+      "embedded_nul": 1,
+      "core_name": 1,
+      "near_minimum": 1,
+      "core_uniq": 7,
+      "peak_completed": 1,
+      "limits_verified": 2,
+      "invalid_memory": 1,
+      "sparse_success": 2,
+      "p2_reversed": 2,
+      "p2_limits": 1
+    },
+    "stats": {
+      "probed": 79,
+      "reproducible": 74,
+      "unstable": 8,
+      "p1_blocked": 40
+    },
+    "baseline_sha256": "c913034213ad7631e6e0a150a9a78b3ba7d0a302d141be5874a86a6af858376a",
+    "sha256": "339830ae3a902ea96e072b37432b6c3e9a9a91cc8eb99dc67ad63f528ab14fdb",
+    "delta": {
+      "-1": 5,
+      "2": 1,
+      "1": 15,
+      "-2": 1
+    },
+    "rubric_changes": {
+      "logic": 16,
+      "io_format": 1,
+      "edge_case": 4,
+      "complexity": 4
+    },
+    "conditional_upper": 0.9413972192838248,
+    "public_score": null,
+    "baseline_qwk": 0.909,
+    "baseline_mae": 0.9055,
+    "conditional_mae_lower": 0.832279268292683
+  }
+}

@@ -22,7 +22,7 @@ Comparisons include zero-shot Mistral 7B, retrieval of two training examples and
 
 The labeled sample covers two problem types in 32 programs. Public data covers six types in 328 programs. We kept 439 synthetic programs from 15 base solutions. Labels reflect intended mutations. LoRA V9 trains on synthetic data alone. The Task 3 label model also trains on the 32 real programs. Seed 42 is fixed. Training uses no public reference labels.
 
-Mistral Macro-F1 was 0.07872 zero-shot and 0.16410 with retrieval. V7 achieved 0.76340 on the very examples used to develop the rules. Four missing problem types and one label without positive examples limit transfer. LoRA V9 achieved 0.32516 Macro-F1 and 0.44660 Micro-F1 on the sample. There were 157 optimizer updates and eight skipped steps due to gradient scaling. Reloaded probabilities matched within 0.00001. The adapter and classification head are stored locally at `runs/v9/controlled/adapter_head.safetensors` with SHA-256 `a14b95c215a2d64ced85448a4b3cfe81c9ca03525ed3664461dc2afabcd984fc`.
+Mistral Macro-F1 was 0.07872 zero-shot and 0.16410 with retrieval. V7 achieved 0.76340 on the very examples used to develop the rules. Four missing problem types and one label without positive examples limit transfer. LoRA V9 achieved 0.32516 Macro-F1 and 0.44660 Micro-F1 on the sample. There were 157 optimizer updates and eight skipped steps due to gradient scaling. Reloaded probabilities matched within 0.00001. The adapter and classification head are stored locally at `results/runs/v9/controlled/adapter_head.safetensors` with SHA-256 `a14b95c215a2d64ced85448a4b3cfe81c9ca03525ed3664461dc2afabcd984fc`.
 
 ## Limits and safeguards
 

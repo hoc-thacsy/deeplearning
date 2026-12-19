@@ -11,7 +11,7 @@
 
 ## Task 3 V7
 
-[V7 lưu kho, 0,4611](../runs/KHO_KHONG_NOP/DIEM_THAP/Task3_V7_0.4611.json) · [V6 đạt 0,4802](../NOP_BAI/01_TOT_NHAT/Task3_V6_0.4802/predictions.json) · [Mã nguồn](../task3_v7.py)
+[V7 lưu kho, 0,4611](../results/runs/KHO_KHONG_NOP/DIEM_THAP/Task3_V7_0.4611.json) · [V6 đạt 0,4802](../results/NOP_BAI/01_TOT_NHAT/Task3_V6_0.4802/predictions.json) · [Mã nguồn](../src/experiments/task3_v7.py)
 
 V5 từng thay đổi đồng thời nhãn và cách viết, khiến khó xác định nguyên nhân giảm điểm. V7 chỉ thay cách mô tả lỗi biên dịch ở Level 2. Vẫn giữ nguyên 328 tập nhãn và toàn bộ văn bản Level 1, Level 3. Số dòng chỉ nêu một lần trong các câu sửa. Bộ sinh giữ trích đoạn đã lọc gợi ý sửa của GCC, thêm tên phần nếu dòng lỗi nằm trong thân hàm nhận diện được. Trường hợp chưa xác định được lý do hoặc kiểm tra mức gợi ý thất bại sẽ giữ V6.
 
@@ -29,7 +29,7 @@ V5 từng thay đổi đồng thời nhãn và cách viết, khiến khó xác �
 
 ## Task 1 V4
 
-[V4 đạt 0,8991](../NOP_BAI/01_TOT_NHAT/Task1_V4_0.8991/predictions.json) · [V2 đạt 0,8973](../runs/KHO_KHONG_NOP/DIEM_THAP/Task1_V2_0.8973.json) · [Mã nguồn](../task1_v4.py)
+[V4 đạt 0,8991](../results/NOP_BAI/01_TOT_NHAT/Task1_V4_0.8991/predictions.json) · [V2 đạt 0,8973](../results/runs/KHO_KHONG_NOP/DIEM_THAP/Task1_V2_0.8973.json) · [Mã nguồn](../src/tasks/task1_v4.py)
 
 Dùng V2 làm mốc vì V3 trừ điểm độ phức tạp ở 21 bài và giảm QWK xuống 0,8935. V4 chỉ xem xét các hàm đã viết khi P1 đạt. Hàm có kết quả cũ, dù đúng hay sai, giữ nguyên cách tính cũ. Hàm chưa đo được cần qua tất cả ca thử độc lập để được ghi nhận đúng. Chỉ tham chiếu thành viên bên trong bộ gọi thử được điều chỉnh theo cách viết gần đúng do GCC gợi ý. Không chỉnh mã sinh viên.
 
@@ -52,8 +52,8 @@ QWK V4 ≤ 0,89735 + (57 + 0,10275 × 43) / 5322,97256 < 0,9089
 ## Tái lập từ thư mục gốc
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -BestPublic -Trials13
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\scripts\run_project.ps1 -BestPublic -Trials13
 py -3.10 -m unittest -q
 ```
 
-Xem [môi trường và dữ liệu](REPRODUCE.md). Các số liệu được lưu ở [Task 1](../runs/v10/task1_v4.json) và [Task 3](../runs/v10/task3_v7.json). verify_submissions.py chỉ chấp nhận V4, V9 và V6 theo thứ tự ba task. Lệnh không gửi bài và không đổi cấu hình private.
+Xem [môi trường và dữ liệu](REPRODUCE.md). Các số liệu được lưu ở [Task 1](../results/runs/v10/task1_v4.json) và [Task 3](../results/runs/v10/task3_v7.json). verify_submissions.py chỉ chấp nhận V4, V9 và V6 theo thứ tự ba task. Lệnh không gửi bài và không đổi cấu hình private.

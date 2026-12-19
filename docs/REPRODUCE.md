@@ -1,13 +1,28 @@
 # Cài đặt và tái lập
 
-Bắt đầu với [hướng dẫn chuyển máy và kế hoạch thử nghiệm](KE_HOACH_TOP_1.md). Bộ V4, V9, V6 trùng bảng public sau lần nộp 17:08 ngày 18/12/2026.
+## Lấy tệp nộp trên máy mới
+
+Dùng tài khoản đã có quyền truy cập kho riêng tư. Sau khi clone, [ba tệp đạt hạng 1 tổng](../results/NOP_BAI/01_TOT_NHAT/) và [ZIP dự phòng](../results/NOP_BAI/01_TOT_NHAT/V8_V11_V12.zip) dùng được ngay. Hai lệnh kiểm tra bên dưới chỉ dùng Python 3.10+ và thư viện chuẩn.
+
+```bash
+git clone --branch main https://github.com/hoc-thacsy/deeplearning.git
+cd deeplearning
+python -m src.verify_submissions --current
+python -m src.portable_results check
+```
+
+Lệnh đầu với Python xác minh SHA-256, nội dung ZIP và 328 mã bài cho mỗi task. Lệnh sau kiểm tra [danh mục](../results/portable/index.json) và từng mục trong [kho thí nghiệm](../results/portable/experiments.zip). Trên Windows có thể dùng `py -3` thay cho `python`. Không gửi ZIP cho cổng chấm, mỗi task nhận một tệp JSON.
+
+Khi cần xem báo cáo JSON và dùng lại bằng chứng, chạy `python -m src.portable_results restore`. Lệnh giải nén vào `results/runs/`, chỉ thêm tệp còn thiếu. Nếu đã có tệp cùng tên khác nội dung, lệnh dừng trước khi ghi. Dùng thư mục clone mới để giữ riêng từng đợt. Bên trong có kết quả các ca thử GCC 11 và 15, dữ liệu tổng hợp do nhóm tạo, dự đoán trung gian, số liệu, phiếu so sánh và lịch sử thí nghiệm. Cần bổ sung [dữ liệu gốc](../data/README.md) nếu muốn chạy chương trình chấm hoặc huấn luyện lại. Kho không chứa bài nộp C++ gốc của sinh viên, trọng số tải từ Ollama, khóa đăng nhập hay môi trường Python.
+
+Các mục sau hướng dẫn tái lập thí nghiệm lịch sử. V4/V9/V6 là bộ ngày 18/12. Tệp gốc của bộ này không còn trên máy và hai lần dựng lại khác mã băm cũ. Bộ đã chấm lúc 11:40 ngày 19/12 là V8/V11/V12.
 
 ## 1. Chuẩn bị máy
 
 Các lệnh PowerShell dưới đây chạy từ thư mục gốc. Môi trường đã kiểm tra gồm Windows, Python 3.10.11, WSL Ubuntu 22.04, GCC C++11, Bubblewrap, Ollama và RTX 2060. Máy chỉ chạy lại ba file tốt nhất từ cache không cần CUDA. Cài WSL và Ollama trước khi tạo lại bằng chứng. Cài g++ và bubblewrap bằng trình quản lý gói của Ubuntu. Không chạy mã sinh viên nếu bài tự kiểm tra sandbox thất bại.
 
 ```powershell
-py -3.10 -m pip install -r requirements.txt
+py -3.10 -m pip install -r src/requirements.txt
 wsl.exe -d Ubuntu-22.04 --exec /usr/bin/g++ --version
 wsl.exe -d Ubuntu-22.04 --exec /usr/bin/bwrap --version
 ollama list
@@ -25,72 +40,82 @@ Nếu thiếu mô hình, lấy bản cục bộ bằng `ollama pull qwen2.5-code
 
 ## 2. Dữ liệu do lớp cấp
 
-Giải nén đúng cấu trúc sau trên máy được phép sử dụng dữ liệu. Không đưa các thư mục này lên Git.
+Xem [bảng chuyển thư mục từ máy cũ](../data/README.md). Giải nén dữ liệu trên máy được phép sử dụng theo cấu trúc sau.
 
 ```text
-public-test-cham-diem-phan-hoi-2-files/
+data/public-test-cham-diem-phan-hoi-2-files/
     sample_dataset/sample_dataset/
     public_test_release/public_test_release/
         data_files/
-t3-feedback/task3_requested_levels.json
+data/t3-feedback/task3_requested_levels.json
 ```
 
 Mỗi tập cần exams.json, label_space.json, ba JSON đầu vào task và submissions/. Lưu nguyên mã đề và tên tệp. Nhãn mẫu dùng cho huấn luyện và đánh giá. Không truyền phản hồi hay nhãn trong input Task 3 mẫu vào Task 1 hoặc Task 2.
 
-## 3. Một lệnh tái lập các bản tốt nhất
+## 3. Tái lập bộ V4/V9/V6 lịch sử
+
+**Đã có cache từ máy cũ.** Đặt nội dung thư mục `runs/` cũ vào `results/runs/`. Với Python đã cài các thư viện trong `src/requirements.txt`, có thể tái lập từ gốc dự án trên Linux hoặc Windows.
+
+```bash
+python -m src.reproduce_best --best-public
+```
+
+Lệnh này dùng lại bằng chứng đã lưu, tính lại dự đoán V4/V9/V6 và kiểm tra mã băm. Nếu chỉ cần kiểm tra ba tệp đã có trong `results/NOP_BAI/01_TOT_NHAT/`, chạy `python -m src.verify_submissions --current`.
+
+**Tạo bằng chứng bằng WSL và Ollama.** Dùng lệnh sau trên Windows.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -BestPublic
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\scripts\run_project.ps1 -BestPublic
 ```
 
 Nếu thiếu thư mục kiểm thử, script gọi WSL tạo bằng chứng, Ollama tạo dự đoán và lượt xem xét tiếp theo, rồi chạy cảnh báo GCC, UBSan, ca bổ sung và sinh dữ liệu tổng hợp nếu thiếu. Khi đã có cache một phần, thêm `-Prepare` để hoàn thành các bước còn thiếu. Khi thay nguồn, công cụ hoặc phiên bản, dùng vùng làm việc sạch để tránh dùng lại kết quả cũ.
 
-Bước cơ sở tự tính điểm và nhãn, huấn luyện lại mô hình tuyến tính của Task 3, dựng phản hồi rồi kiểm tra ba tệp. Thư mục cơ sở là `runs/reproduced/task1`, `task2` và `task3`, mỗi thư mục có predictions.json. SHA-256 phải trùng ba mã trong EXPECTED của submission_archive.py. Chạy `py -3.10 verify_submissions.py` để đối chiếu các tệp với danh mục trên máy hoặc với mã băm đã cố định khi thiếu danh mục. Tệp được tạo theo cách xuống dòng Windows. Không cần tệp dự đoán cũ hay danh mục lưu trữ để sinh kết quả.
+Bước cơ sở tự tính điểm và nhãn, huấn luyện lại mô hình tuyến tính của Task 3, dựng phản hồi rồi kiểm tra ba tệp. Thư mục cơ sở là `results/runs/reproduced/task1`, `task2` và `task3`, mỗi thư mục có predictions.json. SHA-256 phải trùng ba mã trong EXPECTED của submission_archive.py. Chạy `py -3.10 -m src.verify_submissions` để đối chiếu các tệp với danh mục trên máy hoặc với mã băm đã cố định khi thiếu danh mục. Tệp được tạo theo cách xuống dòng Windows. Không cần tệp dự đoán cũ hay danh mục lưu trữ để sinh kết quả.
 
-**Kết quả cần chọn khi dùng -BestPublic.** Tham số này chạy thêm ca đối chứng V9, bộ gọi hàm V4 trong WSL và kiểm tra mã băm ba bản. Các thư mục dưới `NOP_BAI/01_TOT_NHAT/` là `Task1_V4_0.8991`, `Task2_V9_0.3631` và `Task3_V6_0.4802`. Mỗi thư mục có predictions.json. Các đầu ra Task 1 và Task 2 ở runs/reproduced chỉ là mốc V2 và V7. Bản Task 3 V7 đạt 0,4611 được giữ trong kho điểm thấp.
+**Kết quả cần chọn khi dùng -BestPublic.** Tham số này chạy thêm ca đối chứng V9, bộ gọi hàm V4 trong WSL và kiểm tra mã băm ba bản. Các thư mục dưới `results/NOP_BAI/01_TOT_NHAT/` là `Task1_V4_0.8991`, `Task2_V9_0.3631` và `Task3_V6_0.4802`. Mỗi thư mục có predictions.json. Các đầu ra Task 1 và Task 2 ở results/runs/reproduced chỉ là mốc V2 và V7. Bản Task 3 V7 đạt 0,4611 được giữ trong kho điểm thấp.
 
-Đã kiểm tra trên máy hiện tại với dữ liệu và cache sẵn có. Chưa chạy lại toàn bộ từ một máy trắng. Khác phiên bản trình biên dịch, giới hạn thời gian hoặc Ollama có thể làm thay đổi kết quả. Không ghi đè file khác nội dung.
+Lần tái lập trước khi chuyển máy dùng dữ liệu và cache có sẵn. Khác phiên bản trình biên dịch, giới hạn thời gian hoặc Ollama có thể làm thay đổi kết quả. Không ghi đè file khác nội dung.
 
 ## 4. EDA, V9 và thí nghiệm LLM
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -V9
-py -3.10 compare_v9.py --prompt
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\scripts\run_project.ps1 -V9
+py -3.10 -m src.experiments.compare_v9 --prompt
 ```
 
-EDA lưu tại `runs/v9/eda.json`. V9 dùng ca thử đối chứng, không phụ thuộc V8. Tệp V9 nằm trong `NOP_BAI/01_TOT_NHAT/Task2_V9_0.3631/`. Lệnh so sánh dựng lại bốn phần chia, kiểm tra 64 prompt và gọi Mistral khi thiếu cache. Các bản ghi Mistral lịch sử chỉ lưu khóa prompt. Digest ở bảng là của phiên bản đang cài, không chứng minh được digest tại thời điểm tạo từng bản ghi cũ. Có thể dùng thư mục làm việc sạch để tái tạo.
+EDA lưu tại `results/runs/v9/eda.json`. V9 dùng ca thử đối chứng, không phụ thuộc V8. Tệp V9 nằm trong `results/NOP_BAI/01_TOT_NHAT/Task2_V9_0.3631/`. Lệnh so sánh dựng lại bốn phần chia, kiểm tra 64 prompt và gọi Mistral khi thiếu cache. Các bản ghi Mistral lịch sử chỉ lưu khóa prompt. Digest ở bảng là của phiên bản đang cài, không chứng minh được digest tại thời điểm tạo từng bản ghi cũ. Có thể dùng thư mục làm việc sạch để tái tạo.
 
 Cài GPU riêng. Lệnh tải trọng số chỉ tải từ phiên bản đã ghim. Tập huấn luyện LoRA V9 gồm 439 bài tổng hợp. Chọn ngưỡng 0,5 trước đánh giá, giữ seed 42, dùng CUBLAS_WORKSPACE_CONFIG và thuật toán xác định. Không học từ tập public.
 
 ```powershell
 py -3.10 -m venv .venv-gpu
 .\.venv-gpu\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cu126 torch==2.14.1+cu126
-.\.venv-gpu\Scripts\python.exe -m pip install -r requirements-gpu.txt
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_task2_pilot.ps1 -WeightsOnly
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -V9 -Train -Compare
+.\.venv-gpu\Scripts\python.exe -m pip install -r src/requirements-gpu.txt
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\scripts\run_task2_pilot.ps1 -WeightsOnly
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\scripts\run_project.ps1 -V9 -Train -Compare
 ```
 
-Dùng `-Replay` thay `-Train` để nạp lại bộ trọng số và so xác suất. Thư mục `runs/v9/controlled/` gồm adapter_head.safetensors, training.json và inference.json. Sau khi chạy lại, so số liệu ở `runs/v9/comparison.json` với báo cáo. Phiên bản GPU và hạt giống giúp giảm biến thiên, không bảo đảm số thực giống tuyệt đối trên máy khác.
+Dùng `-Replay` thay `-Train` để nạp lại bộ trọng số và so xác suất. Thư mục `results/runs/v9/controlled/` gồm adapter_head.safetensors, training.json và inference.json. Sau khi chạy lại, so số liệu ở `results/runs/v9/comparison.json` với báo cáo. Phiên bản GPU và hạt giống giúp giảm biến thiên, không bảo đảm số thực giống tuyệt đối trên máy khác.
 
 ### Tái lập phép so sánh Task 1 V4 và Task 3 V7
 
-Chạy `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -BestPublic -Trials13` để tái lập thêm Task 3 V7 đã giảm điểm. Tệp này được ghi riêng tại `runs/KHO_KHONG_NOP/DIEM_THAP/Task3_V7_0.4611.json`. Xem [số liệu và giới hạn](THU_NGHIEM_13.md).
+Chạy `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\scripts\run_project.ps1 -BestPublic -Trials13` để tái lập thêm Task 3 V7 đã giảm điểm. Tệp này được ghi riêng tại `results/runs/KHO_KHONG_NOP/DIEM_THAP/Task3_V7_0.4611.json`. Xem [số liệu và giới hạn](THU_NGHIEM_13.md).
 
 ## 5. Tập private
 
-Chưa có dữ liệu riêng tư. Khi lớp cấp tập cùng lược đồ, đặt gốc chứa exams.json trong `private/`, tách khỏi public. Nếu đề mới hoặc mức 4 xuất hiện, cần bổ sung hỗ trợ theo đặc tả đề trước khi chạy. ID không được trùng tập mẫu. Cần giữ data_files của public để chạy lại các bài mẫu.
+Chưa có dữ liệu riêng tư. Khi lớp cấp tập cùng lược đồ, đặt gốc chứa exams.json trong `data/private/`, tách khỏi public. Nếu đề mới hoặc mức 4 xuất hiện, cần bổ sung hỗ trợ theo đặc tả đề trước khi chạy. ID không được trùng tập mẫu. Cần giữ data_files của public để chạy lại các bài mẫu.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_project.ps1 -Private -Prepare
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\scripts\run_project.ps1 -Private -Prepare
 ```
 
-Chế độ này giữ các cấu hình V2, V7, V6, dùng cache riêng và mức yêu cầu trong dữ liệu private. Đầu ra dự kiến `runs/private/submission/task1/predictions.json` và tương tự cho Task 2–3. Không đổi tên public thành private. Việc nộp lên hệ thống không nằm trong pipeline.
+Chế độ này giữ các cấu hình V2, V7, V6, dùng cache riêng và mức yêu cầu trong dữ liệu private. Đầu ra dự kiến `results/runs/private/submission/task1/predictions.json` và tương tự cho Task 2–3. Không đổi tên public thành private. Việc nộp lên hệ thống không nằm trong pipeline.
 
 ## 6. Dựng báo cáo và slide
 
 ```powershell
-py -3.10 docs/render.py VI
-py -3.10 docs/render.py EN
+py -3.10 -m src.render VI
+py -3.10 -m src.render EN
 ```
 
 Nguồn văn bản và bảng trình chiếu nằm cạnh các PDF trong docs. Trình dựng dùng Arial của Windows. Số liệu là ảnh chụp thí nghiệm ngày 18/12, cần cập nhật đồng thời tài liệu và thẻ mô hình nếu chọn cấu hình mới. Không chia sẻ dữ liệu lớp, checkpoint hay tệp dự đoán với nhóm khác.
