@@ -1,0 +1,15 @@
+{
+  "metrics": {
+    "candidate": 1,
+    "previous": 0,
+    "tie": 9,
+    "inconsistent": 60,
+    "n": 70,
+    "calls": 146,
+    "controls": 3,
+    "controls_passed": 3
+  },
+  "seed": 42,
+  "split": "changed_public_texts_only",
+  "metric_definition": "Pair winner must agree after reversal. No hidden grades."
+}

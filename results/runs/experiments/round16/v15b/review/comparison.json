@@ -1,0 +1,9 @@
+{
+  "previous": "bf531176d2f1df462735a29f0881b83ced002a4758ea1c5ad20d5b6c11569291",
+  "candidate": "f2855ec37a9abd2ee7601c4ad003c5a937947a1847563f56a3ca4d3549706e85",
+  "unchanged_labels": {
+    "inconsistent": 47,
+    "tie": 10,
+    "candidate": 1
+  }
+}

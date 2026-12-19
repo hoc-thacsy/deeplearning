@@ -16,6 +16,10 @@ Chạy `python -m src.verify_submissions --current` để kiểm tra trên máy 
 
 Giữ bộ 12:01 làm mốc. Các tệp dưới đây chưa có điểm máy chủ.
 
+**[Thử nghiệm 16](../../docs/THU_NGHIEM_16.md)**. Ưu tiên [Task 3 V15b](02_THU_NGHIEM/Task3_V15b/predictions.json) nếu còn lượt dự phòng để khôi phục [V13](01_TOT_NHAT/Task3_V13_0.5114/predictions.json). [V15](02_THU_NGHIEM/Task3_V15/predictions.json) là đối chứng với quy tắc tên tệp rộng hơn. [Task 1 V13](02_THU_NGHIEM/Task1_V13/predictions.json) chỉ để nghiên cứu vì cận QWK có điều kiện dưới 0,9286.
+
+### Ứng viên trước đó
+
 1. [Task 3 V14](02_THU_NGHIEM/Task3_V14/predictions.json) · [Đối chứng](../../docs/TASK3_V14.md). F1 nhãn tăng trên một bài thật. 33/47 cặp văn bản có đánh giá phụ thuộc thứ tự ở mỗi tiêu chí.
 2. [Task 1 V12](02_THU_NGHIEM/Task1_V12/predictions.json) · [Cận trên có điều kiện](../../docs/TASK1_V12.md) dưới mục tiêu. Không khuyến nghị thay V11.
 

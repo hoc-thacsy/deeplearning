@@ -50,7 +50,7 @@ def ceiling(before, after, displayed_qwk, displayed_mae, maximum=10):
 def compare(version):
     check_bundle()
     trial = RESULTS_DIR/"NOP_BAI/02_THU_NGHIEM"/version/"predictions.json"
-    baseline, qwk, mae = ((current_files()[0], CURRENT[0][1], .8567) if version == "Task1_V12"
+    baseline, qwk, mae = ((current_files()[0], CURRENT[0][1], .8567) if version in {"Task1_V12", "Task1_V13"}
                           else (files_1140()[0], BASE_1140[0][1], .9055))
     rows = [{r["sample_id"]:r["output"]["total_score"] for r in read(p)}
             for p in (baseline,trial)]
@@ -61,5 +61,5 @@ def compare(version):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("version",choices=["Task1_V9","Task1_V10","Task1_V11","Task1_V12"])
+    parser.add_argument("version",choices=["Task1_V9","Task1_V10","Task1_V11","Task1_V12","Task1_V13"])
     print(compare(parser.parse_args().version))

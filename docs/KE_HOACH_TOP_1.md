@@ -12,7 +12,11 @@
 
 Nếu các điểm khác giữ nguyên, giành thêm một hạng nhất sẽ đưa trung bình về 1,33. Dẫn đầu cả ba đạt 1,00. Hai mốc này phụ thuộc vào cách làm tròn và bảng hiện tại. Điểm private quyết định hạng chính thức.
 
-## Khuyến nghị ở mốc 12:01
+## Sau khi chạy [thử nghiệm 16](THU_NGHIEM_16.md)
+
+Giữ Task 1 V11 và Task 2 V11. Với Task 3, chỉ nên thử [V15b](../results/NOP_BAI/02_THU_NGHIEM/Task3_V15b/predictions.json) khi có thể nộp lại [V13](../results/NOP_BAI/01_TOT_NHAT/Task3_V13_0.5114/predictions.json) nếu điểm giảm. Điểm bằng nhau sau làm tròn chưa bảo đảm cùng hạng. Nếu Task 3 xuống hạng 3 trong khi các hạng khác giữ nguyên, hai nhóm đứng đầu cùng có trung bình 2,00.
+
+## Khuyến nghị trước thử nghiệm 16
 
 1. Giữ bộ đang dẫn đầu. [Task 3 V14](TASK3_V14.md) là ứng viên đáng kiểm chứng trước. F1 nhãn mẫu tăng 0,01041 nhưng chỉ một bài thật tốt hơn. Bảy cải thiện tổng hợp đều thuộc dạng ghép tên. Mỗi tiêu chí của Qwen đổi ý ở 33/47 cặp khi đảo thứ tự. Không có căn cứ quy đổi mức tăng F1 thành mức tăng điểm máy chủ. Để giảm rủi ro, cần đối chứng độc lập chỉ sửa văn bản, giữ nhãn cố định và kiểm tra mức 2 trên các ca do nhóm tự tạo.
 2. [Task 1 V12](TASK1_V12.md) đổi bảy điểm logic. Cận có điều kiện 0,919725 thấp hơn mục tiêu. Nhóm đang hơn người dẫn đầu khoảng 8 lượt logic nhưng kém 19 lượt độ phức tạp và 11 lượt ca biên. V3 từng trừ điểm 21 bài loại trùng có chi phí gần bậc hai và QWK giảm 0,0038. Trước khi thử lại, cần phân biệt cách làm có thể chấp nhận ở cận đề với lỗi vượt thời gian thật. Kiểm tra cận trên bằng chương trình đối chứng. Cần kiểm tra giao diện P1 vì lỗi tập trung ở đó trên mẫu. Không bỏ quy tắc tiên quyết.

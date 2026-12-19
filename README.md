@@ -38,7 +38,7 @@ Chỉ khi muốn xem lại các tệp trung gian, dùng `python -m src.portable_
 
 ## Ứng viên chưa nộp
 
-[Task 3 V14](docs/TASK3_V14.md) tăng F1 nhãn trên một mẫu thật. [Task 1 V12](docs/TASK1_V12.md) chỉ thay bảy bài, cận trên có điều kiện thấp hơn hạng nhất. [Kế hoạch](docs/KE_HOACH_TOP_1.md) đề xuất giữ bộ 12:01.
+[Thử nghiệm 16](docs/THU_NGHIEM_16.md) · [Task 3 V15b](results/NOP_BAI/02_THU_NGHIEM/Task3_V15b/predictions.json) khớp trọn bộ nhãn ở 18/32 bài mẫu, so với 15/32 ở V13. Chưa có điểm máy chủ. Task 1 V13 có cận trên QWK 0,92085 theo các giả định nêu trong thí nghiệm. Giữ bộ 12:01 làm mốc.
 
 ## Tái lập bộ public 12:01 bằng một lệnh
 
