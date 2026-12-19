@@ -1,0 +1,370 @@
+{
+  "scored_sha256": [
+    "75464324e1047542cbf60c9155099ef940004816725bf3825c1108e8582bedec",
+    "672d3fa415c752f0a452769c9e90e2b7eeaf45c009e01f3b77f6294c51178d3a"
+  ],
+  "task1": {
+    "list": {
+      "n": 31,
+      "legacy_gate_violation": 0,
+      "uncompiled_uncompiled": 16,
+      "all_zero": 16,
+      "blocked_blocked": 12,
+      "compile_point_only": 14,
+      "blocked_passed": 2,
+      "passed_passed": 1,
+      "above_one": 1,
+      "full_match": 1
+    },
+    "tree": {
+      "n": 43,
+      "legacy_gate_violation": 0,
+      "uncompiled_uncompiled": 23,
+      "all_zero": 23,
+      "passed_passed": 10,
+      "above_one": 9,
+      "blocked_blocked": 10,
+      "compile_point_only": 10,
+      "legacy_incomplete_fields": 4,
+      "full_match": 5,
+      "no_full_match": 3,
+      "nonstandard_interface": 1
+    },
+    "battle": {
+      "n": 50,
+      "legacy_gate_violation": 0,
+      "blocked_blocked": 16,
+      "compile_point_only": 16,
+      "passed_passed": 10,
+      "above_one": 10,
+      "legacy_incomplete_fields": 6,
+      "uncompiled_uncompiled": 24,
+      "all_zero": 24,
+      "depends_on_input": 3,
+      "no_full_match": 5,
+      "nonstandard_interface": 1,
+      "full_match": 1
+    }
+  },
+  "synthetic_p1_controls": {
+    "listA": "full_match",
+    "listB": "no_full_match",
+    "treeA": "full_match",
+    "treeB": "full_match",
+    "battleA": "full_match",
+    "battleB": "full_match"
+  },
+  "task2": {
+    "public_counts": {
+      "Lỗi biên dịch": 79,
+      "Lỗi nhập/xuất": 20,
+      "Lỗi logic": 115,
+      "Lỗi vòng lặp": 19,
+      "Lỗi mảng/chuỗi": 36,
+      "Lỗi hàm": 42,
+      "Lỗi edge case": 13,
+      "Lỗi thuật toán": 29,
+      "Lỗi hard-code": 11,
+      "Lỗi style": 6
+    },
+    "public_cardinality": {
+      "1": 135,
+      "2": 83,
+      "0": 87,
+      "3": 23
+    },
+    "sample": {
+      "n": 32,
+      "macro": 0.77674,
+      "micro": 0.85057,
+      "per_label": {
+        "Lỗi biên dịch": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "Lỗi nhập/xuất": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 2
+        },
+        "Lỗi logic": {
+          "tp": 11,
+          "fp": 3,
+          "fn": 1,
+          "precision": 0.7857,
+          "recall": 0.9167,
+          "f1": 0.8462,
+          "support": 12
+        },
+        "Lỗi vòng lặp": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.8,
+          "recall": 0.6667,
+          "f1": 0.7273,
+          "support": 6
+        },
+        "Lỗi mảng/chuỗi": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "Lỗi hàm": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.6667,
+          "recall": 0.8,
+          "f1": 0.7273,
+          "support": 5
+        },
+        "Lỗi edge case": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Lỗi thuật toán": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "Lỗi hard-code": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "Lỗi style": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "support": 2
+        }
+      }
+    },
+    "sample_top_two_only": 0.18462,
+    "synthetic": {
+      "n": 439,
+      "macro": 0.65159,
+      "micro": 0.746,
+      "per_label": {
+        "Lỗi biên dịch": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 17
+        },
+        "Lỗi nhập/xuất": {
+          "tp": 63,
+          "fp": 6,
+          "fn": 10,
+          "precision": 0.913,
+          "recall": 0.863,
+          "f1": 0.8873,
+          "support": 73
+        },
+        "Lỗi logic": {
+          "tp": 203,
+          "fp": 61,
+          "fn": 73,
+          "precision": 0.7689,
+          "recall": 0.7355,
+          "f1": 0.7519,
+          "support": 276
+        },
+        "Lỗi vòng lặp": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 65,
+          "precision": 1.0,
+          "recall": 0.2262,
+          "f1": 0.3689,
+          "support": 84
+        },
+        "Lỗi mảng/chuỗi": {
+          "tp": 32,
+          "fp": 0,
+          "fn": 16,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 48
+        },
+        "Lỗi hàm": {
+          "tp": 45,
+          "fp": 10,
+          "fn": 33,
+          "precision": 0.8182,
+          "recall": 0.5769,
+          "f1": 0.6767,
+          "support": 78
+        },
+        "Lỗi edge case": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Lỗi thuật toán": {
+          "tp": 3,
+          "fp": 79,
+          "fn": 3,
+          "precision": 0.0366,
+          "recall": 0.5,
+          "f1": 0.0682,
+          "support": 6
+        },
+        "Lỗi hard-code": {
+          "tp": 65,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.9286,
+          "f1": 0.963,
+          "support": 70
+        },
+        "Lỗi style": {
+          "tp": 89,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 89
+        }
+      }
+    },
+    "synthetic_excluding_flagged_seeds": {
+      "n": 399,
+      "macro": 0.64988,
+      "micro": 0.74211,
+      "per_label": {
+        "Lỗi biên dịch": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 16
+        },
+        "Lỗi nhập/xuất": {
+          "tp": 63,
+          "fp": 6,
+          "fn": 10,
+          "precision": 0.913,
+          "recall": 0.863,
+          "f1": 0.8873,
+          "support": 73
+        },
+        "Lỗi logic": {
+          "tp": 183,
+          "fp": 59,
+          "fn": 63,
+          "precision": 0.7562,
+          "recall": 0.7439,
+          "f1": 0.75,
+          "support": 246
+        },
+        "Lỗi vòng lặp": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 61,
+          "precision": 1.0,
+          "recall": 0.2375,
+          "f1": 0.3838,
+          "support": 80
+        },
+        "Lỗi mảng/chuỗi": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 15,
+          "precision": 1.0,
+          "recall": 0.6341,
+          "f1": 0.7761,
+          "support": 41
+        },
+        "Lỗi hàm": {
+          "tp": 39,
+          "fp": 6,
+          "fn": 32,
+          "precision": 0.8667,
+          "recall": 0.5493,
+          "f1": 0.6724,
+          "support": 71
+        },
+        "Lỗi edge case": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Lỗi thuật toán": {
+          "tp": 3,
+          "fp": 71,
+          "fn": 3,
+          "precision": 0.0405,
+          "recall": 0.5,
+          "f1": 0.075,
+          "support": 6
+        },
+        "Lỗi hard-code": {
+          "tp": 52,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.9123,
+          "f1": 0.9541,
+          "support": 57
+        },
+        "Lỗi style": {
+          "tp": 81,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 81
+        }
+      }
+    }
+  },
+  "input_sha256": "d828de26beb78bfa23b1905bc12008e96e9fdd1f14f6d6d1f98646c0100ee2f4"
+}

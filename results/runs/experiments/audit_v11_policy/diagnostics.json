@@ -1,0 +1,286 @@
+{
+  "Class01-Test1-S46": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "ok",
+      "original_20": "ok",
+      "lf_0": "ok",
+      "lf_20": "ok"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "ok",
+      "original_20": "ok",
+      "lf_0": "ok",
+      "lf_20": "ok"
+    }
+  },
+  "Class01-Test2-S02": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "ok",
+      "lf_0": "ok"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "ok",
+      "lf_0": "ok"
+    }
+  },
+  "Class01-Test2-S03": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "ok",
+      "lf_0": "ok"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "ok",
+      "lf_0": "ok"
+    }
+  },
+  "Class01-Test2-S10": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "ok",
+      "lf_0": "ok"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "ok",
+      "lf_0": "ok"
+    }
+  },
+  "Class01-Test2-S16": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "ok",
+      "lf_0": "ok"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "ok",
+      "lf_0": "ok"
+    }
+  },
+  "Class01-Test2-S29": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "dates",
+      "lf_0": "dates"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "dates",
+      "lf_0": "dates"
+    }
+  },
+  "Class01-Test2-S31": {
+    "-O0": {
+      "interface": "adapted",
+      "original_0": "dates",
+      "lf_0": "dates"
+    },
+    "-O2": {
+      "interface": "adapted",
+      "original_0": "dates",
+      "lf_0": "dates"
+    }
+  },
+  "Class01-Test2-S36": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "dates+nested_list",
+      "lf_0": "dates+nested_list"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "dates+nested_list",
+      "lf_0": "dates+nested_list"
+    }
+  },
+  "Class01-Test2-S41": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "ok",
+      "lf_0": "ok"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "ok",
+      "lf_0": "ok"
+    }
+  },
+  "Class01-Test2-S43": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "dates",
+      "lf_0": "dates"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "dates",
+      "lf_0": "dates"
+    }
+  },
+  "Class02-Test1-S02": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "record_count",
+      "original_20": "ok",
+      "lf_0": "record_count",
+      "lf_20": "ok"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "record_count",
+      "original_20": "ok",
+      "lf_0": "record_count",
+      "lf_20": "ok"
+    }
+  },
+  "Class02-Test1-S06": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "nested_list",
+      "original_20": "nested_list",
+      "lf_0": "nested_list",
+      "lf_20": "nested_list"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "nested_list",
+      "original_20": "nested_list",
+      "lf_0": "nested_list",
+      "lf_20": "nested_list"
+    }
+  },
+  "Class02-Test1-S08": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "nested_list",
+      "original_20": "nested_list",
+      "lf_0": "nested_list",
+      "lf_20": "nested_list"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "nested_list",
+      "original_20": "nested_list",
+      "lf_0": "nested_list",
+      "lf_20": "nested_list"
+    }
+  },
+  "Class02-Test1-S14": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "runtime",
+      "original_20": "ok",
+      "lf_0": "runtime",
+      "lf_20": "ok"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "runtime",
+      "original_20": "ok",
+      "lf_0": "runtime",
+      "lf_20": "ok"
+    }
+  },
+  "Class02-Test1-S16": {
+    "-O0": {
+      "interface": "adapted",
+      "original_0": "ok",
+      "original_20": "ok",
+      "lf_0": "ok",
+      "lf_20": "ok"
+    },
+    "-O2": {
+      "interface": "adapted",
+      "original_0": "ok",
+      "original_20": "ok",
+      "lf_0": "ok",
+      "lf_20": "ok"
+    }
+  },
+  "Class02-Test1-S24": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "ok",
+      "original_20": "ok",
+      "lf_0": "ok",
+      "lf_20": "ok"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "ok",
+      "original_20": "ok",
+      "lf_0": "ok",
+      "lf_20": "ok"
+    }
+  },
+  "Class02-Test1-S31": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "runtime",
+      "original_20": "nested_list",
+      "lf_0": "runtime",
+      "lf_20": "nested_list"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "runtime",
+      "original_20": "nested_list",
+      "lf_0": "runtime",
+      "lf_20": "nested_list"
+    }
+  },
+  "Class02-Test1-S38": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "record_count",
+      "original_20": "ok",
+      "lf_0": "record_count",
+      "lf_20": "ok"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "record_count",
+      "original_20": "ok",
+      "lf_0": "record_count",
+      "lf_20": "ok"
+    }
+  },
+  "Class02-Test1-S40": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "nested_list",
+      "original_20": "nested_list",
+      "lf_0": "nested_list",
+      "lf_20": "nested_list"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "nested_list",
+      "original_20": "nested_list",
+      "lf_0": "nested_list",
+      "lf_20": "nested_list"
+    }
+  },
+  "Class02-Test1-S48": {
+    "-O0": {
+      "interface": "standard",
+      "original_0": "record_count",
+      "original_20": "nested_list",
+      "lf_0": "record_count",
+      "lf_20": "nested_list"
+    },
+    "-O2": {
+      "interface": "standard",
+      "original_0": "record_count",
+      "original_20": "nested_list",
+      "lf_0": "record_count",
+      "lf_20": "nested_list"
+    }
+  }
+}

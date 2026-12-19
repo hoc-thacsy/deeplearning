@@ -2,6 +2,8 @@
 
 **Ngày 19/12/2026.** Phân tích dùng 32 bài mẫu đã có nhãn và 328 bài public chưa có nhãn. Mỗi tập có cùng danh sách mã bài, đề và tệp nguồn giữa ba task. Các phép đo có nhãn bên dưới dùng tập mẫu đã được xem trong quá trình phát triển. Chưa có đánh giá độc lập trên private.
 
+[Kiểm tra bổ sung hai bản V11](KIEM_TRA_V11.md) gồm kiểm thử đủ trường CSV ở P1, đối chiếu Macro-F1 từng nhãn và đánh giá ảnh hưởng của chương trình tổng hợp listB.
+
 ## 1. Khác biệt giữa các tập
 
 | Dạng đề | Mẫu | Public |
