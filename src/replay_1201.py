@@ -57,8 +57,14 @@ def main(current=False):
             (root / "results/NOP_BAI/02_THU_NGHIEM" / name / "predictions.json").unlink()
         for name in modules:
             call("experiments." + name)
+        if current:
+            # Task 2 V12 and V13 are independent outputs of the same experiment.
+            for version in ("V12", "V13"):
+                (runs / "task2_v12" / version / "predictions.json").unlink()
+            call("experiments.task2_v12", "--build")
         for name, _, _, expected in targets:
-            payload = (runs / name.lower() / "predictions.json").read_bytes()
+            output = runs / "task2_v12/V13" if name == "Task2_V13" else runs / name.lower()
+            payload = (output / "predictions.json").read_bytes()
             require(
                 len(json.loads(payload)) == 328 and sha256(payload).hexdigest() == expected,
                 "Mismatched result " + name,
@@ -69,5 +75,5 @@ def main(current=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--current", action="store_true", help="Include Task 1 V15 and Task 3 V15b as of 20:03")
+    parser.add_argument("--current", action="store_true", help="Replay V15, V13 and V15b as of 20:21")
     main(parser.parse_args().current)

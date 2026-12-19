@@ -1,16 +1,8 @@
 # Chọn tệp nộp và theo dõi thí nghiệm
 
-## Task 2 V11 đang dẫn đầu
+## Task 2 V13 đang dẫn đầu
 
-[**V11 · 0,3665**](01_TOT_NHAT/Task2_V11_0.3665/predictions.json) là tệp đang tính điểm lúc 11:05 ngày 19/12/2026. Giữ bản này nếu cần bảo toàn điểm. Hơn hạng 2 là 0,0035 Macro-F1.
-
-| Tệp Task 2 | Dùng khi nào | Đầu SHA-256 |
-|---|---|---|
-| [V11 · dự phòng](01_TOT_NHAT/Task2_V11_0.3665/predictions.json) | Khôi phục nếu bản thử giảm điểm | `672d3fa415c7` |
-| [V12 · chưa nộp](02_THU_NGHIEM/Task2_V12/predictions.json) | Ưu tiên thử nếu còn ít nhất hai lượt | `2c0a28cbc85d` |
-| [V13 · chưa nộp](02_THU_NGHIEM/Task2_V13/predictions.json) | Chỉ cân nhắc nếu V12 giảm và vẫn còn ít nhất hai lượt | `e1bb446a533e` |
-
-V12 và V13 đều xuất phát từ V11, mỗi bản thêm đúng một nhãn cho một bài khác nhau. Nếu V12 tăng, dừng. Nếu giảm, ưu tiên nộp lại V11. Chạy `python -m src.experiments.task2_v12` tại thư mục dự án để xem đường dẫn và kiểm tra cả ba tệp. [Bằng chứng, cận rủi ro và số lượt](../../docs/TASK2_V12.md).
+[**V13 · 0,3718**](01_TOT_NHAT/Task2_V13_0.3718/predictions.json) là bản cần giữ. Lần nộp 20:21 ngày 19/12/2026 đạt 0,4938 Micro-F1, hơn hạng 2 là 0,0088 Macro-F1. V11 và V12 được giữ để đối chiếu. [So sánh từng lượt](../../docs/TASK2_V12.md).
 
 ## Task 1 V15
 
@@ -48,15 +40,15 @@ V16a bỏ trích dẫn GCC ở cuối 38/163 phản hồi Level 2. Vị trí dò
 
 ## Bộ đã chấm ngày 19/12/2026
 
-**[Hạng 1/9 public ngày 19/12 lúc 20:03](../BANG_XEP_HANG_3_TASK.md)**. Trung bình 1,67. Cả ba tệp có sẵn sau khi clone kho riêng tư. Mỗi task dùng đúng một `predictions.json`.
+**[Hạng 1/9 public ngày 19/12 lúc 20:21](../BANG_XEP_HANG_3_TASK.md)**. Trung bình 1,67. Cả ba tệp có sẵn sau khi clone kho riêng tư. Mỗi task dùng đúng một `predictions.json`.
 
-| Tệp đang tính điểm | Điểm public | Chênh lệch | Hạng | Đầu SHA-256 |
+| Tệp đang tính điểm | Điểm public | So với 20:03 | Hạng | Đầu SHA-256 |
 |---|---:|---:|---:|---|
-| [Task 1 V15](01_TOT_NHAT/Task1_V15_0.9180/predictions.json) | 0,9180 | +0,0034 | 2 | `1a077c1536b8` |
-| [Task 2 V11](01_TOT_NHAT/Task2_V11_0.3665/predictions.json) | 0,3665 | Giữ nguyên | 1 | `672d3fa415c7` |
+| [Task 1 V15](01_TOT_NHAT/Task1_V15_0.9180/predictions.json) | 0,9180 | Giữ nguyên | 2 | `1a077c1536b8` |
+| [Task 2 V13](01_TOT_NHAT/Task2_V13_0.3718/predictions.json) | 0,3718 | +0,0053 | 1 | `e1bb446a533e` |
 | [Task 3 V15b](01_TOT_NHAT/Task3_V15b_0.5198/predictions.json) | 0,5198 | Giữ nguyên | 2 | `f2855ec37a9a` |
 
-[ZIP cả ba tệp](01_TOT_NHAT/V15_V11_V15b.zip) · [Điểm, giờ nộp và SHA-256](01_TOT_NHAT/manifest.json) · [Bản sao 20:03](03_DA_NOP/2026-12-19_2003/) · [Bản sao 15:09](03_DA_NOP/2026-12-19_1509/) · [Bản sao 12:01](03_DA_NOP/2026-12-19_1201/) · [Bản sao 11:40](03_DA_NOP/2026-12-19_1140/) · [Bản sao 11:05](03_DA_NOP/2026-12-19/). Task 2 giữ kết quả lúc 11:05. Các mã băm kiểm tra tệp trên máy. Ảnh người học gửi xác nhận điểm và thứ hạng.
+[ZIP cả ba tệp](01_TOT_NHAT/V15_V13_V15b.zip) · [Điểm, giờ nộp và SHA-256](01_TOT_NHAT/manifest.json) · [Bản sao 20:21](03_DA_NOP/2026-12-19_2021/) · [Bản sao 20:19](03_DA_NOP/2026-12-19_2019/) · [Bản sao 20:03](03_DA_NOP/2026-12-19_2003/) · [Bản sao 15:09](03_DA_NOP/2026-12-19_1509/) · [Bản sao 12:01](03_DA_NOP/2026-12-19_1201/) · [Bản sao 11:40](03_DA_NOP/2026-12-19_1140/) · [Bản sao 11:05](03_DA_NOP/2026-12-19/). Các mã băm kiểm tra tệp trên máy. Ảnh người học gửi xác nhận điểm và thứ hạng.
 
 Chạy `python -m src.verify_submissions --current` để kiểm tra trên máy mới. Chỉ cần Python 3.10 trở lên. Khi có dữ liệu lớp, lệnh kiểm tra thêm định dạng và các mức yêu cầu. Xem [cách lấy lại kết quả thí nghiệm](../../docs/REPRODUCE.md).
 
@@ -97,7 +89,9 @@ Chạy `python -m src.verify_submissions --current` để kiểm tra trên máy 
 | V7 | 0,3612 | Từ V6, bỏ nhãn hàm ở 11 ca GCC báo thiếu giá trị khi biên dịch. Thêm nhãn hàm ở 3 ca chuyển đổi dữ liệu và 2 ca thiếu giá trị trả về khi chạy. Tăng 0,0089. Micro-F1 0,4852. |
 | V8 | 0,3512 | Thêm 4 nhãn hard-code. Macro-F1 giảm 0,0100 và Micro-F1 giảm 0,0030 xuống 0,4822. Đã lưu kho. |
 | V9 | 0,3631 | Bỏ hai nhãn nhập/xuất so với V7, tăng 0,0019. So với V8 còn gỡ bốn nhãn hard-code, tăng tổng cộng 0,0119. 32 mẫu không đổi. Trên 439 bài tổng hợp, Macro-F1 tăng 0,64856 → 0,65039. Ba ca cải thiện cùng một gốc. Bỏ nhóm đó, cả hai bản đạt 0,65058 trên 398 bài. Micro-F1 public đạt 0,4867, tăng 0,0015 so với V7. |
-| **V11** | **0,3665** | [Phân biệt lời nhắc và lỗi điều kiện](../../docs/TASK2_V11.md). Tăng 0,0034 so với V9. |
+| V11 | 0,3665 | [Phân biệt lời nhắc và lỗi điều kiện](../../docs/TASK2_V11.md). Tăng 0,0034 so với V9. |
+| V12 | 0,3659 | Giảm 0,0006 so với V11. |
+| **V13** | **0,3718** | [Kiểm tra vòng lặp](../../docs/TASK2_V12.md). Tăng 0,0053 so với V11. |
 
 Các thống kê bên dưới tóm tắt đợt cũ. Một số tệp trong thư mục improvements của máy cũ chỉ còn tên và số liệu trích dẫn.
 
@@ -177,7 +171,7 @@ V7 tăng F1 tập từ từ 0,26005 lên 0,26268 trên 18 bài mẫu Level 2 nh�
 
 Để tái lập bộ cũ V4/V9/V6 trên máy có cache gốc, chạy `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\scripts\run_project.ps1 -BestPublic`. Xem [cài đặt](../../docs/REPRODUCE.md) và [phân tích V9](../../docs/BAO_CAO_VI.md). Các lệnh bên dưới dành cho lịch sử trên máy có kho lưu trữ.
 
-Danh mục 36 tệp gốc thuộc đợt cũ và không có trong bản sao này. Lệnh verify_submissions.py mặc định kiểm tra V4/V9/V6. Thêm `--current` để kiểm tra V15/V11/V15b.
+Danh mục 36 tệp gốc thuộc đợt cũ và không có trong bản sao này. Lệnh verify_submissions.py mặc định kiểm tra V4/V9/V6. Thêm `--current` để kiểm tra V15/V13/V15b.
 
 Chạy từ thư mục gốc dự án với dữ liệu và bộ nhớ đệm đang có. Tệp dự đoán và danh mục chỉ lưu cục bộ. Lệnh đầu xác minh các tệp theo danh mục, tạo lại bản sao tốt nhất nếu thiếu.
 
@@ -220,3 +214,5 @@ Ghi mã bằng `Get-FileHash -Algorithm SHA256 -LiteralPath <đường-dẫn>`. 
 | 19/12 12:01 | Task 3 V13 | `bf531176d2f1` | Phản hồi | Hạng 2 | 0,5114 | Lưu V13 |
 | 19/12 15:09 | Task 3 V15b | `f2855ec37a9a` | Phản hồi | Hạng 2 | 0,5198 | Giữ V15b |
 | 19/12 20:03 | Task 1 V15 | `1a077c1536b8` | Kiểm tra cận và lỗi C++ | Hạng 2 | 0,9180 / MAE 0,8323 | Giữ V15 |
+| 19/12 20:19 | Task 2 V12 | `2c0a28cbc85d` | Mảng/chuỗi | Hạng 1 | 0,3659 / 0,4906 | Lưu V12 |
+| 19/12 20:21 | Task 2 V13 | `e1bb446a533e` | Vòng lặp | Hạng 1 | 0,3718 / 0,4938 | Giữ V13 |

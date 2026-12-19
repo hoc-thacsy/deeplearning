@@ -1,6 +1,6 @@
 # Chấm bài C++ và phản hồi tiếng Việt
 
-> **19/12/2026 lúc 20:03 · Hạng 1/9.** Task 1 V15 tăng lên 0,9180. Task 2 [V11](results/NOP_BAI/01_TOT_NHAT/Task2_V11_0.3665/predictions.json) dẫn đầu với 0,3665. [Hướng dẫn thử Task 2 V12, V13 và khôi phục V11](docs/TASK2_V12.md). Cả hai bản thử chưa nộp.
+> **19/12/2026 lúc 20:21 · Hạng 1/9.** Task 2 [V13](results/NOP_BAI/01_TOT_NHAT/Task2_V13_0.3718/predictions.json) dẫn đầu với Macro-F1 0,3718 và Micro-F1 0,4938. Giữ V13. [Đối chiếu V11, V12 và V13](docs/TASK2_V12.md).
 >
 > **Ngày 20/12/2026 · Chỉ nộp Task 3 V16a khi đã có lượt mới.** [Mở predictions.json của V16a](results/NOP_BAI/02_THU_NGHIEM/Task3_V16a/predictions.json) → **Download raw file**. Tệp đã tạo sẵn, chưa có điểm máy chủ.
 >
@@ -26,14 +26,14 @@
 | Task | Mã nguồn | Điểm đã ghi nhận | Hạng |
 |---|---|---|---|
 | Chấm rubric | [V15](src/experiments/task1_v15.py) | QWK 0,9180 (+0,0034) | 2 |
-| Phân loại lỗi | [V11](src/experiments/task2_v11.py) | Macro-F1 0,3665 | 1 |
+| Phân loại lỗi | [V13](src/experiments/task2_v12.py) | Macro-F1 0,3718 | 1 |
 | Phản hồi tiếng Việt | [V15b](src/experiments/task3_v15.py) | 0,5198 (+0,0084) | 2 |
 
 **Hạng 1/9 public**, trung bình 1,67. Hạng chính thức phụ thuộc tập private. [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Task 1 V15](docs/TASK1_V15.md) · [Task 3 V15b](docs/THU_NGHIEM_16.md).
 
 ## Lấy kết quả ngay sau khi clone
 
-[Task 1 V15](results/NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) · [Task 2 V11](results/NOP_BAI/01_TOT_NHAT/Task2_V11_0.3665/predictions.json) · [Task 3 V15b](results/NOP_BAI/01_TOT_NHAT/Task3_V15b_0.5198/predictions.json) · [ZIP cả ba](results/NOP_BAI/01_TOT_NHAT/V15_V11_V15b.zip). Các tệp có sẵn trong Git. Có thể kiểm tra bằng Python 3.10+ mà không cài thêm thư viện hoặc chạy mô hình.
+[Task 1 V15](results/NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) · [Task 2 V13](results/NOP_BAI/01_TOT_NHAT/Task2_V13_0.3718/predictions.json) · [Task 3 V15b](results/NOP_BAI/01_TOT_NHAT/Task3_V15b_0.5198/predictions.json) · [ZIP cả ba](results/NOP_BAI/01_TOT_NHAT/V15_V13_V15b.zip). Các tệp có sẵn trong Git. Có thể kiểm tra bằng Python 3.10+ mà không cài thêm thư viện hoặc chạy mô hình.
 
 ```bash
 python -m src.verify_submissions --current
@@ -42,7 +42,7 @@ python -m src.portable_results check
 
 Chỉ khi muốn xem lại các tệp trung gian, dùng `python -m src.portable_results restore`. Lệnh giữ nguyên các tệp đã có và dừng nếu nội dung khác. Kho này phải giữ riêng tư do chứa dự đoán của nhóm.
 
-## Tái lập bộ public 20:03 bằng một lệnh
+## Tái lập bộ public 20:21 bằng một lệnh
 
 Trên Linux đã cài g++, Bubblewrap, thư viện Python và [dữ liệu lớp](data/README.md), chạy `python -m src.replay_1201 --current`. Lệnh dùng cache trong Git và phiên bản nền, tính lại các bước cuối trong thư mục tạm và kiểm tra ba mã SHA-256. Không cần tải mô hình. Các lệnh `--best-public` và `-BestPublic` dưới đây thuộc đợt cũ 18/12.
 

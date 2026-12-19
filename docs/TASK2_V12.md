@@ -1,26 +1,18 @@
-# Task 2 · Chọn lượt thử sau V11
+# Task 2 · Kết quả V11, V12 và V13
 
-**V11 đang đứng đầu với Macro-F1 0,3665 và Micro-F1 0,4914.** Ảnh 19/12/2026 ghi giờ nộp 11:05. Tên phiên bản dựa trên nhật ký, điểm và giờ nộp. Mã SHA-256 đối chiếu các bản sao local. Cổng chấm không hiển thị mã này.
+**Giữ [V13](../results/NOP_BAI/01_TOT_NHAT/Task2_V13_0.3718/predictions.json).** Theo ảnh lúc 20:21 ngày 19/12/2026, Trương Long đứng đầu Task 2 và bảng tổng với hạng trung bình 1,67. Hạng 2 Task 2 đạt 0,3630. Khoảng cách đã tăng từ 0,0035 lên 0,0088 so với thời điểm dùng V11.
 
-Hạng 2 đạt 0,3630 nên khoảng cách hiện tại là 0,0035. Tăng điểm Task 2 chỉ giúp nới khoảng cách khi đang hạng 1. Nếu tụt xuống hạng 2 ở Task 2 và các hạng khác giữ nguyên, trung bình hạng tổng sẽ là 2,00, bằng nhóm đang đứng sau. Kết quả chính thức phụ thuộc tập private.
+| Giờ nộp | Bản lưu | Macro-F1 | Micro-F1 | So với V11 theo Macro-F1 | Đầu SHA-256 |
+|---|---|---:|---:|---:|---|
+| 11:05 | [V11](../results/NOP_BAI/03_DA_NOP/2026-12-19_2003/Task2_V11_0.3665/predictions.json) | 0,3665 | 0,4914 | 0 | `672d3fa415c7` |
+| 20:19 | [V12](../results/NOP_BAI/03_DA_NOP/2026-12-19_2019/Task2_V12_0.3659/predictions.json) | 0,3659 | 0,4906 | −0,0006 | `2c0a28cbc85d` |
+| 20:21 | [V13](../results/NOP_BAI/03_DA_NOP/2026-12-19_2021/Task2_V13_0.3718/predictions.json) | **0,3718** | **0,4938** | **+0,0053** | `e1bb446a533e` |
 
-## Chọn đúng tệp
+So với V12, V13 tăng 0,0059 Macro-F1 và 0,0032 Micro-F1. V12 và V13 cùng xuất phát từ V11, mỗi bản thêm một nhãn cho một bài khác nhau. V13 giữ nguyên 327/328 bài của V11 và thêm nhãn vòng lặp ở bài lọc trùng. Kết quả trên bảng public cho thấy lợi ích của thay đổi này trên lần nộp vừa rồi. Mở rộng luật sang nhiều bài khác cần thêm bằng chứng.
 
-| Bản | Mục đích | Thay đổi so với V11 | Đầu SHA-256 |
-|---|---|---|---|
-| [V11](../results/NOP_BAI/01_TOT_NHAT/Task2_V11_0.3665/predictions.json) | Giữ điểm hoặc nộp lại | 328 bài, 370 lượt nhãn | `672d3fa415c7` |
-| [V12](../results/NOP_BAI/02_THU_NGHIEM/Task2_V12/predictions.json) | Thử trước, chưa nộp | Thêm một nhãn mảng/chuỗi cho một bài | `2c0a28cbc85d` |
-| [V13](../results/NOP_BAI/02_THU_NGHIEM/Task2_V13/predictions.json) | Phương án độc lập, chưa nộp | Thêm một nhãn vòng lặp cho một bài khác | `e1bb446a533e` |
+Điểm và giờ nộp lấy từ ảnh người học gửi. Tên V13 cho lượt 20:21 được suy ra từ trình tự thử và tệp đang mở trong IDE. Máy chủ không hiển thị tên phiên bản hay mã băm. Mã SHA-256 kiểm tra các bản sao local. Báo cáo thí nghiệm JSON giữ nguyên trạng thái trước khi nộp. Các mốc điểm thực tế nằm trong [nhật ký](../results/NOP_BAI/README.md).
 
-Mỗi tệp thử giữ nguyên 327 bài và tất cả nhãn của V11. **V13 không chứa thay đổi của V12.** Cả ba tệp đều có tên `predictions.json`. Chọn đúng thư mục và đúng Task 2. Mở thư mục dự án trên PC khác, cập nhật bằng `git pull --ff-only origin main`, rồi chạy `python -m src.experiments.task2_v12` nếu muốn kiểm tra ba tệp bằng Python 3.10 trở lên. Không cần dữ liệu lớp để kiểm tra.
-
-## Quyết định theo số lượt còn lại
-
-Nếu bắt buộc điểm không giảm dù chỉ tạm thời, giữ V11. [Đề bài](../data/debai.md) tính lần nộp mới nhất và nêu hạn mức hai lượt mỗi ngày mỗi nhóm. Người nộp báo còn ba lượt Task 2. Kiểm tra số lượt thực tế và hạn chót trên cổng trước khi thử. Một lần lỗi cũng có thể mất hạng và tốn lượt.
-
-1. Chỉ thử V12 khi còn ít nhất hai lượt dùng được. Nếu điểm tăng, dừng. Nếu bằng điểm và giữ hạng, không cần dùng thêm lượt.
-2. Nếu V12 giảm, ưu tiên nộp lại V11. Chỉ cân nhắc V13 thay cho bước này khi vẫn còn ít nhất hai lượt, bảng đối thủ giữ nguyên và chấp nhận thử thêm. Nếu tệp bị từ chối, ưu tiên khôi phục V11 sau khi kiểm tra nguyên nhân.
-3. Luôn dành lượt cuối để khôi phục V11 khi bản đang tính điểm thấp hơn 0,3665. Xác nhận lại điểm và hạng sau mỗi lần. Hạng còn phụ thuộc điểm mới của người khác.
+Trên máy khác, cập nhật bằng `git pull --ff-only origin main` rồi chạy `python -m src.verify_submissions --current` để kiểm tra bộ đang tính điểm. Chạy `python -m src.experiments.task2_v12` để đối chiếu ba tệp Task 2 và cận rủi ro đã tính trước khi nộp.
 
 ## Vì sao thử từng nhãn
 
@@ -74,4 +66,4 @@ python -m src.experiments.task2_v12 --build
 python -m unittest tests.test_task2_v12
 ```
 
-Codex hỗ trợ viết luật, chạy kiểm thử, phân tích cận giảm và soạn tài liệu này. Chưa sử dụng lượt nào cho hai bản thử.
+Codex hỗ trợ viết luật, chạy kiểm thử, phân tích cận giảm và soạn tài liệu này. Cả hai bản đã có điểm public.

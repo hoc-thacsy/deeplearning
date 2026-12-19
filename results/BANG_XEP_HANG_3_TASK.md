@@ -1,13 +1,13 @@
 # Bảng xếp hạng public theo ảnh ngày 19/12/2026
 
-**Trương Long hạng 1/9 public lúc 20:03**, trung bình (2 + 1 + 2) / 3 = 1,67. Nhóm tiếp theo có trung bình 2,00. Hạng chính thức phụ thuộc tập private.
+**Trương Long hạng 1/9 public lúc 20:21**, trung bình (2 + 1 + 2) / 3 = 1,67. Nhóm tiếp theo có trung bình 2,00. Hạng chính thức phụ thuộc tập private.
 
-[Ba tệp đang tính điểm](NOP_BAI/03_DA_NOP/2026-12-19_2003/manifest.json) · [Bản sao lúc 15:09](NOP_BAI/03_DA_NOP/2026-12-19_1509/manifest.json) · [Bản sao lúc 12:01](NOP_BAI/03_DA_NOP/2026-12-19_1201/manifest.json) · [Bản sao lúc 11:40](NOP_BAI/03_DA_NOP/2026-12-19_1140/manifest.json) · [Bản sao lúc 11:05](NOP_BAI/03_DA_NOP/2026-12-19/manifest.json). Điểm và hạng lấy từ ảnh người học gửi. Tên phiên bản dựa trên nhật ký bàn giao và xác nhận đã nộp Task 1 V15 và Task 3 V15b. Máy chủ không hiển thị mã băm.
+[Ba tệp đang tính điểm](NOP_BAI/03_DA_NOP/2026-12-19_2021/manifest.json) · [Bản sao lúc 20:19](NOP_BAI/03_DA_NOP/2026-12-19_2019/manifest.json) · [Bản sao lúc 20:03](NOP_BAI/03_DA_NOP/2026-12-19_2003/manifest.json) · [Bản sao lúc 15:09](NOP_BAI/03_DA_NOP/2026-12-19_1509/manifest.json) · [Bản sao lúc 12:01](NOP_BAI/03_DA_NOP/2026-12-19_1201/manifest.json) · [Bản sao lúc 11:40](NOP_BAI/03_DA_NOP/2026-12-19_1140/manifest.json) · [Bản sao lúc 11:05](NOP_BAI/03_DA_NOP/2026-12-19/manifest.json). Điểm và hạng lấy từ ảnh người học gửi. Tên V13 cho lượt 20:21 dựa trên trình tự nộp và tệp đang mở trong IDE. Máy chủ không hiển thị mã băm.
 
-| Task | Lúc 20:03 | Lúc 15:09 | Chênh lệch | Hạng mới | Điểm cao nhất bảng |
+| Task | Lúc 20:21 | Lúc 20:03 | Chênh lệch | Hạng mới | Điểm cao nhất bảng |
 |---|---|---|---:|---:|---:|
-| 1 · QWK | V15 · 0,9180 | V11 · 0,9146 | +0,0034 | 2 | 0,9286 |
-| 2 · Macro-F1 | V11 · 0,3665 | V11 · 0,3665 | 0 | 1 | 0,3665 |
+| 1 · QWK | V15 · 0,9180 | V15 · 0,9180 | 0 | 2 | 0,9286 |
+| 2 · Macro-F1 | V13 · 0,3718 | V11 · 0,3665 | +0,0053 | 1 | 0,3718 |
 | 3 · Phản hồi | V15b · 0,5198 | V15b · 0,5198 | 0 | 2 | 0,5198 |
 
 ## Bảng tổng theo ảnh
@@ -58,16 +58,16 @@ Task 1 V3 giảm 0,0038 QWK và có MAE cao hơn so với V2. Tỷ lệ đúng v
 
 | Hạng | Người nộp | Macro-F1 | Micro-F1 | Lúc nộp |
 |---:|---|---:|---:|---|
-| **1** | **Trương Long** | **0,3665** | 0,4914 | 11:05 ngày 19/12 |
+| **1** | **Trương Long** | **0,3718** | 0,4938 | 20:21 ngày 19/12 |
 | 2 | Nhóm 1 | 0,3630 | 0,5077 | 13:25 ngày 18/12 |
 | 3 | Nhóm 3 | 0,3605 | 0,4409 | 13:19 ngày 18/12 |
 | 4 | Nhóm 4 | 0,3425 | 0,4466 | 15:36 ngày 18/12 |
 | 5 | Nhóm 5 | 0,2748 | 0,4542 | 17:30 ngày 18/12 |
 | 6 | Nhóm 6 | 0,1219 | 0,2154 | 19:08 ngày 19/12 |
 
-[V12 và V13](../docs/TASK2_V12.md) là hai thử nghiệm độc lập, chưa nộp.
+[V12 và V13](../docs/TASK2_V12.md) đều xuất phát từ V11. V12 đạt 0,3659 / 0,4906 lúc 20:19. V13 tăng 0,0059 Macro-F1 và 0,0032 Micro-F1 so với V12. So với V11, V13 tăng 0,0053 Macro-F1 và 0,0024 Micro-F1. Khoảng cách với hạng 2 là 0,0088 Macro-F1.
 
-V11 hơn hạng hai 0,0035 Macro-F1. Micro-F1 tăng 0,0047 so với V9, vẫn thấp hơn người đứng thứ hai 0,0163. Bảng xếp theo Macro-F1. V9 nộp lúc 15:33 ngày 18/12 có Micro-F1 là 0,4867. Task 2 V7 đạt Macro-F1 0,3612 và Micro-F1 0,4852 lúc 14:34. So với V7, V8 giảm lần lượt 0,0100 và 0,0030. V9 đạt 0,3631, tăng 0,0019 so với V7 và 0,0119 so với V8. Micro-F1 của V9 tăng 0,0015 so với V7 và 0,0045 so với V8. [Đối chiếu V7, V8 và V9](NOP_BAI/README.md).
+Lúc 11:05, V11 đạt 0,3665 Macro-F1 và 0,4914 Micro-F1, hơn hạng hai 0,0035 Macro-F1. Bảng xếp theo Macro-F1. V9 nộp lúc 15:33 ngày 18/12 có Micro-F1 là 0,4867. Task 2 V7 đạt Macro-F1 0,3612 và Micro-F1 0,4852 lúc 14:34. So với V7, V8 giảm lần lượt 0,0100 và 0,0030. V9 đạt 0,3631, tăng 0,0019 so với V7 và 0,0119 so với V8. Micro-F1 của V9 tăng 0,0015 so với V7 và 0,0045 so với V8. [Đối chiếu V7, V8 và V9](NOP_BAI/README.md).
 
 ## Task 3 · Phản hồi
 

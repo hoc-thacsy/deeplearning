@@ -7,7 +7,8 @@ from src.experiments import task2_v12 as experiment
 from src.probes import task2_v12 as probes
 from src.probes.synthetic_data_generator import NAME_A, UNIQ_A
 from src.quickcheck import read
-from src.verify_submissions import current_files
+from src.verify_submissions import current_files, SNAPSHOT_2003, SNAPSHOT_2019, SNAPSHOT
+from src.paths import RESULTS_DIR
 
 
 class TrialRiskTests(TestCase):
@@ -27,7 +28,11 @@ class TrialRiskTests(TestCase):
     def test_frozen_inputs_and_separate_changes(self):
         with redirect_stdout(StringIO()):
             experiment.check()
-        self.assertEqual(current_files()[1].read_bytes(), experiment.BASE.read_bytes())
+        backup = RESULTS_DIR / SNAPSHOT_2003 / "Task2_V11_0.3665/predictions.json"
+        self.assertEqual(backup.read_bytes(), experiment.BASE.read_bytes())
+        self.assertEqual(
+            current_files()[1].read_bytes(), (experiment.TRIALS / "Task2_V13/predictions.json").read_bytes()
+        )
         base = experiment.base_rows()
         affected = []
         for v, penalty in [("V12", Fraction(1, 730)), ("V13", Fraction(1, 390))]:
@@ -40,6 +45,21 @@ class TrialRiskTests(TestCase):
                 experiment.audit(base, rows, "V13" if v == "V12" else "V12")
         self.assertEqual(len(set(affected)), 2)
         self.assertGreater(Fraction(1, 730) + Fraction(1, 390), experiment.SCORE - experiment.RUNNER_UP)
+
+    def test_scored_versions(self):
+        for folder, version, macro, micro, time in (
+            (SNAPSHOT_2019, "Task2_V12", 0.3659, 0.4906, "20:19"),
+            (SNAPSHOT, "Task2_V13", 0.3718, 0.4938, "20:21"),
+        ):
+            saved = RESULTS_DIR / folder
+            row = read(saved / "manifest.json")[version]
+            self.assertEqual(row["public_score"], macro)
+            self.assertEqual(row["macro_f1"], macro)
+            self.assertEqual(row["micro_f1"], micro)
+            self.assertEqual(row["rank"], 1)
+            self.assertEqual(row["submitted_at"], "2026-12-19T" + time + ":00+07:00")
+            trial = experiment.TRIALS / version / "predictions.json"
+            self.assertEqual((saved / row["file"]).read_bytes(), trial.read_bytes())
 
     def test_both_caches_and_limits_of_evidence(self):
         report = read(experiment.REPORT)

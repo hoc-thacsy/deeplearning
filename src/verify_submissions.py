@@ -73,14 +73,26 @@ BASE_1509 = (
     ("Task3_V15b", "0.5198", 2, "f2855ec37a9abd2ee7601c4ad003c5a937947a1847563f56a3ca4d3549706e85"),
 )
 SNAPSHOT_1509 = Path("NOP_BAI/03_DA_NOP/2026-12-19_1509")
-CURRENT = (
+BASE_2003 = (
     ("Task1_V15", "0.9180", 2, "1a077c1536b8f5f3478c2e7f7cad7465c1741b642d907ff861742074f86f5759"),
     *BASE_1509[1:],
 )
-SNAPSHOT = Path("NOP_BAI/03_DA_NOP/2026-12-19_2003")
+SNAPSHOT_2003 = Path("NOP_BAI/03_DA_NOP/2026-12-19_2003")
+BASE_2019 = (
+    BASE_2003[0],
+    ("Task2_V12", "0.3659", 1, "2c0a28cbc85d52cdf8f823f7f1f98b573290ccc49fa0f2f75b7af6d54f7ad4b1"),
+    BASE_2003[2],
+)
+SNAPSHOT_2019 = Path("NOP_BAI/03_DA_NOP/2026-12-19_2019")
+CURRENT = (
+    BASE_2003[0],
+    ("Task2_V13", "0.3718", 1, "e1bb446a533e11d9b45225a79c592a5380f0e43999f8be8741c4407b9c81ca62"),
+    BASE_2003[2],
+)
+SNAPSHOT = Path("NOP_BAI/03_DA_NOP/2026-12-19_2021")
 BEST = Path("NOP_BAI/01_TOT_NHAT")
-BUNDLE = "V15_V11_V15b.zip"
-SUBMISSION_TIMES = ("20:03", "11:05", "15:09")
+BUNDLE = "V15_V13_V15b.zip"
+SUBMISSION_TIMES = ("20:03", "20:21", "15:09")
 
 
 def files_1201():
@@ -91,34 +103,44 @@ def current_files():
     return [RESULTS_DIR / BEST / f"{name}_{score}/predictions.json" for name, score, _, _ in CURRENT]
 
 
-def snapshot():
-    """Check frozen digests and the pre-submission Task 1 V15 report before publishing."""
+def task2_snapshot(entries, folder, bundle, times, micro):
+    """Keep public scores separate from the pre-submission experiment report."""
     from src.experiments.package_trials import archive, publish
     src = RESULTS_DIR / "NOP_BAI/02_THU_NGHIEM"
     manifest, files = {}, {}
-    for task, (name, score, rank, expected) in enumerate(CURRENT, 1):
+    for task, (name, score, rank, expected) in enumerate(entries, 1):
         key = name + "/predictions.json"
         payload = (src / key).read_bytes()
         require(sha256(payload).hexdigest() == expected, f"Invalid pre-submission file {name}")
-        if task == 1:
-            report = read(RESULTS_DIR / "runs/experiments/task1_v15/report.json")
-            require(report["public"]["sha256"] == expected, "Wrong V15 artifact")
+        if task == 2:
+            report = read(RESULTS_DIR / "runs/experiments/task2_v12/report.json")
+            require(report["trials"][name.split("_")[1]]["sha256"] == expected, "Wrong Task 2 artifact")
         else:
-            previous = RESULTS_DIR / SNAPSHOT_1509 / f"{name}_{score}/predictions.json"
+            previous = RESULTS_DIR / SNAPSHOT_2003 / f"{name}_{score}/predictions.json"
             require(previous.read_bytes() == payload, "Changed earlier submission")
         dest = f"{name}_{score}/predictions.json"
         files[dest] = payload
         manifest[name] = dict(file=dest, public_score=float(score), rank=rank, sha256=expected,
                               rows=len(json.loads(payload)), submitted_at="2026-12-19T" +
-                              SUBMISSION_TIMES[task-1] + ":00+07:00")
+                              times[task-1] + ":00+07:00")
+        if task == 2:
+            manifest[name].update(macro_f1=float(score), micro_f1=micro,
+                                  score_source="user_leaderboard", sha256_source="local_file")
     files["manifest.json"] = (json.dumps(manifest, indent=2)+"\n").encode()
-    files[BUNDLE] = archive(files)
-    publish(RESULTS_DIR / SNAPSHOT, files)
+    files[bundle] = archive(files)
+    publish(RESULTS_DIR / folder, files)
+    return files
+
+
+def snapshot():
+    from src.experiments.package_trials import publish
+    task2_snapshot(BASE_2019, SNAPSHOT_2019, "V15_V12_V15b.zip", ("20:03", "20:19", "15:09"), 0.4906)
+    files = task2_snapshot(CURRENT, SNAPSHOT, BUNDLE, SUBMISSION_TIMES, 0.4938)
     best = RESULTS_DIR / BEST
     manifest_path = best / "manifest.json"
     new_manifest = files.pop("manifest.json")
     if manifest_path.exists() and manifest_path.read_bytes() != new_manifest:
-        require(manifest_path.read_bytes() == (RESULTS_DIR / SNAPSHOT_1509 / "manifest.json").read_bytes(),
+        require(manifest_path.read_bytes() == (RESULTS_DIR / SNAPSHOT_2003 / "manifest.json").read_bytes(),
                 "Refusing to replace an unrecognized manifest")
     publish(best, files)
     if not manifest_path.exists() or manifest_path.read_bytes() != new_manifest:
@@ -132,9 +154,10 @@ def check_bundle():
     """Check the Git checkout with just Python, even without the source dataset."""
     for path, (_, _, _, expected) in zip(files_1201(), BASE_1201, strict=True):
         require(digest(path)==expected, "12:01 history mismatch")
-    for name, score, _, expected in BASE_1509:
-        path = RESULTS_DIR / SNAPSHOT_1509 / f"{name}_{score}/predictions.json"
-        require(digest(path) == expected, "15:09 history mismatch")
+    for folder, entries in ((SNAPSHOT_1509, BASE_1509), (SNAPSHOT_2003, BASE_2003), (SNAPSHOT_2019, BASE_2019)):
+        for name, score, _, expected in entries:
+            path = RESULTS_DIR / folder / f"{name}_{score}/predictions.json"
+            require(digest(path) == expected, f"History mismatch in {folder}")
     paths = current_files()
     ids = None
     best = RESULTS_DIR / BEST
