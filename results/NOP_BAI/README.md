@@ -1,5 +1,37 @@
 # Chọn tệp nộp và theo dõi thí nghiệm
 
+## Task 3 V16a
+
+**Lịch nộp ngày 20/12/2026.** Ngày 19/12 đã hết lượt. V16a đã sẵn sàng và chưa nộp. Giữ nguyên Task 1 V11 và Task 2 V11.
+
+| Dùng khi nào | Tệp cần chọn | Đầu SHA-256 |
+|---|---|---|
+| Lượt đầu khi đã có lượt mới | [Task 3 V16a · predictions.json](02_THU_NGHIEM/Task3_V16a/predictions.json) | `bebef59a37c9` |
+| Dự phòng nếu điểm giảm hoặc tệp bị lỗi | [Task 3 V15b · predictions.json](01_TOT_NHAT/Task3_V15b_0.5198/predictions.json) | `f2855ec37a9a` |
+
+1. Trên PC khác, đăng nhập GitHub bằng tài khoản có quyền xem kho riêng. Mở liên kết **V16a** ở hàng đầu và chọn **Download raw file**. Lưu vào thư mục trống `Task3_V16a` để giữ tên `predictions.json`. Có thể tải trước V15b vào thư mục riêng `Task3_V15b`.
+2. Nếu đã có bản sao Git trên nhánh `main`, chạy `git pull --ff-only origin main` từ thư mục dự án. Đường dẫn tệp mới là `results/NOP_BAI/02_THU_NGHIEM/Task3_V16a/predictions.json`. Tệp có sẵn, không cần cài mô hình, tải dữ liệu hay chạy lại.
+3. Khi cổng thi đã cấp lượt mới, kiểm tra lịch sử để tránh nộp trùng. Nên có đủ hai lượt để dự phòng. Chọn **Task 3**, tải lên đúng một tệp JSON của V16a. Gói ZIP và thư mục `01_TOT_NHAT` chứa bộ đã chấm ngày 19/12.
+4. Lưu ảnh điểm, hạng và giờ nộp. Nếu điểm tăng hoặc vẫn là 0,5198 và hạng không giảm, giữ V16a. Nếu điểm thấp hơn 0,5198, mất hạng do bài mới hoặc tệp bị từ chối, dùng lượt còn lại nộp lại **V15b**. [Đề bài](../../data/debai.md) tính lần nộp mới nhất, kể cả khi bị lỗi.
+
+### Kiểm tra tệp nếu cần
+
+V16a có 328 bài, dung lượng 110.149 byte. SHA-256 đầy đủ là `bebef59a37c90ab27c8e0ce553f251e55bb21e87b8da1b1864ae08cd0baca4da`. Trên Windows, mở PowerShell trong thư mục chứa tệp đã tải và chạy
+
+```powershell
+Get-FileHash -Algorithm SHA256 -Path .\predictions.json
+```
+
+So sánh toàn bộ mã, bỏ qua khác biệt chữ hoa và chữ thường. Nếu khác, tải lại tệp gốc trước khi nộp. Với bản sao Git và Python 3.10 trở lên, có thể chạy `python -m src.experiments.task3_v16a` ở thư mục gốc. Lệnh chỉ kiểm tra bản mới và in đường dẫn, không gửi bài.
+
+### Thay đổi so với V15b
+
+V16a bỏ trích dẫn GCC ở cuối 38/163 phản hồi Level 2. Vị trí dòng, cột và nguyên nhân bằng tiếng Việt vẫn được giữ. Cả 115 bài Level 1, 50 bài Level 3 và nhãn của 328 bài đều giữ nguyên. Trên 32 mẫu, chỉ một nhận xét Level 2 thay đổi. Bộ kiểm tra tĩnh không phát hiện vi phạm. Việc bỏ trích dẫn có thể làm giảm chi tiết chẩn đoán, chưa có điểm máy chủ để kết luận.
+
+[Mã tạo tệp](../../src/experiments/task3_v16a.py) · [Kết quả kiểm tra](../runs/experiments/task3_v16a/report.json). Khi cần tái lập, chuẩn bị [dữ liệu lớp](../../data/README.md) và [môi trường](../../docs/REPRODUCE.md), chạy `python -m src.portable_results restore` rồi `python -m src.experiments.task3_v16a --build`.
+
+## Bộ đã chấm ngày 19/12/2026
+
 **[Hạng 1/8 public ngày 19/12 lúc 15:09](../BANG_XEP_HANG_3_TASK.md)**. Trung bình 1,67. Cả ba tệp có sẵn sau khi clone kho riêng tư. Mỗi task dùng đúng một `predictions.json`.
 
 | Tệp đang tính điểm | Điểm public | Chênh lệch | Hạng | Đầu SHA-256 |

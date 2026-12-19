@@ -2,7 +2,9 @@
 
 [Ảnh đã chép thành bảng](../results/BANG_XEP_HANG_3_TASK.md) · [Nhật ký nộp](../results/NOP_BAI/README.md) · [Kiểm tra hai môi trường](../results/runs/experiments/stability/report.json)
 
-**Trương Long đang hạng 1/8 public** với hạng trung bình 1,67 lúc 15:09. Giữ [bộ V11/V11/V15b](../results/NOP_BAI/01_TOT_NHAT/). [Chuyển máy](REPRODUCE.md) không cần chạy lại mô hình.
+**Trương Long đang hạng 1/8 public** với hạng trung bình 1,67 lúc 15:09. Đã lưu [bộ V11/V11/V15b](../results/NOP_BAI/01_TOT_NHAT/). [Chuyển máy](REPRODUCE.md) không cần chạy lại mô hình.
+
+Ngày 20/12/2026, ưu tiên [Task 3 V16a](../results/NOP_BAI/README.md#task-3-v16a) sau khi đã có lượt mới. Bản này tách riêng tác động của việc bỏ 38 trích dẫn GCC ở Level 2. Dành một lượt cho V15b nếu kết quả kém hơn. Task 1 và Task 2 giữ nguyên.
 
 | Task | Điểm hiện tại | Mốc hiển thị để dẫn đầu | Mức cần tăng |
 |---|---:|---:|---:|

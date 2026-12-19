@@ -1,0 +1,35 @@
+{
+  "sample": {
+    "n": 32,
+    "levels": {
+      "2": 18,
+      "1": 4,
+      "3": 10
+    },
+    "changed_feedback": {
+      "2": 1
+    },
+    "changed_labels": 0,
+    "level_2_quotes_remaining": 0,
+    "static_flags": 0,
+    "baseline_sha256": "0e2b9a8eee5a7cbeff79484f7427d651d9f4271a97ad9cbb6790a379b28bb0ac",
+    "sha256": "acaf300e219c29bc8ad17373cab50f7e5ced1949d74ce58f6aec0a775b1e9d9e"
+  },
+  "public": {
+    "n": 328,
+    "levels": {
+      "2": 163,
+      "3": 50,
+      "1": 115
+    },
+    "changed_feedback": {
+      "2": 38
+    },
+    "changed_labels": 0,
+    "level_2_quotes_remaining": 0,
+    "static_flags": 0,
+    "baseline_sha256": "f2855ec37a9abd2ee7601c4ad003c5a937947a1847563f56a3ca4d3549706e85",
+    "sha256": "bebef59a37c90ab27c8e0ce553f251e55bb21e87b8da1b1864ae08cd0baca4da",
+    "public_score": null
+  }
+}
