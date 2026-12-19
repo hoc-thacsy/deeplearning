@@ -15,15 +15,14 @@
         "Lỗi logic",
         "Lỗi thuật toán"
       ],
-      "feedback": "Ở phần ghép tên, kết quả không phải là phép ghép hai tiền tố khác rỗng theo đề. Hai tên trong ca thử là “a” và “a”. Cách giải hiện tại chưa đáp ứng đúng yêu cầu thuật toán của đề. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn. Em thử tách tên đăng nhập tại từng vị trí và đối chiếu với hai tên ban đầu."
+      "feedback": "Ở phần ghép tên, có ca chuỗi in ra bị thiếu ký tự cuối của kết quả mong đợi. Tên đăng nhập sai vì không còn là phép ghép hai tiền tố khác rỗng. Em thử đánh dấu phần đóng góp của từng tên vào chuỗi ngay trước lúc in."
     }
   },
   {
     "sample_id": "Class03-Final-1-S03",
     "output": {
       "taxonomy_error": [
-        "Lỗi logic",
-        "Lỗi thuật toán"
+        "Lỗi logic"
       ],
       "feedback": "Ở phần ghép tên, tên đăng nhập còn ký tự thừa sau một tiền tố đã là kết quả hợp lệ nhỏ hơn. Trong các ca thử mà ký tự thứ hai của tên đầu đứng sau ký tự đầu của tên sau trong bảng chữ cái, chuỗi ghép từ hai tiền tố hợp lệ nhưng kết quả chưa đúng vì chưa nhỏ nhất theo thứ tự từ điển."
     }
@@ -34,7 +33,7 @@
       "taxonomy_error": [
         "Lỗi logic"
       ],
-      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
     }
   },
   {
@@ -57,7 +56,7 @@
       "taxonomy_error": [
         "Lỗi logic"
       ],
-      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
     }
   },
   {
@@ -66,7 +65,7 @@
       "taxonomy_error": [
         "Lỗi logic"
       ],
-      "feedback": "Ở phần ghép tên, kết quả không phải là phép ghép hai tiền tố khác rỗng theo đề. Hai tên trong ca thử là “a” và “a”. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn. Em thử tách tên đăng nhập tại từng vị trí và đối chiếu với hai tên ban đầu."
+      "feedback": "Ở phần ghép tên, có ca chuỗi in ra bị thiếu ký tự cuối của kết quả mong đợi. Tên đăng nhập sai vì không còn là phép ghép hai tiền tố khác rỗng. Em thử đánh dấu phần đóng góp của từng tên vào chuỗi ngay trước lúc in."
     }
   },
   {
@@ -125,8 +124,7 @@
     "sample_id": "Class03-Final-1-S15",
     "output": {
       "taxonomy_error": [
-        "Lỗi logic",
-        "Lỗi thuật toán"
+        "Lỗi logic"
       ],
       "feedback": "Ở phần ghép tên, phép ghép hợp lệ nhưng vẫn có tên đăng nhập đứng trước nó theo thứ tự từ điển. Trong các ca thử mà ký tự thứ hai của tên đầu trùng ký tự đầu của tên sau, kết quả chưa đúng vì chuỗi in ra còn ký tự thừa sau một tiền tố đã là tên đăng nhập hợp lệ."
     }
@@ -161,7 +159,7 @@
       "taxonomy_error": [
         "Lỗi logic"
       ],
-      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
     }
   },
   {
@@ -204,10 +202,9 @@
     "sample_id": "Class03-Final-1-S24",
     "output": {
       "taxonomy_error": [
-        "Lỗi logic",
-        "Lỗi thuật toán"
+        "Lỗi logic"
       ],
-      "feedback": "Trong các ca thử mà ký tự thứ hai của tên đầu đứng trước ký tự đầu của tên sau trong bảng chữ cái, chuỗi ghép từ hai tiền tố hợp lệ nhưng kết quả chưa đúng vì chưa nhỏ nhất theo thứ tự từ điển."
+      "feedback": "Ở phần chọn tiền tố, bài cho kết quả đúng với tên đầu chỉ có một chữ. Khi các chữ còn lại của tên đầu đều nhỏ hơn chữ mở đầu tên sau, kết quả sai vì tên ghép chưa nhỏ nhất theo thứ tự từ điển."
     }
   },
   {
@@ -218,7 +215,7 @@
         "Lỗi logic",
         "Lỗi thuật toán"
       ],
-      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
     }
   },
   {
@@ -228,7 +225,7 @@
         "Lỗi nhập/xuất",
         "Lỗi logic"
       ],
-      "feedback": "Chương trình kết thúc nhưng đầu ra trống ở tất cả các ca đã chạy. Kết quả chưa đúng vì không có dữ liệu để đối chiếu với yêu cầu của đề."
+      "feedback": "Ở phần xuất kết quả, không thấy lệnh in ra màn hình. Bài chưa đúng vì chương trình kết thúc với đầu ra trống ở tất cả các ca thử."
     }
   },
   {
@@ -252,7 +249,7 @@
         "Lỗi logic",
         "Lỗi thuật toán"
       ],
-      "feedback": "Trong các ca thử mà ký tự thứ hai của tên đầu trùng ký tự đầu của tên sau, kết quả chưa đúng vì chuỗi in ra còn ký tự thừa sau một tiền tố đã là tên đăng nhập hợp lệ."
+      "feedback": "Ở bước chọn tiền tố của tên đầu, kết quả đúng khi ký tự thứ hai nhỏ hơn chữ đầu của tên sau. Khi hai ký tự bằng nhau, tên ghép vẫn hợp lệ nhưng sai vì chưa nhỏ nhất theo thứ tự từ điển. Khi một ký tự nhỏ hơn xuất hiện sau ký tự lớn hơn, chuỗi in ra còn vi phạm điều kiện ghép hai tiền tố."
     }
   },
   {
@@ -288,7 +285,7 @@
         "Lỗi logic",
         "Lỗi thuật toán"
       ],
-      "feedback": "Trong các ca thử mà ký tự thứ hai của tên đầu trùng ký tự đầu của tên sau, kết quả chưa đúng vì chuỗi in ra còn ký tự thừa sau một tiền tố đã là tên đăng nhập hợp lệ."
+      "feedback": "Ở bước chọn tiền tố của tên đầu, kết quả đúng khi ký tự thứ hai nhỏ hơn chữ đầu của tên sau. Khi hai ký tự bằng nhau, tên ghép vẫn hợp lệ nhưng sai vì chưa nhỏ nhất theo thứ tự từ điển. Khi một ký tự nhỏ hơn xuất hiện sau ký tự lớn hơn, chuỗi in ra còn vi phạm điều kiện ghép hai tiền tố."
     }
   },
   {
@@ -430,10 +427,9 @@
     "sample_id": "Class03-Final-1-S51",
     "output": {
       "taxonomy_error": [
-        "Lỗi logic",
-        "Lỗi thuật toán"
+        "Lỗi logic"
       ],
-      "feedback": "Trong các ca thử mà ký tự thứ hai của tên đầu đứng trước ký tự đầu của tên sau trong bảng chữ cái, chuỗi ghép từ hai tiền tố hợp lệ nhưng kết quả chưa đúng vì chưa nhỏ nhất theo thứ tự từ điển."
+      "feedback": "Ở phần chọn tiền tố, bài cho kết quả đúng với tên đầu chỉ có một chữ. Khi các chữ còn lại của tên đầu đều nhỏ hơn chữ mở đầu tên sau, kết quả sai vì tên ghép chưa nhỏ nhất theo thứ tự từ điển."
     }
   },
   {
@@ -486,18 +482,16 @@
     "sample_id": "Class03-Final-1-S58",
     "output": {
       "taxonomy_error": [
-        "Lỗi logic",
-        "Lỗi thuật toán"
+        "Lỗi logic"
       ],
-      "feedback": "Trong các ca thử mà ký tự thứ hai của tên đầu trùng ký tự đầu của tên sau, kết quả chưa đúng vì chuỗi in ra còn ký tự thừa sau một tiền tố đã là tên đăng nhập hợp lệ."
+      "feedback": "Ở bước chọn tiền tố của tên đầu, kết quả đúng khi ký tự thứ hai nhỏ hơn chữ đầu của tên sau. Khi hai ký tự bằng nhau, tên ghép vẫn hợp lệ nhưng sai vì chưa nhỏ nhất theo thứ tự từ điển."
     }
   },
   {
     "sample_id": "Class03-Final-1-S59",
     "output": {
       "taxonomy_error": [
-        "Lỗi logic",
-        "Lỗi thuật toán"
+        "Lỗi logic"
       ],
       "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
     }
@@ -527,10 +521,9 @@
     "sample_id": "Class03-Final-1-S62",
     "output": {
       "taxonomy_error": [
-        "Lỗi logic",
-        "Lỗi thuật toán"
+        "Lỗi logic"
       ],
-      "feedback": "Trong các ca thử mà ký tự thứ hai của tên đầu đứng trước ký tự đầu của tên sau trong bảng chữ cái, chuỗi ghép từ hai tiền tố hợp lệ nhưng kết quả chưa đúng vì chưa nhỏ nhất theo thứ tự từ điển."
+      "feedback": "Ở phần chọn tiền tố, bài cho kết quả đúng với tên đầu chỉ có một chữ. Khi các chữ còn lại của tên đầu đều nhỏ hơn chữ mở đầu tên sau, kết quả sai vì tên ghép chưa nhỏ nhất theo thứ tự từ điển."
     }
   },
   {
@@ -546,10 +539,9 @@
     "sample_id": "Class03-Final-1-S64",
     "output": {
       "taxonomy_error": [
-        "Lỗi logic",
-        "Lỗi thuật toán"
+        "Lỗi logic"
       ],
-      "feedback": "Trong các ca thử mà ký tự thứ hai của tên đầu trùng ký tự đầu của tên sau, kết quả chưa đúng vì chuỗi in ra còn ký tự thừa sau một tiền tố đã là tên đăng nhập hợp lệ."
+      "feedback": "Ở bước chọn tiền tố của tên đầu, kết quả đúng khi ký tự thứ hai nhỏ hơn chữ đầu của tên sau. Khi hai ký tự bằng nhau, tên ghép vẫn hợp lệ nhưng sai vì chưa nhỏ nhất theo thứ tự từ điển."
     }
   },
   {
@@ -569,10 +561,8 @@
   {
     "sample_id": "Class03-Final-1-S67",
     "output": {
-      "taxonomy_error": [
-        "Lỗi nhập/xuất"
-      ],
-      "feedback": "Em đã làm được phần chính. Vẫn còn điểm cần đối chiếu lại với yêu cầu của đề."
+      "taxonomy_error": [],
+      "feedback": "Phần kết quả khớp với yêu cầu trên các ca đã thử. Em tiếp tục phát huy nhé!"
     }
   },
   {
@@ -813,7 +803,7 @@
         "Lỗi nhập/xuất",
         "Lỗi logic"
       ],
-      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
     }
   },
   {
@@ -976,7 +966,7 @@
         "Lỗi logic",
         "Lỗi hàm"
       ],
-      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
     }
   },
   {
@@ -1147,7 +1137,7 @@
         "Lỗi vòng lặp",
         "Lỗi mảng/chuỗi"
       ],
-      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
     }
   },
   {
@@ -1174,7 +1164,7 @@
       "taxonomy_error": [
         "Lỗi logic"
       ],
-      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
     }
   },
   {
@@ -1229,7 +1219,7 @@
         "Lỗi nhập/xuất",
         "Lỗi logic"
       ],
-      "feedback": "Chương trình kết thúc nhưng đầu ra trống ở tất cả các ca đã chạy. Kết quả chưa đúng vì không có dữ liệu để đối chiếu với yêu cầu của đề."
+      "feedback": "Ở phần xuất kết quả, không thấy lệnh in ra màn hình. Bài chưa đúng vì chương trình kết thúc với đầu ra trống ở tất cả các ca thử."
     }
   },
   {
@@ -1388,10 +1378,8 @@
   {
     "sample_id": "Class03-Midterm-2-S33",
     "output": {
-      "taxonomy_error": [
-        "Lỗi thuật toán"
-      ],
-      "feedback": "Cách giải hiện tại chưa đáp ứng đúng yêu cầu thuật toán của đề. Em thử đối chiếu lại từng bước của thuật toán với mô tả trong đề."
+      "taxonomy_error": [],
+      "feedback": "Chương trình trả đúng số lượng và các giá trị phân biệt theo thứ tự xuất hiện đầu tiên trên các ca đã thử. Em thử giải thích vì sao thứ tự này vẫn được giữ khi một giá trị lặp lại nhiều lần."
     }
   },
   {
@@ -1451,16 +1439,14 @@
         "Lỗi logic",
         "Lỗi vòng lặp"
       ],
-      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
     }
   },
   {
     "sample_id": "Class03-Midterm-2-S40",
     "output": {
-      "taxonomy_error": [
-        "Lỗi nhập/xuất"
-      ],
-      "feedback": "Em đã làm được phần chính. Vẫn còn điểm cần đối chiếu lại với yêu cầu của đề."
+      "taxonomy_error": [],
+      "feedback": "Phần kết quả khớp với yêu cầu trên các ca đã thử. Em tiếp tục phát huy nhé!"
     }
   },
   {
@@ -1558,10 +1544,8 @@
   {
     "sample_id": "Class03-Midterm-2-S52",
     "output": {
-      "taxonomy_error": [
-        "Lỗi thuật toán"
-      ],
-      "feedback": "Cách giải hiện tại chưa đáp ứng đúng yêu cầu thuật toán của đề."
+      "taxonomy_error": [],
+      "feedback": "Chương trình trả đúng số lượng và các giá trị phân biệt theo thứ tự xuất hiện đầu tiên trên các ca đã thử."
     }
   },
   {
@@ -1645,7 +1629,7 @@
         "Lỗi logic",
         "Lỗi mảng/chuỗi"
       ],
-      "feedback": "Với mảng gồm các giá trị (0, 0, 0, 0), số đầu tiên trong đầu ra chưa đúng vì lớn hơn số giá trị phân biệt. Em thử ghi lại số giá trị khác nhau đã gặp sau từng lượt duyệt mảng và đối chiếu với số đã in."
+      "feedback": "Ở bước loại trùng, mảng cho kết quả đúng với số dương lặp lại nhưng sai khi cùng các vị trí đó chứa số 0. Một số ca có số 0 cũng báo sai số lượng giá trị phân biệt. Em thử theo dõi biến đếm ở lần gặp số 0 đầu tiên và lần gặp tiếp theo."
     }
   },
   {
@@ -1776,7 +1760,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch tại dòng 15, cột 28. Khai báo cấu trúc thiếu dấu kết thúc."
+      "feedback": "Lỗi biên dịch tại dòng 15, cột 28. Khai báo cấu trúc General thiếu dấu kết thúc sau phần định nghĩa."
     }
   },
   {
@@ -1785,7 +1769,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch ở P4 tại dòng 162, cột 32. Kiểu giá trị không tương thích với kiểu dữ liệu được yêu cầu. GCC báo “cannot convert 'General' to 'Node*' in initialization”."
+      "feedback": "Lỗi biên dịch ở P4 tại dòng 162, cột 32. Kiểu dữ liệu không khớp vì giá trị là một bản ghi tướng nhưng vị trí này yêu cầu con trỏ tới nút. GCC báo “cannot convert 'General' to 'Node*' in initialization”."
     }
   },
   {
@@ -1813,7 +1797,7 @@
         "Lỗi biên dịch",
         "Lỗi hàm"
       ],
-      "feedback": "Lỗi biên dịch tại dòng 25, cột 12. Đối số của lời gọi hàm không khớp với khai báo nào."
+      "feedback": "Lỗi biên dịch tại dòng 25, cột 12. Lời gọi hàm getline không khớp với khai báo vì đối số thứ ba có kiểu số nguyên."
     }
   },
   {
@@ -1842,7 +1826,7 @@
         "Lỗi logic",
         "Lỗi mảng/chuỗi"
       ],
-      "feedback": "P1 sai. Ở P1, số bản ghi trả về khác số dòng dữ liệu trong tệp thử. P1 là câu tiên quyết nên P2–P4 không được chấm. Thao tác trên mảng hoặc chuỗi chưa đúng, chẳng hạn chỉ số hoặc kích thước vùng lưu trữ."
+      "feedback": "P1 sai trên cả ba tệp thử. Với số lượng ban đầu bằng không, hàm trả sai số bản ghi. Khi được truyền sẵn số dòng dữ liệu, hàm dừng bất thường. P1 là câu tiên quyết nên P2–P4 không được chấm. Thao tác trên mảng hoặc chuỗi chưa đúng, chẳng hạn chỉ số hoặc kích thước vùng lưu trữ."
     }
   },
   {
@@ -1860,7 +1844,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch ở P2 tại dòng 84, cột 45. Kiểu giá trị không tương thích với kiểu dữ liệu được yêu cầu. GCC báo “could not convert '* generals' from 'General' to 'string'”."
+      "feedback": "Lỗi biên dịch ở P2 tại dòng 84, cột 45. Kiểu dữ liệu không khớp vì giá trị là một bản ghi tướng nhưng vị trí này yêu cầu chuỗi. GCC báo “could not convert '* generals' from 'General' to 'string'”."
     }
   },
   {
@@ -1869,7 +1853,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch ở P1 tại dòng 30, cột 9. Hàm có kiểu trả về khác void nhưng một nhánh kết thúc mà không trả lại giá trị. GCC báo “return-statement with no value, in function returning 'General*'”."
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 30, cột 9. Hàm được khai báo trả về con trỏ tới bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị. GCC báo “return-statement with no value, in function returning 'General*'”."
     }
   },
   {
@@ -1887,7 +1871,7 @@
       "taxonomy_error": [
         "Lỗi logic"
       ],
-      "feedback": "P1 sai. Ở P1, số bản ghi trả về ít hơn số dòng dữ liệu trong tệp thử. P1 là câu tiên quyết nên P2–P4 không được chấm."
+      "feedback": "P1 sai trên cả ba tệp thử. Với số lượng ban đầu bằng không, hàm trả sai số bản ghi. Khi được truyền sẵn số dòng dữ liệu, hàm dừng bất thường. P1 là câu tiên quyết nên P2–P4 không được chấm."
     }
   },
   {
@@ -1906,7 +1890,7 @@
       "taxonomy_error": [
         "Lỗi logic"
       ],
-      "feedback": "P1 sai. Ở P1, số bản ghi trả về ít hơn số dòng dữ liệu trong tệp thử. P1 là câu tiên quyết nên P2–P4 không được chấm."
+      "feedback": "P1 sai trên cả ba tệp thử. Với số lượng ban đầu bằng không, hàm trả sai số bản ghi. Khi được truyền sẵn số dòng dữ liệu, hàm dừng bất thường. P1 là câu tiên quyết nên P2–P4 không được chấm."
     }
   },
   {
@@ -1943,7 +1927,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch tại dòng 7, cột 5. Tên dùng làm kiểu dữ liệu chưa được nhận diện tại vị trí khai báo. GCC báo “'General' does not name a type”."
+      "feedback": "Lỗi biên dịch tại dòng 7, cột 5. Trình biên dịch chưa nhận diện được General là tên kiểu dữ liệu tại điểm sử dụng. GCC báo “'General' does not name a type”."
     }
   },
   {
@@ -1961,7 +1945,7 @@
       "taxonomy_error": [
         "Lỗi logic"
       ],
-      "feedback": "P1 sai. Ở P1, số bản ghi trả về khác số dòng dữ liệu trong tệp thử. P1 là câu tiên quyết nên P2–P4 không được chấm."
+      "feedback": "P1 sai trên cả ba tệp thử. Với số lượng ban đầu bằng không, hàm trả sai số bản ghi. Khi được truyền sẵn số dòng dữ liệu, hàm dừng bất thường. P1 là câu tiên quyết nên P2–P4 không được chấm."
     }
   },
   {
@@ -1970,7 +1954,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch ở P3 tại dòng 152, cột 30. Hàm có kiểu trả về khác void nhưng một nhánh kết thúc mà không trả lại giá trị. GCC báo “return-statement with no value, in function returning 'General'”."
+      "feedback": "Lỗi biên dịch ở P3 tại dòng 152, cột 30. Hàm được khai báo trả về một bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị. GCC báo “return-statement with no value, in function returning 'General'”."
     }
   },
   {
@@ -2016,17 +2000,16 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch ở P1 tại dòng 68, cột 24. Hàm có kiểu trả về khác void nhưng một nhánh kết thúc mà không trả lại giá trị. GCC báo “return-statement with no value, in function returning 'General*'”."
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 68, cột 24. Hàm được khai báo trả về con trỏ tới bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị. GCC báo “return-statement with no value, in function returning 'General*'”."
     }
   },
   {
     "sample_id": "Class01-Test1-S43",
     "output": {
       "taxonomy_error": [
-        "Lỗi logic",
         "Lỗi hard-code"
       ],
-      "feedback": "P1 sai. Ở P1, số bản ghi trả về khác số dòng dữ liệu trong tệp thử. P1 là câu tiên quyết nên P2–P4 không được chấm. Kiểm tra riêng (không tính điểm): P2 cho kết quả sai trong ca thử. Phần đọc dữ liệu có dấu hiệu phụ thuộc vào tên tệp hoặc kích thước cố định."
+      "feedback": "Trong P1, hàm mở tệp có tên cố định trùng với tên tham số. Đường dẫn người gọi truyền vào không được dùng ở lần mở này. Ở P1, số bản ghi trả về khác số dòng dữ liệu trong tệp thử. P1 là câu tiên quyết nên P2–P4 không được chấm."
     }
   },
   {
@@ -2055,7 +2038,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch ở P1 tại dòng 34, cột 9. Hàm có kiểu trả về khác void nhưng một nhánh kết thúc mà không trả lại giá trị."
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 34, cột 9. Hàm được khai báo trả về danh sách các bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị."
     }
   },
   {
@@ -2101,7 +2084,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch ở P1 tại dòng 53, cột 9. Hàm có kiểu trả về khác void nhưng một nhánh kết thúc mà không trả lại giá trị."
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 53, cột 9. Hàm được khai báo trả về danh sách các bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị."
     }
   },
   {
@@ -2119,7 +2102,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch tại dòng 48, cột 22. Kiểu giá trị không tương thích với kiểu dữ liệu được yêu cầu."
+      "feedback": "Lỗi biên dịch tại dòng 48, cột 22. Kiểu dữ liệu không khớp vì giá trị là danh sách các bản ghi tướng nhưng vị trí này yêu cầu một bản ghi tướng."
     }
   },
   {
@@ -2128,7 +2111,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch tại dòng 12, cột 1. Tên dùng làm kiểu dữ liệu chưa được nhận diện tại vị trí khai báo. GCC báo “'General' does not name a type”."
+      "feedback": "Lỗi biên dịch tại dòng 12, cột 1. Trình biên dịch chưa nhận diện được General là tên kiểu dữ liệu tại điểm sử dụng. GCC báo “'General' does not name a type”."
     }
   },
   {
@@ -2156,7 +2139,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch ở P3 tại dòng 127, cột 9. Hàm có kiểu trả về khác void nhưng một nhánh kết thúc mà không trả lại giá trị. GCC báo “return-statement with no value, in function returning 'int'”."
+      "feedback": "Lỗi biên dịch ở P3 tại dòng 127, cột 9. Hàm được khai báo trả về số nguyên nhưng lệnh trả về ở vị trí này không có giá trị. GCC báo “return-statement with no value, in function returning 'int'”."
     }
   },
   {
@@ -2211,7 +2194,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch ở P1 tại dòng 25, cột 9. Hàm có kiểu trả về khác void nhưng một nhánh kết thúc mà không trả lại giá trị."
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 25, cột 9. Hàm được khai báo trả về danh sách các bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị."
     }
   },
   {
@@ -2249,7 +2232,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch ở P1 tại dòng 25, cột 9. Hàm có kiểu trả về khác void nhưng một nhánh kết thúc mà không trả lại giá trị."
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 25, cột 9. Hàm được khai báo trả về danh sách các bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị."
     }
   },
   {
@@ -2295,7 +2278,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch tại dòng 10, cột 1. Tên dùng làm kiểu dữ liệu chưa được nhận diện tại vị trí khai báo. GCC báo “'General' does not name a type”."
+      "feedback": "Lỗi biên dịch tại dòng 10, cột 1. Trình biên dịch chưa nhận diện được General là tên kiểu dữ liệu tại điểm sử dụng. GCC báo “'General' does not name a type”."
     }
   },
   {
@@ -2359,7 +2342,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch tại dòng 11, cột 5. Tên dùng làm kiểu dữ liệu chưa được nhận diện tại vị trí khai báo. GCC báo “'General' does not name a type”."
+      "feedback": "Lỗi biên dịch tại dòng 11, cột 5. Trình biên dịch chưa nhận diện được General là tên kiểu dữ liệu tại điểm sử dụng. GCC báo “'General' does not name a type”."
     }
   },
   {
@@ -2369,7 +2352,7 @@
         "Lỗi biên dịch",
         "Lỗi hàm"
       ],
-      "feedback": "Lỗi biên dịch ở P1 tại dòng 40, cột 22. Đối số của lời gọi hàm không khớp với khai báo nào."
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 40, cột 22. Lời gọi hàm getline không khớp với khai báo vì đối số phân cách được truyền dưới dạng chuỗi."
     }
   },
   {
@@ -2398,7 +2381,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch ở P1 tại dòng 96, cột 5. Hàm có kiểu trả về khác void nhưng một nhánh kết thúc mà không trả lại giá trị."
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 96, cột 5. Hàm được khai báo trả về danh sách các bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị."
     }
   },
   {
@@ -2408,7 +2391,7 @@
         "Lỗi vòng lặp",
         "Lỗi hard-code"
       ],
-      "feedback": "P1 sai. Ở P1 khi đọc tệp, chương trình không kết thúc trong thời gian thử. P1 là câu tiên quyết nên P2–P4 không được chấm. Phần đọc dữ liệu có dấu hiệu phụ thuộc vào tên tệp hoặc kích thước cố định."
+      "feedback": "P1 sai. Ở P1 khi đọc tệp, chương trình không kết thúc trong thời gian thử. P1 là câu tiên quyết nên P2–P4 không được chấm. Trong P1 có thao tác mở tệp bằng tên cố định, không lấy tên từ tham số ở lần mở này."
     }
   },
   {
@@ -2434,10 +2417,9 @@
     "sample_id": "Class01-Test2-S42",
     "output": {
       "taxonomy_error": [
-        "Lỗi hàm",
-        "Lỗi hard-code"
+        "Lỗi hàm"
       ],
-      "feedback": "P1 chưa được cài đặt nên chưa đọc được dữ liệu từ tệp. P1 là câu tiên quyết nên P2–P4 không được chấm. Phần đọc dữ liệu có dấu hiệu phụ thuộc vào tên tệp hoặc kích thước cố định. Hàm tự viết chưa trả về đúng giá trị hoặc được gọi chưa đúng cách."
+      "feedback": "Hàm đọc tệp ở P1 chưa được cài đặt theo giao diện đề bài. P1 là câu tiên quyết nên P2–P4 không được chấm."
     }
   },
   {
@@ -2457,7 +2439,7 @@
         "Lỗi logic",
         "Lỗi hard-code"
       ],
-      "feedback": "P1 sai. P1 trả đủ số bản ghi nhưng tên hoặc thứ tự không khớp với tệp. P1 là câu tiên quyết nên P2–P4 không được chấm. Kiểm tra riêng (không tính điểm): Ở P2 gần dòng 89, chương trình truy cập vùng nhớ không hợp lệ. Phần đọc dữ liệu có dấu hiệu phụ thuộc vào tên tệp hoặc kích thước cố định."
+      "feedback": "P1 sai. P1 trả đủ số bản ghi nhưng tên hoặc thứ tự không khớp với tệp. P1 là câu tiên quyết nên P2–P4 không được chấm. Kiểm tra riêng (không tính điểm): Ở P2 gần dòng 89, chương trình truy cập vùng nhớ không hợp lệ. Trong P1 có thao tác mở tệp bằng tên cố định, không lấy tên từ tham số ở lần mở này."
     }
   },
   {
@@ -2467,7 +2449,7 @@
         "Lỗi logic",
         "Lỗi thuật toán"
       ],
-      "feedback": "Kết quả đọc tệp của P1 thay đổi theo giá trị ban đầu của tham số số lượng. Ở P2, thứ tự danh sách các trận khác kết quả mong đợi trong ca thử. Khi thử riêng, kết quả đúng ở ca một bản ghi nhưng sai ở cả bốn ca nhiều bản ghi. P3 chưa làm. P4 chưa làm."
+      "feedback": "P1 trả sai số bản ghi khi tham số số lượng ban đầu bằng không. Khi được truyền sẵn số dòng dữ liệu, hàm trả đúng số lượng, tên và thứ tự trên ba tệp thử. Ở P2, thứ tự danh sách các trận khác kết quả mong đợi trong ca thử. Khi thử riêng, kết quả đúng ở ca một bản ghi nhưng sai ở cả bốn ca nhiều bản ghi. P3 chưa làm. P4 chưa làm."
     }
   },
   {
@@ -2492,10 +2474,9 @@
     "sample_id": "Class02-Test1-S05",
     "output": {
       "taxonomy_error": [
-        "Lỗi logic",
-        "Lỗi hard-code"
+        "Lỗi logic"
       ],
-      "feedback": "P1 sai. P1 trả đủ số bản ghi nhưng tên hoặc thứ tự không khớp với tệp. P1 là câu tiên quyết nên P2–P4 không được chấm. Phần đọc dữ liệu có dấu hiệu phụ thuộc vào tên tệp hoặc kích thước cố định."
+      "feedback": "P1 sai. P1 trả đủ số bản ghi nhưng tên hoặc thứ tự không khớp với tệp. P1 là câu tiên quyết nên P2–P4 không được chấm. P1 dùng ngay giá trị ban đầu của tham số số lượng để cấp phát mảng trước khi đếm các bản ghi."
     }
   },
   {
@@ -2514,7 +2495,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch tại dòng 10, cột 9. Tên dùng làm kiểu dữ liệu chưa được nhận diện tại vị trí khai báo. GCC báo “'Battle' does not name a type”."
+      "feedback": "Lỗi biên dịch tại dòng 10, cột 9. Trình biên dịch chưa nhận diện được Battle là tên kiểu dữ liệu tại điểm sử dụng. GCC báo “'Battle' does not name a type”."
     }
   },
   {
@@ -2572,7 +2553,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch ở P1 tại dòng 47, cột 24. Kiểu giá trị không tương thích với kiểu dữ liệu được yêu cầu. GCC báo “cannot convert 'Battle' to 'Battle*' in return”."
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 47, cột 24. Kiểu dữ liệu không khớp vì giá trị là một bản ghi trận đánh nhưng vị trí này yêu cầu con trỏ tới bản ghi trận đánh. GCC báo “cannot convert 'Battle' to 'Battle*' in return”."
     }
   },
   {
@@ -2582,7 +2563,7 @@
         "Lỗi logic",
         "Lỗi thuật toán"
       ],
-      "feedback": "Ở P1, chương trình dừng bất thường trước khi trả đủ kết quả. Ở P2, thứ tự danh sách các trận khác kết quả mong đợi trong ca thử. Khi thử riêng, kết quả đúng ở ca một bản ghi nhưng sai ở cả bốn ca nhiều bản ghi. Ở P3, số trận trong khoảng năm kể cả hai đầu mút khác kết quả mong đợi trong ca thử. Ở P4 gần dòng 143, chương trình truy cập dữ liệu qua con trỏ rỗng."
+      "feedback": "Trên ba tệp thử, P1 dừng bất thường khi số lượng ban đầu bằng không. Khi được truyền sẵn số dòng dữ liệu, hàm trả đúng số lượng, tên và thứ tự. Ở P2, thứ tự danh sách các trận khác kết quả mong đợi trong ca thử. Khi thử riêng, kết quả đúng ở ca một bản ghi nhưng sai ở cả bốn ca nhiều bản ghi. Ở P3, số trận trong khoảng năm kể cả hai đầu mút khác kết quả mong đợi trong ca thử. Ở P4 gần dòng 143, chương trình truy cập dữ liệu qua con trỏ rỗng."
     }
   },
   {
@@ -2628,7 +2609,7 @@
         "Lỗi biên dịch",
         "Lỗi hàm"
       ],
-      "feedback": "Lỗi biên dịch tại dòng 28, cột 12. Đối số của lời gọi hàm không khớp với khai báo nào."
+      "feedback": "Lỗi biên dịch tại dòng 28, cột 12. Lời gọi hàm getline không khớp với khai báo vì đối số phân cách được truyền dưới dạng chuỗi."
     }
   },
   {
@@ -2721,7 +2702,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch tại dòng 14, cột 2. Khai báo cấu trúc thiếu dấu kết thúc."
+      "feedback": "Lỗi biên dịch tại dòng 14, cột 2. Khai báo cấu trúc Node thiếu dấu kết thúc sau phần định nghĩa."
     }
   },
   {
@@ -2740,7 +2721,7 @@
         "Lỗi logic",
         "Lỗi hàm"
       ],
-      "feedback": "Ở P1, chương trình dừng bất thường trước khi trả đủ kết quả. Ở P1, tướng đầu tiên trong danh sách chưa khớp với tệp. Ở P2 gần dòng 99, hàm có kiểu trả về nhưng có đường chạy kết thúc mà không trả giá trị. P3 chưa làm. P4 chưa làm."
+      "feedback": "Trên ba tệp thử, P1 dừng bất thường khi số lượng ban đầu bằng không. Khi được truyền sẵn số dòng dữ liệu, hàm trả đúng số lượng, tên và thứ tự. Ở P1, tướng đầu tiên trong danh sách chưa khớp với tệp. Ở P2 gần dòng 99, hàm có kiểu trả về nhưng có đường chạy kết thúc mà không trả giá trị. P3 chưa làm. P4 chưa làm."
     }
   },
   {
@@ -2761,7 +2742,7 @@
         "Lỗi hàm",
         "Lỗi hard-code"
       ],
-      "feedback": "P1 sai. Ở P1 khi đọc tệp gần dòng 19, hàm có kiểu trả về nhưng có đường chạy kết thúc mà không trả giá trị. P1 là câu tiên quyết nên P2–P4 không được chấm. Phần đọc dữ liệu có dấu hiệu phụ thuộc vào tên tệp hoặc kích thước cố định."
+      "feedback": "P1 sai. Ở P1 khi đọc tệp gần dòng 19, hàm có kiểu trả về nhưng có đường chạy kết thúc mà không trả giá trị. P1 là câu tiên quyết nên P2–P4 không được chấm. Trong P1 có thao tác mở tệp bằng tên cố định, không lấy tên từ tham số ở lần mở này."
     }
   },
   {
@@ -2770,7 +2751,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch tại dòng 10, cột 2. Khai báo cấu trúc thiếu dấu kết thúc."
+      "feedback": "Lỗi biên dịch tại dòng 10, cột 2. Khai báo cấu trúc Battle thiếu dấu kết thúc sau phần định nghĩa."
     }
   },
   {
@@ -2788,7 +2769,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch tại dòng 13, cột 2. Khai báo cấu trúc thiếu dấu kết thúc."
+      "feedback": "Lỗi biên dịch tại dòng 13, cột 2. Khai báo cấu trúc Battle thiếu dấu kết thúc sau phần định nghĩa."
     }
   },
   {
@@ -2797,7 +2778,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch ở P1 tại dòng 31, cột 42. Kiểu giá trị không tương thích với kiểu dữ liệu được yêu cầu. GCC báo “cannot convert 'string*' to 'int*' in assignment”."
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 31, cột 42. Kiểu dữ liệu không khớp vì giá trị là con trỏ tới chuỗi nhưng vị trí này yêu cầu con trỏ tới số nguyên. GCC báo “cannot convert 'string*' to 'int*' in assignment”."
     }
   },
   {
@@ -2806,7 +2787,7 @@
       "taxonomy_error": [
         "Lỗi logic"
       ],
-      "feedback": "Kết quả đọc tệp của P1 thay đổi theo giá trị ban đầu của tham số số lượng. P2 đúng trên ca thử. P3 đúng trên ca thử. Ở P4 gần dòng 166, chương trình truy cập dữ liệu qua con trỏ rỗng. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn."
+      "feedback": "P1 trả sai số bản ghi khi tham số số lượng ban đầu bằng không. Khi được truyền sẵn số dòng dữ liệu, hàm trả đúng số lượng, tên và thứ tự trên ba tệp thử. P2 đúng trên ca thử. P3 đúng trên ca thử. Ở P4 gần dòng 166, chương trình truy cập dữ liệu qua con trỏ rỗng. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn."
     }
   },
   {
@@ -2834,7 +2815,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch tại dòng 3, cột 5. Tên dùng làm kiểu dữ liệu chưa được nhận diện tại vị trí khai báo. GCC báo “'string' does not name a type”."
+      "feedback": "Lỗi biên dịch tại dòng 3, cột 5. Trình biên dịch chưa nhận diện được string là tên kiểu dữ liệu tại điểm sử dụng. GCC báo “'string' does not name a type”."
     }
   },
   {
@@ -2844,7 +2825,7 @@
         "Lỗi biên dịch",
         "Lỗi hàm"
       ],
-      "feedback": "Lỗi biên dịch ở P2 tại dòng 38, cột 53. Đối số của lời gọi hàm không khớp với khai báo nào."
+      "feedback": "Lỗi biên dịch ở P2 tại dòng 38, cột 53. Không có hàm khởi tạo nút nào phù hợp với cặp đối số gồm bản ghi trận đánh và con trỏ rỗng."
     }
   },
   {
@@ -2853,7 +2834,7 @@
       "taxonomy_error": [
         "Lỗi biên dịch"
       ],
-      "feedback": "Lỗi biên dịch tại dòng 7, cột 1. Tên dùng làm kiểu dữ liệu chưa được nhận diện tại vị trí khai báo. GCC báo “'Battle' does not name a type”."
+      "feedback": "Lỗi biên dịch tại dòng 7, cột 1. Trình biên dịch chưa nhận diện được Battle là tên kiểu dữ liệu tại điểm sử dụng. GCC báo “'Battle' does not name a type”."
     }
   },
   {
@@ -2891,7 +2872,7 @@
         "Lỗi logic",
         "Lỗi hàm"
       ],
-      "feedback": "P1 sai. Ở P1, số bản ghi trả về ít hơn số dòng dữ liệu trong tệp thử. P1 là câu tiên quyết nên P2–P4 không được chấm."
+      "feedback": "P1 sai trên cả ba tệp thử. Với số lượng ban đầu bằng không, hàm trả sai số bản ghi. Khi được truyền sẵn số dòng dữ liệu, hàm dừng bất thường. P1 là câu tiên quyết nên P2–P4 không được chấm."
     }
   },
   {
@@ -2900,7 +2881,7 @@
       "taxonomy_error": [
         "Lỗi logic"
       ],
-      "feedback": "Kết quả đọc tệp của P1 thay đổi theo giá trị ban đầu của tham số số lượng. Ở P1, tướng đầu tiên trong danh sách chưa khớp với tệp. P3 chưa làm. P4 chưa làm."
+      "feedback": "P1 trả sai số bản ghi khi tham số số lượng ban đầu bằng không. Khi được truyền sẵn số dòng dữ liệu, hàm trả đúng số lượng, tên và thứ tự trên ba tệp thử. Ở P1, tướng đầu tiên trong danh sách chưa khớp với tệp. P3 chưa làm. P4 chưa làm."
     }
   },
   {

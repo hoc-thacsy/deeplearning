@@ -1,0 +1,19 @@
+{
+  "model": "qwen2.5:7b",
+  "weights": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "settings": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 6144,
+    "num_predict": 75
+  },
+  "ollama": "0.33.3",
+  "sample": {
+    "n": 17,
+    "matching": 9
+  },
+  "public": {
+    "n": 110,
+    "matching": 63
+  }
+}

@@ -1,6 +1,7 @@
 """Recompute the last decision stages from frozen earlier baselines in a fresh folder."""
 
 from hashlib import sha256
+import argparse
 import json
 import os
 from pathlib import Path
@@ -12,10 +13,11 @@ from time import perf_counter
 
 from src.paths import PROJECT_ROOT, RELEASE, SAMPLE, LEVELS_FILE, RESULTS_DIR
 from src.quickcheck import require
-from src.verify_submissions import CURRENT, check_bundle
+from src.verify_submissions import CURRENT, BASE_1201, check_bundle
 
 
-def main():
+def main(current=False):
+    targets = CURRENT if current else BASE_1201
     check_bundle()
     require(all(p.exists() for p in (RELEASE, SAMPLE, LEVELS_FILE)), "Supply the course inputs first")
     require(shutil.which("g++") and shutil.which("bwrap"), "C++11 and Bubblewrap required")
@@ -46,13 +48,16 @@ def main():
         call("portable_results", "restore")
         runs = root / "results/runs/experiments"
         # Discard only the temporary copies of the outputs under test.
-        for name in ("task1_v9", "task1_v10", "task1_v11", "task2_v11", "task3_v13"):
+        modules = ["task1_v9", "task1_v10", "task1_v11", "task2_v11", "task3_v13"]
+        if current:
+            modules.extend(["task3_v14", "task3_v15"])
+        for name in modules + (["task3_v15b"] if current else []):
             (runs / name / "predictions.json").unlink()
-        for name, *_ in CURRENT:
+        for name, *_ in targets:
             (root / "results/NOP_BAI/02_THU_NGHIEM" / name / "predictions.json").unlink()
-        for name in ("task1_v9", "task1_v10", "task1_v11", "task2_v11", "task3_v13"):
+        for name in modules:
             call("experiments." + name)
-        for name, _, _, expected in CURRENT:
+        for name, _, _, expected in targets:
             payload = (runs / name.lower() / "predictions.json").read_bytes()
             require(
                 len(json.loads(payload)) == 328 and sha256(payload).hexdigest() == expected,
@@ -63,4 +68,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--current", action="store_true", help="Include the 15:09 Task 3 V15b release")
+    main(parser.parse_args().current)

@@ -1,6 +1,8 @@
 # Có nên đổi bài đang đứng đầu bảng tổng?
 
-Theo [ảnh lúc 12:01 ngày 19/12/2026](../results/BANG_XEP_HANG_3_TASK.md), Trương Long dẫn đầu public với hạng trung bình 1,67. Nhóm hạng nhì có trung bình 2,00 và đang dẫn cả Task 1 lẫn Task 3. Các kết quả mới dưới đây chưa được máy chủ chấm.
+> Cập nhật 15:09. [V15b đã đạt 0,5198](../results/BANG_XEP_HANG_3_TASK.md), hạng 2. Các phân tích dưới đây ghi lại thời điểm trước khi nộp. Xem [kiểm tra tiếp theo](TASK1_V14.md).
+
+Theo ảnh lúc 12:01 ngày 19/12/2026, Trương Long dẫn đầu public với hạng trung bình 1,67. Nhóm hạng nhì có trung bình 2,00 và đang dẫn cả Task 1 lẫn Task 3. Các kết quả mới dưới đây chưa được máy chủ chấm.
 
 | Task | Bản đã nộp | Để bằng điểm hiển thị của nhóm thứ hai | Để cao hơn một đơn vị hiển thị | Quyết định |
 |---|---:|---:|---:|---|
@@ -10,7 +12,7 @@ Theo [ảnh lúc 12:01 ngày 19/12/2026](../results/BANG_XEP_HANG_3_TASK.md), Tr
 
 Nếu các điểm khác giữ nguyên và vượt hẳn người dẫn Task 3 thì hạng trung bình của hai nhóm sẽ lần lượt là 1,33 và 2,33. Chỉ tăng điểm trong cùng hạng sẽ không đổi hạng trung bình. Nếu mất một bậc ở Task 3, hai nhóm sẽ cùng có trung bình 2,00. Mốc hạng 3 của Task 3 là 0,5023, thấp hơn hiện tại 0,0091. Chưa biết cách xử lý đồng điểm sau làm tròn.
 
-**Lựa chọn ít rủi ro nhất là giữ bộ đang dẫn.** Nếu muốn thử, chọn [Task 3 V15b](../results/NOP_BAI/02_THU_NGHIEM/Task3_V15b/predictions.json) khi còn ít nhất hai lượt khả dụng. Dành lượt tiếp theo cho [Task 3 V13](../results/NOP_BAI/01_TOT_NHAT/Task3_V13_0.5114/predictions.json) nếu điểm giảm. [Đề](../data/debai.md) tính lần nộp mới nhất, kể cả khi tệp lỗi, và nêu hạn mức hai lượt mỗi nhóm mỗi ngày. Ảnh không xác nhận số lượt còn lại. Bảng private quyết định hạng chính thức.
+**Lựa chọn ít rủi ro nhất là giữ bộ đang dẫn.** Nếu muốn thử, chọn [Task 3 V15b](../results/NOP_BAI/02_THU_NGHIEM/Task3_V15b/predictions.json) khi còn ít nhất hai lượt khả dụng. Dành lượt tiếp theo cho [Task 3 V13](../results/NOP_BAI/03_DA_NOP/2026-12-19_1201/Task3_V13_0.5114/predictions.json) nếu điểm giảm. [Đề](../data/debai.md) tính lần nộp mới nhất, kể cả khi tệp lỗi, và nêu hạn mức hai lượt mỗi nhóm mỗi ngày. Ảnh không xác nhận số lượt còn lại. Bảng private quyết định hạng chính thức.
 
 ## Task 3 · Chẩn đoán lỗi trước khi viết phản hồi
 

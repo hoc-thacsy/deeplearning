@@ -1,27 +1,26 @@
 # Chọn tệp nộp và theo dõi thí nghiệm
 
-**[Hạng 1/8 public ngày 19/12 lúc 12:01](../BANG_XEP_HANG_3_TASK.md)**. Trung bình 1,67. Cả ba tệp có sẵn sau khi clone kho riêng tư. Mỗi task dùng đúng một `predictions.json`.
+**[Hạng 1/8 public ngày 19/12 lúc 15:09](../BANG_XEP_HANG_3_TASK.md)**. Trung bình 1,67. Cả ba tệp có sẵn sau khi clone kho riêng tư. Mỗi task dùng đúng một `predictions.json`.
 
 | Tệp đang tính điểm | Điểm public | Chênh lệch | Hạng | Đầu SHA-256 |
 |---|---:|---:|---:|---|
-| [Task 1 V11](01_TOT_NHAT/Task1_V11_0.9146/predictions.json) | 0,9146 | +0,0056 | 2 | `75464324e104` |
+| [Task 1 V11](01_TOT_NHAT/Task1_V11_0.9146/predictions.json) | 0,9146 | Giữ nguyên | 2 | `75464324e104` |
 | [Task 2 V11](01_TOT_NHAT/Task2_V11_0.3665/predictions.json) | 0,3665 | Giữ nguyên | 1 | `672d3fa415c7` |
-| [Task 3 V13](01_TOT_NHAT/Task3_V13_0.5114/predictions.json) | 0,5114 | +0,0015 | 2 | `bf531176d2f1` |
+| [Task 3 V15b](01_TOT_NHAT/Task3_V15b_0.5198/predictions.json) | 0,5198 | +0,0084 | 2 | `f2855ec37a9a` |
 
-[ZIP cả ba tệp](01_TOT_NHAT/V11_V11_V13.zip) · [Điểm, giờ nộp và SHA-256](01_TOT_NHAT/manifest.json) · [Bản sao 12:01](03_DA_NOP/2026-12-19_1201/) · [Bản sao 11:40](03_DA_NOP/2026-12-19_1140/) · [Bản sao 11:05](03_DA_NOP/2026-12-19/). Task 2 giữ kết quả lúc 11:05. Các mã băm kiểm tra tệp trên máy. Ảnh người học gửi xác nhận điểm và thứ hạng.
+[ZIP cả ba tệp](01_TOT_NHAT/V11_V11_V15b.zip) · [Điểm, giờ nộp và SHA-256](01_TOT_NHAT/manifest.json) · [Bản sao 15:09](03_DA_NOP/2026-12-19_1509/) · [Bản sao 12:01](03_DA_NOP/2026-12-19_1201/) · [Bản sao 11:40](03_DA_NOP/2026-12-19_1140/) · [Bản sao 11:05](03_DA_NOP/2026-12-19/). Task 2 giữ kết quả lúc 11:05. Các mã băm kiểm tra tệp trên máy. Ảnh người học gửi xác nhận điểm và thứ hạng.
 
 Chạy `python -m src.verify_submissions --current` để kiểm tra trên máy mới. Chỉ cần Python 3.10 trở lên. Khi có dữ liệu lớp, lệnh kiểm tra thêm định dạng và các mức yêu cầu. Xem [cách lấy lại kết quả thí nghiệm](../../docs/REPRODUCE.md).
 
-## Ứng viên chưa nộp
+## Kiểm tra sau lần nộp 15:09
 
-Giữ bộ 12:01 làm mốc. Các tệp dưới đây chưa có điểm máy chủ.
+[Task 1 V14](02_THU_NGHIEM/Task1_V14/predictions.json) chỉ dùng để nghiên cứu. [Phân tích sai số và cận QWK](../../docs/TASK1_V14.md) cho thấy tệp này chưa đủ để bắt kịp 0,9286 theo giả định chấm trên toàn bộ 328 bài. Giữ V11.
 
-**[Thử nghiệm 16](../../docs/THU_NGHIEM_16.md)**. Ưu tiên [Task 3 V15b](02_THU_NGHIEM/Task3_V15b/predictions.json) nếu còn lượt dự phòng để khôi phục [V13](01_TOT_NHAT/Task3_V13_0.5114/predictions.json). [V15](02_THU_NGHIEM/Task3_V15/predictions.json) là đối chứng với quy tắc tên tệp rộng hơn. [Task 1 V13](02_THU_NGHIEM/Task1_V13/predictions.json) chỉ để nghiên cứu vì cận QWK có điều kiện dưới 0,9286.
+[Task 3 V15b](02_THU_NGHIEM/Task3_V15b/predictions.json) đã được nộp. Hai vị trí đầu cùng hiển thị 0,5198. Chưa rõ quy tắc phân hạng khi điểm hiển thị bằng nhau. [Thử nghiệm trước lần nộp](../../docs/THU_NGHIEM_16.md).
 
-### Ứng viên trước đó
+## Lịch sử 12:01 ngày 19/12
 
-1. [Task 3 V14](02_THU_NGHIEM/Task3_V14/predictions.json) · [Đối chứng](../../docs/TASK3_V14.md). F1 nhãn tăng trên một bài thật. 33/47 cặp văn bản có đánh giá phụ thuộc thứ tự ở mỗi tiêu chí.
-2. [Task 1 V12](02_THU_NGHIEM/Task1_V12/predictions.json) · [Cận trên có điều kiện](../../docs/TASK1_V12.md) dưới mục tiêu. Không khuyến nghị thay V11.
+[Bộ V11/V11/V13](03_DA_NOP/2026-12-19_1201/) đạt lần lượt 0,9146, 0,3665 và 0,5114. So với 11:40, Task 1 tăng 0,0056 và Task 3 tăng 0,0015. Các đối chứng chưa nộp gồm [Task 3 V14](../../docs/TASK3_V14.md), [V15](02_THU_NGHIEM/Task3_V15/predictions.json), [Task 1 V12](../../docs/TASK1_V12.md) và [Task 1 V13](02_THU_NGHIEM/Task1_V13/predictions.json).
 
 ## Lịch sử 11:40 ngày 19/12
 

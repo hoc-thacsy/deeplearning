@@ -7,7 +7,7 @@ import unittest
 from zipfile import ZipFile
 
 from src.paths import PROJECT_ROOT, RESULTS_DIR
-from src.verify_submissions import check_bundle, files_1140, BASE_1140, CURRENT
+from src.verify_submissions import check_bundle, files_1140, BASE_1140, CURRENT, BASE_1201
 from src.experiments.score_ceiling import compare
 
 
@@ -25,8 +25,12 @@ class CourseDelivery(unittest.TestCase):
         self.assertAlmostEqual(compare("Task1_V12"), .91972443695)
         for criteria in ("review", "teaching"):
             comparison = json.loads((reports / "round15" / criteria / "comparison.json").read_text())
-            self.assertEqual(comparison["previous"], CURRENT[2][-1])
+            self.assertEqual(comparison["previous"], BASE_1201[2][-1])
             self.assertEqual(comparison["candidate"], info["sha256"])
+
+            updated = json.loads((reports / "round16/v15b" / criteria / "comparison.json").read_text())
+            self.assertEqual(updated["previous"], BASE_1201[2][-1])
+            self.assertEqual(updated["candidate"], CURRENT[2][-1])
 
     def test_course_documents(self):
         docs = PROJECT_ROOT / "docs"

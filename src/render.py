@@ -72,9 +72,9 @@ sources = [
     "Đối chứng · Nhật ký V7, V9 và báo cáo Task 2 V11",
     "Task 1 · Bảng public và đối chiếu tệp dự đoán V6, V8, V11",
     "Task 2 · Bộ thử đầu vào và đối chứng điều kiện",
-    "Task 3 · Kết quả V12 và V13, bảng public",
+    "Task 3 · Kết quả V13 và V15b, bảng public",
     "Phân tích lỗi · 32 bài có điểm tham chiếu",
-    "Độ nhạy · Kiểm toán dữ liệu và đánh giá mù V12, V13",
+    "Độ nhạy · Kiểm toán dữ liệu và đánh giá mù V13, V15b",
     "Tái lập · Nhật ký huấn luyện và lần chạy ba tệp ngày 19/12/2026",
     "Học phần Large Language Model · 19/12/2026",
     "Thẻ mô hình · Bản dành cho giảng viên và trợ giảng",
@@ -214,8 +214,10 @@ def make_table(i, t, n, size):
             7: [0.52, 0.20, 0.28],
             9: [0.19, 0.17, 0.16, 0.48],
             10: [0.60, 0.20, 0.20],
-            12: [0.32, 0.2, 0.2, 0.28],
+            12: [0.23, 0.20, 0.18, 0.12, 0.27],
         }[i]
+    if any(len(row) != len(ww) for row in data):
+        raise ValueError(f"Wrong table column count on page {i}")
     grid = []
     for j, row in enumerate(data):
         grid.append(

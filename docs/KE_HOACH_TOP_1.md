@@ -2,19 +2,21 @@
 
 [Ảnh đã chép thành bảng](../results/BANG_XEP_HANG_3_TASK.md) · [Nhật ký nộp](../results/NOP_BAI/README.md) · [Kiểm tra hai môi trường](../results/runs/experiments/stability/report.json)
 
-**Trương Long đang hạng 1/8 public**. Lúc 12:01, kết quả V11/V11/V13 lần lượt là 0,9146, 0,3665 và 0,5114. Các hạng 2, 1, 2 cho trung bình 1,67. [Bản dự phòng](../results/NOP_BAI/01_TOT_NHAT/) đã có trong kho riêng tư. [Chuyển máy](REPRODUCE.md) không cần chạy lại mô hình.
+**Trương Long đang hạng 1/8 public** với hạng trung bình 1,67 lúc 15:09. Giữ [bộ V11/V11/V15b](../results/NOP_BAI/01_TOT_NHAT/). [Chuyển máy](REPRODUCE.md) không cần chạy lại mô hình.
 
 | Task | Điểm hiện tại | Mốc hiển thị để dẫn đầu | Mức cần tăng |
 |---|---:|---:|---:|
-| 3 | 0,5114 | 0,5199 | +0,0085 |
 | 1 | 0,9146 | 0,9287 | +0,0141 |
+| 3 | 0,5198 | 0,5199 | +0,0001 |
 | 2 | 0,3665 | Đã dẫn đầu | Giữ nguyên |
 
-Nếu các điểm khác giữ nguyên, giành thêm một hạng nhất sẽ đưa trung bình về 1,33. Dẫn đầu cả ba đạt 1,00. Hai mốc này phụ thuộc vào cách làm tròn và bảng hiện tại. Điểm private quyết định hạng chính thức.
+[Thử nghiệm 17](TASK1_V14.md) cho thấy chỉnh cục bộ 20 bài như V14 chưa đủ để bằng 0,9286. Ưu tiên đối chiếu cách gọi hàm đọc tệp P1 với bộ kiểm thử chuẩn. Với Task 3, hai người cùng hiển thị 0,5198 nhưng bảng vẫn xếp V15b thứ hai. Chưa rõ quy tắc phụ.
 
-## Sau khi chạy [thử nghiệm 16](THU_NGHIEM_16.md)
+Nếu các hạng còn lại giữ nguyên, vươn lên đầu Task 1 hoặc Task 3 sẽ đưa trung bình về 1,33. Dẫn đầu cả ba đạt 1,00. Điểm private quyết định hạng chính thức.
 
-Giữ Task 1 V11 và Task 2 V11. Với Task 3, chỉ nên thử [V15b](../results/NOP_BAI/02_THU_NGHIEM/Task3_V15b/predictions.json) khi có thể nộp lại [V13](../results/NOP_BAI/01_TOT_NHAT/Task3_V13_0.5114/predictions.json) nếu điểm giảm. Điểm bằng nhau sau làm tròn chưa bảo đảm cùng hạng. Nếu Task 3 xuống hạng 3 trong khi các hạng khác giữ nguyên, hai nhóm đứng đầu cùng có trung bình 2,00.
+## Lịch sử trước 15:09 · [Thử nghiệm 16](THU_NGHIEM_16.md)
+
+Giữ Task 1 V11 và Task 2 V11. Với Task 3, chỉ nên thử [V15b](../results/NOP_BAI/02_THU_NGHIEM/Task3_V15b/predictions.json) khi có thể nộp lại [V13](../results/NOP_BAI/03_DA_NOP/2026-12-19_1201/Task3_V13_0.5114/predictions.json) nếu điểm giảm. Điểm bằng nhau sau làm tròn chưa bảo đảm cùng hạng. Nếu Task 3 xuống hạng 3 trong khi các hạng khác giữ nguyên, hai nhóm đứng đầu cùng có trung bình 2,00.
 
 ## Khuyến nghị trước thử nghiệm 16
 

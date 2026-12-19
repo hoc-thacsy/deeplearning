@@ -2,13 +2,13 @@
 
 **Trương Long hạng 1/8 public**, trung bình (2 + 1 + 2) / 3 = 1,67. Nhóm tiếp theo có trung bình 2,00. Hạng chính thức phụ thuộc tập private.
 
-[Ba tệp đang dẫn đầu](NOP_BAI/01_TOT_NHAT/) · [Bản sao lúc 12:01](NOP_BAI/03_DA_NOP/2026-12-19_1201/manifest.json) · [Bản sao lúc 11:40](NOP_BAI/03_DA_NOP/2026-12-19_1140/manifest.json) · [Bản sao lúc 11:05](NOP_BAI/03_DA_NOP/2026-12-19/manifest.json). Điểm và hạng lấy từ ảnh người học gửi. Tên phiên bản dựa trên hai tệp mới nhất đã bàn giao và xác nhận nộp Task 1, Task 3. Máy chủ không hiển thị mã băm.
+[Ba tệp đang dẫn đầu](NOP_BAI/01_TOT_NHAT/) · [Bản sao lúc 15:09](NOP_BAI/03_DA_NOP/2026-12-19_1509/manifest.json) · [Bản sao lúc 12:01](NOP_BAI/03_DA_NOP/2026-12-19_1201/manifest.json) · [Bản sao lúc 11:40](NOP_BAI/03_DA_NOP/2026-12-19_1140/manifest.json) · [Bản sao lúc 11:05](NOP_BAI/03_DA_NOP/2026-12-19/manifest.json). Điểm và hạng lấy từ ảnh người học gửi. Tên phiên bản dựa trên nhật ký bàn giao và xác nhận đã nộp Task 3 V15b. Máy chủ không hiển thị mã băm.
 
-| Task | Lúc 12:01 | Lúc 11:40 | Chênh lệch | Hạng mới | Điểm cao nhất bảng |
+| Task | Lúc 15:09 | Lúc 12:01 | Chênh lệch | Hạng mới | Điểm cao nhất bảng |
 |---|---|---|---:|---:|---:|
-| 1 · QWK | V11 · 0,9146 | V8 · 0,9090 | +0,0056 | 2 | 0,9286 |
+| 1 · QWK | V11 · 0,9146 | V11 · 0,9146 | 0 | 2 | 0,9286 |
 | 2 · Macro-F1 | V11 · 0,3665 | V11 · 0,3665 | 0 | 1 | 0,3665 |
-| 3 · Phản hồi | V13 · 0,5114 | V12 · 0,5099 | +0,0015 | 2 | 0,5198 |
+| 3 · Phản hồi | V15b · 0,5198 | V13 · 0,5114 | +0,0084 | 2 | 0,5198 |
 
 ## Bảng tổng theo ảnh
 
@@ -71,11 +71,13 @@ V11 hơn hạng hai 0,0035 Macro-F1. Micro-F1 tăng 0,0047 so với V9, vẫn th
 | Hạng | Người nộp | Điểm | Lúc nộp |
 |---:|---|---:|---|
 | 1 | Nhóm 4 | 0,5198 | 15:37 ngày 18/12 |
-| **2** | **Trương Long** | **0,5114** | 12:01 ngày 19/12 |
+| **2** | **Trương Long** | **0,5198** | 15:09 ngày 19/12 |
 | 3 | Nhóm 1 | 0,5023 | 12:25 ngày 18/12 |
 | 4 | Nhóm 5 | 0,4878 | 16:24 ngày 17/12 |
 | 5 | Nhóm 3 | 0,3727 | 13:09 ngày 18/12 |
 | 6 | Nhóm 6 | 0,1341 | 21:48 ngày 18/12 |
+
+Cả hai vị trí đầu cùng hiển thị 0,5198. Ảnh không cho biết có chênh lệch ở phần thập phân ẩn hay có quy tắc phụ khi bằng điểm.
 
 ## Mục tiêu tiếp theo
 
@@ -83,8 +85,8 @@ Giữ nguyên điểm của các đối thủ và Task 2. Mốc hiển thị nh�
 
 | Kịch bản | Mức tăng cần đạt | Hạng từng task | Trung bình | Trung bình Nhóm 4 |
 |---|---:|---:|---:|---:|
-| Chỉ Task 3 đạt 0,5199 | +0,0085 | 2 / 1 / 1 | 1,33 | 2,33 |
+| Chỉ Task 3 đạt 0,5199 | +0,0001 | 2 / 1 / 1 | 1,33 | 2,33 |
 | Chỉ Task 1 đạt 0,9287 | +0,0141 | 1 / 1 / 2 | 1,33 | 2,33 |
 | Cả hai đạt mục tiêu | Cả hai mức trên | 1 / 1 / 1 | 1,00 | 2,67 |
 
-Khoảng cách với hạng sau ở Task 3 chỉ là 0,0091. Nếu mất một bậc ở bất kỳ task nào và các hạng của Nhóm 4 giữ nguyên thì hai bên cùng đạt 2,00. [Thí nghiệm và kế hoạch](../docs/KE_HOACH_TOP_1.md).
+Khoảng cách với hạng sau ở Task 3 là 0,0175. Nếu mất một bậc ở bất kỳ task nào và các hạng của Nhóm 4 giữ nguyên thì hai bên cùng đạt 2,00. [Thí nghiệm và kế hoạch](../docs/KE_HOACH_TOP_1.md).

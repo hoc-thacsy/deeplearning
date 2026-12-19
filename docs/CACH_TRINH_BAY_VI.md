@@ -48,7 +48,7 @@ Quay lại dãy 0, 32, 0. Đây là ví dụ tự tạo. Mức 1 chỉ nêu dấ
 
 ## 12:15 – 13:20  ·  12. Đảo thứ tự làm thay đổi phần lớn lựa chọn
 
-Trong 38 cặp được sửa, Qwen2.5 7B đánh giá mù ở hai thứ tự. Với chẩn đoán, chỉ có 13 cặp nhất quán. Với sư phạm, 12 cặp nhất quán. Bởi vậy không báo cáo tỷ lệ thắng trên riêng các cặp thuận lợi. Trên máy chủ, mức tăng là 0,0015. Muốn kiểm tra tính hữu ích, cần hai giảng viên duyệt độc lập theo mức và mã nguyên nhân.
+Trong 70 cặp có sửa nhận xét, Qwen2.5 7B đánh giá mù ở hai thứ tự. Chỉ có 12 cặp nhất quán về chẩn đoán và 18 cặp nhất quán về sư phạm, tính cả hòa. Khi chấm riêng từng văn bản, V15b cao hơn ở 7 bài, bằng ở 60 và thấp hơn ở 3. Trên máy chủ, điểm tăng 0,0084. Muốn kiểm tra tính hữu ích, cần hai giảng viên duyệt độc lập theo mức và mã nguyên nhân.
 
 ## 13:20 – 14:15  ·  13. Tách chi phí huấn luyện và tái lập từ cache
 

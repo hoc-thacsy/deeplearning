@@ -9,15 +9,15 @@ from src.paths import RELEASE, RUNS
 from src.quickcheck import load, read, require, validate
 from src.reproduce_best import feedback_level
 from src.submission_archive import digest
-from src.verify_submissions import BASE_1140, files_1140, CURRENT, current_files
+from src.verify_submissions import BASE_1140, files_1140, BASE_1201, files_1201
 
 OUT = RUNS / "experiments/round14"
 MODEL_HASH = "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
 
 
 def prepare(trial, latest=False):
-    prev = (current_files() if latest else files_1140())[2]
-    require(digest(prev) == (CURRENT if latest else BASE_1140)[2][3], "Wrong comparison")
+    prev = (files_1201() if latest else files_1140())[2]
+    require(digest(prev) == (BASE_1201 if latest else BASE_1140)[2][3], "Wrong comparison")
     exams, _, space, tables, files = load(RELEASE)
     old, new = [validate(read(p), set(files), 3, {}, space["taxonomy_error"]) for p in (prev,trial)]
     inputs = list(pairs.controls())

@@ -15,12 +15,12 @@
     "rows": 328,
     "submitted_at": "2026-12-19T11:05:00+07:00"
   },
-  "Task3_V13": {
-    "file": "Task3_V13_0.5114/predictions.json",
-    "public_score": 0.5114,
+  "Task3_V15b": {
+    "file": "Task3_V15b_0.5198/predictions.json",
+    "public_score": 0.5198,
     "rank": 2,
-    "sha256": "bf531176d2f1df462735a29f0881b83ced002a4758ea1c5ad20d5b6c11569291",
+    "sha256": "f2855ec37a9abd2ee7601c4ad003c5a937947a1847563f56a3ca4d3549706e85",
     "rows": 328,
-    "submitted_at": "2026-12-19T12:01:00+07:00"
+    "submitted_at": "2026-12-19T15:09:00+07:00"
   }
 }

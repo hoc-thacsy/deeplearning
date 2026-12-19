@@ -44,7 +44,7 @@ Bộ đánh giá cục bộ chia tổng F1 cho đủ 10 lớp và đặt F1 bằ
 
 Cùng một lượt bỏ sót, mức giảm Macro-F1 khác nhau khoảng 23 lần. Nên công bố quy ước xử lý lớp vắng mặt, số lượt dương của từng lớp, Micro-F1 và Macro-F1 trên lớp có mặt kèm điểm chính. Chưa có căn cứ xác nhận máy chủ dùng cùng quy ước.
 
-**Kiểm tra trùng lặp giữa hai tập.** Sau khi bỏ chú thích và loại tệp không còn mã, không có bản trùng nguyên văn giữa hai tập. So sánh Jaccard trên tập các cụm 5 token liên tiếp cho thấy 1/32 bài mẫu vượt ngưỡng 0,85 với bài public, giá trị lớn nhất 0,88485. Khi loại mẫu này khỏi phép tính và giữ nguyên mọi dự đoán khác, QWK Task 1 giảm từ 0,8375 xuống 0,8311. Macro-F1 Task 2 giảm từ 0,77674 xuống 0,76340. F1 trung bình từng bài của phần nhãn Task 3 tăng từ 0,75417 lên 0,75699. Mã khung cùng đề có thể tạo độ giống cao. Nên chia tập theo nhóm bài tương tự rồi lặp lại huấn luyện và đánh giá trước khi kết luận về rò rỉ.
+**Kiểm tra trùng lặp giữa hai tập.** Sau khi bỏ chú thích và loại tệp không còn mã, không có bản trùng nguyên văn giữa hai tập. So sánh Jaccard trên tập các cụm 5 token liên tiếp cho thấy 1/32 bài mẫu vượt ngưỡng 0,85 với bài public, giá trị lớn nhất 0,88485. Khi loại mẫu này khỏi phép tính và giữ nguyên mọi dự đoán khác, QWK Task 1 giảm từ 0,8375 xuống 0,8311. Macro-F1 Task 2 giảm từ 0,77674 xuống 0,76340. F1 trung bình từng bài của phần nhãn Task 3 tăng từ 0,81458 lên 0,81935. Mã khung cùng đề có thể tạo độ giống cao. Nên chia tập theo nhóm bài tương tự rồi lặp lại huấn luyện và đánh giá trước khi kết luận về rò rỉ.
 
 ## 3. Sai số trên mẫu
 
@@ -55,8 +55,8 @@ Cùng một lượt bỏ sót, mức giảm Macro-F1 khác nhau khoảng 23 lầ
 | Task 1 V11 | Khớp tổng điểm | 25 | 16 | 9 |
 | Task 2 V11 | Khớp bộ nhãn | 22 | 9 | 13 |
 | Task 2 V11 | Lượt thừa / thiếu | 9 / 4 | 7 / 4 | 2 / 0 |
-| Task 3 V13 | Khớp bộ nhãn | 15 | 5 | 10 |
-| Task 3 V13 | Lượt thừa / thiếu | 19 / 3 | 12 / 3 | 7 / 0 |
+| Task 3 V15b | Khớp bộ nhãn | 18 | 6 | 12 |
+| Task 3 V15b | Lượt thừa / thiếu | 14 / 3 | 11 / 3 | 3 / 0 |
 
 **Task 1.** Cả 7 sai lệch đều theo hướng chấm thấp. Danh sách liên kết chiếm 22/26 điểm sai lệch tuyệt đối. Trong 15 bài danh sách, 3 bài không biên dịch, 4 bài qua P1 và 8 bài bị bộ kiểm tra P1 chặn ở cả hai môi trường GCC 11 và 15. Tám bài bị chặn đều được V11 cho 1 điểm, trong khi 5 bài có điểm tham chiếu trên 1. Nhóm này tạo 21/26 sai lệch tuyệt đối và 127/144 sai lệch bình phương toàn mẫu. Chênh lệch phản ánh sự bất đồng giữa phép thử và điểm tham chiếu. Cần đối chiếu giao diện P1, số bản ghi, tham số khởi tạo và tiêu chí của giảng viên trước khi thay đổi cơ chế tiên quyết. Trên 124 bài public nhiều phần, trạng thái P1 khác nhau ở 2 bài giữa hai môi trường.
 
@@ -68,15 +68,15 @@ Không nên tự động quy mọi bài không biên dịch về 0 điểm. Tron
 
 **Task 2.** V11 đạt Macro-F1 0,77674 và Micro-F1 0,85057. Cả 4 lượt nhãn thiếu nằm ở Armstrong, gồm 2 lỗi vòng lặp, 1 lỗi hàm và 1 lỗi logic. Nên thêm các chương trình đối chứng cùng cho kết quả sai nhưng khác nguyên nhân, chẳng hạn sai số mũ và sai điều kiện dừng.
 
-**Task 3.** V13 có 8/19 lượt gán thừa thuộc lớp logic. Trên public, bộ nhãn Task 2 và 3 khác nhau ở 65/328 bài. Kiểm tra tĩnh về mức phản hồi và lộ lời giải không gắn cờ bài nào trên cả hai tập. Đây là phép sàng lọc cú pháp. Điểm F1 phần nhãn 0,75417 là trung bình từng bài, tính 1 cho hai tập nhãn cùng rỗng. Cần giảng viên đánh giá mù nội dung phản hồi để đo độ đúng chẩn đoán và mức trợ giúp. Không dùng F1 này thay cho điểm Task 3 trên bảng xếp hạng.
+**Task 3.** V15b có 7/14 lượt gán thừa thuộc lớp logic. Trên public, bộ nhãn Task 2 và 3 khác nhau ở 67/328 bài. Kiểm tra tĩnh về mức phản hồi và lộ lời giải không gắn cờ bài nào trên cả hai tập. Đây là phép sàng lọc cú pháp. Điểm F1 phần nhãn 0,81458 là trung bình từng bài, tính 1 cho hai tập nhãn cùng rỗng. Cần giảng viên đánh giá mù nội dung phản hồi để đo độ đúng chẩn đoán và mức trợ giúp. Không dùng F1 này thay cho điểm Task 3 trên bảng xếp hạng.
 
 ## 4. Tái lập và bảo mật
 
-Cần dữ liệu môn học và hai bộ cache gốc. Chương trình đọc tệp dự đoán V11, V11, V13, kiểm tra định dạng và đối chiếu mã băm với báo cáo. Với Task 2 không có tệp dự đoán mẫu, chương trình dựng lại trong bộ nhớ từ cache GCC 11 và kiểm tra Macro-F1, Micro-F1 với báo cáo V11. Phép thử bổ sung của bộ phân loại chạy trong Bubblewrap. Phần đo Task 3 chỉ dùng nhãn tham chiếu của Task 2 để đánh giá sau suy luận.
+Cần dữ liệu môn học và hai bộ cache gốc. Chương trình đọc tệp dự đoán V11, V11, V15b, kiểm tra định dạng và đối chiếu mã băm với báo cáo. Với Task 2 không có tệp dự đoán mẫu, chương trình dựng lại trong bộ nhớ từ cache GCC 11 và kiểm tra Macro-F1, Micro-F1 với báo cáo V11. Phép thử bổ sung của bộ phân loại chạy trong Bubblewrap. Phần đo Task 3 chỉ dùng nhãn tham chiếu của Task 2 để đánh giá sau suy luận.
 
 ```bash
 .venv/bin/python -m unittest -q tests.test_course_audit
 .venv/bin/python -m src.experiments.course_audit
 ```
 
-Kết quả duy nhất là `results/runs/experiments/course_audit/report.json`, chỉ chứa số liệu tổng hợp và nguồn phép đo. Chương trình từ chối ghi mã bài, văn bản tự do và các bản ghi dự đoán vào tệp này.
+Kết quả duy nhất là `results/runs/experiments/course_audit/report_1509.json`, chỉ chứa số liệu tổng hợp và nguồn phép đo. Chương trình từ chối ghi mã bài, văn bản tự do và các bản ghi dự đoán vào tệp này.

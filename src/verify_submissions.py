@@ -61,14 +61,25 @@ def files_1140():
             for name, score, _, _ in BASE_1140]
 
 
-CURRENT = (
+BASE_1201 = (
     ("Task1_V11", "0.9146", 2, "75464324e1047542cbf60c9155099ef940004816725bf3825c1108e8582bedec"),
     BASE_1105[1],
     ("Task3_V13", "0.5114", 2, "bf531176d2f1df462735a29f0881b83ced002a4758ea1c5ad20d5b6c11569291"),
 )
-SNAPSHOT = Path("NOP_BAI/03_DA_NOP/2026-12-19_1201")
+SNAPSHOT_1201 = Path("NOP_BAI/03_DA_NOP/2026-12-19_1201")
+CURRENT = (
+    BASE_1201[0],
+    BASE_1201[1],
+    ("Task3_V15b", "0.5198", 2, "f2855ec37a9abd2ee7601c4ad003c5a937947a1847563f56a3ca4d3549706e85"),
+)
+SNAPSHOT = Path("NOP_BAI/03_DA_NOP/2026-12-19_1509")
 BEST = Path("NOP_BAI/01_TOT_NHAT")
-BUNDLE = "V11_V11_V13.zip"
+BUNDLE = "V11_V11_V15b.zip"
+SUBMISSION_TIMES = ("12:01", "11:05", "15:09")
+
+
+def files_1201():
+    return [RESULTS_DIR / SNAPSHOT_1201 / f"{name}_{score}/predictions.json" for name, score, _, _ in BASE_1201]
 
 
 def current_files():
@@ -76,29 +87,45 @@ def current_files():
 
 
 def snapshot():
-    """Check all three pre-submission files against their original ZIPs before publishing."""
+    """Check frozen digests and the pre-submission V15b report before publishing."""
     from src.experiments.package_trials import archive, publish
     src = RESULTS_DIR / "NOP_BAI/02_THU_NGHIEM"
     manifest, files = {}, {}
     for task, (name, score, rank, expected) in enumerate(CURRENT, 1):
         key = name + "/predictions.json"
         payload = (src / key).read_bytes()
-        with ZipFile(src / ("V6_V11_V9b.zip" if task == 2 else "V11_V13.zip")) as original:
-            require(original.read(key) == payload and sha256(payload).hexdigest() == expected,
-                    f"Invalid pre-submission file {name}")
+        require(sha256(payload).hexdigest() == expected, f"Invalid pre-submission file {name}")
+        if task < 3:
+            require(files_1201()[task-1].read_bytes() == payload, "Changed earlier submission")
+        else:
+            report = read(RESULTS_DIR / "runs/experiments/task3_v15b/report.json")
+            require(report["public"]["sha256"] == expected, "Wrong V15b artifact")
         dest = f"{name}_{score}/predictions.json"
         files[dest] = payload
         manifest[name] = dict(file=dest, public_score=float(score), rank=rank, sha256=expected,
                               rows=len(json.loads(payload)), submitted_at="2026-12-19T" +
-                              ("11:05" if task == 2 else "12:01") + ":00+07:00")
+                              SUBMISSION_TIMES[task-1] + ":00+07:00")
     files["manifest.json"] = (json.dumps(manifest, indent=2)+"\n").encode()
     files[BUNDLE] = archive(files)
     publish(RESULTS_DIR / SNAPSHOT, files)
-    publish(RESULTS_DIR / BEST, files)
+    best = RESULTS_DIR / BEST
+    manifest_path = best / "manifest.json"
+    new_manifest = files.pop("manifest.json")
+    if manifest_path.exists() and manifest_path.read_bytes() != new_manifest:
+        require(manifest_path.read_bytes() == (RESULTS_DIR / SNAPSHOT_1201 / "manifest.json").read_bytes(),
+                "Refusing to replace an unrecognized manifest")
+    publish(best, files)
+    if not manifest_path.exists() or manifest_path.read_bytes() != new_manifest:
+        temp = manifest_path.with_suffix(".tmp")
+        with temp.open("xb") as stream:
+            stream.write(new_manifest)
+        temp.replace(manifest_path)
 
 
 def check_bundle():
     """Check the Git checkout with just Python, even without the source dataset."""
+    for path, (_, _, _, expected) in zip(files_1201(), BASE_1201, strict=True):
+        require(digest(path)==expected, "12:01 history mismatch")
     paths = current_files()
     ids = None
     best = RESULTS_DIR / BEST
@@ -114,6 +141,8 @@ def check_bundle():
         for path, (name, score, rank, expected) in zip(paths, CURRENT, strict=True):
             key = path.relative_to(best).as_posix()
             entry = manifest[name]
+            require(entry["submitted_at"] == "2026-12-19T"+SUBMISSION_TIMES[paths.index(path)]+":00+07:00",
+                    f"Wrong submission time for {name}")
             require(entry["file"] == key and entry["rank"] == rank and
                     entry["public_score"] == float(score) and entry["sha256"] == expected,
                     f"Wrong public metadata {name}")

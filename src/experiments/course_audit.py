@@ -22,8 +22,8 @@ from src.reproduce_best import feedback_level
 from src.submission_archive import digest
 
 ROOT = RUNS / "experiments"
-OUT = ROOT / "course_audit/report.json"
-VERSIONS = {1: "task1_v11", 2: "task2_v11", 3: "task3_v13"}
+OUT = ROOT / "course_audit/report_1509.json"
+VERSIONS = {1: "task1_v11", 2: "task2_v11", 3: "task3_v15b"}
 GCC11 = ROOT / "gcc11"
 
 
@@ -275,7 +275,7 @@ def main():
             if name=="all":
                 reference = read(ROOT/VERSIONS[task]/"report.json")
                 target = (reference["gcc11_cache"]["sample"]["scores"]["v11"] if task==2
-                          else reference["sample"]["v13"])
+                          else reference["sample"]["v15b"])
                 require(all(scores[key]==target[key] for key in ("macro","micro")), "Label metrics differ")
             m[VERSIONS[task]] = scores if name=="all" else compact(scores)
         sample["evaluation"][name] = m

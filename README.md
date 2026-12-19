@@ -21,13 +21,13 @@
 |---|---|---|---|
 | Chấm rubric | [V11](src/experiments/task1_v11.py) | QWK 0,9146 (+0,0056) | 2 |
 | Phân loại lỗi | [V11](src/experiments/task2_v11.py) | Macro-F1 0,3665 | 1 |
-| Phản hồi tiếng Việt | [V13](src/experiments/task3_v13.py) | 0,5114 (+0,0015) | 2 |
+| Phản hồi tiếng Việt | [V15b](src/experiments/task3_v15.py) | 0,5198 (+0,0084) | 2 |
 
-**Hạng 1/8 public**, trung bình 1,67. Hạng chính thức phụ thuộc tập private. [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Task 1 V11](docs/TASK1_V11.md) · [Task 3 V13](docs/TASK3_V13.md).
+**Hạng 1/8 public**, trung bình 1,67. Hạng chính thức phụ thuộc tập private. [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Task 1 V11](docs/TASK1_V11.md) · [Task 3 V15b](docs/THU_NGHIEM_16.md).
 
 ## Lấy kết quả ngay sau khi clone
 
-[Task 1 V11](results/NOP_BAI/01_TOT_NHAT/Task1_V11_0.9146/predictions.json) · [Task 2 V11](results/NOP_BAI/01_TOT_NHAT/Task2_V11_0.3665/predictions.json) · [Task 3 V13](results/NOP_BAI/01_TOT_NHAT/Task3_V13_0.5114/predictions.json) · [ZIP cả ba](results/NOP_BAI/01_TOT_NHAT/V11_V11_V13.zip). Các tệp có sẵn trong Git. Có thể kiểm tra bằng Python 3.10+ mà không cài thêm thư viện hoặc chạy mô hình.
+[Task 1 V11](results/NOP_BAI/01_TOT_NHAT/Task1_V11_0.9146/predictions.json) · [Task 2 V11](results/NOP_BAI/01_TOT_NHAT/Task2_V11_0.3665/predictions.json) · [Task 3 V15b](results/NOP_BAI/01_TOT_NHAT/Task3_V15b_0.5198/predictions.json) · [ZIP cả ba](results/NOP_BAI/01_TOT_NHAT/V11_V11_V15b.zip). Các tệp có sẵn trong Git. Có thể kiểm tra bằng Python 3.10+ mà không cài thêm thư viện hoặc chạy mô hình.
 
 ```bash
 python -m src.verify_submissions --current
@@ -36,13 +36,13 @@ python -m src.portable_results check
 
 Chỉ khi muốn xem lại các tệp trung gian, dùng `python -m src.portable_results restore`. Lệnh giữ nguyên các tệp đã có và dừng nếu nội dung khác. Kho này phải giữ riêng tư do chứa dự đoán của nhóm.
 
-## Ứng viên chưa nộp
+## Kiểm tra sau lần nộp 15:09
 
-[Thử nghiệm 16](docs/THU_NGHIEM_16.md) · [Task 3 V15b](results/NOP_BAI/02_THU_NGHIEM/Task3_V15b/predictions.json) khớp trọn bộ nhãn ở 18/32 bài mẫu, so với 15/32 ở V13. Chưa có điểm máy chủ. Task 1 V13 có cận trên QWK 0,92085 theo các giả định nêu trong thí nghiệm. Giữ bộ 12:01 làm mốc.
+Task 3 V15b đạt 0,5198, bằng mức hiển thị cao nhất và được xếp hạng 2. [Đối chứng Task 1 V14](docs/TASK1_V14.md) thay đổi 20 tổng điểm. Dưới các giả định nêu trong thí nghiệm, QWK của tệp này dưới 0,9284. Giữ bộ V11/V11/V15b.
 
-## Tái lập bộ public 12:01 bằng một lệnh
+## Tái lập bộ public 15:09 bằng một lệnh
 
-Trên Linux đã cài g++, Bubblewrap, thư viện Python và [dữ liệu lớp](data/README.md), chạy `python -m src.replay_1201`. Lệnh dùng cache trong Git và phiên bản nền, tính lại các bước cuối trong thư mục tạm và kiểm tra ba mã SHA-256. Không cần tải mô hình. Các lệnh `--best-public` và `-BestPublic` dưới đây thuộc đợt cũ 18/12.
+Trên Linux đã cài g++, Bubblewrap, thư viện Python và [dữ liệu lớp](data/README.md), chạy `python -m src.replay_1201 --current`. Lệnh dùng cache trong Git và phiên bản nền, tính lại các bước cuối trong thư mục tạm và kiểm tra ba mã SHA-256. Không cần tải mô hình. Các lệnh `--best-public` và `-BestPublic` dưới đây thuộc đợt cũ 18/12.
 
 ## Chạy từ thư mục gốc
 

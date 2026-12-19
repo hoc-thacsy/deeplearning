@@ -130,7 +130,7 @@ def deck(doc):
         [
             ("0,9146", "QWK  ·  Chấm điểm"),
             ("0,3665", "Macro-F1  ·  Nhãn lỗi"),
-            ("0,5114", "Điểm  ·  Phản hồi"),
+            ("0,5198", "Điểm  ·  Phản hồi"),
         ]
     ):
         x = 0.72 + 4.05 * j
@@ -396,24 +396,24 @@ def deck(doc):
         word(s, 0.72, y + 0.52, 2.1, 0.44, v, 16, M)
         box(s, 2.51, y + 0.03, 0.032, 0.9, G)
         word(s, 2.87, y - 0.06, 9.64, 1.11, example, 19, N)
-    takeaway(s, "V13 giữ nguyên văn bản mức 1. Cả 38 nhận xét sửa đều thuộc mức 2 hoặc 3.")
+    takeaway(s, "V15b sửa 70 nhận xét và 15 bộ nhãn. Có 12 bài thay đổi cả hai.")
     s = page(
         "Đánh giá phản hồi",
         "Đảo thứ tự làm thay đổi phần lớn lựa chọn",
         65,
-        "Trong 38 cặp được sửa, Qwen2.5 7B đánh giá mù ở hai thứ tự. Với chẩn đoán, chỉ có 13 cặp nhất quán. Với sư phạm, 12 cặp nhất quán. Bởi vậy không báo cáo tỷ lệ thắng trên riêng các cặp thuận lợi. Trên máy chủ, mức tăng là 0,0015. Muốn kiểm tra tính hữu ích, cần hai giảng viên duyệt độc lập theo mức và mã nguyên nhân.",
+        "Trong 70 cặp có sửa nhận xét, Qwen2.5 7B đánh giá mù ở hai thứ tự. Chỉ có 12 cặp nhất quán về chẩn đoán và 18 cặp nhất quán về sư phạm, tính cả hòa. Khi chấm riêng từng văn bản, V15b cao hơn ở 7 bài, bằng ở 60 và thấp hơn ở 3. Trên máy chủ, điểm tăng 0,0084. Muốn kiểm tra tính hữu ích, cần hai giảng viên duyệt độc lập theo mức và mã nguyên nhân.",
         "Báo cáo tr. 10 và 12    /    Qwen2.5 7B, hai thứ tự, nhiệt độ 0",
     )
-    for j, (v, a, b, c) in enumerate([("Chẩn đoán", 12, 1, 25), ("Sư phạm", 11, 1, 26)]):
+    for j, (v, a, b) in enumerate([("Chẩn đoán", 12, 58), ("Sư phạm", 18, 52)]):
         y = 2.05 + j * 0.98
         word(s, 0.72, y, 2.28, 0.62, v, 19, N, True)
         x = 3.07
-        for k, fill in [(a, G), (b, N), (c, "CFDEEA")]:
-            width = 9.5 * k / 38
+        for k, fill in [(a, G), (b, "CFDEEA")]:
+            width = 9.5 * k / 70
             box(s, x, y, width, 0.62, fill)
             word(s, x, y, width, 0.62, str(k), 16, W if fill != "CFDEEA" else N, True, "center")
             x += width
-    for j, (label, fill) in enumerate([("Chọn V13", G), ("Chọn V12", N), ("Không nhất quán", "CFDEEA")]):
+    for j, (label, fill) in enumerate([("Nhất quán", G), ("Đổi kết luận", "CFDEEA")]):
         x = 3.08 + j * 2.88
         box(s, x, 4.12, 0.22, 0.22, fill)
         word(s, x + 0.31, 3.98, 3.3, 0.48, label, 16, M)
@@ -423,7 +423,7 @@ def deck(doc):
         4.99,
         11.9,
         0.6,
-        "F1 nhãn mẫu tăng từ 0,7010 lên 0,7542. Điểm public tăng từ 0,5099 lên 0,5114.",
+        "F1 nhãn mẫu tăng từ 0,7542 lên 0,8146. Điểm public tăng từ 0,5114 lên 0,5198.",
         18,
         N,
         True,
@@ -443,7 +443,7 @@ def deck(doc):
             ["Mistral", "64 lượt", "916,9", "RTX 2060"],
             ["Huấn luyện LoRA", "3 vòng", "393,7", "Đỉnh 2.372 MiB"],
             ["Suy luận LoRA", "360 bài", "19,33", "Đã nạp mô hình"],
-            ["Tái lập ba tệp", "328 bài", "36,47", "CPU, đã có cache"],
+            ["Tái lập ba tệp", "328 bài", "45,95", "CPU, đã có cache"],
         ],
         [3.89, 2.66, 1.87, 3.48],
         2,
