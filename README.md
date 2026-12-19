@@ -1,8 +1,10 @@
 # Chấm bài C++ và phản hồi tiếng Việt
 
+> **Task 1 · Còn một lượt ngày 19/12/2026.** [V15 thử nghiệm](results/NOP_BAI/02_THU_NGHIEM/Task1_V15/predictions.json) đã kiểm tra, chưa nộp. [Rủi ro và điều kiện vượt 0,9286](docs/TASK1_V15.md). Giữ V11 nếu ưu tiên bảo toàn điểm.
+>
 > **Ngày 20/12/2026 · Chỉ nộp Task 3 V16a khi đã có lượt mới.** [Mở predictions.json của V16a](results/NOP_BAI/02_THU_NGHIEM/Task3_V16a/predictions.json) → **Download raw file**. Tệp đã tạo sẵn, chưa có điểm máy chủ.
 >
-> [Hướng dẫn trên PC khác](results/NOP_BAI/README.md#task-3-v16a) · [V15b dự phòng, 0,5198](results/NOP_BAI/01_TOT_NHAT/Task3_V15b_0.5198/predictions.json). Giữ nguyên Task 1 và Task 2.
+> [Hướng dẫn trên PC khác](results/NOP_BAI/README.md#task-3-v16a) · [V15b dự phòng, 0,5198](results/NOP_BAI/01_TOT_NHAT/Task3_V15b_0.5198/predictions.json). Đây là lịch riêng cho Task 3.
 
 [Đề bài](data/debai.md) · [Chuẩn bị dữ liệu](data/README.md) · [Tái lập](docs/REPRODUCE.md) · [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Kế hoạch tiếp theo](docs/KE_HOACH_TOP_1.md)
 

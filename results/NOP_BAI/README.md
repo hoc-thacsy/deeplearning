@@ -1,8 +1,14 @@
 # Chọn tệp nộp và theo dõi thí nghiệm
 
+## Task 1 V15
+
+**Ngày 19/12/2026 còn một lượt Task 1 theo người nộp.** [V15 · predictions.json](02_THU_NGHIEM/Task1_V15/predictions.json) đã sẵn sàng để thử và chưa có điểm máy chủ. Tệp đã chấm [V11 · 0,9146](01_TOT_NHAT/Task1_V11_0.9146/predictions.json) vẫn được lưu riêng. Nếu cần bảo toàn điểm, giữ V11. Bảng tính lần nộp mới nhất nên không có lượt dự phòng ngay sau đó.
+
+Nếu quyết định thử V15, mở liên kết V15, chọn **Download raw file** và tải đúng tệp lên **Task 1**. Trên máy khác có bản sao dự án, chạy `git pull --ff-only origin main` rồi `python -m src.experiments.task1_v15_bounds` để xác minh. Đầu mã SHA-256 là `1a077c1536b8`. [Xem kết quả, các giả định và giới hạn](../../docs/TASK1_V15.md).
+
 ## Task 3 V16a
 
-**Lịch nộp ngày 20/12/2026.** Ngày 19/12 đã hết lượt. V16a đã sẵn sàng và chưa nộp. Giữ nguyên Task 1 V11 và Task 2 V11.
+**Lịch nộp ngày 20/12/2026.** V16a đã sẵn sàng và chưa nộp. Kiểm tra số lượt trên cổng trước khi thử riêng Task 3.
 
 | Dùng khi nào | Tệp cần chọn | Đầu SHA-256 |
 |---|---|---|
