@@ -7,7 +7,7 @@ from zipfile import ZipFile
 from src.paths import RUNS, RESULTS_DIR, SAMPLE, RELEASE, LEVELS_FILE
 from src.quickcheck import read, require, validate
 from src.submission_archive import digest
-from src.verify_submissions import CURRENT, check_bundle, current_files
+from src.verify_submissions import BASE_0700, check_bundle, files_0700
 
 OUT = RUNS / "experiments/round20"
 REPORT = OUT / "report.json"
@@ -296,7 +296,7 @@ def build():
             if root == RELEASE:
                 dest = OUT / name / "predictions.json"
                 write(dest, records, prediction=True)
-                stats.update(baseline=CURRENT[task - 1][-1], sha256=digest(dest), public_score=None)
+                stats.update(baseline=BASE_0700[task - 1][-1], sha256=digest(dest), public_score=None)
                 bundle[name + "/predictions.json"] = dest.read_bytes()
             print(split, name, stats["changed"], flush=True)
     bundle[BUNDLE.name] = archive(bundle)
@@ -309,7 +309,7 @@ def check():
     report = read(REPORT)["public"]
     with ZipFile(BUNDLE) as z:
         require(sorted(z.namelist()) == sorted(n + "/predictions.json" for n in VERSIONS), "Wrong bundle")
-        for name, file, original, entry in zip(VERSIONS, FILES, current_files(), CURRENT, strict=True):
+        for name, file, original, entry in zip(VERSIONS, FILES, files_0700(), BASE_0700, strict=True):
             result = report[name]
             require(
                 digest(original) == entry[-1] == result["baseline"]

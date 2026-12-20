@@ -12,12 +12,12 @@ from src.probes.digit_loop import PANEL, variant
 from src.probes.robust20 import SEEDS, REPEAT, panel, arm_goal
 from src.probes.synthetic_data_generator import NAMES
 from src.quickcheck import read, validate
-from src.verify_submissions import current_files
+from src.verify_submissions import files_0700
 
 
 class Trials(unittest.TestCase):
     def compare(self, task):
-        path = current_files()[task - 1]
+        path = files_0700()[task - 1]
         ids = {r["sample_id"] for r in read(path)}
         return [validate(read(f), ids, task, LIMITS, NAMES) for f in (path, FILES[task - 1])]
 

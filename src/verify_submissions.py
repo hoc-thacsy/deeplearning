@@ -1,4 +1,4 @@
-"""Verify the historical V4/V9/V6 replay or the confirmed 19 December submissions."""
+"""Verify the historical replay, best per-task files and latest public submissions."""
 import argparse
 import json
 from hashlib import sha256
@@ -90,18 +90,29 @@ BASE_2021 = (
     BASE_2003[2],
 )
 SNAPSHOT_2021 = Path("NOP_BAI/03_DA_NOP/2026-12-19_2021")
-CURRENT = (
+BASE_0700 = (
     *BASE_2021[:2],
     ("Task3_V16a", "0.5252", 1, "bebef59a37c90ab27c8e0ce553f251e55bb21e87b8da1b1864ae08cd0baca4da"),
 )
-SNAPSHOT = Path("NOP_BAI/03_DA_NOP/2026-12-20_0700")
+SNAPSHOT_0700 = Path("NOP_BAI/03_DA_NOP/2026-12-20_0700")
+CURRENT = (
+    *BASE_2021[:2],
+    ("Task3_V18b", "0.5282", 1, "d59855d5380f889b7e43955f6163b54e29197a7a9608b7482e0d56b21d96bb14"),
+)
+LATEST = (
+    CURRENT[0],
+    ("Task2_V15", "0.3695", 1, "78c05e4e3894fca27121670deb55818799b574ead43eb42352b61cb623b36a6f"),
+    CURRENT[2],
+)
+LIVE = Path("NOP_BAI/03_DA_NOP/2026-12-20_1044")
+SNAPSHOT = Path("NOP_BAI/03_DA_NOP/2026-12-20_best")
 BEST = Path("NOP_BAI/01_TOT_NHAT")
-BUNDLE = "V15_V13_V16a.zip"
-SUBMISSION_TIMES = ("20:03", "20:21", "07:00")
+BUNDLE = "V15_V13_V18b.zip"
+SUBMISSION_TIMES = ("20:03", "20:21", "10:42")
 
 
 def timestamp(name, time):
-    day = "20" if name == "Task3_V16a" else "19"
+    day = "20" if name in ("Task3_V16a", "Task2_V15", "Task3_V18b") else "19"
     return f"2026-12-{day}T{time}:00+07:00"
 
 
@@ -113,6 +124,14 @@ def current_files():
     return [RESULTS_DIR / BEST / f"{name}_{score}/predictions.json" for name, score, _, _ in CURRENT]
 
 
+def files_0700():
+    return [RESULTS_DIR / SNAPSHOT_0700 / f"{name}_{score}/predictions.json" for name, score, _, _ in BASE_0700]
+
+
+def latest_files():
+    return [RESULTS_DIR / LIVE / f"{name}_{score}/predictions.json" for name, score, _, _ in LATEST]
+
+
 def task2_snapshot(entries, folder, bundle, times, micro):
     """Keep public scores separate from the pre-submission experiment report."""
     from src.experiments.package_trials import archive, publish
@@ -122,19 +141,31 @@ def task2_snapshot(entries, folder, bundle, times, micro):
         key = name + "/predictions.json"
         payload = (src / key).read_bytes()
         require(sha256(payload).hexdigest() == expected, f"Invalid pre-submission file {name}")
-        if task == 2:
+        if name == "Task2_V15":
+            from src.experiments.task2_v15 import check
+            check(src / key)
+        elif task == 2:
             report = read(RESULTS_DIR / "runs/experiments/task2_v12/report.json")
             require(report["trials"][name.split("_")[1]]["sha256"] == expected, "Wrong Task 2 artifact")
         elif name == "Task3_V16a":
             from src.experiments.task3_v16a import check
             check(src / key)
+        elif name == "Task3_V18b":
+            from src.experiments.task3_v18 import check
+            check()
         else:
             previous = RESULTS_DIR / SNAPSHOT_2003 / f"{name}_{score}/predictions.json"
             require(previous.read_bytes() == payload, "Changed earlier submission")
         dest = f"{name}_{score}/predictions.json"
         files[dest] = payload
+        time = times[task-1]
         manifest[name] = dict(file=dest, public_score=float(score), rank=rank, sha256=expected,
-                              rows=len(json.loads(payload)), submitted_at=timestamp(name, times[task-1]))
+                              rows=len(json.loads(payload)), submitted_at=timestamp(name, time) if time else None)
+        if folder == LIVE or name == "Task3_V18b":
+            manifest[name].update(score_source="user_leaderboard", sha256_source="local_file",
+                                  version_source="user_confirmation")
+        if folder == LIVE:
+            manifest[name]["observed_at"] = "2026-12-20T10:44:00+07:00"
         if name == "Task3_V16a":
             manifest[name].update(score_source="user_leaderboard", sha256_source="local_file",
                                   version_source="inferred_from_handoff_and_active_file")
@@ -142,7 +173,16 @@ def task2_snapshot(entries, folder, bundle, times, micro):
             manifest[name].update(macro_f1=float(score), micro_f1=micro,
                                   score_source="user_leaderboard", sha256_source="local_file")
     files["manifest.json"] = (json.dumps(manifest, indent=2)+"\n").encode()
-    files[bundle] = archive(files)
+    # Compression can differ across zlib builds. Preserve the original ZIP
+    # only after verifying every uncompressed member against the source.
+    previous = RESULTS_DIR / folder / bundle
+    if previous.exists():
+        with ZipFile(previous) as saved:
+            require(sorted(saved.namelist()) == sorted(files) and
+                    all(saved.read(k) == v for k, v in files.items()), "Changed archive: " + bundle)
+        files[bundle] = previous.read_bytes()
+    else:
+        files[bundle] = archive(files)
     publish(RESULTS_DIR / folder, files)
     return files
 
@@ -151,13 +191,15 @@ def snapshot():
     from src.experiments.package_trials import publish
     task2_snapshot(BASE_2019, SNAPSHOT_2019, "V15_V12_V15b.zip", ("20:03", "20:19", "15:09"), 0.4906)
     task2_snapshot(BASE_2021, SNAPSHOT_2021, "V15_V13_V15b.zip", ("20:03", "20:21", "15:09"), 0.4938)
+    task2_snapshot(BASE_0700, SNAPSHOT_0700, "V15_V13_V16a.zip", ("20:03", "20:21", "07:00"), 0.4938)
+    task2_snapshot(LATEST, LIVE, "V15_V15_V18b.zip", (None, "10:44", "10:42"), 0.4922)
     files = task2_snapshot(CURRENT, SNAPSHOT, BUNDLE, SUBMISSION_TIMES, 0.4938)
     best = RESULTS_DIR / BEST
     manifest_path = best / "manifest.json"
     new_manifest = files.pop("manifest.json")
     if manifest_path.exists() and manifest_path.read_bytes() != new_manifest:
         require(manifest_path.read_bytes() in [(RESULTS_DIR / d / "manifest.json").read_bytes()
-                                               for d in (SNAPSHOT_2003, SNAPSHOT_2021)],
+                                               for d in (SNAPSHOT_2003, SNAPSHOT_2021, SNAPSHOT_0700)],
                 "Refusing to replace an unrecognized manifest")
     publish(best, files)
     if not manifest_path.exists() or manifest_path.read_bytes() != new_manifest:
@@ -172,10 +214,18 @@ def check_bundle():
     for path, (_, _, _, expected) in zip(files_1201(), BASE_1201, strict=True):
         require(digest(path)==expected, "12:01 history mismatch")
     for folder, entries in ((SNAPSHOT_1509, BASE_1509), (SNAPSHOT_2003, BASE_2003), (SNAPSHOT_2019, BASE_2019),
-                            (SNAPSHOT_2021, BASE_2021)):
+                            (SNAPSHOT_2021, BASE_2021), (SNAPSHOT_0700, BASE_0700)):
         for name, score, _, expected in entries:
             path = RESULTS_DIR / folder / f"{name}_{score}/predictions.json"
             require(digest(path) == expected, f"History mismatch in {folder}")
+    live = read(RESULTS_DIR / LIVE / "manifest.json")
+    with ZipFile(RESULTS_DIR / LIVE / "V15_V15_V18b.zip") as z:
+        require(z.read("manifest.json") == (RESULTS_DIR / LIVE / "manifest.json").read_bytes(), "Live manifest")
+        for path, (name, score, rank, expected) in zip(latest_files(), LATEST, strict=True):
+            entry = live[name]
+            require(entry["public_score"] == float(score) and entry["rank"] == rank and
+                    entry["sha256"] == expected == digest(path) and z.read(entry["file"]) == path.read_bytes(),
+                    "Wrong latest result " + name)
     paths = current_files()
     ids = None
     best = RESULTS_DIR / BEST
@@ -247,8 +297,11 @@ def verify(task=None, file=None, *, current=False):
         candidate = file or path
         require(digest(candidate) == expected, f"STOP: file changed {candidate}")
         validate(read(candidate), set(codes), number, limits, space["taxonomy_error"])
-        if number == 3:
+        if number == 3 and LEVELS_FILE.exists():
             audit_levels(read(LEVELS_FILE), tables[2], space["feedback_level"])
+        elif number == 3:
+            require(all(r["input"].get("target_feedback_level") for r in tables[2].values()), "Missing level")
+            print("Checked embedded levels only. Separate request file unavailable.")
         print("OK", path.parent.name, status, expected[:12])
 
 
@@ -257,8 +310,8 @@ if __name__ == "__main__":
     parser.add_argument("--task", type=int, choices=[1, 2, 3])
     parser.add_argument("--file", type=Path)
     parser.add_argument("--restore-v6", action="store_true")
-    parser.add_argument("--current", action="store_true", help="Verify the 19 December snapshot")
-    parser.add_argument("--snapshot", action="store_true", help="Save and verify the 19 December snapshot")
+    parser.add_argument("--current", action="store_true", help="Verify the best per-task files")
+    parser.add_argument("--snapshot", action="store_true", help="Archive the scored submissions")
     args = parser.parse_args()
     if (args.current or args.snapshot) and args.restore_v6:
         parser.error("Restore V6 separately from the current releases")

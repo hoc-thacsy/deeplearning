@@ -1,6 +1,22 @@
-# Bảng xếp hạng public theo ảnh ngày 20/12/2026
+# Bảng xếp hạng public ngày 20/12/2026
 
-**Người học xác nhận đã nộp lại [Task 1 V15](NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) sau V17.** Điểm đã biết của V15 là 0,9180. Chưa có ảnh sau lượt cuối. Ảnh V17 ghi Task 1 đạt 0,9123 (hạng 2), giảm 0,0057. Task 2 giữ 0,3718 và Task 3 giữ 0,5252, cùng hạng 1. Trương Long đứng **1/9 tổng**, trung bình 1,33. Người đứng thứ hai có trung bình 2,67. Ảnh không có MAE hay điểm thành phần V17.
+## Cập nhật lúc 10:44 · Trương Long hạng 1/9
+
+| Task | Phiên bản và điểm đang hiển thị | Hạng | Đối thủ gần nhất | Chênh lệch | Mốc tốt nhất từng task |
+|---|---|---:|---:|---:|---|
+| 1 · QWK | V15 · 0,9180 | 2 | 0,9286 | −0,0106 | V15 · 0,9180 |
+| 2 · Macro-F1 | V15 · 0,3695 | 1 | 0,3630 | +0,0065 | V13 · 0,3718 |
+| 3 · Điểm | V18b · 0,5282 | 1 | 0,5198 | +0,0084 | V18b · 0,5282 |
+
+Hạng trung bình (2 + 1 + 1) / 3 = 1,33. Ba hạng trung bình tiếp theo là 2,67, 3,00 và 4,00. Thứ hạng chính thức phụ thuộc tập private.
+
+- **10:42** · [Task 3 V18b](../docs/TASK3_V18.md) tăng 0,0053 so với V18a và 0,0030 so với V16a. Giữ nguyên nhãn trên 328 bài so với V16a.
+- **10:44** · [Task 2 V15](../docs/TASK2_V15.md) đạt Micro-F1 0,4922. So với V13, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. Hạng nhì có Micro-F1 0,5077, nhưng chỉ số xếp hạng là Macro-F1.
+- Người nộp xác nhận phiên bản. Ảnh cung cấp điểm, hạng và hai giờ nộp mới. Mã băm lấy từ tệp trên máy. [Bản lưu thực tế](NOP_BAI/03_DA_NOP/2026-12-20_1044/manifest.json) · [Bộ tốt nhất từng task](NOP_BAI/01_TOT_NHAT/manifest.json) · [Kế hoạch ngày mai](../docs/KE_HOACH_TOP_1.md).
+
+## Lịch sử trước 10:42
+
+**Ảnh sau khi nộp [Task 3 V18a](../docs/TASK3_V18.md)** ghi hạng tổng 1/9, trung bình 1,33, hạng nhì 2,67. Task 1 đã trở về 0,9180 (hạng 2) sau V17 đạt 0,9123. Task 2 hiển thị 0,3797 (hạng 1) sau [lượt nộp nhầm Task 3 V18a](../docs/RA_SOAT_NOP_NHAM_TASK2.md). Tạm loại lượt này khỏi đánh giá Task 2 và giữ mốc V13 là 0,3718. Task 3 đạt 0,5229 (hạng 1), thấp hơn V16a 0,0023 và hơn hạng nhì 0,0031. Các bảng ở dưới là lịch sử các mốc trước.
 
 **Cập nhật sau 09:00.** Theo người nộp và ảnh, Task 1 V16 đạt QWK 0,9168, MAE 0,8323. Tỷ lệ khớp biên dịch, I/O, logic và ca biên lần lượt là 0,9085, 0,8537, 0,7530 và 0,8049. Hai cột cuối bị cắt. Task 2 V14 đạt Macro-F1 0,3706 và Micro-F1 0,4930. Ảnh sau khi nộp lại xác nhận ba điểm chính 0,9180 / 0,3718 / 0,5252 và hạng 2 / 1 / 1. Các bảng chi tiết dưới đây giữ mốc 07:00. [Đánh giá Task 1 V17](../docs/TASK1_SAU_V16.md).
 

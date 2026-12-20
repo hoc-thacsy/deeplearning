@@ -7,15 +7,15 @@ Kiểm thử chương trình giúp mô hình ngôn ngữ phân biệt các lỗi
 
 Với bài lọc trùng, nhóm thử đổi riêng cận đầu của vòng lặp trên một bản sao tạm. Đầu ra đúng tăng từ 0 lên 70 trong 70 lượt chạy. Khi thêm nhãn vòng lặp cho bài thỏa quy tắc, Macro-F1 public tăng từ 0,3665 lên 0,3718. Một phép thử tương tự với chuỗi lại làm điểm giảm. Phát hiện lỗi thực thi và dự đoán cách giảng viên phân loại lỗi là hai bước cần đánh giá riêng.
 
-## Kết quả public lúc 07:00 ngày 20/12/2026
+## Kết quả public lúc 10:44 ngày 20/12/2026
 
 | Nhiệm vụ | Phiên bản | Chỉ số chính | Hạng public |
 |---|---|---|---|
 | Chấm theo sáu tiêu chí | V15 | QWK 0,9180 | 2/9 |
-| Phân loại mười nhóm lỗi | V13 | Macro-F1 0,3718 | 1/9 |
-| Phản hồi theo mức | V16a | Điểm 0,5252 | 1/9 |
+| Phân loại mười nhóm lỗi | V15 | Macro-F1 0,3695 | 1/9 |
+| Phản hồi theo mức | V18b | Điểm 0,5282 | 1/9 |
 
-Trên 328 bài public, trung bình thứ hạng là 1,33, đứng đầu trong chín tài khoản. Nhóm đã dùng điểm public để chọn cấu hình. Phiên bản V16a được đối chiếu theo nhật ký cục bộ vì ảnh chỉ hiện điểm và giờ nộp. Đánh giá chính thức cần tập private độc lập.
+Nhóm đứng đầu 1/9 với hạng trung bình 1,33. Task 2 V13 từng đạt 0,3718. Task 3 V18b cải thiện 0,0030 so với mốc tốt nhất trước đó. Các kết quả trên 328 bài public đã được dùng để chọn cấu hình. Thứ hạng chính thức còn phụ thuộc tập private.
 
 ## Ba giới hạn của phép đo
 
@@ -205,7 +205,7 @@ Trên 32 bài mẫu, V15 và V11 cho cùng kết quả vì thiếu cả hai dạ
 
 ---
 # Phân loại lỗi đa nhãn
-> Hai luật đều cải thiện kết quả trên dữ liệu tổng hợp. Khi chấm public, chỉ luật về vòng lặp làm Macro-F1 tăng so với V11.
+> So với V13, V15 tăng 0,00566 Macro-F1 trên dữ liệu tổng hợp nhưng giảm 0,0023 trên public. Bốn ca cải thiện đều đến từ một chương trình gốc.
 
 ## Cùng một triệu chứng, nhiều nguyên nhân
 
@@ -220,17 +220,19 @@ V11 kiểm tra lời nhắc nhập và điều kiện trong hàm chọn người
 
 V12 thay cận cuối trong vòng lặp đọc chuỗi. Ký tự NUL biến mất ở 64/64 ca, chỉ 48 ca cho đúng toàn bộ đầu ra. V13 đổi vị trí bắt đầu vòng lặp in từ 1 về 0 cho bài loại trùng. Cả 70 lượt trên 62 đầu vào khác nhau chuyển từ sai thành đúng. Mã gốc của sinh viên luôn được giữ nguyên.
 
-## Ablation trên cùng mốc V11
+## So sánh các lần bổ sung nhãn
 
-| Bản | Tổng hợp | Public | Thay đổi so với V11 |
+| Bản | Tổng hợp | Public | Thay đổi và mốc so sánh |
 |---|---:|---:|---|
 | V11 | 0,65159 | 0,3665 | Mốc so sánh |
 | V12 | 0,65731 | 0,3659 | Thêm nhãn mảng/chuỗi |
-| V13 | 0,65769 | 0,3718 | Thêm nhãn vòng lặp |
+| V13 | 0,65769 | 0,3718 | Thêm nhãn vòng lặp từ V11 |
+| V14 | 0,65769 | 0,3706 | Dừng ở chữ số 0, từ V13 |
+| V15 | 0,66335 | 0,3695 | Hai ca vòng lặp, từ V13 |
 
-Bảng ghi Macro-F1 của 439 bài tổng hợp với bằng chứng GCC 11 và 328 bài public. V13 đạt Micro-F1 public 0,4938. Có 371 lượt nhãn và 87 bộ nhãn rỗng trong dự đoán. Đây là số liệu đầu ra, chưa biết tần suất lỗi thật của public.
+Bảng ghi Macro-F1 trên 439 bài tổng hợp với kết quả nền GCC 11 và 328 bài public. V15 thêm hai nhãn vòng lặp, nâng tổng lên 373. Micro-F1 giảm từ 0,4938 xuống 0,4922. V13 vẫn tốt nhất trong các lượt dùng đúng tệp Task 2.
 
-Mỗi luật thêm đúng bốn nhãn tổng hợp, nhưng bốn trường hợp đó cùng xuất phát từ một chương trình gốc. Bỏ gốc tương ứng thì mức tăng bằng 0. Cả ba bản đều đạt Macro-F1 0,77674 trên 32 mẫu. Việc chọn V13 dựa vào bảng public nên cần đánh giá lại trên private.
+V15 tách lỗi vòng lặp khỏi giới hạn mảng. Khi đã mở rộng mảng, sửa vòng lặp giúp số ca đúng tăng từ 8 lên 36/36. Với chuỗi, sửa cận loại ký tự NUL ở 100 ca, còn 16 ca sai. Macro-F1 tổng hợp tăng 0,00566 nhờ bốn biến thể cùng gốc, nhưng public giảm 0,0023. Cả 32 mẫu giữ nguyên dự đoán từ V13 đến V15.
 
 ---
 # Phản hồi đúng mức trợ giúp
@@ -250,16 +252,16 @@ Khi đánh giá nội bộ, nhóm lần lượt giữ riêng một dạng đề 
 
 ## Tách điểm nhãn khỏi chất lượng văn bản
 
-So với V13 của Task 3, V15b thay 70 nhận xét và 15 bộ nhãn, trong đó 12 bài đổi cả hai. Khi chương trình in thêm lời nhắc trước lúc đọc, hệ thống kiểm tra tiền tố có cố định và phần trả lời có khớp qua nhiều ca thử hay không. Với lỗi đọc tệp, hệ thống chỉ thu hẹp chẩn đoán khi phát hiện tên tham số được đặt trong dấu nháy và được dùng như tên tệp cố định.
+V16a bỏ 38 trích dẫn GCC ở mức 2 và giữ chẩn đoán tiếng Việt. Từ mốc này, V18a sửa 49 nhận xét biên dịch, còn V18b chỉ sửa 17 nhận xét về câu đọc tệp P1. Hai nhóm thử riêng và giữ nguyên 328 bộ nhãn.
 
-| Phép đo | V13 | V15b | V16a |
-|---|---:|---:|---:|
-| F1 nhãn theo bài trên mẫu | 0,75417 | 0,81458 | 0,81458 |
-| Khớp cả bộ nhãn trên mẫu | 15/32 | 18/32 | 18/32 |
-| Lượt thừa / thiếu trên mẫu | 19 / 3 | 14 / 3 | 14 / 3 |
-| Điểm Task 3 trên public | 0,5114 | 0,5198 | 0,5252 |
+| Phép đo | V15b | V16a | V18a | V18b |
+|---|---:|---:|---:|---:|
+| F1 nhãn theo bài trên mẫu | 0,81458 | 0,81458 | 0,81458 | 0,81458 |
+| Khớp cả bộ nhãn trên mẫu | 18/32 | 18/32 | 18/32 | 18/32 |
+| Lượt thừa / thiếu trên mẫu | 14 / 3 | 14 / 3 | 14 / 3 | 14 / 3 |
+| Điểm Task 3 trên public | 0,5198 | 0,5252 | 0,5229 | 0,5282 |
 
-F1 từng bài bằng 1 khi cả hai tập nhãn đều rỗng. V16a bỏ trích dẫn GCC trong 38/163 phản hồi mức 2, giữ vị trí, nguyên nhân tiếng Việt và toàn bộ nhãn. Điểm tăng 0,0054. Chưa rõ cách máy chủ kết hợp các tiêu chí. Trong 38 bài, có 35 bài nhiều câu nên chưa thể suy rộng sang mọi dạng đề.
+F1 theo bài bằng 1 khi hai bộ nhãn đều rỗng. So với V16a, V18a giảm 0,0023 còn V18b tăng 0,0030. V18b phân biệt lỗi chuyển đổi, thiếu giá trị trả về, chỉ số và biến đếm bằng kiểm thử tệp. Không có điểm từng bài để tách đóng góp của mỗi thay đổi.
 
 
 ---
@@ -337,7 +339,7 @@ LoRA có 157 bước cập nhật, 8 bước bị bỏ qua khi điều chỉnh �
 
 ## Tái lập và vận hành
 
-Lệnh python -m src.replay_1201 --current chạy trong thư mục tạm với dữ liệu lớp, các phiên bản nền và bằng chứng đã lưu. Ba tệp trùng SHA-256 với bộ lúc 07:00 ngày 20/12. Hai bước của Task 2 mất 30,92 và 19,06 giây. Đây là một lần đo trên máy đã có cache. Kho hiện tại không có bộ điều chỉnh LoRA đã huấn luyện và toàn bộ nhật ký thô của thí nghiệm cũ. Muốn kiểm chứng độc lập giai đoạn này phải huấn luyện lại.
+Lần chạy 65,13 giây bằng python -m src.replay_1201 --current khớp SHA-256 bộ V15/V13/V16a lúc 07:00. Với bộ lúc 10:44, nhóm kiểm tra riêng mã băm và định dạng. Bước Task 2 V13 lên V15 chạy lại trong Docker, chặn đọc tệp dữ liệu Task 3 và cho kết quả trùng khớp. Kho thiếu trọng số LoRA cũ và một phần nhật ký gốc.
 
 ## Điều kiện trước khi dùng để chấm thật
 
@@ -351,11 +353,11 @@ Chỉ chạy mã sinh viên trong môi trường cách ly dùng một lần, gi�
 
 Ở bài chấm điểm, kiểm thử theo từng phần giúp phân biệt kết quả đúng một phần với sai hoàn toàn. Sai số vẫn tập trung ở quyết định đọc tệp. Ở phân loại, tín hiệu Qwen giúp giảm bỏ sót trong đối chứng V7, nhưng lớp hiếm làm kết quả mẫu dễ dao động. Ở phản hồi, số nhãn thừa giảm sau lọc, còn chất lượng diễn đạt cần đánh giá độc lập.
 
-Hai nhánh chẩn đoán khác nhau ở 66/328 bài public. Trong 8 bài mẫu có bất đồng, chỉ Task 2 khớp trọn bộ nhãn ở 5 bài, chỉ Task 3 khớp ở 1 bài và cả hai đều sai ở 2 bài. Ngay cả khi hai nhánh đồng ý, 7/24 bài vẫn sai bộ nhãn. Có thể dùng bất đồng để chọn bài cần duyệt, nhưng đồng thuận chưa bảo đảm đúng.
+Tại 10:44, hai nhánh khác bộ nhãn ở 68/328 bài public, so với 66/328 khi dùng Task 2 V13. Trong 8 mẫu có bất đồng, chỉ Task 2 khớp toàn bộ ở 5 bài, chỉ Task 3 khớp ở 1 bài và cả hai đều sai ở 2 bài. Ngay cả khi đồng thuận, cả hai vẫn sai ở 7/24 bài.
 
 ## Thử nghiệm ngày 20/12 và bước kiểm chứng
 
-Ba bản mới chưa chấm public. V16 chỉnh một điểm ở 10 bài một câu, giữ nguyên P1. V14 thêm một nhãn vòng lặp khi thay điều kiện dừng trên bản sao làm số ca Armstrong đúng tăng từ 48 lên 55/55. V17 rút gọn 8 nhận xét về P1 và chỉ kết luận lỗi đầu ra ở 5 bài không in kết quả. Các chỉ số điểm và nhãn trên 32 mẫu giữ nguyên. Cần đánh giá trên bộ đề độc lập đủ sáu dạng và chấm mù phản hồi.
+Task 1 V16 đạt 0,9168 và V17 đạt 0,9123. Nhóm khôi phục V15, đạt 0,9180. Cần kiểm tra lại hàm đọc tệp trước khi chỉnh các câu phụ thuộc. Với Task 2, nhóm loại điểm 0,3797 của lượt chọn nhầm tệp Task 3 khỏi so sánh. Lượt 10:44 đã thay bằng tệp riêng của Task 2. Với Task 3, cần chấm mù 17 nhận xét P1 trên các đề độc lập.
 
 ## Nguồn và phương pháp đối chiếu
 
@@ -367,7 +369,7 @@ Ba bản mới chưa chấm public. V16 chỉnh một điểm ở 10 bài một 
 
 [4] Mitchell, M. và cộng sự (2019). Model Cards for Model Reporting. arXiv:1810.03993.
 
-Số liệu lấy từ đề và dữ liệu lớp, nhật ký thí nghiệm, kiểm toán course_audit và bảng public lúc 07:00 ngày 20/12/2026. Thẻ mô hình riêng trình bày phạm vi sử dụng theo [4]. Mã nguồn và dự đoán chỉ lưu trong kho học phần có kiểm soát truy cập.
+Số liệu lấy từ đề và dữ liệu lớp, nhật ký, kiểm toán course_audit và bảng public đến 10:44 ngày 20/12/2026. Thẻ mô hình trình bày phạm vi sử dụng theo [4]. Mã nguồn và dự đoán chỉ lưu trong kho học phần có kiểm soát truy cập.
 
 ## Công cụ AI đã sử dụng
 

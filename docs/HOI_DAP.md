@@ -22,7 +22,7 @@ Theo bộ đo cục bộ, lớp ca biên không có mẫu dương và cũng khô
 
 ## 6. Vì sao F1 nhãn phản hồi cao nhưng điểm public thấp?
 
-F1 ở đây là trung bình theo bài trên 32 mẫu đã dùng phát triển. Điểm máy chủ đo 328 bài và còn xét mức trợ giúp cùng chất lượng chẩn đoán. Hai tập, đơn vị đo và mục tiêu khác nhau. V16a giữ nhãn V15b và bỏ 38 trích dẫn GCC, điểm public tăng 0,0054. Với V15b, đánh giá tự động đổi lựa chọn ở 58/70 cặp về chẩn đoán khi đảo thứ tự. Cần chấm mù độc lập.
+F1 ở đây là trung bình theo bài trên 32 mẫu đã dùng phát triển. Điểm máy chủ đo 328 bài và còn xét mức trợ giúp cùng chất lượng chẩn đoán. Hai tập, đơn vị đo và mục tiêu khác nhau. V16a giữ nhãn V15b và bỏ 38 trích dẫn GCC, điểm public tăng 0,0054. Từ V16a, V18a giảm 0,0023 khi sửa 49 nhận xét biên dịch, còn V18b tăng 0,0030 khi chỉ sửa 17 nhận xét P1. Với V15b, đánh giá tự động đổi lựa chọn ở 58/70 cặp về chẩn đoán khi đảo thứ tự. Cần chấm mù độc lập.
 
 ## 7. Làm sao chứng minh hệ thống không chỉ ghi nhớ mẫu?
 
@@ -45,6 +45,8 @@ Dùng cặp dãy 31, 32, 31 và 0, 32, 0 ở slide 5. Hiển thị bộ số li�
 
 **Vì sao hai nhánh đều tăng điểm tổng hợp nhưng V12 lại giảm trên public?** V12 và V13 chỉ thêm một nhãn ở hai bài khác nhau so với V11. Dữ liệu tổng hợp quy ước nhãn theo phép tạo lỗi. Mỗi luật chỉ có bốn ca cải thiện từ một chương trình gốc. Khi bỏ gốc đó mức tăng biến mất. Một thay đổi giúp đầu ra đúng hơn chưa chứng minh được nhãn giảng viên chọn. V12 giảm 0,0006, V13 tăng 0,0053 so với V11.
 
-**Có nên thay toàn bộ nhãn Task 3 bằng Task 2?** Hai nhánh bất đồng ở 66/328 bài public. Trong tám bài mẫu bất đồng có nhãn, năm bài chỉ Task 2 đúng, một bài chỉ Task 3 đúng và hai bài đều sai. Đánh giá thêm độ khớp giữa câu phản hồi, nhãn và bằng chứng chạy trước khi đổi.
+**Vì sao giữ V13 làm mốc Task 2 khi cổng hiển thị V15?** V15 thêm hai nhãn vòng lặp, làm Macro-F1 giảm từ 0,3718 xuống 0,3695. Micro-F1 cũng giảm từ 0,4938 xuống 0,4922. Cổng tính lượt mới nhất. Nhóm đã loại lượt chọn nhầm tệp Task 3 khỏi so sánh vì cách tạo nhãn có dùng đầu vào riêng của Task 3.
+
+**Có nên thay toàn bộ nhãn Task 3 bằng Task 2?** Hai nhánh bất đồng ở 68/328 bài public ở lượt 10:44, so với 66/328 khi dùng Task 2 V13. Trong tám bài mẫu bất đồng có nhãn, năm bài chỉ Task 2 đúng, một bài chỉ Task 3 đúng và hai bài đều sai. Đánh giá thêm độ khớp giữa câu phản hồi, nhãn và bằng chứng chạy trước khi đổi.
 
 **Có thể kết luận mức 2 khó nhất không?** Cả 124 bài nhiều câu đều ở mức 2. Mức 1 và 3 chỉ có bài một câu. Cần chấm mù nhiều mức trên cùng bài để tách độ khó của đề khỏi độ khó của yêu cầu sư phạm.

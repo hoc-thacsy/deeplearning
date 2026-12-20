@@ -2,6 +2,17 @@
 
 [Máy mới và kế hoạch cải tiến](BAN_GIAO_PC.md) · Chạy `python -m src.handoff` để tìm đúng tệp local.
 
+## Hai lượt mới lúc 10:42 và 10:44 ngày 20/12
+
+Chạy `python -m src.handoff` để kiểm tra bộ trên cổng V15/V15/V18b và bộ điểm cao nhất từng task V15/V13/V18b. [Task 2 V15](TASK2_V15.md) có bước tái lập riêng trong Docker. [Task 3 V18b](TASK3_V18.md) dùng V16a làm đầu vào và giữ nguyên nhãn. Dùng hai lệnh sau để xác minh các tệp đã tạo.
+
+```bash
+python -m src.experiments.task2_v15
+python -m src.experiments.task3_v18
+```
+
+Nếu thiếu tệp mức phản hồi riêng, bước kiểm tra Task 3 chỉ kiểm tra các mức nhúng trong đầu vào public. Để tính lại kiểm toán lịch sử cần tệp riêng theo hướng dẫn dữ liệu. Lệnh replay bên dưới vẫn nhắm đến mốc 07:00.
+
 ## Một lệnh tính lại kết quả 07:00 ngày 20/12
 
 Môi trường đã kiểm tra dùng Linux, Python 3.12.14, g++ 15.2 với C++11, Bubblewrap và các gói trong `src/requirements.txt`. Trên Debian hoặc Ubuntu, cài g++ và bubblewrap bằng trình quản lý gói, sau đó tạo môi trường Python và đặt [dữ liệu lớp](../data/README.md) đúng vị trí.
@@ -24,7 +35,7 @@ Lệnh giải nén bằng chứng trong thư mục tạm, bỏ bản sao các đ
 
 ## Lấy tệp nộp trên máy mới
 
-Dùng tài khoản đã có quyền truy cập kho riêng tư. Sau khi clone, [ba tệp đạt hạng 1 tổng](../results/NOP_BAI/01_TOT_NHAT/) và [ZIP dự phòng](../results/NOP_BAI/01_TOT_NHAT/V15_V13_V16a.zip) dùng được ngay. Hai lệnh kiểm tra bên dưới chỉ dùng Python 3.10+ và thư viện chuẩn.
+Dùng tài khoản đã có quyền truy cập kho riêng tư. Sau khi clone, [ba tệp có điểm cao nhất riêng từng task](../results/NOP_BAI/01_TOT_NHAT/) và [ZIP dự phòng](../results/NOP_BAI/01_TOT_NHAT/V15_V13_V18b.zip) dùng được ngay. Hai lệnh kiểm tra bên dưới chỉ dùng Python 3.10+ và thư viện chuẩn.
 
 ```bash
 git clone --branch main https://github.com/hoc-thacsy/deeplearning.git

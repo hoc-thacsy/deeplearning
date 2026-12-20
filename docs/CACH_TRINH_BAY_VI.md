@@ -4,7 +4,7 @@ Mở PowerPoint ở chế độ diễn giả để xem ghi chú. Dành 10 phút 
 
 ## 00:00 – 00:40  ·  1. Chấm bài C++ và phản hồi tiếng Việt
 
-Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày, hay chương trình làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết, rồi kiểm tra tác động lên điểm, nhãn và lời gợi ý. Mốc public lúc 07:00 ngày 20/12 có 328 bài. Nhóm dùng Task 1 V15, Task 2 V13 và Task 3 V16a. Ba thứ hạng là 2, 1, 1, trung bình 1,33. Nhóm đã xem điểm để chọn cấu hình nên cần kiểm tra trên tập private độc lập.
+Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày hay chương trình đã làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết. Lúc 10:44 ngày 20/12, Task 1 và Task 2 đều dùng phiên bản V15 của từng nhiệm vụ, Task 3 dùng V18b. Ba thứ hạng là 2, 1, 1, trung bình 1,33. Nhóm đã xem điểm để chọn cấu hình nên cần kiểm tra trên tập private độc lập.
 
 ## 00:40 – 01:40  ·  2. Bốn dạng đề chưa có mẫu gắn nhãn
 
@@ -38,13 +38,13 @@ QWK phạt bình phương chênh lệch điểm và điều chỉnh theo phân p
 
 Trong 15 bài danh sách, 3 bài không biên dịch, 4 bài qua P1 và 8 bài bị chặn. Hệ thống cho cả tám bài 1 điểm, năm bài có điểm tham chiếu cao hơn. Ba sai lệch lớn nhất là 5, 6 và 8. Thử khởi tạo biến đếm bằng 0 hoặc số dòng sẵn có trên ba tệp. Không bài nào chuyển từ sai sang đúng chỉ nhờ truyền sẵn số dòng. Ba bài vẫn gặp lỗi chuyển đổi số. Cần kiểm tra đầy đủ các trường của P1. Giảng viên cần xem lại những bất đồng này.
 
-## 10:00 – 11:05  ·  10. Cả hai luật đều tăng Macro-F1 trên dữ liệu tổng hợp
+## 10:00 – 11:05  ·  10. Thêm hai nhãn vòng lặp làm giảm điểm public
 
-V12 và V13 là hai nhánh độc lập từ V11. Mỗi nhánh chỉ thêm một nhãn trên một bài public. Với chuỗi, bỏ ký tự NUL giúp đúng 48 trên 64 lượt thử. Với bài loại trùng, đổi cận đầu vòng lặp in giúp cả 70 lượt chuyển sang đúng. Trên public, V12 giảm 0,0006 còn V13 tăng 0,0053 so với V11. Bốn nhãn được sửa đúng trên dữ liệu tổng hợp của mỗi luật đều đến từ một chương trình gốc. Mẫu lớp thiếu cả hai dạng đề. Bốn lượt bỏ sót nhãn trên mẫu đều ở Armstrong.
+V12 và V13 xuất phát từ V11. Chỉ V13 tăng điểm, nhờ thêm một nhãn vòng lặp ở bài lọc trùng. Từ V13, nhóm thử riêng V14 với số Armstrong và V15 với hai lỗi vòng lặp. Hai lỗi ở V15 có bằng chứng chạy chương trình. Trên dữ liệu tổng hợp, Macro-F1 tăng 0,00566 nhờ bốn biến thể cùng gốc. Trên public, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. Điểm 0,3797 từ lượt nộp nhầm tệp Task 3 đã được loại khỏi thí nghiệm. V13 là mốc tốt nhất của Task 2.
 
 ## 11:05 – 12:15  ·  11. Cùng một lỗi, ba mức trợ giúp
 
-Quay lại dãy 0, 32, 0. Đây là ví dụ tự tạo. Mức 1 chỉ báo có vấn đề. Mức 2 chỉ ra vị trí và nguyên nhân nhưng không đưa mã sửa. Mức 3 giúp người học truy vết. V16a bỏ 38 trích dẫn GCC ở mức 2, giữ nguyên nhãn, dòng, cột và lý do bằng tiếng Việt. Điểm public tăng 0,0054. Chưa biết máy chủ tính điểm mỗi thành phần thế nào. Trên public, Task 2 và Task 3 bất đồng ở 66 bộ nhãn. Trong 24 bài mẫu hai nhánh đồng ý, cả hai vẫn có thể sai. Bảy bài trong nhóm đó sai cả hai nhánh. Không có công thức quy đổi từ F1 nhãn sang điểm phản hồi.
+Quay lại dãy 0, 32, 0. Đây là ví dụ tự tạo. Mức 1 chỉ báo có vấn đề. Mức 2 chỉ ra vị trí và nguyên nhân nhưng không đưa mã sửa. Mức 3 giúp người học truy vết. Từ V16a, nhóm thử hai thay đổi độc lập ở mức 2. V18a sửa 49 nhận xét biên dịch, giảm 0,0023. V18b giữ phần biên dịch và sửa 17 nhận xét đọc tệp P1. Điểm tăng 0,0030 dù nhãn của cả 328 bài giữ nguyên. Cần chấm mù để biết phần giải thích nào giúp người học.
 
 ## 12:15 – 13:20  ·  12. Đảo thứ tự làm thay đổi phần lớn lựa chọn
 
@@ -56,4 +56,4 @@ Ba hàng đầu là nhật ký của máy RTX 2060 6 GiB. Hàng cuối là lần
 
 ## 14:15 – 15:00  ·  14. Giảng viên giữ quyền quyết định điểm
 
-Nhóm đề xuất sử dụng hệ thống như một công cụ hỗ trợ. Ba tệp V15, V13 và V16a đã khớp mã băm khi tính lại từ cache. Hai nhánh chẩn đoán khác bộ nhãn ở 66 trong 328 bài. Có thể ưu tiên duyệt các bất đồng, đồng thời kiểm tra ngẫu nhiên cả những bài đồng thuận. Ba bản thử V16, V14 và V17 chưa có điểm. Điểm private chưa được công bố. Trước khi triển khai, cần tách tập kiểm định, kiểm tra giao diện đọc tệp và tổ chức chấm mù phản hồi. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.
+Nhóm đề xuất dùng kết quả để hỗ trợ giảng viên. Hai nhánh chẩn đoán khác nhau ở 68 trong 328 bài ở lượt mới nhất. Nên duyệt các bất đồng và kiểm tra ngẫu nhiên cả những bài đồng thuận. Task 1 V16 và V17 đều giảm so với V15. Thử nghiệm tiếp theo cần kiểm tra giao diện đọc tệp và các trường dữ liệu lồng nhau. Nhóm chưa có điểm private. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.

@@ -1,0 +1,113 @@
+{
+  "task": 2,
+  "version": "V15",
+  "public_score": null,
+  "compiler": "GCC 14.2.0",
+  "sha256": "78c05e4e3894fca27121670deb55818799b574ead43eb42352b61cb623b36a6f",
+  "baseline_sha256": "e1bb446a533e11d9b45225a79c592a5380f0e43999f8be8741c4407b9c81ca62",
+  "n": 328,
+  "loop_before": 20,
+  "loop_added": 2,
+  "conditional_max_loss": "1/210",
+  "sample": {
+    "n": 32,
+    "changed": 0
+  },
+  "controls": 10,
+  "synthetic": {
+    "n": 439,
+    "hits": 4,
+    "candidates": 7,
+    "families": [
+      "nameA"
+    ],
+    "gcc11_cache": {
+      "V13": {
+        "macro": 0.65769,
+        "micro": 0.74948
+      },
+      "V15": {
+        "macro": 0.66335,
+        "micro": 0.75294
+      }
+    },
+    "gcc15_cache": {
+      "V13": {
+        "macro": 0.6417,
+        "micro": 0.73582
+      },
+      "V15": {
+        "macro": 0.64736,
+        "micro": 0.73931
+      }
+    }
+  },
+  "public_tests": {
+    "name": {
+      "original": {
+        "-O0": {
+          "null": 84,
+          "other_null": 16
+        },
+        "-O2": {
+          "null": 84,
+          "other_null": 16
+        }
+      },
+      "loop_only": {
+        "-O0": {
+          "ok": 84,
+          "wrong": 16
+        },
+        "-O2": {
+          "ok": 84,
+          "wrong": 16
+        }
+      }
+    },
+    "uniq": {
+      "original": {
+        "-O0": {
+          "ok": 7,
+          "bounds": 26,
+          "error": 2,
+          "wrong": 1
+        },
+        "-O2": {
+          "ok": 7,
+          "bounds": 26,
+          "error": 3
+        }
+      },
+      "loop_only": {
+        "-O0": {
+          "ok": 30,
+          "error": 5,
+          "wrong": 1
+        },
+        "-O2": {
+          "ok": 30,
+          "error": 6
+        }
+      },
+      "capacity_only": {
+        "-O0": {
+          "ok": 8,
+          "bounds": 28
+        },
+        "-O2": {
+          "ok": 8,
+          "bounds": 28
+        }
+      },
+      "both": {
+        "-O0": {
+          "ok": 36
+        },
+        "-O2": {
+          "ok": 36
+        }
+      }
+    }
+  }
+}

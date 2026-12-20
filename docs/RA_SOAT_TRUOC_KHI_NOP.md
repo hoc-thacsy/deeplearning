@@ -1,6 +1,6 @@
 # Rà soát trước khi nộp · 20/12/2026
 
-> **Lưu lịch sử trước khi có dữ liệu.** Kịch bản dưới đây đã thực hiện. Task 1 V16 và Task 2 V14 cùng giảm 0,0012. Đã khôi phục V15/V13. Hiện đã có dữ liệu mẫu và public, đã chạy lại trong Docker. Dùng [bản cập nhật Task 1](TASK1_SAU_V16.md) để quyết định lượt tiếp theo.
+> **Lịch sử trước khi có dữ liệu.** Xem [kết quả lúc 10:44](../results/BANG_XEP_HANG_3_TASK.md) và [hướng đi ngày 21/12](KE_HOACH_TOP_1.md). Kịch bản dưới đây đã thực hiện. Task 1 V16 và Task 2 V14 cùng giảm 0,0012. Đã khôi phục V15/V13. Hiện đã có dữ liệu mẫu và public, đã chạy lại trong Docker. Dùng [bản cập nhật Task 1](TASK1_SAU_V16.md) để quyết định lượt tiếp theo.
 
 Phạm vi: phân tích các tệp đã lưu trên máy sau khi clone, không nộp bài. Điểm và hạng dưới đây là mốc đã ghi lúc 07:00, không phải kết quả kiểm tra trực tiếp cổng chấm. Theo thông tin người dùng cung cấp, Task 1 và Task 2 còn 4 lượt, Task 3 còn 3 lượt; chưa xác nhận trực tiếp trên cổng.
 

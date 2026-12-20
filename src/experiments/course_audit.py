@@ -10,7 +10,7 @@ from src.experiments.evaluate_v5 import metrics
 from src.experiments.task2_protocol import NEAR, grams, similarity
 from src.experiments import task2_v12
 from src.experiments.task3_v16a import QUOTE
-from src.verify_submissions import current_files, CURRENT, check_bundle
+from src.verify_submissions import files_0700, BASE_0700, check_bundle
 from src.grading.evidence import features
 from src.grading.feedback_audit import audit
 from src.grading.guided_feedback import leakage
@@ -209,9 +209,9 @@ def feedback_checks(rows, levels):
 
 def predictions(task, split, ids, limits):
     if split == "public":
-        file = current_files()[task - 1]
-        require(CURRENT[task - 1][0].lower() == VERSIONS[task], "Unexpected release")
-        require(digest(file) == CURRENT[task - 1][-1], "Prediction is not the frozen submission")
+        file = files_0700()[task - 1]
+        require(BASE_0700[task - 1][0].lower() == VERSIONS[task], "Unexpected release")
+        require(digest(file) == BASE_0700[task - 1][-1], "Prediction is not the frozen submission")
     elif task == 2:
         # Use the exact V13 rule, with no public annotations and no ground truth in its decisions.
         rows = task2_v12.sources(GCC11, "sample", {})

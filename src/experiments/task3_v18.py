@@ -10,13 +10,13 @@ from src.grading.guided_feedback import leakage
 from src.paths import LEVELS_FILE, RELEASE, RESULTS_DIR, RUNS, SAMPLE
 from src.quickcheck import audit_levels, read, require, validate
 from src.submission_archive import digest
-from src.verify_submissions import current_files
+from src.verify_submissions import files_0700
 
 OUT = RUNS / "experiments/task3_v18"
 TRIAL = RESULTS_DIR / "NOP_BAI/02_THU_NGHIEM"
 VARIANTS = ("V18a", "V18b", "V18ab")
 FILES = {name: TRIAL / ("Task3_"+name) / "predictions.json" for name in VARIANTS}
-BASE = current_files()[2]
+BASE = files_0700()[2]
 MANIFEST = TRIAL / "Task3_V18a/manifest.json"
 GATE = "P1 là câu tiên quyết nên P2–P4 không được chấm."
 LOCATION = re.compile(r"Lỗi biên dịch(?: ở (P[1-4]))? tại dòng (\d+), cột (\d+)\. (.+)")

@@ -1,6 +1,6 @@
 # Ba thử nghiệm ngày 20/12/2026
 
-**Kết quả sau khi thử.** Task 1 V16 giảm còn 0,9168 và Task 2 V14 giảm còn 0,3706. Đã khôi phục V15 và V13. Task 3 vẫn 0,5252. Phần dưới ghi lại thiết kế thí nghiệm ban đầu. [Đánh giá mới cho Task 1](TASK1_SAU_V16.md).
+**Kết quả cuối buổi sáng.** Đã khôi phục Task 1 V15 · 0,9180 sau khi V16 và V17 đều giảm. [Task 2 V15](TASK2_V15.md) đạt 0,3695 và [Task 3 V18b](TASK3_V18.md) đạt 0,5282. Xem [kế hoạch 21/12](KE_HOACH_TOP_1.md). Phần dưới lưu lại giả thuyết và mốc so sánh lúc 07:00.
 
 **Mục tiêu là cải thiện điểm và giữ hạng 1/9 public.** Theo ảnh 07:00, trung bình hạng là 1,33. Task 1 còn cách đầu bảng 0,0106 QWK. Task 2 dẫn 0,0088 Macro-F1. Task 3 vừa tăng 0,0054 và dẫn 0,0054. Phiên bản Task 3 được suy ra từ tệp V16a đang mở và lịch bàn giao. Ảnh chỉ xác nhận điểm, hạng và giờ.
 
@@ -56,7 +56,7 @@ Tổng cộng chỉ đổi 11 phản hồi mức 2 và hai mức 3. Mức 1 gi�
 
 ## Chọn lượt và tái lập
 
-Lượt [Task 1 V17](TASK1_SAU_V16.md) sau đó đạt 0,9123. Người học đã nộp lại Task 1 V15. Giữ Task 2 V13 và mốc Task 3 V16a. [Cách chọn tệp](../results/NOP_BAI/README.md).
+[Task 1 V17](TASK1_SAU_V16.md) đạt 0,9123 và đã được thay bằng V15. Bản dự phòng nên dùng cho Task 2 và 3 là V13 và V18b. [Chọn tệp](../results/NOP_BAI/README.md).
 
 [Nhật ký máy](../results/runs/experiments/round20/report.json) · [Mã sinh ba tệp](../src/experiments/round20.py) · [Bộ ca thử](../src/probes/robust20.py) · [Đối chứng vòng lặp](../src/probes/digit_loop.py) · [Tái lập bộ đã chấm](../results/REPLAY_20261220.md).
 

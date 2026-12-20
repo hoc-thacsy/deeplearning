@@ -119,8 +119,8 @@ def deck(doc):
         "Đồ án cao học",
         "Chấm bài C++ và phản hồi tiếng Việt",
         40,
-        "Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày, hay chương trình làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết, rồi kiểm tra tác động lên điểm, nhãn và lời gợi ý. Mốc public lúc 07:00 ngày 20/12 có 328 bài. Nhóm dùng Task 1 V15, Task 2 V13 và Task 3 V16a. Ba thứ hạng là 2, 1, 1, trung bình 1,33. Nhóm đã xem điểm để chọn cấu hình nên cần kiểm tra trên tập private độc lập.",
-        "Large Language Model     /     Đồ án nhóm     /     20.12.2026    /    Public 07:00",
+        "Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày hay chương trình đã làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết. Lúc 10:44 ngày 20/12, Task 1 và Task 2 đều dùng phiên bản V15 của từng nhiệm vụ, Task 3 dùng V18b. Ba thứ hạng là 2, 1, 1, trung bình 1,33. Nhóm đã xem điểm để chọn cấu hình nên cần kiểm tra trên tập private độc lập.",
+        "Large Language Model     /     Đồ án nhóm     /     20.12.2026    /    Public 10:44",
         True,
     )
     word(s, 0.68, 1.10, 12, 1.87, "Chấm bài C++ và\nphản hồi tiếng Việt", 51, W, True)
@@ -129,8 +129,8 @@ def deck(doc):
     for j, (v, title) in enumerate(
         [
             ("0,9180", "V15   ·   QWK"),
-            ("0,3718", "V13   ·   Macro-F1"),
-            ("0,5252", "V16a   ·   Phản hồi"),
+            ("0,3695", "V15   ·   Macro-F1"),
+            ("0,5282", "V18b   ·   Phản hồi"),
         ]
     ):
         x = 0.72 + 4.05 * j
@@ -363,24 +363,26 @@ def deck(doc):
     takeaway(s, "Đổi cách khởi tạo biến đếm chưa giúp bài nào vượt qua cả ba tệp thử.")
     s = page(
         "Task 2",
-        "Cả hai luật đều tăng Macro-F1 trên dữ liệu tổng hợp",
+        "Thêm hai nhãn vòng lặp làm giảm điểm public",
         65,
-        "V12 và V13 là hai nhánh độc lập từ V11. Mỗi nhánh chỉ thêm một nhãn trên một bài public. Với chuỗi, bỏ ký tự NUL giúp đúng 48 trên 64 lượt thử. Với bài loại trùng, đổi cận đầu vòng lặp in giúp cả 70 lượt chuyển sang đúng. Trên public, V12 giảm 0,0006 còn V13 tăng 0,0053 so với V11. Bốn nhãn được sửa đúng trên dữ liệu tổng hợp của mỗi luật đều đến từ một chương trình gốc. Mẫu lớp thiếu cả hai dạng đề. Bốn lượt bỏ sót nhãn trên mẫu đều ở Armstrong.",
-        "Báo cáo tr. 9 và 11    /    Macro-F1, 439 bài tổng hợp và 328 bài public",
+        "V12 và V13 xuất phát từ V11. Chỉ V13 tăng điểm, nhờ thêm một nhãn vòng lặp ở bài lọc trùng. Từ V13, nhóm thử riêng V14 với số Armstrong và V15 với hai lỗi vòng lặp. Hai lỗi ở V15 có bằng chứng chạy chương trình. Trên dữ liệu tổng hợp, Macro-F1 tăng 0,00566 nhờ bốn biến thể cùng gốc. Trên public, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. Điểm 0,3797 từ lượt nộp nhầm tệp Task 3 đã được loại khỏi thí nghiệm. V13 là mốc tốt nhất của Task 2.",
+        "Báo cáo tr. 9    /    Macro-F1, 439 bài tổng hợp và 328 bài public",
     )
-    rows(s,["Nhánh","Thêm một nhãn","Tổng hợp","Public","So với V11*"],
+    rows(s,["Bản","Thay đổi","Tổng hợp","Public","So với mốc*"],
          [["V11","Mốc ban đầu","0,65159","0,3665","—"],
           ["V12","Mảng / chuỗi","0,65731","0,3659","−0,0006"],
-          ["V13","Vòng lặp","0,65769","0,3718","+0,0053"]],
-         [1.65,3.46,2.21,2.16,2.42],1.91,0.68,(3,),18)
-    word(s,0.73,4.76,11.8,0.40,"* Chênh lệch trên public. Hai nhánh đều xuất phát từ V11.",15,M)
-    word(s,0.73,5.19,11.83,0.52,"Cả ba đạt 0,77674 trên mẫu vì mẫu thiếu cả hai dạng đề vừa sửa.",18,N,True)
-    takeaway(s, "Trên public, chỉ V13 tăng điểm. Micro-F1 của V13 đạt 0,4938.")
+          ["V13","Một nhãn lặp","0,65769","0,3718","+0,0053"],
+          ["V14","Số Armstrong","0,65769","0,3706","−0,0012"],
+          ["V15","Hai nhãn lặp","0,66335","0,3695","−0,0023"]],
+         [1.65,3.46,2.21,2.16,2.42],1.86,0.52,(3,),17)
+    word(s,0.73,5.10,11.8,0.45,"* V12 và V13 so với V11. V14 và V15 so với V13. Chênh lệch tính trên public.",15,M)
+
+    takeaway(s, "V13 đạt 0,3718. V15 giữ hạng 1 theo Macro-F1 dù cả hai chỉ số đều giảm.")
     s = page(
         "Task 3",
         "Cùng một lỗi, ba mức trợ giúp",
         70,
-        "Quay lại dãy 0, 32, 0. Đây là ví dụ tự tạo. Mức 1 chỉ báo có vấn đề. Mức 2 chỉ ra vị trí và nguyên nhân nhưng không đưa mã sửa. Mức 3 giúp người học truy vết. V16a bỏ 38 trích dẫn GCC ở mức 2, giữ nguyên nhãn, dòng, cột và lý do bằng tiếng Việt. Điểm public tăng 0,0054. Chưa biết máy chủ tính điểm mỗi thành phần thế nào. Trên public, Task 2 và Task 3 bất đồng ở 66 bộ nhãn. Trong 24 bài mẫu hai nhánh đồng ý, cả hai vẫn có thể sai. Bảy bài trong nhóm đó sai cả hai nhánh. Không có công thức quy đổi từ F1 nhãn sang điểm phản hồi.",
+        "Quay lại dãy 0, 32, 0. Đây là ví dụ tự tạo. Mức 1 chỉ báo có vấn đề. Mức 2 chỉ ra vị trí và nguyên nhân nhưng không đưa mã sửa. Mức 3 giúp người học truy vết. Từ V16a, nhóm thử hai thay đổi độc lập ở mức 2. V18a sửa 49 nhận xét biên dịch, giảm 0,0023. V18b giữ phần biên dịch và sửa 17 nhận xét đọc tệp P1. Điểm tăng 0,0030 dù nhãn của cả 328 bài giữ nguyên. Cần chấm mù để biết phần giải thích nào giúp người học.",
         "Báo cáo tr. 10    /    Ví dụ minh họa, ba mức được yêu cầu trên public",
     )
     for j, (v, example) in enumerate(
@@ -398,7 +400,7 @@ def deck(doc):
         word(s, 0.72, y + 0.52, 2.1, 0.44, v, 16, M)
         box(s, 2.51, y + 0.03, 0.032, 0.9, G)
         word(s, 2.87, y - 0.06, 9.64, 1.11, example, 19, N)
-    takeaway(s, "V16a bỏ 38 trích dẫn GCC ở mức 2. Điểm tăng từ 0,5198 lên 0,5252, nhãn giữ nguyên.")
+    takeaway(s, "V18b chỉ sửa 17 nhận xét P1. Điểm tăng từ 0,5252 lên 0,5282 với cùng bộ nhãn.")
     s = page(
         "Đánh giá phản hồi",
         "Đảo thứ tự làm thay đổi phần lớn lựa chọn",
@@ -425,7 +427,7 @@ def deck(doc):
         4.99,
         11.9,
         0.6,
-        "Từ V13 đến V15b, F1 nhãn mẫu tăng từ 0,7542 lên 0,8146. V16a giữ nguyên mức này.",
+        "F1 nhãn mẫu tăng từ 0,7542 lên 0,8146 ở V15b và giữ nguyên đến V18b.",
         18,
         N,
         True,
@@ -445,7 +447,7 @@ def deck(doc):
             ["Mistral", "64 lượt", "916,9", "RTX 2060"],
             ["Huấn luyện LoRA", "3 vòng", "393,7", "Đỉnh 2.372 MiB"],
             ["Suy luận LoRA", "360 bài", "19,33", "Đã nạp mô hình"],
-            ["Tái lập ba tệp", "328 bài", "65,13", "CPU, đã có cache"],
+            ["Tái lập bộ 07:00", "328 bài", "65,13", "CPU, đã có cache"],
         ],
         [3.89, 2.66, 1.87, 3.48],
         2,
@@ -457,7 +459,7 @@ def deck(doc):
         "Kết luận",
         "Giảng viên giữ quyền quyết định điểm",
         45,
-        "Nhóm đề xuất sử dụng hệ thống như một công cụ hỗ trợ. Ba tệp V15, V13 và V16a đã khớp mã băm khi tính lại từ cache. Hai nhánh chẩn đoán khác bộ nhãn ở 66 trong 328 bài. Có thể ưu tiên duyệt các bất đồng, đồng thời kiểm tra ngẫu nhiên cả những bài đồng thuận. Ba bản thử V16, V14 và V17 chưa có điểm. Điểm private chưa được công bố. Trước khi triển khai, cần tách tập kiểm định, kiểm tra giao diện đọc tệp và tổ chức chấm mù phản hồi. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.",
+        "Nhóm đề xuất dùng kết quả để hỗ trợ giảng viên. Hai nhánh chẩn đoán khác nhau ở 68 trong 328 bài ở lượt mới nhất. Nên duyệt các bất đồng và kiểm tra ngẫu nhiên cả những bài đồng thuận. Task 1 V16 và V17 đều giảm so với V15. Thử nghiệm tiếp theo cần kiểm tra giao diện đọc tệp và các trường dữ liệu lồng nhau. Nhóm chưa có điểm private. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.",
         "Báo cáo tr. 14 và thẻ mô hình    /    Thảo luận 10 phút",
         True,
     )

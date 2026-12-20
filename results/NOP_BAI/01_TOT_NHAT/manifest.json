@@ -19,15 +19,15 @@
     "score_source": "user_leaderboard",
     "sha256_source": "local_file"
   },
-  "Task3_V16a": {
-    "file": "Task3_V16a_0.5252/predictions.json",
-    "public_score": 0.5252,
+  "Task3_V18b": {
+    "file": "Task3_V18b_0.5282/predictions.json",
+    "public_score": 0.5282,
     "rank": 1,
-    "sha256": "bebef59a37c90ab27c8e0ce553f251e55bb21e87b8da1b1864ae08cd0baca4da",
+    "sha256": "d59855d5380f889b7e43955f6163b54e29197a7a9608b7482e0d56b21d96bb14",
     "rows": 328,
-    "submitted_at": "2026-12-20T07:00:00+07:00",
+    "submitted_at": "2026-12-20T10:42:00+07:00",
     "score_source": "user_leaderboard",
     "sha256_source": "local_file",
-    "version_source": "inferred_from_handoff_and_active_file"
+    "version_source": "user_confirmation"
   }
 }

@@ -63,7 +63,7 @@ sections = [
     "Thẻ mô hình",
 ]
 sources = [
-    "Bảng public · 07:00 ngày 20/12/2026   /   32 bài mẫu và 328 bài public",
+    "Bảng public · 10:44 ngày 20/12/2026   /   32 bài mẫu và 328 bài public",
     "Kiểm toán dữ liệu · Đếm theo mã bài trong từng tập",
     "Kiểm toán dữ liệu · Đối chiếu trường đầu vào, đề và mức yêu cầu",
     "Thử nghiệm giả lập · Mười lớp, quy ước F1 bằng 0 khi vắng lớp",
@@ -71,11 +71,11 @@ sources = [
     "Cấu hình đã lưu · Mistral f974a74358d6, Qwen d7372fd82851, 8123ea2e9354 và 845dbda0ea48",
     "Đối chứng · Nhật ký V7, V9 và báo cáo Task 2 V11",
     "Task 1 · Bảng public và đối chiếu tệp dự đoán V6, V8, V11, V15",
-    "Task 2 · Hai nhánh V12 và V13 thử riêng trên V11",
-    "Task 3 · Kết quả V13, V15b và V16a trên bảng public",
+    "Task 2 · V11 đến V15, đối chiếu Macro-F1 tổng hợp và public",
+    "Task 3 · Thử riêng V18a và V18b trên nền V16a",
     "Phân tích lỗi · 32 bài có điểm tham chiếu",
     "Độ nhạy · Kiểm toán dữ liệu và đánh giá mù V13, V15b",
-    "Tái lập · Nhật ký huấn luyện và lần chạy ba tệp ngày 20/12/2026",
+    "Tái lập · Thời gian đo trên bộ lúc 07:00 ngày 20/12/2026",
     "Học phần Large Language Model · 20/12/2026",
     "Thẻ mô hình · Bản dành cho giảng viên và trợ giảng",
 ]
@@ -213,7 +213,7 @@ def make_table(i, t, n, size):
         ww = {
             7: [0.52, 0.20, 0.28],
             9: [0.19, 0.17, 0.16, 0.48],
-            10: [0.46, 0.18, 0.18, 0.18],
+            10: [0.40, 0.15, 0.15, 0.15, 0.15],
             12: [0.23, 0.20, 0.18, 0.12, 0.27],
         }[i]
     if any(len(row) != len(ww) for row in data):

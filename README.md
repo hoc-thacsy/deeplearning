@@ -2,15 +2,13 @@
 
 **Máy mới** · [Đọc bàn giao và kế hoạch cho từng task](docs/BAN_GIAO_PC.md). Chạy `python -m src.handoff` từ gốc dự án để xác minh bộ kết quả và xem đường dẫn trên máy này. Chỉ cần Python 3.10 trở lên.
 
-> **20/12/2026 lúc 07:00 · Hạng 1/9 public.** Task 3 đạt 0,5252, tăng 0,0054. Dùng V15 / V13 / V16a làm bộ dự phòng.
+> **20/12/2026 lúc 10:44 · Hạng 1/9 public, trung bình 1,33.** Task 3 V18b đạt 0,5282, tăng 0,0030 so với V16a. Task 2 V15 đạt 0,3695, thấp hơn V13 đúng 0,0023. Task 1 V15 giữ 0,9180.
 >
-> Đã nộp lại [V15 · 0,9180](results/NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) sau khi Task 1 V17 giảm còn 0,9123. [Phân tích sai số](docs/TASK1_SAU_V16.md) · [Chọn tệp từng task](results/NOP_BAI/README.md).
->
-> [Task 3 V18](docs/TASK3_V18.md) chỉ thử lời văn mức 2. Nếu dùng ba lượt, bắt đầu bằng V18a và giữ một lượt khôi phục. Mốc đã chấm là V16a, 0,5252.
+> [Tệp đã nộp và bản dự phòng](results/NOP_BAI/README.md) · [Kế hoạch ngày 21/12](docs/KE_HOACH_TOP_1.md) · [Đối chiếu Task 2](docs/TASK2_V15.md) · [Đối chiếu Task 3](docs/TASK3_V18.md)
 
 [Đề bài](data/debai.md) · [Chuẩn bị dữ liệu](data/README.md) · [Tái lập](docs/REPRODUCE.md) · [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Kế hoạch tiếp theo](docs/KE_HOACH_TOP_1.md)
 
-[Bộ báo cáo theo mốc 07:00 ngày 20/12](docs/BO_NOP.zip) · [Báo cáo 14 trang](docs/BAO_CAO_VI.pdf) · [PowerPoint](docs/SLIDES_VI.pptx) · [PDF slide](docs/SLIDES_VI.pdf) · [Thẻ mô hình](docs/MODEL_CARD_VI.pdf) · [Bảng đóng góp riêng](docs/DONG_GOP.docx)
+[Bộ báo cáo theo mốc 10:44 ngày 20/12](docs/BO_NOP.zip) · [Báo cáo 14 trang](docs/BAO_CAO_VI.pdf) · [PowerPoint](docs/SLIDES_VI.pptx) · [PDF slide](docs/SLIDES_VI.pdf) · [Thẻ mô hình](docs/MODEL_CARD_VI.pdf) · [Bảng đóng góp riêng](docs/DONG_GOP.docx)
 
 [Kiểm toán dữ liệu](docs/KIEM_TOAN_DU_LIEU.md) · [Bảng số liệu tổng hợp](results/runs/experiments/course_audit/report_20261220.json) · [Kịch bản 15 phút](docs/CACH_TRINH_BAY_VI.md) · [Hỏi đáp](docs/HOI_DAP.md)
 
@@ -30,14 +28,16 @@
 | Task | Mã nguồn | Điểm đã ghi nhận | Hạng |
 |---|---|---|---|
 | Chấm rubric | [V15](src/experiments/task1_v15.py) | QWK 0,9180 (+0,0034) | 2 |
-| Phân loại lỗi | [V13](src/experiments/task2_v12.py) | Macro-F1 0,3718 | 1 |
-| Phản hồi tiếng Việt | [V16a](src/experiments/task3_v16a.py) | 0,5252 (+0,0054) | 1 |
+| Phân loại lỗi | [V15](src/experiments/task2_v15.py) | Macro-F1 0,3695 · Micro-F1 0,4922 | 1 |
+| Phản hồi tiếng Việt | [V18b](src/experiments/task3_v18.py) | 0,5282 (+0,0030 so với V16a) | 1 |
 
 **Hạng 1/9 public**, trung bình 1,33. Hạng chính thức phụ thuộc tập private. [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Task 1 V15](docs/TASK1_V15.md) · [Thử nghiệm 20/12](docs/THU_NGHIEM_20.md).
 
-## Lấy kết quả ngay sau khi clone
+## Bộ có điểm cao nhất theo từng task
 
-[Task 1 V15](results/NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) · [Task 2 V13](results/NOP_BAI/01_TOT_NHAT/Task2_V13_0.3718/predictions.json) · [Task 3 V16a](results/NOP_BAI/01_TOT_NHAT/Task3_V16a_0.5252/predictions.json) · [ZIP cả ba](results/NOP_BAI/01_TOT_NHAT/V15_V13_V16a.zip). Các tệp có sẵn trong Git. Có thể kiểm tra bằng Python 3.10+ mà không cài thêm thư viện hoặc chạy mô hình.
+[Ảnh lúc 10:44](results/BANG_XEP_HANG_3_TASK.md) dùng Task 2 V15. Bộ dự phòng dưới đây giữ V13 có điểm cao hơn. Lượt nộp nhầm đã được [ghi riêng](docs/RA_SOAT_NOP_NHAM_TASK2.md).
+
+[Task 1 V15](results/NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) · [Task 2 V13](results/NOP_BAI/01_TOT_NHAT/Task2_V13_0.3718/predictions.json) · [Task 3 V18b](results/NOP_BAI/01_TOT_NHAT/Task3_V18b_0.5282/predictions.json) · [ZIP cả ba](results/NOP_BAI/01_TOT_NHAT/V15_V13_V18b.zip). Các tệp có sẵn trong Git. Có thể kiểm tra bằng Python 3.10+ mà không cài thêm thư viện hoặc chạy mô hình.
 
 ```bash
 python -m src.verify_submissions --current

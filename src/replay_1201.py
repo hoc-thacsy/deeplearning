@@ -13,11 +13,11 @@ from time import perf_counter
 
 from src.paths import PROJECT_ROOT, RELEASE, SAMPLE, LEVELS_FILE, RESULTS_DIR
 from src.quickcheck import require
-from src.verify_submissions import CURRENT, BASE_1201, check_bundle
+from src.verify_submissions import BASE_0700, BASE_1201, check_bundle
 
 
 def main(current=False):
-    targets = CURRENT if current else BASE_1201
+    targets = BASE_0700 if current else BASE_1201
     check_bundle()
     require(all(p.exists() for p in (RELEASE, SAMPLE, LEVELS_FILE)), "Supply the course inputs first")
     require(shutil.which("g++") and shutil.which("bwrap"), "C++11 and Bubblewrap required")

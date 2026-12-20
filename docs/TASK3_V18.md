@@ -1,17 +1,14 @@
-# Task 3 · Thử riêng hai nhóm nhận xét mức 2
+# Task 3 · V18b đạt 0,5282 lúc 10:42 ngày 20/12/2026
 
-**Mốc cần bảo vệ là [V16a · 0,5252](../results/NOP_BAI/01_TOT_NHAT/Task3_V16a_0.5252/predictions.json)**, hạng 1 và hơn hạng 2 là 0,0054 theo ảnh gần nhất. Người học báo còn ba lượt. Điểm V18 chưa biết. Nếu ưu tiên giữ hạng và sắp hết thời gian chấm, giữ V16a.
+**Giữ [V18b](../results/NOP_BAI/01_TOT_NHAT/Task3_V18b_0.5282/predictions.json)**. Người nộp xác nhận phiên bản, ảnh ghi điểm 0,5282, hạng 1/9, hơn hạng nhì 0,0084. Đây là mức cao nhất đã ghi nhận. [Nhật ký chấm](../results/NOP_BAI/03_DA_NOP/2026-12-20_1044/manifest.json).
 
-## Kịch bản khi muốn cải thiện điểm
+| Phiên bản | Thay đổi so với V16a | Điểm | Chênh lệch |
+|---|---|---:|---:|
+| V16a | Mốc | 0,5252 | 0 |
+| V18a | 49 nhận xét biên dịch | 0,5229 | −0,0023 |
+| V18b | 17 nhận xét P1 | 0,5282 | +0,0030 |
 
-| Lượt | Điều kiện | Tệp duy nhất cho Task 3 |
-|---|---|---|
-| 1 | Còn 3 lượt và đủ thời gian cho cổng trả điểm | [V18a · biên dịch](../results/NOP_BAI/02_THU_NGHIEM/Task3_V18a/predictions.json) |
-| 2 | V18a trên 0,5252 và muốn thử thêm | [V18ab · giữ thay đổi của V18a, bổ sung P1](../results/NOP_BAI/02_THU_NGHIEM/Task3_V18ab/predictions.json) |
-| 2 | V18a bằng hoặc dưới 0,5252 | [V18b · chỉ thử P1 từ V16a](../results/NOP_BAI/02_THU_NGHIEM/Task3_V18b/predictions.json) |
-| 3 | Lượt mới nhất kém bản tốt nhất đã chấm | Nộp lại [V16a](../results/NOP_BAI/01_TOT_NHAT/Task3_V16a_0.5252/predictions.json) hoặc [V18a](../results/NOP_BAI/02_THU_NGHIEM/Task3_V18a/predictions.json), tùy bản nào cao hơn |
-
-Chọn một trong hai dòng của lượt 2. Nếu bài đang có điểm cao nhất, dừng và giữ lượt còn lại. Nếu cổng từ chối tệp hoặc thời gian không đủ cho một lần thử và khôi phục, ưu tiên bản có điểm cao nhất đã biết. [Đề](../data/debai.md) tính lượt mới nhất. Chỉ tải lên tệp `predictions.json`. Việc chạy kiểm thử và đẩy Git không gửi bài.
+V18b cao hơn V18a 0,0053. Hai phiên bản khác nhau ở 66 nhận xét, vì vậy chỉ so từng bản với V16a để tách riêng tác động. Lợi ích của nhóm P1 chưa xác định được cho từng loại lỗi. Không ưu tiên V18ab. Lần tiếp theo nên chấm mù riêng những trường hợp còn thiếu bằng chứng về P1 và giữ nguyên nhãn. [Kế hoạch 21/12](KE_HOACH_TOP_1.md).
 
 ## Vì sao chọn cách này
 
@@ -21,7 +18,7 @@ V15b đạt 0,5198. [V16a](../src/experiments/task3_v16a.py) bỏ 38 trích dẫ
 
 **Nhóm B** sửa 17 nhận xét P1 về đọc tệp. Bộ thử chỉ kiểm tra số lượng và thứ tự tên trước khi đối chiếu với phép kiểm đủ trường. Dữ liệu gồm tệp gốc, tệp đảo thứ tự và tệp rút gọn. Đối với mảng, thử cả biến đếm bằng 0 và bằng số dòng. Từ đó xác định 5 trường hợp hàm kết thúc thiếu giá trị trả về, 4 lỗi chuyển dữ liệu thành số, 3 lỗi chỉ số, 2 trường hợp phụ thuộc biến đếm, 2 trường hợp sai tên hoặc thứ tự và 1 trường hợp sai số lượng. Bốn nhận xét bỏ phần kiểm tra riêng câu phụ. Giữ quy định P1 là tiên quyết. Rủi ro là giảng viên có thể coi thông tin về P2–P4 cũng hữu ích cho chẩn đoán.
 
-V18ab là hợp của hai nhóm trên 66 bài khác nhau. Nếu V18a tăng thì so V18ab với V18a. Nếu dùng V18b thì so với V16a. So sánh như vậy tách được hai nhóm chỉnh sửa, nhưng không xác định được điểm riêng cho từng câu nhận xét.
+V18ab là hợp của hai nhóm trên 66 bài khác nhau. V18b khôi phục nguyên văn 49 nhận xét biên dịch của V16a và chỉ đổi 17 nhận xét P1. So V18b với V16a để đánh giá nhóm B. Ảnh V18a chỉ có điểm tổng, chưa cho biết từng nhận xét hay tiêu chí nào bị trừ.
 
 ## Kiểm chứng và giới hạn
 

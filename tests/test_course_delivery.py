@@ -9,6 +9,7 @@ from zipfile import ZipFile
 from src.paths import PROJECT_ROOT, RESULTS_DIR
 from src.handoff import check_documents
 from src.verify_submissions import check_bundle, files_1140, BASE_1140, CURRENT, BASE_2021, BASE_1201, current_files
+from src.verify_submissions import BASE_0700, files_0700, LIVE, LATEST, latest_files
 from src.experiments.score_ceiling import compare
 
 
@@ -41,12 +42,12 @@ class CourseDelivery(unittest.TestCase):
             self.assertIn(name.split("_")[1] + " · " + score.replace(".", ","), scoreboard)
             self.assertIn(expected[:12], guide)
 
-    def test_latest_audit_matches_scored_files(self):
+    def test_0700_audit_matches_original_files(self):
         report = json.loads((RESULTS_DIR / "runs/experiments/course_audit/report_20261220.json").read_bytes())
         public = report["public"]
-        self.assertEqual(public["prediction_rows"], {name.lower():328 for name,*_ in CURRENT})
+        self.assertEqual(public["prediction_rows"], {name.lower():328 for name,*_ in BASE_0700})
         labels = [{r["sample_id"]:set(r["output"]["taxonomy_error"]) for r in json.loads(p.read_bytes())}
-                  for p in current_files()[1:]]
+                  for p in files_0700()[1:]]
         different = sum(labels[0][k] != labels[1][k] for k in labels[0])
         self.assertEqual(different,66)
         self.assertEqual(public["label_comparison"]["all"]["different"],different)
@@ -64,6 +65,20 @@ class CourseDelivery(unittest.TestCase):
         self.assertEqual(public["blocked_above_one"],0)
         self.assertEqual(report["sample"]["third_matches_second"],32)
 
+    def test_updated_scores_and_labels(self):
+        manifest = json.loads((RESULTS_DIR / LIVE / "manifest.json").read_bytes())
+        self.assertIsNone(manifest["Task1_V15"]["submitted_at"])
+        self.assertEqual(manifest["Task2_V15"]["micro_f1"], 0.4922)
+        self.assertEqual(manifest["Task2_V15"]["submitted_at"], "2026-12-20T10:44:00+07:00")
+        self.assertEqual(manifest["Task3_V18b"]["submitted_at"], "2026-12-20T10:42:00+07:00")
+        for paths, different in ((latest_files(), 68), (current_files(), 66)):
+            a, b = [{row["sample_id"]: set(row["output"]["taxonomy_error"])
+                     for row in json.loads(p.read_bytes())} for p in paths[1:]]
+            self.assertEqual(a.keys(), b.keys())
+            self.assertEqual(sum(a[k] != b[k] for k in a), different)
+        self.assertEqual(latest_files()[2].read_bytes(), current_files()[2].read_bytes())
+        self.assertNotEqual(latest_files()[1].read_bytes(), current_files()[1].read_bytes())
+
     def test_course_documents(self):
         docs = PROJECT_ROOT / "docs"
         text = (docs / "BAO_CAO_VI.md").read_text(encoding="utf8")
@@ -73,7 +88,7 @@ class CourseDelivery(unittest.TestCase):
             title = deck.read("ppt/slides/slide1.xml").decode()
             end = deck.read("ppt/slides/slide14.xml").decode()
             self.assertIn("1/9", end)
-            for name, score, rank, _ in CURRENT:
+            for name, score, rank, _ in LATEST:
                 shown = score.replace(".", ",")
                 self.assertIn(shown, title)
                 self.assertIn(name.split("_")[1], title)

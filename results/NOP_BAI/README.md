@@ -1,22 +1,20 @@
-# Chọn tệp nộp và khôi phục
+# Tệp đang được chấm và tệp dự phòng
 
-**Hạng 1/9 public lúc 07:00 ngày 20/12/2026**, trung bình hạng 1,33. [Ảnh chép thành bảng](../BANG_XEP_HANG_3_TASK.md) · [Đánh giá ba bản thử](../../docs/THU_NGHIEM_20.md) · [Chuyển máy](../../docs/BAN_GIAO_PC.md).
+**Ngày 20/12/2026 lúc 10:44** · Hạng tổng 1/9 public, hạng trung bình 1,33. [Bảng điểm](../BANG_XEP_HANG_3_TASK.md) · [Kế hoạch 21/12](../../docs/KE_HOACH_TOP_1.md) · [Bàn giao](../../docs/BAN_GIAO_PC.md).
 
-**Đã nộp lại [V15](01_TOT_NHAT/Task1_V15_0.9180/predictions.json) theo xác nhận của người học.** [V17 đạt 0,9123](../../docs/TASK1_SAU_V16.md), giảm 0,0057. Giữ V15, Task 2 V13 và mốc Task 3 V16a.
+| Task | Tệp trên cổng theo xác nhận | Bản có điểm cao nhất từng task | SHA-256 bản tốt nhất |
+|---|---|---|---|
+| 1 | [V15 · 0,9180](03_DA_NOP/2026-12-20_1044/Task1_V15_0.9180/predictions.json) | [V15 · 0,9180](01_TOT_NHAT/Task1_V15_0.9180/predictions.json) | `1a077c1536b8` |
+| 2 | [V15 · 0,3695](03_DA_NOP/2026-12-20_1044/Task2_V15_0.3695/predictions.json) | [V13 · 0,3718](01_TOT_NHAT/Task2_V13_0.3718/predictions.json) | `e1bb446a533e` |
+| 3 | [V18b · 0,5282](03_DA_NOP/2026-12-20_1044/Task3_V18b_0.5282/predictions.json) | [V18b · 0,5282](01_TOT_NHAT/Task3_V18b_0.5282/predictions.json) | `d59855d5380f` |
 
-| Task | Bản thử | Tệp để nộp lại nếu giảm điểm | Hạng đang giữ | Đầu SHA-256 bản khôi phục |
-|---|---|---|---|---|
-| 1 | [V17 · 0,9123](02_THU_NGHIEM/Task1_V17/predictions.json) | [V15 · 0,9180](01_TOT_NHAT/Task1_V15_0.9180/predictions.json) | 2 | `1a077c1536b8` |
-| 2 | [V14 đã giảm điểm](02_THU_NGHIEM/Task2_V14/predictions.json) | [V13 · 0,3718](01_TOT_NHAT/Task2_V13_0.3718/predictions.json) | 1 | `e1bb446a533e` |
-| 3 | [V18a · thử trước](02_THU_NGHIEM/Task3_V18a/predictions.json) | [V16a · 0,5252](01_TOT_NHAT/Task3_V16a_0.5252/predictions.json) | 1 | `bebef59a37c9` |
+**Task 2** · [V15](../../docs/TASK2_V15.md) có đầu SHA-256 `78c05e4e3894`. So với V13, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. Nếu cần khôi phục, chỉ dùng Task2_V13. [Lượt nhầm 0,3797](../../docs/RA_SOAT_NOP_NHAM_TASK2.md) đã được thay thế và bị loại khỏi so sánh.
 
-Chạy `python -m src.handoff` từ thư mục gốc để in đường dẫn trên chính máy đang dùng. [ZIP thử nghiệm cũ](02_THU_NGHIEM/V16_V14_V17.zip) chỉ chứa V16/V14/V17 của vòng trước. **Task 1 V17 nằm riêng ở dòng 1.** [ZIP khôi phục](01_TOT_NHAT/V15_V13_V16a.zip) dùng để chuyển máy. Chỉ tải lên đúng tệp `predictions.json` trong thư mục tương ứng. [Manifest](01_TOT_NHAT/manifest.json) lưu điểm, giờ nộp và SHA-256 của mốc 07:00.
+**Task 3** · Giữ [V18b](../../docs/TASK3_V18.md). Điểm tăng 0,0053 so với V18a và 0,0030 so với V16a. Không ghép lại 49 sửa đổi của V18a.
 
-Đề tính lượt mới nhất, kể cả tệp lỗi cũng tốn lượt. Giữ một lượt để khôi phục khi thử phiên bản mới. Chưa có thao tác nộp tự động.
+Chạy `python -m src.handoff` để xem đường dẫn từng tệp. [Bộ lúc 10:44](03_DA_NOP/2026-12-20_1044/manifest.json) lưu thời gian hai lượt mới và để trống giờ nộp lại Task 1 vì ảnh không có thông tin này. [Bộ dự phòng](01_TOT_NHAT/manifest.json) và [ZIP](01_TOT_NHAT/V15_V13_V18b.zip) ghép các mốc cao nhất trong các lượt đúng tệp. Chỉ tải lên `predictions.json` của task đã chọn. Lệnh kiểm tra không gửi bài.
 
-**Task 3 có 3 lượt theo người học.** Sau khi thử V18a, nếu trên 0,5252 thì có thể thử [V18ab](02_THU_NGHIEM/Task3_V18ab/predictions.json). Nếu bằng hoặc dưới mốc đó, phương án độc lập là [V18b](02_THU_NGHIEM/Task3_V18b/predictions.json). Chọn tối đa một bản ở lượt thứ hai. Giữ lượt cuối để khôi phục bản có điểm cao nhất nếu cần. [Chi tiết và kiểm tra tệp](../../docs/TASK3_V18.md).
-
-## Task 3 V16a
+## Task 3 V16a · Mốc 07:00
 
 V16a được đối chiếu theo trình tự bàn giao và tệp mở khi nhận ảnh 07:00. Ảnh không có tên tệp hay SHA-256. Từ V15b lên V16a, điểm tăng 0,0054 và hạng từ 2 lên 1. V16a bỏ 38 trích dẫn GCC ở cuối phản hồi mức 2, giữ nguyên chẩn đoán và nhãn. [Mã tạo tệp](../../src/experiments/task3_v16a.py) · [Bản lưu 07:00](03_DA_NOP/2026-12-20_0700/manifest.json).
 
@@ -198,3 +196,8 @@ Ghi mã bằng `Get-FileHash -Algorithm SHA256 -LiteralPath <đường-dẫn>`. 
 | 19/12 20:03 | Task 1 V15 | `1a077c1536b8` | Kiểm tra cận và lỗi C++ | Hạng 2 | 0,9180 / MAE 0,8323 | Giữ V15 |
 | 19/12 20:19 | Task 2 V12 | `2c0a28cbc85d` | Mảng/chuỗi | Hạng 1 | 0,3659 / 0,4906 | Lưu V12 |
 | 19/12 20:21 | Task 2 V13 | `e1bb446a533e` | Vòng lặp | Hạng 1 | 0,3718 / 0,4938 | Giữ V13 |
+| 20/12 07:00 | Task 3 V16a | `bebef59a37c9` | Bỏ trích dẫn GCC | Hạng 1 | 0,5252 | Lưu mốc |
+| 20/12 09:00 | Task 2 V14 | Theo ảnh | Vòng lặp Armstrong | Hạng 1 | 0,3706 / 0,4930 | Đã quay lại V13 |
+| 20/12 trước 10:42 | Task 3 V18a | `ac38bd8827bf` | 49 lời mức 2 | Hạng 1 | 0,5229 | Đã thay bằng V18b |
+| 20/12 10:42 | Task 3 V18b | `d59855d5380f` | 17 lời P1 | Hạng 1 | 0,5282 | Giữ V18b |
+| 20/12 10:44 | Task 2 V15 | `78c05e4e3894` | Thêm hai nhãn lặp | Hạng 1 | 0,3695 / 0,4922 | Dự phòng V13 |

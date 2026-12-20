@@ -1,6 +1,6 @@
 # Task 1 V17 · Kết quả public 0,9123
 
-**Người học xác nhận đã nộp lại [V15](../results/NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) sau [V17](../results/NOP_BAI/02_THU_NGHIEM/Task1_V17/predictions.json).** Giữ V15 với mốc public đã biết 0,9180. Chưa có ảnh sau lần khôi phục cuối. Ảnh V17 ghi 0,9123, giảm 0,0057, hạng 2 Task 1 và hạng 1/9 tổng.
+**Người học xác nhận đã nộp lại [V15](../results/NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) sau [V17](../results/NOP_BAI/02_THU_NGHIEM/Task1_V17/predictions.json).** Ảnh sau lượt Task 3 V18a xác nhận Task 1 đã trở về 0,9180. Ảnh V17 ghi 0,9123, giảm 0,0057, hạng 2 Task 1 và hạng 1/9 tổng.
 
 ## Vì sao cách sửa này không hiệu quả
 
