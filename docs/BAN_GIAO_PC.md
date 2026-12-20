@@ -1,6 +1,8 @@
-# Bàn giao cho máy khác · 20/12/2026 lúc 10:44
+# Bàn giao cho máy khác · 20/12/2026
 
-Trương Long đứng **1/9 public**, hạng trung bình 1,33. [Bảng lúc 10:44](../results/NOP_BAI/03_DA_NOP/2026-12-20_1044/manifest.json) dùng Task 1 V15 · 0,9180, Task 2 V15 · 0,3695 và Task 3 V18b · 0,5282. Bảng dưới chọn **điểm cao nhất từng task trong các lượt nộp đúng tệp**, nên dùng V13 ở Task 2. Người nộp xác nhận hai phiên bản mới. Mã băm tính trên máy. Hạng chính thức phụ thuộc private.
+**Task 3 V19 đạt 0,5221.** Người nộp đã xác nhận mức giảm 0,0061 so với [V18b](../results/NOP_BAI/01_TOT_NHAT/Task3_V18b_0.5282/predictions.json). Nếu V19 vẫn đang được tính điểm, ưu tiên khôi phục V18b khi có lượt. [Lịch sử V19](../results/NOP_BAI/03_DA_NOP/2026-12-20_Task3_V19/manifest.json).
+
+Trước lượt V19, Trương Long đứng **1/9 public**, hạng trung bình 1,33. [Bảng lúc 10:44](../results/NOP_BAI/03_DA_NOP/2026-12-20_1044/manifest.json) dùng Task 1 V15 · 0,9180, Task 2 V15 · 0,3695 và Task 3 V18b · 0,5282. Bảng dưới chọn **điểm cao nhất từng task trong các lượt nộp đúng tệp**, nên dùng V13 ở Task 2. Người nộp xác nhận hai phiên bản mới. Mã băm tính trên máy. Hạng chính thức phụ thuộc private.
 
 | Task | Mốc đã chấm | Hạng | Tệp cần giữ | Đầu SHA-256 |
 |---|---|---:|---|---|
@@ -19,7 +21,7 @@ cd deeplearning
 
 Với bản sao đã có, ở thư mục chứa README, kiểm tra nhánh và thay đổi local bằng `git status -sb`. Trên nhánh main chạy `git pull --ff-only origin main`. Nếu đang có sửa đổi riêng, lưu chúng trước hoặc dùng thư mục clone mới.
 
-**Chạy `python -m src.handoff`** từ thư mục gốc. Trên Windows có thể thay `python` bằng `py -3`, trên Linux bằng `python3`. Lệnh chỉ đọc, dùng Python 3.10 trở lên và thư viện chuẩn. Nó in đường dẫn tuyệt đối, kiểm tra 328 mã bài mỗi task, SHA-256, ZIP dự phòng, tài liệu, hai lượt mới V15 và V18b, các bản thử trước cùng tình trạng các tệp đầu vào chính. Không cần GPU, Ollama, dữ liệu lớp hoặc huấn luyện lại để lấy các kết quả đã nộp.
+**Chạy `python -m src.handoff`** từ thư mục gốc. Trên Windows có thể thay `python` bằng `py -3`, trên Linux bằng `python3`. Lệnh chỉ đọc, dùng Python 3.10 trở lên và thư viện chuẩn. Nó in đường dẫn tuyệt đối, kiểm tra 328 mã bài mỗi task, SHA-256, ZIP dự phòng, tài liệu, bản lưu V19, các tệp thử V18, V16, V20 theo thứ tự ba task cùng tình trạng các tệp đầu vào chính. Không cần GPU, Ollama, dữ liệu lớp hoặc huấn luyện lại để lấy các kết quả đã nộp.
 
 - [Manifest](../results/NOP_BAI/01_TOT_NHAT/manifest.json) xác định bộ dự phòng vì thư mục có cả bản cũ. [ZIP dự phòng](../results/NOP_BAI/01_TOT_NHAT/V15_V13_V18b.zip) dùng để lưu. Cổng chấm nhận một `predictions.json` đúng task.
 - [Gói tài liệu](BO_NOP.zip) gồm báo cáo 14 trang, model card một trang, PPTX có ghi chú và PDF slide. [Bảng đóng góp](DONG_GOP.docx) để nhóm điền, ký riêng. [Kịch bản 15 phút](CACH_TRINH_BAY_VI.md) và [hỏi đáp 10 phút](HOI_DAP.md) dùng để tập trình bày.
@@ -27,13 +29,15 @@ Với bản sao đã có, ở thư mục chứa README, kiểm tra nhánh và th
 
 ## Thứ tự ưu tiên nâng điểm
 
-[Kế hoạch 21/12](KE_HOACH_TOP_1.md) ưu tiên Task 1. Chỉ task này còn có thể cải thiện thứ hạng trực tiếp. Kiểm tra hạn mức trên cổng trước khi thử. [Tệp từng task](../results/NOP_BAI/README.md).
+[Kế hoạch 21/12](KE_HOACH_TOP_1.md) ưu tiên Task 1. Ở mốc 10:44, chỉ Task 1 còn có thể cải thiện thứ hạng trực tiếp. Chưa xác nhận hạng sau V19. Kiểm tra hạn mức trên cổng trước khi thử. [Tệp từng task](../results/NOP_BAI/README.md).
 
-### Task 3 · Giữ V18b
+### Task 3 · Khôi phục V18b nếu vẫn ở V19
 
 Lúc 10:42, V18b đạt 0,5282, dẫn 0,0084. Bản này chỉ sửa 17 lời mức 2 về đọc tệp P1 trên nền V16a. Bộ nhãn trên 328 bài được giữ nguyên.
 
 [So sánh tách nhóm](TASK3_V18.md) ghi V18a sửa 49 lời biên dịch và giảm 0,0023. Không ghép lại cả hai nhóm vào V18ab.
+
+[V20 chưa có điểm public](TASK3_V20.md). Tệp này được tạo từ V18b, giữ nguyên mọi nhãn và chỉ đổi sáu phản hồi mức 3 về loại trùng. Sáu bài P1 đã đổi ở V19 trở lại nguyên văn V18b. Có thể [mở tệp thử](../results/NOP_BAI/02_THU_NGHIEM/Task3_V20/predictions.json) mà không cần chạy lại. Chỉ cân nhắc thử khi còn lượt khôi phục.
 
 ### Task 1 · Xác minh câu tiên quyết và điểm từng phần
 

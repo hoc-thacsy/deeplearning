@@ -119,7 +119,7 @@ def deck(doc):
         "Đồ án cao học",
         "Chấm bài C++ và phản hồi tiếng Việt",
         40,
-        "Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày hay chương trình đã làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết. Lúc 10:44 ngày 20/12, Task 1 và Task 2 đều dùng phiên bản V15 của từng nhiệm vụ, Task 3 dùng V18b. Ba thứ hạng là 2, 1, 1, trung bình 1,33. Nhóm đã xem điểm để chọn cấu hình nên cần kiểm tra trên tập private độc lập.",
+        "Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày hay chương trình đã làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết. Lúc 10:44 ngày 20/12, Task 1 và Task 2 đều dùng phiên bản V15 của từng nhiệm vụ, Task 3 dùng V18b. Ba thứ hạng là 2, 1, 1, trung bình 1,33. Đây là ảnh tại một thời điểm. V13 là bản tốt nhất riêng cho Task 2. Sau mốc trên, Task 3 V19 giảm còn 0,5221. Chúng tôi chưa có thứ hạng mới hay kết quả private.",
         "Large Language Model     /     Đồ án nhóm     /     20.12.2026    /    Public 10:44",
         True,
     )
@@ -136,6 +136,8 @@ def deck(doc):
         x = 0.72 + 4.05 * j
         word(s, x, 4.68, 3.8, 0.85, v, 39, W, True)
         word(s, x, 5.63, 3.9, 0.6, title, 17, "D2E6EA")
+    word(s, 0.72, 6.27, 11.90, 0.45,
+         "Bảng lúc 10:44 ngày 20/12/2026   ·   Tốt nhất riêng Task 2 là V13 với 0,3718", 15, T, True)
     s = page(
         "Dữ liệu",
         "Bốn dạng đề chưa có mẫu gắn nhãn",
@@ -195,7 +197,7 @@ def deck(doc):
     takeaway(s, "Cả 124 bài nhiều câu đều ở mức 2. Nên thử nhiều mức trên cùng một bài.")
     s = page(
         "Thước đo",
-        "Bỏ sót nhãn hiếm làm Macro-F1 giảm gấp 23 lần",
+        "Macro-F1 nhạy với lỗi hiếm trong 32 bài mẫu",
         70,
         "Có 41 lượt nhãn trong 32 bài. Với cách tính F1 bằng 0 khi mẫu số bằng 0, nhãn ca biên vắng mặt khiến dự đoán đúng hết chỉ đạt Macro-F1 0,9. Giả lập xóa một lượt logic rồi lặp lại với lượt mảng duy nhất. Micro-F1 bằng nhau, nhưng mức giảm Macro-F1 là 0,00435 so với 0,10. Đây là phép đo theo mã cục bộ. Cần hỏi rõ quy ước máy chủ.",
         "Báo cáo tr. 4    /    Giả lập trên 32 mẫu thật, chia đều cho 10 lớp",
@@ -299,7 +301,7 @@ def deck(doc):
         "Task 1",
         "V15 giảm sai số tổng trên 328 bài public",
         70,
-        "QWK phạt bình phương chênh lệch điểm và điều chỉnh theo phân phối kỳ vọng. Chúng tôi kiểm tra phần lời giải đã đúng bằng các cặp đầu vào có quan hệ biết trước. Ví dụ thêm bản sao sau lần xuất hiện đầu không được làm đổi kết quả loại trùng. V15 thay đổi đúng một điểm trên 20 bài, gồm 10 bài ghép tên và 10 bài loại trùng. Có 15 bài tăng và 5 bài giảm. Đổi cặp seed, 17 quyết định lặp lại. Độ khớp logic và ca biên đều giảm nhẹ. Độ phức tạp tăng từ 89,02% lên 89,94%. Không có đáp án từng bài public nên nhóm đọc đồng thời QWK, MAE và từng chiều.",
+        "QWK phạt bình phương chênh lệch điểm và điều chỉnh theo phân phối kỳ vọng. Chúng tôi kiểm tra phần lời giải đã đúng bằng các cặp đầu vào có quan hệ biết trước. Ví dụ thêm bản sao sau lần xuất hiện đầu không được làm đổi kết quả loại trùng. V15 thay đổi đúng một điểm trên 20 bài, gồm 10 bài ghép tên và 10 bài loại trùng. Có 15 bài tăng và 5 bài giảm. Đổi cặp seed, 17 quyết định lặp lại. Độ khớp logic và ca biên đều giảm nhẹ. Độ phức tạp tăng từ 89,02% lên 89,94%. V16 và V17 đều giảm. Khi thử lại 110 bài đơn được V15 chấm từ 9 điểm, 92 bài khớp toàn bộ. V18 chỉ hạ điểm ca biên ở một bài bỏ số 0. Chưa có điểm public cho V18.",
         "Báo cáo tr. 8    /    Bốn mốc public ngày 19/12/2026",
     )
     rows(
@@ -331,7 +333,7 @@ def deck(doc):
         "Phân tích lỗi",
         "Tám bài bị chặn chiếm 88,2% sai số bình phương",
         80,
-        "Trong 15 bài danh sách, 3 bài không biên dịch, 4 bài qua P1 và 8 bài bị chặn. Hệ thống cho cả tám bài 1 điểm, năm bài có điểm tham chiếu cao hơn. Ba sai lệch lớn nhất là 5, 6 và 8. Thử khởi tạo biến đếm bằng 0 hoặc số dòng sẵn có trên ba tệp. Không bài nào chuyển từ sai sang đúng chỉ nhờ truyền sẵn số dòng. Ba bài vẫn gặp lỗi chuyển đổi số. Cần kiểm tra đầy đủ các trường của P1. Giảng viên cần xem lại những bất đồng này.",
+        "Trong 15 bài danh sách, 3 bài không biên dịch, 4 bài qua P1 và 8 bài bị chặn. Hệ thống cho cả tám bài 1 điểm, năm bài có điểm tham chiếu cao hơn. Ba sai lệch lớn nhất là 5, 6 và 8. Thử khởi tạo biến đếm bằng 0 hoặc số dòng sẵn có trên ba tệp. Không bài nào chuyển từ sai sang đúng chỉ nhờ truyền sẵn số dòng. Ba bài vẫn gặp lỗi chuyển đổi số. Trên public, trong 21 bài qua P1, chỉ chín bài khớp đủ trường ở mọi cấu hình. Ba bài khác chỉ khớp khi truyền sẵn số dòng. Giảng viên cần xác nhận cách gọi hàm trước khi nhóm đổi luật.",
         "Báo cáo tr. 11    /    Task 1 V15, toàn bộ 32 bài có nhãn",
     )
     word(s, 0.71, 1.95, 7.0, 1.08, "127 / 144", 50, G, True)
@@ -365,7 +367,7 @@ def deck(doc):
         "Task 2",
         "Thêm hai nhãn vòng lặp làm giảm điểm public",
         65,
-        "V12 và V13 xuất phát từ V11. Chỉ V13 tăng điểm, nhờ thêm một nhãn vòng lặp ở bài lọc trùng. Từ V13, nhóm thử riêng V14 với số Armstrong và V15 với hai lỗi vòng lặp. Hai lỗi ở V15 có bằng chứng chạy chương trình. Trên dữ liệu tổng hợp, Macro-F1 tăng 0,00566 nhờ bốn biến thể cùng gốc. Trên public, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. Điểm 0,3797 từ lượt nộp nhầm tệp Task 3 đã được loại khỏi thí nghiệm. V13 là mốc tốt nhất của Task 2.",
+        "V12 và V13 xuất phát từ V11. Chỉ V13 tăng điểm, nhờ thêm một nhãn vòng lặp ở bài lọc trùng. Từ V13, nhóm thử riêng V14 với số Armstrong và V15 với hai lỗi vòng lặp. Hai lỗi ở V15 có bằng chứng chạy chương trình. Trên dữ liệu tổng hợp, Macro-F1 tăng 0,00566 nhờ bốn biến thể cùng gốc. Trên public, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. Điểm 0,3797 từ lượt nộp nhầm tệp Task 3 đã được loại khỏi thí nghiệm. V13 là mốc tốt nhất. V16 chỉ thử lọc nhãn logic trên nền V13. Trong 13 lần xóa nhãn trên bài mô phỏng có ba lần xóa nhầm. Trên mẫu thật, dự đoán giữ nguyên.",
         "Báo cáo tr. 9    /    Macro-F1, 439 bài tổng hợp và 328 bài public",
     )
     rows(s,["Bản","Thay đổi","Tổng hợp","Public","So với mốc*"],
@@ -373,25 +375,26 @@ def deck(doc):
           ["V12","Mảng / chuỗi","0,65731","0,3659","−0,0006"],
           ["V13","Một nhãn lặp","0,65769","0,3718","+0,0053"],
           ["V14","Số Armstrong","0,65769","0,3706","−0,0012"],
-          ["V15","Hai nhãn lặp","0,66335","0,3695","−0,0023"]],
-         [1.65,3.46,2.21,2.16,2.42],1.86,0.52,(3,),17)
-    word(s,0.73,5.10,11.8,0.45,"* V12 và V13 so với V11. V14 và V15 so với V13. Chênh lệch tính trên public.",15,M)
+          ["V15","Hai nhãn lặp","0,66335","0,3695","−0,0023"],
+          ["V16","Lọc nhãn logic","0,65841","Chưa chấm","—"]],
+         [1.65,3.46,2.21,2.16,2.42],1.81,0.49,(3,),17)
+    word(s,0.73,5.36,11.8,0.45,"* Chênh lệch public so với V11 cho V12 và V13, so với V13 cho V14 và V15.",15,M)
 
-    takeaway(s, "V13 đạt 0,3718. V15 giữ hạng 1 theo Macro-F1 dù cả hai chỉ số đều giảm.")
+    takeaway(s, "V13 dẫn đầu các bản Task 2. Bốn ca cải thiện ở V15 đều có cùng chương trình gốc.")
     s = page(
         "Task 3",
         "Cùng một lỗi, ba mức trợ giúp",
         70,
-        "Quay lại dãy 0, 32, 0. Đây là ví dụ tự tạo. Mức 1 chỉ báo có vấn đề. Mức 2 chỉ ra vị trí và nguyên nhân nhưng không đưa mã sửa. Mức 3 giúp người học truy vết. Từ V16a, nhóm thử hai thay đổi độc lập ở mức 2. V18a sửa 49 nhận xét biên dịch, giảm 0,0023. V18b giữ phần biên dịch và sửa 17 nhận xét đọc tệp P1. Điểm tăng 0,0030 dù nhãn của cả 328 bài giữ nguyên. Cần chấm mù để biết phần giải thích nào giúp người học.",
+        "Hai dãy có cùng hai giá trị phân biệt nhưng vị trí lặp khác nhau. Đây là ví dụ minh họa tự tạo. Ở mức 1, chỉ cần nhắc người học kiểm tra lại. Mức 2 mô tả điều kiện làm lộ lỗi. Mức 3 đưa cách đối chiếu hai dãy để người học tự tìm ra nguyên nhân. V20 dùng kiểu đối chiếu này cho hai bài chỉ loại được số trùng liền kề. Bốn bài khác có dấu hiệu khác, ví dụ đếm đúng nhưng bỏ phần tử đầu. Cả sáu nhận xét thay đổi đều ở mức 3. Nhóm giữ nguyên mọi nhãn và không đưa mã sửa.",
         "Báo cáo tr. 10    /    Ví dụ minh họa, ba mức được yêu cầu trên public",
     )
     for j, (v, example) in enumerate(
         [
             ("115 bài", "Có ca thử chưa đạt. Em kiểm tra lại bài nhé."),
-            ("163 bài", "Ở bước lọc trùng, giá trị 0 đầu tiên đã bị xem như một phần tử lặp."),
+            ("163 bài", "Bước lọc trùng còn giữ hai giá trị giống nhau khi có phần tử khác xen giữa."),
             (
                 "50 bài",
-                "Thử theo dõi trạng thái đánh dấu với dãy 0, 32, 0. Giá trị chưa gặp và số 0 có bị biểu diễn giống nhau không?",
+                "Em thử hai dãy 7, 7, 6 và 7, 6, 7. Khi xét số 7 thứ hai, chương trình đã so sánh với những phần tử nào?",
             ),
         ]
     ):
@@ -400,44 +403,33 @@ def deck(doc):
         word(s, 0.72, y + 0.52, 2.1, 0.44, v, 16, M)
         box(s, 2.51, y + 0.03, 0.032, 0.9, G)
         word(s, 2.87, y - 0.06, 9.64, 1.11, example, 19, N)
-    takeaway(s, "V18b chỉ sửa 17 nhận xét P1. Điểm tăng từ 0,5252 lên 0,5282 với cùng bộ nhãn.")
+    takeaway(s, "V20 sửa sáu nhận xét mức 3 từ V18b. Cả 328 bộ nhãn được giữ nguyên.")
     s = page(
         "Đánh giá phản hồi",
-        "Đảo thứ tự làm thay đổi phần lớn lựa chọn",
+        "Đổi lời nhận xét có thể làm điểm giảm",
         65,
-        "Trong 70 cặp có sửa nhận xét, Qwen2.5 7B đánh giá mù ở hai thứ tự. Chỉ có 12 cặp nhất quán về chẩn đoán và 18 cặp nhất quán về sư phạm, tính cả hòa. Khi chấm riêng từng văn bản, V15b cao hơn ở 7 bài, bằng ở 60 và thấp hơn ở 3. So sánh này chỉ xét V13 với V15b. Điểm public tăng 0,0084 ở bước đó. Muốn kiểm tra tính hữu ích, cần hai giảng viên duyệt độc lập theo mức và mã nguyên nhân.",
-        "Báo cáo tr. 10 và 12    /    Qwen2.5 7B, hai thứ tự, nhiệt độ 0",
+        "V18a và V18b được thử riêng từ V16a. Ở V18b, nhóm sửa 17 lời về câu đọc tệp và đạt 0,5282. Khi cụ thể hóa thêm sáu lời ở V19, điểm giảm 0,0061. Người nộp xác nhận điểm tổng. Chưa biết câu nào bị trừ. V20 quay lại V18b và thử trên 31 chương trình loại trùng. Cả mười đối chứng đúng kỳ vọng, nhưng thiếu mẫu thật cho dạng này. Trong một đánh giá trước, khi đảo thứ tự hai phiên bản, Qwen đổi đánh giá sư phạm ở 52 trong 70 cặp. Vì vậy cần hai người chấm độc lập và đảo thứ tự trình bày.",
+        "Báo cáo tr. 10 và 12    /    Điểm public Task 3 trên 328 bài",
     )
-    for j, (v, a, b) in enumerate([("Chẩn đoán", 12, 58), ("Sư phạm", 18, 52)]):
-        y = 2.05 + j * 0.98
-        word(s, 0.72, y, 2.28, 0.62, v, 19, N, True)
-        x = 3.07
-        for k, fill in [(a, G), (b, "CFDEEA")]:
-            width = 9.5 * k / 70
-            box(s, x, y, width, 0.62, fill)
-            word(s, x, y, width, 0.62, str(k), 16, W if fill != "CFDEEA" else N, True, "center")
-            x += width
-    for j, (label, fill) in enumerate([("Nhất quán", G), ("Đổi kết luận", "CFDEEA")]):
-        x = 3.08 + j * 2.88
-        box(s, x, 4.12, 0.22, 0.22, fill)
-        word(s, x + 0.31, 3.98, 3.3, 0.48, label, 16, M)
-    word(
+    rows(
         s,
-        0.72,
-        4.99,
-        11.9,
-        0.6,
-        "F1 nhãn mẫu tăng từ 0,7542 lên 0,8146 ở V15b và giữ nguyên đến V18b.",
-        18,
-        N,
-        True,
+        ["Bản", "So với", "Thay đổi văn bản", "Public", "Chênh lệch"],
+        [
+            ["V15b", "—", "Mốc so sánh", "0,5198", "—"],
+            ["V16a", "V15b", "Bỏ 38 trích dẫn GCC", "0,5252", "+0,0054"],
+            ["V18a", "V16a", "49 lời về biên dịch", "0,5229", "−0,0023"],
+            ["V18b", "V16a", "17 lời về đọc tệp P1", "0,5282", "+0,0030"],
+            ["V19", "V18b", "6 lời mức 2 về P1", "0,5221", "−0,0061"],
+            ["V20", "V18b", "6 lời mức 3 về loại trùng", "Chưa chấm", "—"],
+        ],
+        [1.58, 1.65, 4.47, 2.08, 2.12], 1.85, 0.55, (4,), 17,
     )
-    takeaway(s, "Cần người chấm độc lập để đánh giá đúng nguyên nhân và mức trợ giúp.")
+    takeaway(s, "V20 chưa có điểm public. Cần chấm mù sáu cặp để đánh giá ích lợi cho người học.")
     s = page(
         "Chi phí",
         "Tách chi phí huấn luyện và tái lập từ cache",
         55,
-        "Ba hàng đầu là nhật ký của máy RTX 2060 6 GiB. Hàng cuối là lần tính lại trên máy i5-14400, có sẵn kết quả trước và các phiên bản nền. Chi phí API cho huấn luyện và suy luận cục bộ bằng 0, còn điện, công xây ca thử và kiểm duyệt chưa đo. Không có adapter LoRA gốc trong kho để xác nhận lại phép đo lịch sử. Với bài mới, cần tính thêm chi phí tạo bằng chứng.",
+        "Ba hàng đầu là nhật ký của máy RTX 2060 6 GiB. Hai hàng cuối đo trên i5-14400. Tái lập bộ lúc 7 giờ cần kết quả có sẵn. Riêng V20 được tạo từ V18b với 31 bài và 10 chương trình đối chứng. Ba lần chạy cho cùng mã băm, trung vị 9,44 giây. Chi phí API cho huấn luyện và suy luận cục bộ bằng 0, còn điện, công xây ca thử và kiểm duyệt chưa đo. Không có adapter LoRA gốc trong kho để xác nhận lại phép đo lịch sử. Với bài mới, cần tính thêm chi phí tạo bằng chứng.",
         "Báo cáo tr. 13    /    Thời gian từng công đoạn, hai cấu hình máy",
     )
     rows(
@@ -448,18 +440,20 @@ def deck(doc):
             ["Huấn luyện LoRA", "3 vòng", "393,7", "Đỉnh 2.372 MiB"],
             ["Suy luận LoRA", "360 bài", "19,33", "Đã nạp mô hình"],
             ["Tái lập bộ 07:00", "328 bài", "65,13", "CPU, đã có cache"],
+            ["Tạo Task 3 V20", "31 bài + 10 đối chứng", "9,44", "Trung vị từ 3 lần"],
         ],
-        [3.89, 2.66, 1.87, 3.48],
-        2,
-        0.70,
-        (4,),
+        [3.35, 3.52, 1.62, 3.41],
+        1.90,
+        0.62,
+        (5,),
+        17,
     )
     takeaway(s, "Chưa đo thời gian xử lý trọn quy trình khi nhận một bài hoàn toàn mới.")
     s = page(
         "Kết luận",
         "Giảng viên giữ quyền quyết định điểm",
         45,
-        "Nhóm đề xuất dùng kết quả để hỗ trợ giảng viên. Hai nhánh chẩn đoán khác nhau ở 68 trong 328 bài ở lượt mới nhất. Nên duyệt các bất đồng và kiểm tra ngẫu nhiên cả những bài đồng thuận. Task 1 V16 và V17 đều giảm so với V15. Thử nghiệm tiếp theo cần kiểm tra giao diện đọc tệp và các trường dữ liệu lồng nhau. Nhóm chưa có điểm private. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.",
+        "Nhóm đề xuất dùng kết quả để hỗ trợ giảng viên. Hai nhánh chẩn đoán khác nhau ở 68 trong 328 bài lúc 10 giờ 44. Khi dùng bản tốt nhất từng task, con số là 66. Nên duyệt các bất đồng và kiểm tra ngẫu nhiên cả những bài đồng thuận. Task 1 V16 và V17 đều giảm so với V15. Thử nghiệm tiếp theo cần kiểm tra giao diện đọc tệp và các trường dữ liệu lồng nhau. Nhóm chưa có điểm private. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.",
         "Báo cáo tr. 14 và thẻ mô hình    /    Thảo luận 10 phút",
         True,
     )
@@ -480,7 +474,7 @@ def deck(doc):
         5.61,
         11.89,
         0.81,
-        "Hạng public 1/9   ·   Trung bình 1,33   ·   Chưa có kết quả private",
+        "Lúc 10:44 ngày 20/12   ·   Hạng 1/9   ·   Trung bình 1,33   ·   Chưa có điểm private",
         21,
         T,
         True,

@@ -1,0 +1,30 @@
+{
+  "base": "Task3_V18b",
+  "base_sha256": "d59855d5380f889b7e43955f6163b54e29197a7a9608b7482e0d56b21d96bb14",
+  "sha256": "2c976ff7276e8a999068910c47f9cb812d2a12691e61effdb92d5ffd533d93c6",
+  "rows": 328,
+  "public_score": null,
+  "changed": 6,
+  "rules": {
+    "first_only": 1,
+    "adjacent_only": 2,
+    "glued_raw": 1,
+    "count_then_drop_first": 1,
+    "zero_stream": 1
+  },
+  "changed_labels": 0,
+  "level": 3,
+  "kind": "uniq",
+  "programs_tested": 31,
+  "real_sample_coverage": 0,
+  "controls": 10,
+  "primary_cases": 12,
+  "additional_cases": 24,
+  "seed": 201226,
+  "gcc": "15.2.0",
+  "flags": [
+    "-O0",
+    "-O2"
+  ],
+  "sanitizer": "undefined"
+}

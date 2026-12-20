@@ -2,9 +2,28 @@
 
 [Máy mới và kế hoạch cải tiến](BAN_GIAO_PC.md) · Chạy `python -m src.handoff` để tìm đúng tệp local.
 
-## Hai lượt mới lúc 10:42 và 10:44 ngày 20/12
+## Kiểm tra kết quả và báo cáo sau lượt V19
 
-Chạy `python -m src.handoff` để kiểm tra bộ trên cổng V15/V15/V18b và bộ điểm cao nhất từng task V15/V13/V18b. [Task 2 V15](TASK2_V15.md) có bước tái lập riêng trong Docker. [Task 3 V18b](TASK3_V18.md) dùng V16a làm đầu vào và giữ nguyên nhãn. Dùng hai lệnh sau để xác minh các tệp đã tạo.
+Trên bản sao Git mới, chạy các lệnh sau từ gốc dự án với Python 3.10 trở lên. Các kiểm tra này đọc tệp đã lưu và chạy được khi chưa có dữ liệu lớp.
+
+```bash
+python -m src.handoff
+python -m unittest -q tests.test_course_delivery tests.test_reader_trials tests.test_task3_v20
+```
+
+[Đối chứng ba nhiệm vụ](DOI_CHUNG_3_TASK_20_12.md) ghi các thay đổi và kết quả public đã xác nhận. [V20](TASK3_V20.md) được tạo từ Task 3 V18b. Mã băm của tệp phát hành bắt đầu bằng `2c976ff7276e`. Để đo lại thời gian ở trang 13, dùng Linux có dữ liệu mẫu và public của lớp, GPU không bắt buộc. Chuẩn bị môi trường như mục tái lập 07:00, sau đó chạy lệnh dưới đây. Lệnh ghi lại tệp V20. Lưu riêng thay đổi thử nghiệm của bạn trước khi chạy.
+
+```bash
+python -m timeit -r 3 -n 1 -v -s "import subprocess, sys" "subprocess.run([sys.executable, '-m', 'src.experiments.task3_v20', '--build'], check=True)"
+```
+
+Dùng trung vị ba lần trong dòng `raw times`. Khi lập báo cáo, thời gian thực đo bằng `perf_counter` cho từng tiến trình là 9,440 giây, 9,299 giây và 9,481 giây trên Core i5-14400, Python 3.12.14, GCC 15.2.0, bốn luồng chạy thử. Thời gian bao gồm khởi động, đối chứng, biên dịch, chạy cách ly, tạo và xác minh tệp. Đầu vào là dự đoán V18b có sẵn.
+
+Để xuất lại báo cáo, sửa [bản thảo](BAO_CAO_VI.md), [thẻ mô hình](MODEL_CARD_VI.md) hoặc [nội dung slide và lời trình bày](../src/presentation.py), rồi chạy `python -m src.render` trên Linux có Lato, LibreOffice và các thư viện tạo tài liệu. Lệnh cập nhật [gói ZIP](BO_NOP.zip). Tệp đóng góp hiện có được giữ nguyên và để ngoài gói.
+
+## Mốc lịch sử lúc 10:42 và 10:44 ngày 20/12
+
+Chạy `python -m src.handoff` để kiểm tra bộ lúc 10:44 trước V19 gồm V15/V15/V18b và bộ điểm cao nhất từng task V15/V13/V18b. [Task 2 V15](TASK2_V15.md) có bước tái lập riêng trong Docker. [Task 3 V18b](TASK3_V18.md) dùng V16a làm đầu vào và giữ nguyên nhãn. Dùng hai lệnh sau để xác minh các tệp đã tạo.
 
 ```bash
 python -m src.experiments.task2_v15

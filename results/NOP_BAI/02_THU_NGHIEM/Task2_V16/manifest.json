@@ -1,0 +1,94 @@
+{
+  "sample": {
+    "rows": 32,
+    "changed": 0,
+    "by_kind": {},
+    "sensitivity": {
+      "0.1": 0,
+      "0.15": 0,
+      "0.2": 0
+    },
+    "removed_true": 0,
+    "gcc11": {
+      "V13": {
+        "macro": 0.77674,
+        "micro": 0.85057,
+        "exact": 22
+      },
+      "V16": {
+        "macro": 0.77674,
+        "micro": 0.85057,
+        "exact": 22
+      }
+    },
+    "gcc15": {
+      "V13": {
+        "macro": 0.7134,
+        "micro": 0.82759,
+        "exact": 21
+      },
+      "V16": {
+        "macro": 0.7134,
+        "micro": 0.82759,
+        "exact": 21
+      }
+    }
+  },
+  "synthetic": {
+    "rows": 439,
+    "changed": 13,
+    "by_kind": {
+      "arm": 5,
+      "name": 3,
+      "list": 1,
+      "tree": 4
+    },
+    "sensitivity": {
+      "0.1": 12,
+      "0.15": 13,
+      "0.2": 14
+    },
+    "removed_true": 3,
+    "gcc11": {
+      "V13": {
+        "macro": 0.65769,
+        "micro": 0.74948,
+        "exact": 191
+      },
+      "V16": {
+        "macro": 0.65841,
+        "micro": 0.7521,
+        "exact": 193
+      }
+    },
+    "gcc15": {
+      "V13": {
+        "macro": 0.6417,
+        "micro": 0.73582,
+        "exact": 179
+      },
+      "V16": {
+        "macro": 0.64239,
+        "micro": 0.73831,
+        "exact": 181
+      }
+    }
+  },
+  "public": {
+    "rows": 328,
+    "changed": 2,
+    "by_kind": {
+      "uniq": 1,
+      "tree": 1
+    },
+    "sensitivity": {
+      "0.1": 1,
+      "0.15": 2,
+      "0.2": 2
+    }
+  },
+  "loss_bound": "2/585",
+  "base_sha256": "e1bb446a533e11d9b45225a79c592a5380f0e43999f8be8741c4407b9c81ca62",
+  "public_score": null,
+  "sha256": "a7d9106f1a65894b5df1fe1c9a9b81f8d305f6e5afe2f42e93285b372d0d9209"
+}

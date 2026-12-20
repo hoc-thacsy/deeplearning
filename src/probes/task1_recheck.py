@@ -1,10 +1,8 @@
 """Recheck P1 independently of downstream questions. Run inside Linux/bwrap."""
-import contextlib
 import csv
 import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 
 from src.experiments.audit_v11_policy import MODES, fields, match, status
@@ -15,7 +13,7 @@ from src.paths import RELEASE, RUNS, SAMPLE
 from src.probes.probe_cpp import sandbox
 from src.probes.synthetic_data_generator import SEEDS
 from src.probes.task1_v10 import compile_driver, csv_driver, prefix
-from src.quickcheck import load, read, require
+from src.quickcheck import read, require
 
 
 def variants(kind, path):
@@ -62,7 +60,7 @@ def classify(targets, kind, rc, raw, names_only):
     return [ordered, result]
 
 
-def exercise(job):
+def exercise(job, *, make_driver=driver):
     key, kind, source, path, group, p2 = job
     record = dict(kind=kind, group=group, p2=p2, runs={})
     with TemporaryDirectory(dir="/tmp") as temp:
@@ -70,7 +68,7 @@ def exercise(job):
         for mode in MODES:
             results = record["runs"][mode] = {}
             for narrow in (False, True):
-                if compile_driver(folder, driver(kind, source, narrow), mode):
+                if compile_driver(folder, make_driver(kind, source, narrow), mode):
                     break
             else:
                 continue
@@ -84,12 +82,24 @@ def exercise(job):
     return key, record
 
 
+def grading_inputs(folder):
+    """Read Task 1 only, even on the labelled split."""
+    table = read(folder / "task1_grading.json")
+    rows = {r["sample_id"]: r["input"] for r in table["samples"]}
+    require(len(rows) == len(table["samples"]) == table["n_samples"], "Invalid grading IDs")
+    exams = {e["exam_id"]: e for e in read(folder / "exams.json")["exams"]}
+    for key, inp in rows.items():
+        exam = exams[inp["exam_id"]]
+        require(exam["exam_type"] == inp["exam_type"], "Mismatched assignment")
+        path = (folder / inp["code_file"]).resolve()
+        require(path.is_relative_to((folder / "submissions").resolve()) and path.suffix == ".cpp",
+                "Invalid program path")
+        yield key, exam, path.read_text(encoding="utf-8-sig")
+
+
 def jobs():
     for label, folder in (("sample", SAMPLE), ("public", RELEASE)):
-        with contextlib.redirect_stdout(sys.stderr):
-            exams, _, _, tables, sources = load(folder)
-        for key, source in sources.items():
-            exam = exams[tables[0][key]["input"]["exam_id"]]
+        for key, exam, source in grading_inputs(folder):
             kind = KINDS[exam["exam_id"]]
             if kind not in ("list", "battle", "tree"):
                 continue
@@ -102,7 +112,7 @@ def jobs():
             p2 = all(p["parts"].get("2") == "ok" for p in probes)
             yield key, kind, source, csv_for(exam), group, p2
         if label == "public":
-            for exam in exams.values():
+            for exam in read(folder / "exams.json")["exams"]:
                 kind = KINDS[exam["exam_id"]]
                 if kind in ("list", "battle", "tree"):
                     for sid, source in SEEDS[kind].items():

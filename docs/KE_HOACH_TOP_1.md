@@ -2,13 +2,19 @@
 
 [Ảnh lúc 10:44 ngày 20/12](../results/BANG_XEP_HANG_3_TASK.md) ghi **hạng 1/9 public**. Hạng trung bình 1,33 so với 2,67 của hạng nhì. Chỉ Task 1 có thể nâng hạng trung bình lên 1,00 nếu các kết quả khác giữ nguyên. Tập private quyết định hạng chính thức.
 
-| Task | Kết quả hiện tại | Mục tiêu và hành động |
+| Task | Kết quả đã ghi nhận | Mục tiêu và hành động |
 |---|---|---|
 | 1 | V15 · 0,9180 · hạng 2 | Cần vượt 0,9286. Nhắm ít nhất 0,9287 trên bảng hiển thị. Giữ V15 làm đối chứng. |
 | 2 | V15 · 0,3695 · hạng 1 | Nếu hạn mức cho phép, khôi phục [V13 · 0,3718](../results/NOP_BAI/01_TOT_NHAT/Task2_V13_0.3718/predictions.json). Khoảng cách với 0,3630 tăng từ 0,0065 lên 0,0088. |
-| 3 | V18b · 0,5282 · hạng 1 | Giữ [V18b](../results/NOP_BAI/01_TOT_NHAT/Task3_V18b_0.5282/predictions.json). Đang hơn 0,5198 đúng 0,0084. |
+| 3 | V19 · 0,5221 · chưa rõ hạng | Ưu tiên khôi phục [V18b](../results/NOP_BAI/01_TOT_NHAT/Task3_V18b_0.5282/predictions.json). V18b từng đạt 0,5282. |
 
-## Buổi sáng · Kiểm chứng trước khi chọn tệp Task 1
+## Kết quả kiểm chứng ngày 20/12
+
+[Đối chứng mới của cả ba task](DOI_CHUNG_3_TASK_20_12.md) đã tách nguyên nhân ở sáu bài P1, kiểm tra biến đếm và chạy các ca biên. Giữ Task 1 V15. Task 3 V19 giảm 0,0061. Nếu chỉ còn một lượt chung và vẫn ở V19, ưu tiên khôi phục V18b. Sau đó mới khôi phục Task 2 V13 nếu vẫn ở V15.
+
+[Task 3 V20](TASK3_V20.md) thử sửa sáu chẩn đoán Level 3 về loại trùng trên nền V18b. Chưa có điểm public. Chỉ cân nhắc khi có cả lượt thử và lượt khôi phục.
+
+## Kế hoạch ban đầu · Kiểm chứng trước khi chọn tệp Task 1
 
 1. Đọc lại [V16 và V17](TASK1_SAU_V16.md). QWK giảm 0,0012 và 0,0057. Sáu thay đổi về treo và thiếu giá trị trả về làm tăng ít nhất 44 đơn vị sai số bình phương khi xét chung theo giả định trong phân tích. Không áp dụng lại các mức trừ đó. Không giảm đồng loạt chỉ vì các bản GCC cho kết quả khác nhau.
 2. **Đo sai lệch ở P1 trước.** Tám bài bị chặn trong mẫu chiếm 127/144 đơn vị sai số bình phương. Trong lần kiểm sâu mới nhất, 21 bài public qua P1 theo bộ gọi cũ gồm 9 bài đúng đủ trường ở mọi cấu hình, 3 bài chỉ đúng ở một số cấu hình và 9 bài chưa khớp đủ. Xem trước 3 bài nhạy với cấu hình và 6/40 bài bị chặn mà bộ thử chưa gọi được. Chưa đủ căn cứ sửa điểm đồng loạt. Đối chiếu chữ ký, quy ước biến đếm, ngày tháng và danh sách lồng bằng bộ gọi chính thức nếu có. So với một bộ gọi độc lập trên tệp gốc, đảo thứ tự và rút gọn. Ghi riêng lỗi bộ gọi, lỗi dữ liệu và lỗi chương trình. Giữ ràng buộc P1 sai thì không tính phần phụ thuộc.
@@ -19,7 +25,7 @@
 
 Chạy `python -m src.handoff` và kiểm tra lịch sử, điểm đối thủ, số lượt và thời gian còn lại. [Đề](../data/debai.md#L73) ghi 2 lượt/ngày/nhóm. Ảnh chưa cho biết hạn mức mới hay cách phân bổ. Không nộp thử để kiểm tra hạn mức.
 
-- **Nếu dùng chung hai lượt và có ứng viên Task 1 đủ bằng chứng**, dành một lượt thử và một lượt khôi phục [V15](../results/NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) nếu điểm giảm. Nếu không có ứng viên, ưu tiên khôi phục Task 2 V13. Có thể giữ lượt chưa dùng.
+- **Nếu dùng chung hai lượt và có ứng viên Task 1 đủ bằng chứng**, dành một lượt thử và một lượt khôi phục [V15](../results/NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) nếu điểm giảm. Sau khi đã khôi phục Task 3, nếu không có ứng viên thì ưu tiên khôi phục Task 2 V13. Có thể giữ lượt chưa dùng.
 - **Nếu lượt riêng từng task**, khôi phục Task 2 V13 khi được phép và giữ hai lượt Task 1 cho thử nghiệm có đối chứng. Không tính lượt nhầm 0,3797 vào thành tích. Nếu chưa báo sự cố, xem [bản ghi](RA_SOAT_NOP_NHAM_TASK2.md).
 - **Task 3** đã tăng 0,0030 nhờ 17 lời P1. Không nộp V18ab. Nếu cần nghiên cứu tiếp, chấm mù cặp nhận xét V16a và V18b theo từng loại lỗi, đảo thứ tự trình bày, giữ nhãn cố định. Chỉ thử nhóm mới khi có bằng chứng độc lập và lượt khôi phục.
 

@@ -1,0 +1,14 @@
+{
+  "Task3_V19": {
+    "file": "Task3_V19_0.5221/predictions.json",
+    "public_score": 0.5221,
+    "rank": null,
+    "sha256": "9ae85e7211064ce98505eaaa0d06308bd4c8a4459e10fe7faaf27372a117e5ad",
+    "rows": 328,
+    "submitted_at": null,
+    "reported_on": "2026-12-20",
+    "score_source": "user_confirmation",
+    "version_source": "user_confirmation",
+    "sha256_source": "local_file"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "rows": 328,
+  "changed": 1,
+  "sample": {
+    "qwk": 0.8375,
+    "mae": 0.8125,
+    "abs>=3": 4,
+    "sse": 144,
+    "blocked_n": 8,
+    "blocked_sse": 127
+  },
+  "public_p1": {
+    "public_blocked_no_full_match": 34,
+    "public_blocked_unavailable": 6,
+    "public_pass_full": 9,
+    "public_pass_no_full_match": 9,
+    "public_pass_depends_on_count": 3
+  },
+  "public_boundary": {
+    "arm": {
+      "strict_match": 37,
+      "check": 5
+    },
+    "name": {
+      "strict_match": 31,
+      "check": 3
+    },
+    "uniq": {
+      "check": 10,
+      "strict_match": 24
+    }
+  },
+  "public_zero": {
+    "pass": 27,
+    "other": 4,
+    "zero_only": 2,
+    "unstable": 1
+  },
+  "qwk_upper_approx": 0.9201175902482821,
+  "count_sensitivity_upper_approx": {
+    "1": 0.9218133955133075,
+    "2": 0.9249879731940751,
+    "3": 0.9275669688710385
+  },
+  "recommendation": "hold",
+  "public_score": null,
+  "base": "Task1_V15",
+  "base_sha256": "1a077c1536b8f5f3478c2e7f7cad7465c1741b642d907ff861742074f86f5759",
+  "sha256": "6258c7f8f331813c3d5ef06e4d0ae5022db6975e1a069a956c6bc331bb45bf57"
+}

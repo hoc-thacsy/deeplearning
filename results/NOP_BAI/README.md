@@ -1,8 +1,10 @@
 # Tệp đang được chấm và tệp dự phòng
 
-**Ngày 20/12/2026 lúc 10:44** · Hạng tổng 1/9 public, hạng trung bình 1,33. [Bảng điểm](../BANG_XEP_HANG_3_TASK.md) · [Kế hoạch 21/12](../../docs/KE_HOACH_TOP_1.md) · [Bàn giao](../../docs/BAN_GIAO_PC.md).
+**Task 3 sau lượt V19** · [Bản đã nộp](03_DA_NOP/2026-12-20_Task3_V19/manifest.json) đạt 0,5221. Nếu cổng vẫn hiển thị điểm này và còn lượt, nộp lại [Task3_V18b · 0,5282](01_TOT_NHAT/Task3_V18b_0.5282/predictions.json). Chưa xác nhận đã khôi phục.
 
-| Task | Tệp trên cổng theo xác nhận | Bản có điểm cao nhất từng task | SHA-256 bản tốt nhất |
+**Bảng trước V19 ngày 20/12/2026 lúc 10:44** · Hạng tổng 1/9 public, hạng trung bình 1,33. [Bảng điểm](../BANG_XEP_HANG_3_TASK.md) · [Kế hoạch 21/12](../../docs/KE_HOACH_TOP_1.md) · [Bàn giao](../../docs/BAN_GIAO_PC.md).
+
+| Task | Tệp tại mốc 10:44 trước V19 | Bản có điểm cao nhất từng task | SHA-256 bản tốt nhất |
 |---|---|---|---|
 | 1 | [V15 · 0,9180](03_DA_NOP/2026-12-20_1044/Task1_V15_0.9180/predictions.json) | [V15 · 0,9180](01_TOT_NHAT/Task1_V15_0.9180/predictions.json) | `1a077c1536b8` |
 | 2 | [V15 · 0,3695](03_DA_NOP/2026-12-20_1044/Task2_V15_0.3695/predictions.json) | [V13 · 0,3718](01_TOT_NHAT/Task2_V13_0.3718/predictions.json) | `e1bb446a533e` |
@@ -10,7 +12,9 @@
 
 **Task 2** · [V15](../../docs/TASK2_V15.md) có đầu SHA-256 `78c05e4e3894`. So với V13, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. Nếu cần khôi phục, chỉ dùng Task2_V13. [Lượt nhầm 0,3797](../../docs/RA_SOAT_NOP_NHAM_TASK2.md) đã được thay thế và bị loại khỏi so sánh.
 
-**Task 3** · Giữ [V18b](../../docs/TASK3_V18.md). Điểm tăng 0,0053 so với V18a và 0,0030 so với V16a. Không ghép lại 49 sửa đổi của V18a.
+**Task 3** · Bản tốt nhất là [V18b](../../docs/TASK3_V18.md). Điểm tăng 0,0053 so với V18a và 0,0030 so với V16a. Không ghép lại 49 sửa đổi của V18a. [V19 đã chấm](03_DA_NOP/2026-12-20_Task3_V19/Task3_V19_0.5221/predictions.json) được lưu riêng.
+
+**Thử nghiệm chưa có điểm public** · [Task 1 V18](02_THU_NGHIEM/Task1_V18/predictions.json), [Task 2 V16](02_THU_NGHIEM/Task2_V16/predictions.json), [Task 3 V20](02_THU_NGHIEM/Task3_V20/predictions.json). Xem [phép thử ba nhiệm vụ](../../docs/DOI_CHUNG_3_TASK_20_12.md) và [sáu phản hồi mới ở V20](../../docs/TASK3_V20.md).
 
 Chạy `python -m src.handoff` để xem đường dẫn từng tệp. [Bộ lúc 10:44](03_DA_NOP/2026-12-20_1044/manifest.json) lưu thời gian hai lượt mới và để trống giờ nộp lại Task 1 vì ảnh không có thông tin này. [Bộ dự phòng](01_TOT_NHAT/manifest.json) và [ZIP](01_TOT_NHAT/V15_V13_V18b.zip) ghép các mốc cao nhất trong các lượt đúng tệp. Chỉ tải lên `predictions.json` của task đã chọn. Lệnh kiểm tra không gửi bài.
 

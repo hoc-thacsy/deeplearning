@@ -1,5 +1,9 @@
 # Bảng xếp hạng public ngày 20/12/2026
 
+## Task 3 V19 · 0,5221 theo xác nhận của người nộp
+
+[V19](NOP_BAI/03_DA_NOP/2026-12-20_Task3_V19/manifest.json) giảm **0,0061** so với [V18b · 0,5282](NOP_BAI/01_TOT_NHAT/Task3_V18b_0.5282/predictions.json). So với mốc 0,5198 lúc 10:44, khoảng cách còn 0,0023 nếu đối thủ giữ nguyên điểm. Chưa có xác nhận về hạng mới, giờ nộp hay việc khôi phục. [Đối chiếu sáu thay đổi](../docs/DOI_CHUNG_3_TASK_20_12.md).
+
 ## Cập nhật lúc 10:44 · Trương Long hạng 1/9
 
 | Task | Phiên bản và điểm đang hiển thị | Hạng | Đối thủ gần nhất | Chênh lệch | Mốc tốt nhất từng task |

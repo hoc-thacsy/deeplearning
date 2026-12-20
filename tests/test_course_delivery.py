@@ -107,3 +107,19 @@ class CourseDelivery(unittest.TestCase):
             notes = [n for n in slides.namelist() if re.fullmatch(r"ppt/notesSlides/notesSlide\d+\.xml", n)]
             self.assertEqual(len(notes), 14)
             self.assertEqual(sum(int(re.search(r"(\d+) giây", slides.read(n).decode())[1]) for n in notes), 900)
+
+    def test_report_distinguishes_scored_and_unscored_versions(self):
+        docs = PROJECT_ROOT / "docs"
+        archive = RESULTS_DIR / "NOP_BAI/03_DA_NOP/2026-12-20_Task3_V19"
+        score = json.loads((archive / "manifest.json").read_bytes())["Task3_V19"]["public_score"]
+        trial = RESULTS_DIR / "NOP_BAI/02_THU_NGHIEM/Task3_V20"
+        self.assertIsNone(json.loads((trial / "manifest.json").read_bytes())["public_score"])
+        for name in ("BAO_CAO_VI.md", "MODEL_CARD_VI.md"):
+            text = (docs / name).read_text(encoding="utf8")
+            self.assertIn(f"V19 đạt {score:.4f}".replace(".", ","), text)
+            self.assertIn("V20 chưa có điểm public", text)
+        with ZipFile(docs / "SLIDES_VI.pptx") as deck:
+            slide = deck.read("ppt/slides/slide12.xml").decode()
+            self.assertIn("V19", slide)
+            self.assertIn(f"{score:.4f}".replace(".", ","), slide)
+            self.assertIn("V20 chưa có điểm public", slide)

@@ -2,13 +2,15 @@
 
 **Máy mới** · [Đọc bàn giao và kế hoạch cho từng task](docs/BAN_GIAO_PC.md). Chạy `python -m src.handoff` từ gốc dự án để xác minh bộ kết quả và xem đường dẫn trên máy này. Chỉ cần Python 3.10 trở lên.
 
+> **Sau lượt Task 3 V19** · Người nộp báo 0,5221, giảm 0,0061. Nếu vẫn ở V19, ưu tiên khôi phục [V18b · 0,5282](results/NOP_BAI/01_TOT_NHAT/Task3_V18b_0.5282/predictions.json). [Kết quả đối chứng](docs/DOI_CHUNG_3_TASK_20_12.md).
+>
 > **20/12/2026 lúc 10:44 · Hạng 1/9 public, trung bình 1,33.** Task 3 V18b đạt 0,5282, tăng 0,0030 so với V16a. Task 2 V15 đạt 0,3695, thấp hơn V13 đúng 0,0023. Task 1 V15 giữ 0,9180.
 >
 > [Ghi chú trong mã nguồn](src/README.md) · [Tệp đã nộp và bản dự phòng](results/NOP_BAI/README.md) · [Kế hoạch ngày 21/12](docs/KE_HOACH_TOP_1.md) · [Đối chiếu Task 2](docs/TASK2_V15.md) · [Đối chiếu Task 3](docs/TASK3_V18.md)
 
 [Đề bài](data/debai.md) · [Chuẩn bị dữ liệu](data/README.md) · [Tái lập](docs/REPRODUCE.md) · [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Kế hoạch tiếp theo](docs/KE_HOACH_TOP_1.md)
 
-[Bộ báo cáo theo mốc 10:44 ngày 20/12](docs/BO_NOP.zip) · [Báo cáo 14 trang](docs/BAO_CAO_VI.pdf) · [PowerPoint](docs/SLIDES_VI.pptx) · [PDF slide](docs/SLIDES_VI.pdf) · [Thẻ mô hình](docs/MODEL_CARD_VI.pdf) · [Bảng đóng góp riêng](docs/DONG_GOP.docx)
+[Bộ báo cáo ngày 20/12 · cập nhật V19 và thử nghiệm V20](docs/BO_NOP.zip) · [Báo cáo 14 trang](docs/BAO_CAO_VI.pdf) · [PowerPoint](docs/SLIDES_VI.pptx) · [PDF slide](docs/SLIDES_VI.pdf) · [Thẻ mô hình](docs/MODEL_CARD_VI.pdf) · [Bảng đóng góp riêng](docs/DONG_GOP.docx)
 
 [Kiểm toán dữ liệu](docs/KIEM_TOAN_DU_LIEU.md) · [Bảng số liệu tổng hợp](results/runs/experiments/course_audit/report_20261220.json) · [Kịch bản 15 phút](docs/CACH_TRINH_BAY_VI.md) · [Hỏi đáp](docs/HOI_DAP.md)
 
@@ -23,7 +25,7 @@
 | [docs/](docs/) | Báo cáo, slide, thẻ mô hình, hướng dẫn và kế hoạch |
 | [archive/](archive/README.md) | Mã, lệnh chạy và tài liệu các thử nghiệm cũ |
 
-## Kết quả public theo ảnh ngày 20/12/2026
+## Kết quả public theo ảnh lúc 10:44 ngày 20/12/2026, trước V19
 
 | Task | Mã nguồn | Điểm đã ghi nhận | Hạng |
 |---|---|---|---|
@@ -45,6 +47,8 @@ python -m src.portable_results check
 ```
 
 Chỉ khi muốn xem lại các tệp trung gian, dùng `python -m src.portable_results restore`. Lệnh giữ nguyên các tệp đã có và dừng nếu nội dung khác. Kho này phải giữ riêng tư do chứa dự đoán của nhóm.
+
+[Đối chứng Task 1 V18 và Task 2 V16](docs/DOI_CHUNG_3_TASK_20_12.md) cùng [Task 3 V20](docs/TASK3_V20.md) là các thử nghiệm chưa có điểm public. `python -m src.handoff` kiểm tra cả ba tệp thử với phiên bản gốc tương ứng trong bộ dự phòng.
 
 ## Tái lập bộ public 07:00 bằng một lệnh
 

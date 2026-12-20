@@ -4,7 +4,7 @@ Mở PowerPoint ở chế độ diễn giả để xem ghi chú. Dành 10 phút 
 
 ## 00:00 – 00:40  ·  1. Chấm bài C++ và phản hồi tiếng Việt
 
-Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày hay chương trình đã làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết. Lúc 10:44 ngày 20/12, Task 1 và Task 2 đều dùng phiên bản V15 của từng nhiệm vụ, Task 3 dùng V18b. Ba thứ hạng là 2, 1, 1, trung bình 1,33. Nhóm đã xem điểm để chọn cấu hình nên cần kiểm tra trên tập private độc lập.
+Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày hay chương trình đã làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết. Lúc 10:44 ngày 20/12, Task 1 và Task 2 đều dùng phiên bản V15 của từng nhiệm vụ, Task 3 dùng V18b. Ba thứ hạng là 2, 1, 1, trung bình 1,33. Đây là ảnh tại một thời điểm. V13 là bản tốt nhất riêng cho Task 2. Sau mốc trên, Task 3 V19 giảm còn 0,5221. Chúng tôi chưa có thứ hạng mới hay kết quả private.
 
 ## 00:40 – 01:40  ·  2. Bốn dạng đề chưa có mẫu gắn nhãn
 
@@ -14,7 +14,7 @@ Tập 32 bài thật chỉ có số Armstrong và danh sách tướng. Dữ li�
 
 Thứ nhất, nếu chép nhãn ở đầu vào Task 3 mẫu thì Micro-F1 của Task 2 đạt 1 mà chưa cần đọc mã. Trường này vắng ở cả 328 bài public. Nhóm loại nó khỏi suy luận. Thứ hai, hai đề mất dấu so sánh ở ba khoảng giá trị. Có 131 bài dùng hai đề đó, chưa biết bao nhiêu bài bị chấm sai. Thứ ba, nhìn vào biểu đồ bên phải. Cả 124 bài nhiều câu đều yêu cầu mức 2, chiếm 76,1% mức này. Để so sánh công bằng, cần chấm nhiều mức trên cùng một chương trình.
 
-## 02:45 – 03:55  ·  4. Bỏ sót nhãn hiếm làm Macro-F1 giảm gấp 23 lần
+## 02:45 – 03:55  ·  4. Macro-F1 nhạy với lỗi hiếm trong 32 bài mẫu
 
 Có 41 lượt nhãn trong 32 bài. Với cách tính F1 bằng 0 khi mẫu số bằng 0, nhãn ca biên vắng mặt khiến dự đoán đúng hết chỉ đạt Macro-F1 0,9. Giả lập xóa một lượt logic rồi lặp lại với lượt mảng duy nhất. Micro-F1 bằng nhau, nhưng mức giảm Macro-F1 là 0,00435 so với 0,10. Đây là phép đo theo mã cục bộ. Cần hỏi rõ quy ước máy chủ.
 
@@ -32,28 +32,28 @@ So theo cặp. Thêm ví dụ giúp Mistral tăng Macro-F1, đồng thời gây 
 
 ## 07:30 – 08:40  ·  8. V15 giảm sai số tổng trên 328 bài public
 
-QWK phạt bình phương chênh lệch điểm và điều chỉnh theo phân phối kỳ vọng. Chúng tôi kiểm tra phần lời giải đã đúng bằng các cặp đầu vào có quan hệ biết trước. Ví dụ thêm bản sao sau lần xuất hiện đầu không được làm đổi kết quả loại trùng. V15 thay đổi đúng một điểm trên 20 bài, gồm 10 bài ghép tên và 10 bài loại trùng. Có 15 bài tăng và 5 bài giảm. Đổi cặp seed, 17 quyết định lặp lại. Độ khớp logic và ca biên đều giảm nhẹ. Độ phức tạp tăng từ 89,02% lên 89,94%. Không có đáp án từng bài public nên nhóm đọc đồng thời QWK, MAE và từng chiều.
+QWK phạt bình phương chênh lệch điểm và điều chỉnh theo phân phối kỳ vọng. Chúng tôi kiểm tra phần lời giải đã đúng bằng các cặp đầu vào có quan hệ biết trước. Ví dụ thêm bản sao sau lần xuất hiện đầu không được làm đổi kết quả loại trùng. V15 thay đổi đúng một điểm trên 20 bài, gồm 10 bài ghép tên và 10 bài loại trùng. Có 15 bài tăng và 5 bài giảm. Đổi cặp seed, 17 quyết định lặp lại. Độ khớp logic và ca biên đều giảm nhẹ. Độ phức tạp tăng từ 89,02% lên 89,94%. V16 và V17 đều giảm. Khi thử lại 110 bài đơn được V15 chấm từ 9 điểm, 92 bài khớp toàn bộ. V18 chỉ hạ điểm ca biên ở một bài bỏ số 0. Chưa có điểm public cho V18.
 
 ## 08:40 – 10:00  ·  9. Tám bài bị chặn chiếm 88,2% sai số bình phương
 
-Trong 15 bài danh sách, 3 bài không biên dịch, 4 bài qua P1 và 8 bài bị chặn. Hệ thống cho cả tám bài 1 điểm, năm bài có điểm tham chiếu cao hơn. Ba sai lệch lớn nhất là 5, 6 và 8. Thử khởi tạo biến đếm bằng 0 hoặc số dòng sẵn có trên ba tệp. Không bài nào chuyển từ sai sang đúng chỉ nhờ truyền sẵn số dòng. Ba bài vẫn gặp lỗi chuyển đổi số. Cần kiểm tra đầy đủ các trường của P1. Giảng viên cần xem lại những bất đồng này.
+Trong 15 bài danh sách, 3 bài không biên dịch, 4 bài qua P1 và 8 bài bị chặn. Hệ thống cho cả tám bài 1 điểm, năm bài có điểm tham chiếu cao hơn. Ba sai lệch lớn nhất là 5, 6 và 8. Thử khởi tạo biến đếm bằng 0 hoặc số dòng sẵn có trên ba tệp. Không bài nào chuyển từ sai sang đúng chỉ nhờ truyền sẵn số dòng. Ba bài vẫn gặp lỗi chuyển đổi số. Trên public, trong 21 bài qua P1, chỉ chín bài khớp đủ trường ở mọi cấu hình. Ba bài khác chỉ khớp khi truyền sẵn số dòng. Giảng viên cần xác nhận cách gọi hàm trước khi nhóm đổi luật.
 
 ## 10:00 – 11:05  ·  10. Thêm hai nhãn vòng lặp làm giảm điểm public
 
-V12 và V13 xuất phát từ V11. Chỉ V13 tăng điểm, nhờ thêm một nhãn vòng lặp ở bài lọc trùng. Từ V13, nhóm thử riêng V14 với số Armstrong và V15 với hai lỗi vòng lặp. Hai lỗi ở V15 có bằng chứng chạy chương trình. Trên dữ liệu tổng hợp, Macro-F1 tăng 0,00566 nhờ bốn biến thể cùng gốc. Trên public, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. Điểm 0,3797 từ lượt nộp nhầm tệp Task 3 đã được loại khỏi thí nghiệm. V13 là mốc tốt nhất của Task 2.
+V12 và V13 xuất phát từ V11. Chỉ V13 tăng điểm, nhờ thêm một nhãn vòng lặp ở bài lọc trùng. Từ V13, nhóm thử riêng V14 với số Armstrong và V15 với hai lỗi vòng lặp. Hai lỗi ở V15 có bằng chứng chạy chương trình. Trên dữ liệu tổng hợp, Macro-F1 tăng 0,00566 nhờ bốn biến thể cùng gốc. Trên public, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. Điểm 0,3797 từ lượt nộp nhầm tệp Task 3 đã được loại khỏi thí nghiệm. V13 là mốc tốt nhất. V16 chỉ thử lọc nhãn logic trên nền V13. Trong 13 lần xóa nhãn trên bài mô phỏng có ba lần xóa nhầm. Trên mẫu thật, dự đoán giữ nguyên.
 
 ## 11:05 – 12:15  ·  11. Cùng một lỗi, ba mức trợ giúp
 
-Quay lại dãy 0, 32, 0. Đây là ví dụ tự tạo. Mức 1 chỉ báo có vấn đề. Mức 2 chỉ ra vị trí và nguyên nhân nhưng không đưa mã sửa. Mức 3 giúp người học truy vết. Từ V16a, nhóm thử hai thay đổi độc lập ở mức 2. V18a sửa 49 nhận xét biên dịch, giảm 0,0023. V18b giữ phần biên dịch và sửa 17 nhận xét đọc tệp P1. Điểm tăng 0,0030 dù nhãn của cả 328 bài giữ nguyên. Cần chấm mù để biết phần giải thích nào giúp người học.
+Hai dãy có cùng hai giá trị phân biệt nhưng vị trí lặp khác nhau. Đây là ví dụ minh họa tự tạo. Ở mức 1, chỉ cần nhắc người học kiểm tra lại. Mức 2 mô tả điều kiện làm lộ lỗi. Mức 3 đưa cách đối chiếu hai dãy để người học tự tìm ra nguyên nhân. V20 dùng kiểu đối chiếu này cho hai bài chỉ loại được số trùng liền kề. Bốn bài khác có dấu hiệu khác, ví dụ đếm đúng nhưng bỏ phần tử đầu. Cả sáu nhận xét thay đổi đều ở mức 3. Nhóm giữ nguyên mọi nhãn và không đưa mã sửa.
 
-## 12:15 – 13:20  ·  12. Đảo thứ tự làm thay đổi phần lớn lựa chọn
+## 12:15 – 13:20  ·  12. Đổi lời nhận xét có thể làm điểm giảm
 
-Trong 70 cặp có sửa nhận xét, Qwen2.5 7B đánh giá mù ở hai thứ tự. Chỉ có 12 cặp nhất quán về chẩn đoán và 18 cặp nhất quán về sư phạm, tính cả hòa. Khi chấm riêng từng văn bản, V15b cao hơn ở 7 bài, bằng ở 60 và thấp hơn ở 3. So sánh này chỉ xét V13 với V15b. Điểm public tăng 0,0084 ở bước đó. Muốn kiểm tra tính hữu ích, cần hai giảng viên duyệt độc lập theo mức và mã nguyên nhân.
+V18a và V18b được thử riêng từ V16a. Ở V18b, nhóm sửa 17 lời về câu đọc tệp và đạt 0,5282. Khi cụ thể hóa thêm sáu lời ở V19, điểm giảm 0,0061. Người nộp xác nhận điểm tổng. Chưa biết câu nào bị trừ. V20 quay lại V18b và thử trên 31 chương trình loại trùng. Cả mười đối chứng đúng kỳ vọng, nhưng thiếu mẫu thật cho dạng này. Trong một đánh giá trước, khi đảo thứ tự hai phiên bản, Qwen đổi đánh giá sư phạm ở 52 trong 70 cặp. Vì vậy cần hai người chấm độc lập và đảo thứ tự trình bày.
 
 ## 13:20 – 14:15  ·  13. Tách chi phí huấn luyện và tái lập từ cache
 
-Ba hàng đầu là nhật ký của máy RTX 2060 6 GiB. Hàng cuối là lần tính lại trên máy i5-14400, có sẵn kết quả trước và các phiên bản nền. Chi phí API cho huấn luyện và suy luận cục bộ bằng 0, còn điện, công xây ca thử và kiểm duyệt chưa đo. Không có adapter LoRA gốc trong kho để xác nhận lại phép đo lịch sử. Với bài mới, cần tính thêm chi phí tạo bằng chứng.
+Ba hàng đầu là nhật ký của máy RTX 2060 6 GiB. Hai hàng cuối đo trên i5-14400. Tái lập bộ lúc 7 giờ cần kết quả có sẵn. Riêng V20 được tạo từ V18b với 31 bài và 10 chương trình đối chứng. Ba lần chạy cho cùng mã băm, trung vị 9,44 giây. Chi phí API cho huấn luyện và suy luận cục bộ bằng 0, còn điện, công xây ca thử và kiểm duyệt chưa đo. Không có adapter LoRA gốc trong kho để xác nhận lại phép đo lịch sử. Với bài mới, cần tính thêm chi phí tạo bằng chứng.
 
 ## 14:15 – 15:00  ·  14. Giảng viên giữ quyền quyết định điểm
 
-Nhóm đề xuất dùng kết quả để hỗ trợ giảng viên. Hai nhánh chẩn đoán khác nhau ở 68 trong 328 bài ở lượt mới nhất. Nên duyệt các bất đồng và kiểm tra ngẫu nhiên cả những bài đồng thuận. Task 1 V16 và V17 đều giảm so với V15. Thử nghiệm tiếp theo cần kiểm tra giao diện đọc tệp và các trường dữ liệu lồng nhau. Nhóm chưa có điểm private. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.
+Nhóm đề xuất dùng kết quả để hỗ trợ giảng viên. Hai nhánh chẩn đoán khác nhau ở 68 trong 328 bài lúc 10 giờ 44. Khi dùng bản tốt nhất từng task, con số là 66. Nên duyệt các bất đồng và kiểm tra ngẫu nhiên cả những bài đồng thuận. Task 1 V16 và V17 đều giảm so với V15. Thử nghiệm tiếp theo cần kiểm tra giao diện đọc tệp và các trường dữ liệu lồng nhau. Nhóm chưa có điểm private. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.

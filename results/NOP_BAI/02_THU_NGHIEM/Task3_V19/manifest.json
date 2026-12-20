@@ -1,0 +1,15 @@
+{
+  "rows": 328,
+  "changed_level2": 6,
+  "issues": {
+    "declaration": 2,
+    "spelling": 3,
+    "linked_list": 1
+  },
+  "changed_taxonomy": 0,
+  "controls": 6,
+  "public_score": null,
+  "base": "Task3_V18b",
+  "base_sha256": "d59855d5380f889b7e43955f6163b54e29197a7a9608b7482e0d56b21d96bb14",
+  "sha256": "9ae85e7211064ce98505eaaa0d06308bd4c8a4459e10fe7faaf27372a117e5ad"
+}
