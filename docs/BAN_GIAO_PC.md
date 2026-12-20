@@ -23,11 +23,11 @@ Với bản sao đã có, ở thư mục chứa README, kiểm tra nhánh và th
 
 - [Manifest](../results/NOP_BAI/01_TOT_NHAT/manifest.json) xác định bộ đang dùng vì thư mục có cả bản cũ. [ZIP dự phòng](../results/NOP_BAI/01_TOT_NHAT/V15_V13_V16a.zip) dùng để lưu. Cổng chấm nhận một `predictions.json` đúng task.
 - [Gói tài liệu](BO_NOP.zip) gồm báo cáo 14 trang, model card một trang, PPTX có ghi chú và PDF slide. [Bảng đóng góp](DONG_GOP.docx) để nhóm điền, ký riêng. [Kịch bản 15 phút](CACH_TRINH_BAY_VI.md) và [hỏi đáp 10 phút](HOI_DAP.md) dùng để tập trình bày.
-- Kiểm tra lịch sử trên cổng trước khi nộp. Mốc trên là lần cuối được ghi nhận. [Đề](../data/debai.md) tính lượt mới nhất và một lượt lỗi cũng có thể làm mất hạng. Chỉ thử khi còn lượt khôi phục và còn thời gian. Các lệnh trong hướng dẫn này không gửi bài.
+- Bảng trên ghi bộ dự phòng lúc 07:00. [Đề](../data/debai.md) tính lượt mới nhất và một lượt lỗi cũng có thể làm mất hạng. Kiểm tra lịch sử trên cổng. Các lệnh trong hướng dẫn này không gửi bài.
 
 ## Thứ tự ưu tiên nâng điểm
 
-Đọc [thí nghiệm 20/12](THU_NGHIEM_20.md) và [bảng chọn tệp](../results/NOP_BAI/README.md). Task 1 còn cách đầu bảng 0,0106 QWK. Nếu chỉ thử một bản để tìm cơ hội tăng điểm và còn lượt khôi phục, V14 của Task 2 có rủi ro giảm điểm được giới hạn rõ nhất. Task 3 đang dẫn 0,0054, nên giữ V16a.
+Người học xác nhận đã nộp lại V15 sau khi [Task 1 V17](TASK1_SAU_V16.md) đạt 0,9123. Giữ V15 và Task 2 V13. Mốc Task 3 là V16a, còn 3 lượt theo người học. Xem [bảng chọn tệp](../results/NOP_BAI/README.md).
 
 ### Task 3 · Kiểm tra mức trợ giúp trước khi đổi nhãn
 
@@ -37,7 +37,7 @@ Thử nghiệm kế tiếp nên cố định nhãn và nguyên nhân, chỉ đ�
 
 ### Task 1 · Xác minh câu tiên quyết và điểm từng phần
 
-Còn cách hạng đầu **0,0106 QWK**. Mốc hiển thị để vượt 0,9286 là 0,9287. Khoảng cách theo tỷ lệ khớp lớn nhất ở độ phức tạp (0,8994 so với 0,9482) và ca biên (0,8049 so với 0,8445). Đây là hướng điều tra, chưa chỉ ra lỗi ở từng bài.
+V17 cách hạng đầu **0,0163 QWK**. V15 cách 0,0106. Mốc hiển thị để vượt 0,9286 là 0,9287. Với V15, khoảng cách theo tỷ lệ khớp lớn nhất ở độ phức tạp (0,8994 so với 0,9482) và ca biên (0,8049 so với 0,8445). Đây là hướng điều tra, chưa chỉ ra lỗi ở từng bài.
 
 - Tạo chương trình đối chứng cho P1 với tệp gốc, tệp rút gọn và đảo thứ tự. Đối chiếu quy ước biến đếm, ngày tháng, trường lồng và chữ ký hàm với đề. Ở 20 bài nhiều câu trên 1 điểm, phép kiểm sâu chỉ xác nhận đủ trường ở 7 bài. Chưa đủ bằng chứng để hạ đồng loạt các bài khác. P1 sai thì không cộng điểm câu phụ thuộc.
 - Tách phép thử hiệu năng khỏi logic. Kiểm tra dãy tăng, toàn trùng, có số 0, có số âm và kích thước sát cận đã xác minh. Kiểm tra ghép tên bằng liệt kê tiền tố. Lặp với seed mới, hai mức tối ưu GCC. V15 lặp lại 17/20 quyết định khi đổi seed.
@@ -70,4 +70,4 @@ Lệnh replay tạo lại các bước cuối trong thư mục tạm, kiểm SHA
 
 ## Lời nhắn để tiếp tục với trợ lý trên PC khác
 
-> Đọc docs/BAN_GIAO_PC.md, docs/THU_NGHIEM_20.md và data/debai.md. Chạy python -m src.handoff. Giữ V15/V13/V16a. Đối chiếu điểm mới trước khi thử V16/V14/V17. Ưu tiên kiểm chứng P1 và điểm thành phần ở Task 1, thử thêm nhiều cách viết vòng lặp cho Task 2 và tách thay đổi lời văn khỏi thay đổi nhãn cho Task 3. Không tự gửi bài.
+> Đọc docs/BAN_GIAO_PC.md, docs/TASK1_SAU_V16.md và data/debai.md. Chạy python -m src.handoff. Người học đã nộp lại Task 1 V15. Giữ Task 2 V13 và lấy Task 3 V16a làm mốc. Không tự gửi bài.

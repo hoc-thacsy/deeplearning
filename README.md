@@ -4,7 +4,7 @@
 
 > **20/12/2026 lúc 07:00 · Hạng 1/9 public.** Task 3 đạt 0,5252, tăng 0,0054. Dùng V15 / V13 / V16a làm bộ dự phòng.
 >
-> [Ba bản thử chưa chấm và kết quả chạy](docs/THU_NGHIEM_20.md) · [Mở đúng tệp từng task](results/NOP_BAI/README.md). Chỉ thử khi còn lượt để nộp lại bản dự phòng.
+> Đã nộp lại [V15 · 0,9180](results/NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) sau khi Task 1 V17 giảm còn 0,9123. [Phân tích sai số](docs/TASK1_SAU_V16.md) · [Chọn tệp từng task](results/NOP_BAI/README.md).
 
 [Đề bài](data/debai.md) · [Chuẩn bị dữ liệu](data/README.md) · [Tái lập](docs/REPRODUCE.md) · [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Kế hoạch tiếp theo](docs/KE_HOACH_TOP_1.md)
 

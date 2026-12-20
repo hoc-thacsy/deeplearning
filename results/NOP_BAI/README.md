@@ -2,15 +2,17 @@
 
 **Hạng 1/9 public lúc 07:00 ngày 20/12/2026**, trung bình hạng 1,33. [Ảnh chép thành bảng](../BANG_XEP_HANG_3_TASK.md) · [Đánh giá ba bản thử](../../docs/THU_NGHIEM_20.md) · [Chuyển máy](../../docs/BAN_GIAO_PC.md).
 
-| Task | Bản mới chưa chấm | Tệp để nộp lại nếu giảm điểm | Hạng đang giữ | Đầu SHA-256 bản khôi phục |
+**Đã nộp lại [V15](01_TOT_NHAT/Task1_V15_0.9180/predictions.json) theo xác nhận của người học.** [V17 đạt 0,9123](../../docs/TASK1_SAU_V16.md), giảm 0,0057. Giữ V15, Task 2 V13 và mốc Task 3 V16a.
+
+| Task | Bản thử | Tệp để nộp lại nếu giảm điểm | Hạng đang giữ | Đầu SHA-256 bản khôi phục |
 |---|---|---|---|---|
-| 1 | [V16](02_THU_NGHIEM/Task1_V16/predictions.json) | [V15 · 0,9180](01_TOT_NHAT/Task1_V15_0.9180/predictions.json) | 2 | `1a077c1536b8` |
-| 2 | [V14](02_THU_NGHIEM/Task2_V14/predictions.json) | [V13 · 0,3718](01_TOT_NHAT/Task2_V13_0.3718/predictions.json) | 1 | `e1bb446a533e` |
+| 1 | [V17 · 0,9123](02_THU_NGHIEM/Task1_V17/predictions.json) | [V15 · 0,9180](01_TOT_NHAT/Task1_V15_0.9180/predictions.json) | 2 | `1a077c1536b8` |
+| 2 | [V14 đã giảm điểm](02_THU_NGHIEM/Task2_V14/predictions.json) | [V13 · 0,3718](01_TOT_NHAT/Task2_V13_0.3718/predictions.json) | 1 | `e1bb446a533e` |
 | 3 | [V17](02_THU_NGHIEM/Task3_V17/predictions.json) | [V16a · 0,5252](01_TOT_NHAT/Task3_V16a_0.5252/predictions.json) | 1 | `bebef59a37c9` |
 
-Chạy `python -m src.handoff` từ thư mục gốc để in đường dẫn trên chính máy đang dùng. [ZIP bản thử](02_THU_NGHIEM/V16_V14_V17.zip) và [ZIP khôi phục](01_TOT_NHAT/V15_V13_V16a.zip) dùng để chuyển máy. Chỉ tải lên đúng tệp `predictions.json` trong thư mục tương ứng. [Manifest hiện hành](01_TOT_NHAT/manifest.json) lưu điểm, giờ nộp và SHA-256.
+Chạy `python -m src.handoff` từ thư mục gốc để in đường dẫn trên chính máy đang dùng. [ZIP thử nghiệm cũ](02_THU_NGHIEM/V16_V14_V17.zip) chỉ chứa V16/V14/V17 của vòng trước. **Task 1 V17 nằm riêng ở dòng 1.** [ZIP khôi phục](01_TOT_NHAT/V15_V13_V16a.zip) dùng để chuyển máy. Chỉ tải lên đúng tệp `predictions.json` trong thư mục tương ứng. [Manifest](01_TOT_NHAT/manifest.json) lưu điểm, giờ nộp và SHA-256 của mốc 07:00.
 
-Đề tính lượt mới nhất, kể cả tệp lỗi cũng tốn lượt. Xem số lượt thực trên cổng. Nếu chỉ còn một lượt, nên giữ nguyên. Nếu còn ít nhất hai lượt áp dụng cho cùng task và muốn thử, nộp một bản rồi xem điểm. Nộp lại bản ở cột khôi phục nếu giảm điểm hoặc mất hạng. Lưu ảnh kèm phiên bản và thời gian. Chưa có thao tác nộp tự động.
+Đề tính lượt mới nhất, kể cả tệp lỗi cũng tốn lượt. Giữ một lượt để khôi phục khi thử phiên bản mới. Chưa có thao tác nộp tự động.
 
 ## Task 3 V16a
 

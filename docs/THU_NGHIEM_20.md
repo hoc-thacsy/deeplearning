@@ -1,5 +1,7 @@
 # Ba thử nghiệm ngày 20/12/2026
 
+**Kết quả sau khi thử.** Task 1 V16 giảm còn 0,9168 và Task 2 V14 giảm còn 0,3706. Đã khôi phục V15 và V13. Task 3 vẫn 0,5252. Phần dưới ghi lại thiết kế thí nghiệm ban đầu. [Đánh giá mới cho Task 1](TASK1_SAU_V16.md).
+
 **Mục tiêu là cải thiện điểm và giữ hạng 1/9 public.** Theo ảnh 07:00, trung bình hạng là 1,33. Task 1 còn cách đầu bảng 0,0106 QWK. Task 2 dẫn 0,0088 Macro-F1. Task 3 vừa tăng 0,0054 và dẫn 0,0054. Phiên bản Task 3 được suy ra từ tệp V16a đang mở và lịch bàn giao. Ảnh chỉ xác nhận điểm, hạng và giờ.
 
 | Task | Mốc khôi phục | Thử nghiệm | Đổi trên 328 bài | Chỉ số trên 32 mẫu trước → sau |
@@ -8,7 +10,7 @@
 | 2 | [V13 · 0,3718](../results/NOP_BAI/01_TOT_NHAT/Task2_V13_0.3718/predictions.json) | [V14](../results/NOP_BAI/02_THU_NGHIEM/Task2_V14/predictions.json) | 1 | Macro-F1 0,77674 → 0,77674 |
 | 3 | [V16a · 0,5252](../results/NOP_BAI/01_TOT_NHAT/Task3_V16a_0.5252/predictions.json) | [V17](../results/NOP_BAI/02_THU_NGHIEM/Task3_V17/predictions.json) | 13 | F1 nhãn theo bài 0,81458 → 0,81458 |
 
-Ba bản thử chưa được chấm. **Chưa đo được mức tăng trên 32 mẫu**. Có 239/328 bài public thuộc bốn dạng vắng trong mẫu. Mẫu đã được dùng để phát triển luật. F1 nhãn Task 3 không đánh giá chất lượng nhận xét. Chi tiết trong [kiểm toán](KIEM_TOAN_DU_LIEU.md).
+**Chưa đo được mức tăng trên 32 mẫu**. Có 239/328 bài public thuộc bốn dạng vắng trong mẫu. Mẫu đã được dùng để phát triển luật. F1 nhãn Task 3 không đánh giá chất lượng nhận xét. Chi tiết trong [kiểm toán](KIEM_TOAN_DU_LIEU.md).
 
 ## Task 1 · Điểm từng phần và ca biên
 
@@ -54,7 +56,7 @@ Tổng cộng chỉ đổi 11 phản hồi mức 2 và hai mức 3. Mức 1 gi�
 
 ## Chọn lượt và tái lập
 
-Chỉ Task 1 còn khả năng cải thiện hạng nếu các đối thủ đứng yên. Khi có ít nhất hai lượt dùng được cho cùng task, có thể thử V16 nếu ưu tiên hạng, hoặc V14 nếu ưu tiên giới hạn mức giảm điểm. Dành lượt sau để nộp lại đúng bản mốc nếu điểm giảm. Khi số lượt còn lại không đủ, giữ bộ hiện tại. [Cách chọn tệp](../results/NOP_BAI/README.md).
+Lượt [Task 1 V17](TASK1_SAU_V16.md) sau đó đạt 0,9123. Người học đã nộp lại Task 1 V15. Giữ Task 2 V13 và mốc Task 3 V16a. [Cách chọn tệp](../results/NOP_BAI/README.md).
 
 [Nhật ký máy](../results/runs/experiments/round20/report.json) · [Mã sinh ba tệp](../src/experiments/round20.py) · [Bộ ca thử](../src/probes/robust20.py) · [Đối chứng vòng lặp](../src/probes/digit_loop.py) · [Tái lập bộ đã chấm](../results/REPLAY_20261220.md).
 

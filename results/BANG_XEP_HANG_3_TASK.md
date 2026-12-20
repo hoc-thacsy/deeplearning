@@ -1,5 +1,9 @@
 # Bảng xếp hạng public theo ảnh ngày 20/12/2026
 
+**Người học xác nhận đã nộp lại [Task 1 V15](NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) sau V17.** Điểm đã biết của V15 là 0,9180. Chưa có ảnh sau lượt cuối. Ảnh V17 ghi Task 1 đạt 0,9123 (hạng 2), giảm 0,0057. Task 2 giữ 0,3718 và Task 3 giữ 0,5252, cùng hạng 1. Trương Long đứng **1/9 tổng**, trung bình 1,33. Người đứng thứ hai có trung bình 2,67. Ảnh không có MAE hay điểm thành phần V17.
+
+**Cập nhật sau 09:00.** Theo người nộp và ảnh, Task 1 V16 đạt QWK 0,9168, MAE 0,8323. Tỷ lệ khớp biên dịch, I/O, logic và ca biên lần lượt là 0,9085, 0,8537, 0,7530 và 0,8049. Hai cột cuối bị cắt. Task 2 V14 đạt Macro-F1 0,3706 và Micro-F1 0,4930. Ảnh sau khi nộp lại xác nhận ba điểm chính 0,9180 / 0,3718 / 0,5252 và hạng 2 / 1 / 1. Các bảng chi tiết dưới đây giữ mốc 07:00. [Đánh giá Task 1 V17](../docs/TASK1_SAU_V16.md).
+
 **Trương Long hạng 1/9 public lúc 07:00**, trung bình (2 + 1 + 1) / 3 = 1,33. Nhóm tiếp theo có trung bình 2,33. Hạng chính thức phụ thuộc tập private.
 
 [Bộ lúc 07:00](NOP_BAI/03_DA_NOP/2026-12-20_0700/manifest.json) · [Bản sao lúc 20:21](NOP_BAI/03_DA_NOP/2026-12-19_2021/manifest.json) · [Bản sao lúc 20:19](NOP_BAI/03_DA_NOP/2026-12-19_2019/manifest.json) · [Bản sao lúc 20:03](NOP_BAI/03_DA_NOP/2026-12-19_2003/manifest.json) · [Bản sao lúc 15:09](NOP_BAI/03_DA_NOP/2026-12-19_1509/manifest.json) · [Bản sao lúc 12:01](NOP_BAI/03_DA_NOP/2026-12-19_1201/manifest.json) · [Bản sao lúc 11:40](NOP_BAI/03_DA_NOP/2026-12-19_1140/manifest.json) · [Bản sao lúc 11:05](NOP_BAI/03_DA_NOP/2026-12-19/manifest.json). Điểm và hạng lấy từ ảnh người học gửi. Tên V16a cho lượt 07:00 và V13 cho lượt 20:21 dựa trên trình tự nộp và tệp đang mở trong IDE. Máy chủ không hiển thị mã băm.

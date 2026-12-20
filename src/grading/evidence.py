@@ -47,6 +47,13 @@ def features(raw, probe, model):
                 eff=not(kind=="uniq" and re.search(r"(?:for|while)\s*\([^)]*\)\s*\{?\s*(?:for|while)\s*\(",code)))
 
 
+def multi_rubric(total):
+    mapping=[[0]*6,[1,0,0,0,0,0],[1,1,0,0,0,0],[1,1,1,0,0,0],[1,1,1,0,0,1],
+             [1,1,2,0,0,1],[1,1,1,1,1,1],[1,1,2,1,1,1],[1,1,3,1,1,1],
+             [1,1,4,1,1,1],[1,1,4,2,1,1]]
+    return mapping[total]
+
+
 def score(x,arm):
     # The mandatory gate is shared by every action. An unknown observation is not a failed test.
     m=x["model"][:6]
@@ -80,10 +87,7 @@ def score(x,arm):
             total=min(9,total)
         if any(i in parts and parts[i]!="ok" for i in ["2","3","4"]):
             total=min(total,9)
-        mapping=[[0]*6,[1,0,0,0,0,0],[1,1,0,0,0,0],[1,1,1,0,0,0],[1,1,1,0,0,1],
-                 [1,1,2,0,0,1],[1,1,1,1,1,1],[1,1,2,1,1,1],[1,1,3,1,1,1],
-                 [1,1,4,1,1,1],[1,1,4,2,1,1]]
-        return mapping[total]
+        return multi_rubric(total)
     if x["good"]:
         return [1,int(c["format"]+c["case"]==0),4 if not (x["pow"] or x["hard"]) else 2,
                 2 if not x["hard"] else 1,int(bool(x["eff"]) and not x["pow"]),1]

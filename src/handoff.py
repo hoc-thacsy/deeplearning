@@ -1,8 +1,8 @@
-"""Read-only handoff for the public releases, documents and three unscored trials."""
+"""Read-only handoff for the public releases, documents and offline trials."""
 
 from zipfile import ZipFile
 
-from src.experiments import task3_v16a, round20
+from src.experiments import task3_v16a, round20, task1_after_v16
 from src.paths import LEVELS_FILE, PRIVATE_DIR, PROJECT_ROOT, RELEASE, RESULTS_DIR, SAMPLE
 from src.portable_results import check_or_restore
 from src.quickcheck import read, require
@@ -30,6 +30,7 @@ def main():
     check_documents()
     task3_v16a.check(task3_v16a.FILE)
     round20.check()
+    task1_after_v16.check_trial()
     manifest = read(RESULTS_DIR / BEST / "manifest.json")
     print(f"OK | {count} tệp kết quả | {archived} mục lưu trữ | 20/12/2026 lúc 07:00")
     for path, (name, score, rank, expected) in zip(current_files(), CURRENT, strict=True):
@@ -39,9 +40,8 @@ def main():
     print("Bản sao dự phòng", RESULTS_DIR / BEST / BUNDLE)
     print("Báo cáo và slide", DOCS / "BO_NOP.zip")
     print("Bảng đóng góp để nhóm điền và ký", DOCS / "DONG_GOP.docx")
-    print("Thử nghiệm chưa chấm | giữ một lượt để khôi phục")
-    for path in round20.FILES:
-        print(path)
+    print("Task 1 V17 đạt 0,9123 | đã nộp lại V15 theo xác nhận của người học")
+    print("Task 3 V17 chưa chấm | nên giữ V16a", round20.FILES[2])
     for name, path in (
         ("Mẫu", SAMPLE / "exams.json"),
         ("Public", RELEASE / "exams.json"),
