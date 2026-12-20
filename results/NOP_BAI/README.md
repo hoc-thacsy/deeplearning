@@ -8,11 +8,13 @@
 |---|---|---|---|---|
 | 1 | [V17 · 0,9123](02_THU_NGHIEM/Task1_V17/predictions.json) | [V15 · 0,9180](01_TOT_NHAT/Task1_V15_0.9180/predictions.json) | 2 | `1a077c1536b8` |
 | 2 | [V14 đã giảm điểm](02_THU_NGHIEM/Task2_V14/predictions.json) | [V13 · 0,3718](01_TOT_NHAT/Task2_V13_0.3718/predictions.json) | 1 | `e1bb446a533e` |
-| 3 | [V17](02_THU_NGHIEM/Task3_V17/predictions.json) | [V16a · 0,5252](01_TOT_NHAT/Task3_V16a_0.5252/predictions.json) | 1 | `bebef59a37c9` |
+| 3 | [V18a · thử trước](02_THU_NGHIEM/Task3_V18a/predictions.json) | [V16a · 0,5252](01_TOT_NHAT/Task3_V16a_0.5252/predictions.json) | 1 | `bebef59a37c9` |
 
 Chạy `python -m src.handoff` từ thư mục gốc để in đường dẫn trên chính máy đang dùng. [ZIP thử nghiệm cũ](02_THU_NGHIEM/V16_V14_V17.zip) chỉ chứa V16/V14/V17 của vòng trước. **Task 1 V17 nằm riêng ở dòng 1.** [ZIP khôi phục](01_TOT_NHAT/V15_V13_V16a.zip) dùng để chuyển máy. Chỉ tải lên đúng tệp `predictions.json` trong thư mục tương ứng. [Manifest](01_TOT_NHAT/manifest.json) lưu điểm, giờ nộp và SHA-256 của mốc 07:00.
 
 Đề tính lượt mới nhất, kể cả tệp lỗi cũng tốn lượt. Giữ một lượt để khôi phục khi thử phiên bản mới. Chưa có thao tác nộp tự động.
+
+**Task 3 có 3 lượt theo người học.** Sau khi thử V18a, nếu trên 0,5252 thì có thể thử [V18ab](02_THU_NGHIEM/Task3_V18ab/predictions.json). Nếu bằng hoặc dưới mốc đó, phương án độc lập là [V18b](02_THU_NGHIEM/Task3_V18b/predictions.json). Chọn tối đa một bản ở lượt thứ hai. Giữ lượt cuối để khôi phục bản có điểm cao nhất nếu cần. [Chi tiết và kiểm tra tệp](../../docs/TASK3_V18.md).
 
 ## Task 3 V16a
 

@@ -1,0 +1,57 @@
+{
+  "base_sha256": "bebef59a37c90ab27c8e0ce553f251e55bb21e87b8da1b1864ae08cd0baca4da",
+  "sample": {
+    "rules": {
+      "part": 2,
+      "conversion": 2
+    },
+    "V18a": {
+      "changed": 2,
+      "sha256": "16fdd12b5f9bb60d16ec2d6bd23fac17a098d750ac2715b3081b7496c7c4ceed",
+      "before_words": 55,
+      "after_words": 54
+    },
+    "V18b": {
+      "changed": 2,
+      "sha256": "ac7aae165c7dcfb4c263ca6a821bd2f1e3b9d47866c4530801e3f78c42f36bdc",
+      "before_words": 58,
+      "after_words": 72
+    },
+    "V18ab": {
+      "changed": 4,
+      "sha256": "158645b7b151e0f293cf9ad6eb69d452dc7d29c66be7c06fdf2ac7cf04cf7b0a",
+      "before_words": 113,
+      "after_words": 126
+    }
+  },
+  "public": {
+    "rules": {
+      "cause": 16,
+      "part": 33,
+      "conversion": 4,
+      "missing_return": 5,
+      "count": 1,
+      "bounds": 3,
+      "initial_count": 2,
+      "order": 2
+    },
+    "V18a": {
+      "changed": 49,
+      "sha256": "ac38bd8827bf5accc5bde30d380028378c85702fff9bd111dab87e390d9ae48d",
+      "before_words": 1283,
+      "after_words": 1269
+    },
+    "V18b": {
+      "changed": 17,
+      "sha256": "d59855d5380f889b7e43955f6163b54e29197a7a9608b7482e0d56b21d96bb14",
+      "before_words": 600,
+      "after_words": 622
+    },
+    "V18ab": {
+      "changed": 66,
+      "sha256": "326312a9cccf4522b7da84dfb930f4d55b53fdf0ebbfdead5e5c0d4e86a584f6",
+      "before_words": 1883,
+      "after_words": 1891
+    }
+  }
+}

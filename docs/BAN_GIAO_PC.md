@@ -33,7 +33,7 @@ Người học xác nhận đã nộp lại V15 sau khi [Task 1 V17](TASK1_SAU_V
 
 Ảnh lúc 07:00 cho thấy điểm tăng từ 0,5198 lên 0,5252. Việc gắn V16a dựa trên tệp đang mở và lần bàn giao. V16a giữ nguyên nhãn V15b, bỏ 38 trích dẫn GCC ở mức 2. V17 chỉ thử nghiệm, có thay nhãn ở 5 bài. Dùng V16a nếu cần khôi phục.
 
-Thử nghiệm kế tiếp nên cố định nhãn và nguyên nhân, chỉ đổi cách diễn đạt. Sinh các mức 1–3 cho cùng bài đối chứng, đảo thứ tự, chấm mù độ chính xác, mức tiết lộ và tính hữu ích. Mức 1 và 2 phải tránh mã sửa và lời giải. [Mã V15b](../src/experiments/task3_v15.py) · [Đối chứng V16a](../src/experiments/task3_v16a.py).
+[Task 3 V18](TASK3_V18.md) giữ nguyên nhãn và các mức 1, 3. V18a chỉ viết lại chẩn đoán biên dịch, V18b chỉ sửa nhận xét P1. Nếu thử, dùng V18a trước. Khi V18a tăng so với 0,5252, thử V18ab để giữ phần đã tăng. Khi V18a không tăng, có thể thử riêng V18b. Giữ lượt thứ ba cho bản tốt nhất đã chấm. [Đối chứng V16a](../src/experiments/task3_v16a.py).
 
 ### Task 1 · Xác minh câu tiên quyết và điểm từng phần
 

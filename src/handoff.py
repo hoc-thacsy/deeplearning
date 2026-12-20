@@ -2,7 +2,7 @@
 
 from zipfile import ZipFile
 
-from src.experiments import task3_v16a, round20, task1_after_v16
+from src.experiments import task3_v16a, round20, task1_after_v16, task3_v18
 from src.paths import LEVELS_FILE, PRIVATE_DIR, PROJECT_ROOT, RELEASE, RESULTS_DIR, SAMPLE
 from src.portable_results import check_or_restore
 from src.quickcheck import read, require
@@ -31,6 +31,7 @@ def main():
     task3_v16a.check(task3_v16a.FILE)
     round20.check()
     task1_after_v16.check_trial()
+    task3_v18.check()
     manifest = read(RESULTS_DIR / BEST / "manifest.json")
     print(f"OK | {count} tệp kết quả | {archived} mục lưu trữ | 20/12/2026 lúc 07:00")
     for path, (name, score, rank, expected) in zip(current_files(), CURRENT, strict=True):
@@ -41,7 +42,8 @@ def main():
     print("Báo cáo và slide", DOCS / "BO_NOP.zip")
     print("Bảng đóng góp để nhóm điền và ký", DOCS / "DONG_GOP.docx")
     print("Task 1 V17 đạt 0,9123 | đã nộp lại V15 theo xác nhận của người học")
-    print("Task 3 V17 chưa chấm | nên giữ V16a", round20.FILES[2])
+    print("Task 3 | nếu thử, bắt đầu bằng V18a", task3_v18.FILES["V18a"])
+    print("Giữ lượt khôi phục bản tốt nhất. Hướng dẫn lượt thứ hai", DOCS / "TASK3_V18.md")
     for name, path in (
         ("Mẫu", SAMPLE / "exams.json"),
         ("Public", RELEASE / "exams.json"),
