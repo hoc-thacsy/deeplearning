@@ -4,7 +4,7 @@
 
 > **20/12/2026 lúc 10:44 · Hạng 1/9 public, trung bình 1,33.** Task 3 V18b đạt 0,5282, tăng 0,0030 so với V16a. Task 2 V15 đạt 0,3695, thấp hơn V13 đúng 0,0023. Task 1 V15 giữ 0,9180.
 >
-> [Tệp đã nộp và bản dự phòng](results/NOP_BAI/README.md) · [Kế hoạch ngày 21/12](docs/KE_HOACH_TOP_1.md) · [Đối chiếu Task 2](docs/TASK2_V15.md) · [Đối chiếu Task 3](docs/TASK3_V18.md)
+> [Ghi chú trong mã nguồn](src/README.md) · [Tệp đã nộp và bản dự phòng](results/NOP_BAI/README.md) · [Kế hoạch ngày 21/12](docs/KE_HOACH_TOP_1.md) · [Đối chiếu Task 2](docs/TASK2_V15.md) · [Đối chiếu Task 3](docs/TASK3_V18.md)
 
 [Đề bài](data/debai.md) · [Chuẩn bị dữ liệu](data/README.md) · [Tái lập](docs/REPRODUCE.md) · [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Kế hoạch tiếp theo](docs/KE_HOACH_TOP_1.md)
 
