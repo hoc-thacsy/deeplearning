@@ -52,7 +52,7 @@ Khi có thêm bài đã chấm ở bốn dạng đề còn thiếu, dành riêng
 | Tăng ngưỡng lên 0,95 | 0,73333 | 0,69792 |
 | Chỉ dùng luật | 0,85729 | 0,83750 |
 
-Mỗi lượt giữ lại một đề để đo, học mô hình trên đề còn lại và dữ liệu tổng hợp. Các luật đã tham khảo cả hai đề. Chỉ số này chỉ đo bộ nhãn, không thể suy ra điểm phản hồi. V9b giữ nguyên nhãn. [Hồ sơ chạy](../results/runs/experiments/rank_study/runs/diagnosis-v2/).
+Mỗi lượt giữ lại một đề để đo, học mô hình trên đề còn lại và dữ liệu tổng hợp. Các luật đã tham khảo cả hai đề. Chỉ số này chỉ đo bộ nhãn, không thể suy ra điểm phản hồi. V9b giữ nguyên nhãn. [Khôi phục cache](REPRODUCE.md) để đọc `results/runs/experiments/rank_study/runs/diagnosis-v2/summary.json`.
 
 ## Mốc so sánh vòng trước · V5, V10, V8
 
