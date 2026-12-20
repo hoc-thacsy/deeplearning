@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 from src.paths import PROJECT_ROOT, RESULTS_DIR
 from src.handoff import check_documents
-from src.verify_submissions import check_bundle, files_1140, BASE_1140, CURRENT, BASE_1201, current_files
+from src.verify_submissions import check_bundle, files_1140, BASE_1140, CURRENT, BASE_2021, BASE_1201, current_files
 from src.experiments.score_ceiling import compare
 
 
@@ -31,7 +31,7 @@ class CourseDelivery(unittest.TestCase):
 
             updated = json.loads((reports / "round16/v15b" / criteria / "comparison.json").read_text())
             self.assertEqual(updated["previous"], BASE_1201[2][-1])
-            self.assertEqual(updated["candidate"], CURRENT[2][-1])
+            self.assertEqual(updated["candidate"], BASE_2021[2][-1])
 
     def test_current_scores_and_paths(self):
         scoreboard = (RESULTS_DIR / "BANG_XEP_HANG_3_TASK.md").read_text(encoding="utf8")
@@ -42,7 +42,7 @@ class CourseDelivery(unittest.TestCase):
             self.assertIn(expected[:12], guide)
 
     def test_latest_audit_matches_scored_files(self):
-        report = json.loads((RESULTS_DIR / "runs/experiments/course_audit/report_2021.json").read_bytes())
+        report = json.loads((RESULTS_DIR / "runs/experiments/course_audit/report_20261220.json").read_bytes())
         public = report["public"]
         self.assertEqual(public["prediction_rows"], {name.lower():328 for name,*_ in CURRENT})
         labels = [{r["sample_id"]:set(r["output"]["taxonomy_error"]) for r in json.loads(p.read_bytes())}
@@ -60,7 +60,7 @@ class CourseDelivery(unittest.TestCase):
             self.assertEqual(counts["total"],sum(map(len,items.values())))
         for name in ("battle","tree","list"):
             self.assertEqual(public["level_by_kind"][name],{"2": public["by_kind"][name]})
-        self.assertEqual(sum(public["level2_gcc_quotes"].values()),38)
+        self.assertEqual(sum(public["level2_gcc_quotes"].values()),0)
         self.assertEqual(public["blocked_above_one"],0)
         self.assertEqual(report["sample"]["third_matches_second"],32)
 

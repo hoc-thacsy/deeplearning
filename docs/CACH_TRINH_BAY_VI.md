@@ -4,7 +4,7 @@ Mở PowerPoint ở chế độ diễn giả để xem ghi chú. Dành 10 phút 
 
 ## 00:00 – 00:40  ·  1. Chấm bài C++ và phản hồi tiếng Việt
 
-Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày, hay chương trình làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết, rồi kiểm tra tác động lên điểm, nhãn và lời gợi ý. Mốc public lúc 20:21 ngày 19/12 có 328 bài. Nhóm dùng Task 1 V15, Task 2 V13 và Task 3 V15b. Ba thứ hạng là 2, 1, 2, trung bình 1,67. Nhóm đã xem điểm để chọn cấu hình nên cần kiểm tra trên tập private độc lập.
+Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày, hay chương trình làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết, rồi kiểm tra tác động lên điểm, nhãn và lời gợi ý. Mốc public lúc 07:00 ngày 20/12 có 328 bài. Nhóm dùng Task 1 V15, Task 2 V13 và Task 3 V16a. Ba thứ hạng là 2, 1, 1, trung bình 1,33. Nhóm đã xem điểm để chọn cấu hình nên cần kiểm tra trên tập private độc lập.
 
 ## 00:40 – 01:40  ·  2. Bốn dạng đề chưa có mẫu gắn nhãn
 
@@ -44,11 +44,11 @@ V12 và V13 là hai nhánh độc lập từ V11. Mỗi nhánh chỉ thêm một
 
 ## 11:05 – 12:15  ·  11. Cùng một lỗi, ba mức trợ giúp
 
-Quay lại dãy 0, 32, 0. Đây là ví dụ tự tạo. Mức 1 chỉ nêu dấu hiệu. Mức 2 chỉ ra vị trí và nguyên nhân nhưng không đưa mã sửa. Mức 3 giúp người học truy vết. Có 38 phản hồi mức 2 trích GCC. Cần duyệt để phân biệt báo lỗi và chỉ ra cách sửa. Trên public, Task 2 và Task 3 bất đồng ở 66 bộ nhãn. Trong 24 bài mẫu hai nhánh đồng ý, cả hai vẫn có thể sai. Bảy bài trong nhóm đó sai cả hai nhánh. Không có công thức quy đổi từ F1 nhãn sang điểm phản hồi.
+Quay lại dãy 0, 32, 0. Đây là ví dụ tự tạo. Mức 1 chỉ báo có vấn đề. Mức 2 chỉ ra vị trí và nguyên nhân nhưng không đưa mã sửa. Mức 3 giúp người học truy vết. V16a bỏ 38 trích dẫn GCC ở mức 2, giữ nguyên nhãn, dòng, cột và lý do bằng tiếng Việt. Điểm public tăng 0,0054. Chưa biết máy chủ tính điểm mỗi thành phần thế nào. Trên public, Task 2 và Task 3 bất đồng ở 66 bộ nhãn. Trong 24 bài mẫu hai nhánh đồng ý, cả hai vẫn có thể sai. Bảy bài trong nhóm đó sai cả hai nhánh. Không có công thức quy đổi từ F1 nhãn sang điểm phản hồi.
 
 ## 12:15 – 13:20  ·  12. Đảo thứ tự làm thay đổi phần lớn lựa chọn
 
-Trong 70 cặp có sửa nhận xét, Qwen2.5 7B đánh giá mù ở hai thứ tự. Chỉ có 12 cặp nhất quán về chẩn đoán và 18 cặp nhất quán về sư phạm, tính cả hòa. Khi chấm riêng từng văn bản, V15b cao hơn ở 7 bài, bằng ở 60 và thấp hơn ở 3. Trên máy chủ, điểm tăng 0,0084. Muốn kiểm tra tính hữu ích, cần hai giảng viên duyệt độc lập theo mức và mã nguyên nhân.
+Trong 70 cặp có sửa nhận xét, Qwen2.5 7B đánh giá mù ở hai thứ tự. Chỉ có 12 cặp nhất quán về chẩn đoán và 18 cặp nhất quán về sư phạm, tính cả hòa. Khi chấm riêng từng văn bản, V15b cao hơn ở 7 bài, bằng ở 60 và thấp hơn ở 3. So sánh này chỉ xét V13 với V15b. Điểm public tăng 0,0084 ở bước đó. Muốn kiểm tra tính hữu ích, cần hai giảng viên duyệt độc lập theo mức và mã nguyên nhân.
 
 ## 13:20 – 14:15  ·  13. Tách chi phí huấn luyện và tái lập từ cache
 
@@ -56,4 +56,4 @@ Ba hàng đầu là nhật ký của máy RTX 2060 6 GiB. Hàng cuối là lần
 
 ## 14:15 – 15:00  ·  14. Giảng viên giữ quyền quyết định điểm
 
-Nhóm đề xuất sử dụng hệ thống như một công cụ hỗ trợ. Ba tệp V15, V13 và V15b đã khớp mã băm khi tính lại từ cache. Hai nhánh chẩn đoán khác bộ nhãn ở 66 trong 328 bài. Có thể ưu tiên duyệt các bất đồng, đồng thời kiểm tra ngẫu nhiên cả những bài đồng thuận. Điểm private chưa được công bố. Trước khi triển khai, cần tách tập kiểm định, kiểm tra giao diện đọc tệp và tổ chức chấm mù phản hồi. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.
+Nhóm đề xuất sử dụng hệ thống như một công cụ hỗ trợ. Ba tệp V15, V13 và V16a đã khớp mã băm khi tính lại từ cache. Hai nhánh chẩn đoán khác bộ nhãn ở 66 trong 328 bài. Có thể ưu tiên duyệt các bất đồng, đồng thời kiểm tra ngẫu nhiên cả những bài đồng thuận. Ba bản thử V16, V14 và V17 chưa có điểm. Điểm private chưa được công bố. Trước khi triển khai, cần tách tập kiểm định, kiểm tra giao diện đọc tệp và tổ chức chấm mù phản hồi. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.

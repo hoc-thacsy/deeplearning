@@ -119,8 +119,8 @@ def deck(doc):
         "Đồ án cao học",
         "Chấm bài C++ và phản hồi tiếng Việt",
         40,
-        "Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày, hay chương trình làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết, rồi kiểm tra tác động lên điểm, nhãn và lời gợi ý. Mốc public lúc 20:21 ngày 19/12 có 328 bài. Nhóm dùng Task 1 V15, Task 2 V13 và Task 3 V15b. Ba thứ hạng là 2, 1, 2, trung bình 1,67. Nhóm đã xem điểm để chọn cấu hình nên cần kiểm tra trên tập private độc lập.",
-        "Large Language Model     /     Đồ án nhóm     /     19.12.2026    /    Public 20:21",
+        "Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày, hay chương trình làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết, rồi kiểm tra tác động lên điểm, nhãn và lời gợi ý. Mốc public lúc 07:00 ngày 20/12 có 328 bài. Nhóm dùng Task 1 V15, Task 2 V13 và Task 3 V16a. Ba thứ hạng là 2, 1, 1, trung bình 1,33. Nhóm đã xem điểm để chọn cấu hình nên cần kiểm tra trên tập private độc lập.",
+        "Large Language Model     /     Đồ án nhóm     /     20.12.2026    /    Public 07:00",
         True,
     )
     word(s, 0.68, 1.10, 12, 1.87, "Chấm bài C++ và\nphản hồi tiếng Việt", 51, W, True)
@@ -130,7 +130,7 @@ def deck(doc):
         [
             ("0,9180", "V15   ·   QWK"),
             ("0,3718", "V13   ·   Macro-F1"),
-            ("0,5198", "V15b   ·   Phản hồi"),
+            ("0,5252", "V16a   ·   Phản hồi"),
         ]
     ):
         x = 0.72 + 4.05 * j
@@ -380,12 +380,12 @@ def deck(doc):
         "Task 3",
         "Cùng một lỗi, ba mức trợ giúp",
         70,
-        "Quay lại dãy 0, 32, 0. Đây là ví dụ tự tạo. Mức 1 chỉ nêu dấu hiệu. Mức 2 chỉ ra vị trí và nguyên nhân nhưng không đưa mã sửa. Mức 3 giúp người học truy vết. Có 38 phản hồi mức 2 trích GCC. Cần duyệt để phân biệt báo lỗi và chỉ ra cách sửa. Trên public, Task 2 và Task 3 bất đồng ở 66 bộ nhãn. Trong 24 bài mẫu hai nhánh đồng ý, cả hai vẫn có thể sai. Bảy bài trong nhóm đó sai cả hai nhánh. Không có công thức quy đổi từ F1 nhãn sang điểm phản hồi.",
+        "Quay lại dãy 0, 32, 0. Đây là ví dụ tự tạo. Mức 1 chỉ báo có vấn đề. Mức 2 chỉ ra vị trí và nguyên nhân nhưng không đưa mã sửa. Mức 3 giúp người học truy vết. V16a bỏ 38 trích dẫn GCC ở mức 2, giữ nguyên nhãn, dòng, cột và lý do bằng tiếng Việt. Điểm public tăng 0,0054. Chưa biết máy chủ tính điểm mỗi thành phần thế nào. Trên public, Task 2 và Task 3 bất đồng ở 66 bộ nhãn. Trong 24 bài mẫu hai nhánh đồng ý, cả hai vẫn có thể sai. Bảy bài trong nhóm đó sai cả hai nhánh. Không có công thức quy đổi từ F1 nhãn sang điểm phản hồi.",
         "Báo cáo tr. 10    /    Ví dụ minh họa, ba mức được yêu cầu trên public",
     )
     for j, (v, example) in enumerate(
         [
-            ("115 bài", "Có trường hợp số lượng giá trị phân biệt in ra chưa đúng."),
+            ("115 bài", "Có ca thử chưa đạt. Em kiểm tra lại bài nhé."),
             ("163 bài", "Ở bước lọc trùng, giá trị 0 đầu tiên đã bị xem như một phần tử lặp."),
             (
                 "50 bài",
@@ -398,12 +398,12 @@ def deck(doc):
         word(s, 0.72, y + 0.52, 2.1, 0.44, v, 16, M)
         box(s, 2.51, y + 0.03, 0.032, 0.9, G)
         word(s, 2.87, y - 0.06, 9.64, 1.11, example, 19, N)
-    takeaway(s, "V15b thay 70 nhận xét và 15 bộ nhãn so với V13 của Task 3. Có 12 bài đổi cả hai.")
+    takeaway(s, "V16a bỏ 38 trích dẫn GCC ở mức 2. Điểm tăng từ 0,5198 lên 0,5252, nhãn giữ nguyên.")
     s = page(
         "Đánh giá phản hồi",
         "Đảo thứ tự làm thay đổi phần lớn lựa chọn",
         65,
-        "Trong 70 cặp có sửa nhận xét, Qwen2.5 7B đánh giá mù ở hai thứ tự. Chỉ có 12 cặp nhất quán về chẩn đoán và 18 cặp nhất quán về sư phạm, tính cả hòa. Khi chấm riêng từng văn bản, V15b cao hơn ở 7 bài, bằng ở 60 và thấp hơn ở 3. Trên máy chủ, điểm tăng 0,0084. Muốn kiểm tra tính hữu ích, cần hai giảng viên duyệt độc lập theo mức và mã nguyên nhân.",
+        "Trong 70 cặp có sửa nhận xét, Qwen2.5 7B đánh giá mù ở hai thứ tự. Chỉ có 12 cặp nhất quán về chẩn đoán và 18 cặp nhất quán về sư phạm, tính cả hòa. Khi chấm riêng từng văn bản, V15b cao hơn ở 7 bài, bằng ở 60 và thấp hơn ở 3. So sánh này chỉ xét V13 với V15b. Điểm public tăng 0,0084 ở bước đó. Muốn kiểm tra tính hữu ích, cần hai giảng viên duyệt độc lập theo mức và mã nguyên nhân.",
         "Báo cáo tr. 10 và 12    /    Qwen2.5 7B, hai thứ tự, nhiệt độ 0",
     )
     for j, (v, a, b) in enumerate([("Chẩn đoán", 12, 58), ("Sư phạm", 18, 52)]):
@@ -425,7 +425,7 @@ def deck(doc):
         4.99,
         11.9,
         0.6,
-        "F1 nhãn mẫu tăng từ 0,7542 lên 0,8146. Điểm public tăng từ 0,5114 lên 0,5198.",
+        "Từ V13 đến V15b, F1 nhãn mẫu tăng từ 0,7542 lên 0,8146. V16a giữ nguyên mức này.",
         18,
         N,
         True,
@@ -445,7 +445,7 @@ def deck(doc):
             ["Mistral", "64 lượt", "916,9", "RTX 2060"],
             ["Huấn luyện LoRA", "3 vòng", "393,7", "Đỉnh 2.372 MiB"],
             ["Suy luận LoRA", "360 bài", "19,33", "Đã nạp mô hình"],
-            ["Tái lập ba tệp", "328 bài", "64,00", "CPU, đã có cache"],
+            ["Tái lập ba tệp", "328 bài", "65,13", "CPU, đã có cache"],
         ],
         [3.89, 2.66, 1.87, 3.48],
         2,
@@ -457,7 +457,7 @@ def deck(doc):
         "Kết luận",
         "Giảng viên giữ quyền quyết định điểm",
         45,
-        "Nhóm đề xuất sử dụng hệ thống như một công cụ hỗ trợ. Ba tệp V15, V13 và V15b đã khớp mã băm khi tính lại từ cache. Hai nhánh chẩn đoán khác bộ nhãn ở 66 trong 328 bài. Có thể ưu tiên duyệt các bất đồng, đồng thời kiểm tra ngẫu nhiên cả những bài đồng thuận. Điểm private chưa được công bố. Trước khi triển khai, cần tách tập kiểm định, kiểm tra giao diện đọc tệp và tổ chức chấm mù phản hồi. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.",
+        "Nhóm đề xuất sử dụng hệ thống như một công cụ hỗ trợ. Ba tệp V15, V13 và V16a đã khớp mã băm khi tính lại từ cache. Hai nhánh chẩn đoán khác bộ nhãn ở 66 trong 328 bài. Có thể ưu tiên duyệt các bất đồng, đồng thời kiểm tra ngẫu nhiên cả những bài đồng thuận. Ba bản thử V16, V14 và V17 chưa có điểm. Điểm private chưa được công bố. Trước khi triển khai, cần tách tập kiểm định, kiểm tra giao diện đọc tệp và tổ chức chấm mù phản hồi. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.",
         "Báo cáo tr. 14 và thẻ mô hình    /    Thảo luận 10 phút",
         True,
     )
@@ -478,7 +478,7 @@ def deck(doc):
         5.61,
         11.89,
         0.81,
-        "Hạng public 1/9   ·   Trung bình 1,67   ·   Chưa có kết quả private",
+        "Hạng public 1/9   ·   Trung bình 1,33   ·   Chưa có kết quả private",
         21,
         T,
         True,

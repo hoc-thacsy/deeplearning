@@ -22,15 +22,15 @@ Theo bộ đo cục bộ, lớp ca biên không có mẫu dương và cũng khô
 
 ## 6. Vì sao F1 nhãn phản hồi cao nhưng điểm public thấp?
 
-F1 ở đây là trung bình theo bài trên 32 mẫu đã dùng phát triển. Điểm máy chủ đo 328 bài và còn xét mức trợ giúp cùng chất lượng chẩn đoán. Hai tập, đơn vị đo và mục tiêu khác nhau. Với V15b, đánh giá tự động đổi lựa chọn ở 58/70 cặp về chẩn đoán khi đảo thứ tự. Cần chấm mù độc lập.
+F1 ở đây là trung bình theo bài trên 32 mẫu đã dùng phát triển. Điểm máy chủ đo 328 bài và còn xét mức trợ giúp cùng chất lượng chẩn đoán. Hai tập, đơn vị đo và mục tiêu khác nhau. V16a giữ nhãn V15b và bỏ 38 trích dẫn GCC, điểm public tăng 0,0054. Với V15b, đánh giá tự động đổi lựa chọn ở 58/70 cặp về chẩn đoán khi đảo thứ tự. Cần chấm mù độc lập.
 
 ## 7. Làm sao chứng minh hệ thống không chỉ ghi nhớ mẫu?
 
 Hiện tại chưa thể chứng minh hoàn toàn. Bộ hồi quy được kiểm tra khi giữ riêng từng đề hoặc từng chương trình gốc. Tuy nhiên nhóm đã xem mẫu khi thiết kế luật. Bước tiếp theo là khóa cấu hình, gom bài tương tự rồi đánh giá trên đề chưa sử dụng.
 
-## 8. Giải thích thời gian 64,00 giây và chi phí.
+## 8. Giải thích thời gian 65,13 giây và chi phí.
 
-Đây là một lần tính lại ba tệp public từ phiên bản nền và bằng chứng đã lưu. Hai bước Task 2 mất 30,49 và 18,78 giây. Cả ba tệp khớp SHA-256 với mốc 20:21. Chưa gồm huấn luyện hoặc tạo toàn bộ bằng chứng từ đầu. Huấn luyện LoRA trước đây mất 393,7 giây. API dùng cho thí nghiệm cục bộ có chi phí 0 USD. Còn thiếu chi phí điện, công kiểm duyệt và chuẩn bị đề.
+Đây là một lần tính lại ba tệp public từ phiên bản nền và bằng chứng đã lưu. Hai bước Task 2 mất 30,92 và 19,06 giây. Cả ba tệp khớp SHA-256 với mốc 07:00 ngày 20/12. Chưa gồm huấn luyện hoặc tạo toàn bộ bằng chứng từ đầu. Huấn luyện LoRA trước đây mất 393,7 giây. API dùng cho thí nghiệm cục bộ có chi phí 0 USD. Còn thiếu chi phí điện, công kiểm duyệt và chuẩn bị đề.
 
 ## 9. Có thể sử dụng ngay để cho điểm chính thức không?
 

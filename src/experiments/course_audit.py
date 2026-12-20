@@ -24,8 +24,8 @@ from src.reproduce_best import feedback_level
 from src.submission_archive import digest
 
 ROOT = RUNS / "experiments"
-OUT = ROOT / "course_audit/report_2021.json"
-VERSIONS = {1: "task1_v15", 2: "task2_v13", 3: "task3_v15b"}
+OUT = ROOT / "course_audit/report_20261220.json"
+VERSIONS = {1: "task1_v15", 2: "task2_v13", 3: "task3_v16a"}
 GCC11 = ROOT / "gcc11"
 
 
@@ -319,7 +319,7 @@ def main():
         for task, table in ((2,p2),(3,p3)):
             scores = metrics([truth[k] for k in ids],[ids_of(table[k]["taxonomy_error"]) for k in ids])
             if name=="all":
-                reference = read(task2_v12.REPORT if task == 2 else ROOT/VERSIONS[task]/"report.json")
+                reference = read(task2_v12.REPORT if task == 2 else ROOT/"task3_v15b/report.json")
                 target = (reference["gcc11_cache"]["sample"]["scores"]["V13"] if task==2
                           else reference["sample"]["v15b"])
                 require(all(scores[key]==target[key] for key in ("macro","micro")), "Label metrics differ")

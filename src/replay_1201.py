@@ -62,6 +62,8 @@ def main(current=False):
             for version in ("V12", "V13"):
                 (runs / "task2_v12" / version / "predictions.json").unlink()
             call("experiments.task2_v12", "--build")
+            (runs / "task3_v16a/predictions.json").unlink()
+            call("experiments.task3_v16a", "--build")
         for name, _, _, expected in targets:
             output = runs / "task2_v12/V13" if name == "Task2_V13" else runs / name.lower()
             payload = (output / "predictions.json").read_bytes()
@@ -75,5 +77,5 @@ def main(current=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--current", action="store_true", help="Replay V15, V13 and V15b as of 20:21")
+    parser.add_argument("--current", action="store_true", help="Replay V15, V13 and V16a as of 07:00")
     main(parser.parse_args().current)

@@ -1,0 +1,2905 @@
+[
+  {
+    "sample_id": "Class03-Final-1-S01",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Trong các ca thử mà ký tự thứ hai của tên đầu trùng ký tự đầu của tên sau, chuỗi in ra sai vì không thể tách thành hai tiền tố khác rỗng theo đề."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S02",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "Ở phần ghép tên, có ca chuỗi in ra bị thiếu ký tự cuối của kết quả mong đợi. Tên đăng nhập sai vì không còn là phép ghép hai tiền tố khác rỗng. Em thử đánh dấu phần đóng góp của từng tên vào chuỗi ngay trước lúc in."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S03",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Ở phần ghép tên, tên đăng nhập còn ký tự thừa sau một tiền tố đã là kết quả hợp lệ nhỏ hơn. Trong các ca thử mà ký tự thứ hai của tên đầu đứng sau ký tự đầu của tên sau trong bảng chữ cái, chuỗi ghép từ hai tiền tố hợp lệ nhưng kết quả chưa đúng vì chưa nhỏ nhất theo thứ tự từ điển."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S04",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S05",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S06",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S07",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S08",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Ở phần ghép tên, có ca chuỗi in ra bị thiếu ký tự cuối của kết quả mong đợi. Tên đăng nhập sai vì không còn là phép ghép hai tiền tố khác rỗng. Em thử đánh dấu phần đóng góp của từng tên vào chuỗi ngay trước lúc in."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S09",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 37, cột 17. Tên được sử dụng nằm ngoài phạm vi khai báo hoặc chưa được khai báo. GCC báo “'strlen' was not declared in this scope”. Em thử kiểm tra phạm vi khai báo của tên được báo lỗi ở vị trí này."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S10",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic"
+      ],
+      "feedback": "Ở phần ghép tên, kết quả không phải là phép ghép hai tiền tố khác rỗng theo đề. Cách đọc hoặc in dữ liệu chưa đúng định dạng mà đề yêu cầu."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S11",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S12",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "Ở phần ghép tên, tên đăng nhập còn ký tự thừa sau một tiền tố đã là kết quả hợp lệ nhỏ hơn. Trong các ca thử mà ký tự thứ hai của tên đầu đứng sau ký tự đầu của tên sau trong bảng chữ cái, chuỗi in ra sai vì không thể tách thành hai tiền tố khác rỗng theo đề."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S13",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S14",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S15",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Ở phần ghép tên, phép ghép hợp lệ nhưng vẫn có tên đăng nhập đứng trước nó theo thứ tự từ điển. Trong các ca thử mà ký tự thứ hai của tên đầu trùng ký tự đầu của tên sau, kết quả chưa đúng vì chuỗi in ra còn ký tự thừa sau một tiền tố đã là tên đăng nhập hợp lệ."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S16",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp"
+      ],
+      "feedback": "Ở phần ghép tên, chương trình không kết thúc trong thời gian thử. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S17",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S18",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S19",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S20",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic"
+      ],
+      "feedback": "Ở phần ghép tên, cách trình bày kết quả không đúng mẫu đầu ra. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S21",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S22",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S23",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Ở phần ghép tên, chương trình dừng bất thường trước khi trả đủ kết quả. Thao tác trên mảng hoặc chuỗi chưa đúng, chẳng hạn chỉ số hoặc kích thước vùng lưu trữ."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S24",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Ở phần chọn tiền tố, bài cho kết quả đúng với tên đầu chỉ có một chữ. Khi các chữ còn lại của tên đầu đều nhỏ hơn chữ mở đầu tên sau, kết quả sai vì tên ghép chưa nhỏ nhất theo thứ tự từ điển."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S25",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S26",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic"
+      ],
+      "feedback": "Ở phần xuất kết quả, không thấy lệnh in ra màn hình. Bài chưa đúng vì chương trình kết thúc với đầu ra trống ở tất cả các ca thử."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S27",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S28",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S29",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "Ở bước chọn tiền tố của tên đầu, kết quả đúng khi ký tự thứ hai nhỏ hơn chữ đầu của tên sau. Khi hai ký tự bằng nhau, tên ghép vẫn hợp lệ nhưng sai vì chưa nhỏ nhất theo thứ tự từ điển. Khi một ký tự nhỏ hơn xuất hiện sau ký tự lớn hơn, chuỗi in ra còn vi phạm điều kiện ghép hai tiền tố."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S30",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với hai tên “ab” và “b”, phép truy cập ở dòng 27 sai vì dùng chỉ số 3 cho mảng chỉ có 2 phần tử."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S31",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S32",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic"
+      ],
+      "feedback": "Chương trình kết thúc nhưng đầu ra trống ở tất cả các ca đã chạy. Kết quả chưa đúng vì không có dữ liệu để đối chiếu với yêu cầu của đề."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S33",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "Ở bước chọn tiền tố của tên đầu, kết quả đúng khi ký tự thứ hai nhỏ hơn chữ đầu của tên sau. Khi hai ký tự bằng nhau, tên ghép vẫn hợp lệ nhưng sai vì chưa nhỏ nhất theo thứ tự từ điển. Khi một ký tự nhỏ hơn xuất hiện sau ký tự lớn hơn, chuỗi in ra còn vi phạm điều kiện ghép hai tiền tố."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S34",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S35",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi vòng lặp",
+        "Lỗi style"
+      ],
+      "feedback": "Ở phần ghép tên, chương trình kết thúc mà không in kết quả. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn. Vòng lặp có vấn đề về điều kiện dừng, chỉ số hoặc biến được cập nhật trong thân lặp. Mã còn phần dư thừa hoặc trình bày khó theo dõi."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S36",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S37",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S38",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S39",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S40",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S41",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Kết quả phù hợp với yêu cầu trên các ca đã kiểm tra."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S42",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S43",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S44",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S45",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic"
+      ],
+      "feedback": "Chương trình kết thúc nhưng đầu ra trống ở tất cả các ca đã chạy. Kết quả chưa đúng vì không có dữ liệu để đối chiếu với yêu cầu của đề. Em thử lần theo đường chạy từ lúc đọc dữ liệu đến khi chương trình kết thúc."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S46",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S47",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S48",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi style"
+      ],
+      "feedback": "Bài nộp này chưa thể đánh giá đầy đủ. Em xem lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S49",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S50",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Ở phần ghép tên, chương trình không kết thúc trong thời gian thử. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn. Thao tác trên mảng hoặc chuỗi chưa đúng, chẳng hạn chỉ số hoặc kích thước vùng lưu trữ."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S51",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Ở phần chọn tiền tố, bài cho kết quả đúng với tên đầu chỉ có một chữ. Khi các chữ còn lại của tên đầu đều nhỏ hơn chữ mở đầu tên sau, kết quả sai vì tên ghép chưa nhỏ nhất theo thứ tự từ điển."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S52",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Kết quả phù hợp với yêu cầu trên các ca đã kiểm tra."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S53",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S54",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S55",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S56",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S57",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi style"
+      ],
+      "feedback": "Mã trong bài nằm trong chú thích nên trình biên dịch không nhận được chương trình để chạy. Em hãy kiểm tra lại nội dung tệp và thử biên dịch trước khi nộp."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S58",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Ở bước chọn tiền tố của tên đầu, kết quả đúng khi ký tự thứ hai nhỏ hơn chữ đầu của tên sau. Khi hai ký tự bằng nhau, tên ghép vẫn hợp lệ nhưng sai vì chưa nhỏ nhất theo thứ tự từ điển."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S59",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S60",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp"
+      ],
+      "feedback": "Ở phần ghép tên, chương trình không kết thúc trong thời gian thử. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S61",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S62",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Ở phần chọn tiền tố, bài cho kết quả đúng với tên đầu chỉ có một chữ. Khi các chữ còn lại của tên đầu đều nhỏ hơn chữ mở đầu tên sau, kết quả sai vì tên ghép chưa nhỏ nhất theo thứ tự từ điển."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S63",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 4, cột 6. Trình biên dịch không nhận diện được khai báo hàm tại vị trí này."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S64",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Ở bước chọn tiền tố của tên đầu, kết quả đúng khi ký tự thứ hai nhỏ hơn chữ đầu của tên sau. Khi hai ký tự bằng nhau, tên ghép vẫn hợp lệ nhưng sai vì chưa nhỏ nhất theo thứ tự từ điển."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S65",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S66",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S67",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Phần kết quả khớp với yêu cầu trên các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S68",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic"
+      ],
+      "feedback": "Chương trình kết thúc nhưng đầu ra trống ở tất cả các ca đã chạy. Kết quả chưa đúng vì không có dữ liệu để đối chiếu với yêu cầu của đề. Em thử lần theo đường chạy từ lúc đọc dữ liệu đến khi chương trình kết thúc."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S69",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 22, cột 18. Tên được sử dụng nằm ngoài phạm vi khai báo hoặc chưa được khai báo."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S70",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S71",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Ở phần ghép tên, kết quả không phải là phép ghép hai tiền tố khác rỗng theo đề. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn."
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S72",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Final-1-S73",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S03",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S04",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S05",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S06",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S07",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S09",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch",
+        "Lỗi vòng lặp",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S10",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Kết quả phù hợp với yêu cầu trên các ca đã kiểm tra. Em có thể thử thêm số có chữ số không ở giữa."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S11",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Với số 9474, phép nhân ở dòng 24 làm tràn số nguyên nên kết quả trung gian có thể sai. Em thử ghi lại hai toán hạng của phép nhân qua từng lượt lặp trong hàm để tìm lúc giá trị vượt giới hạn."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S13",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S14",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất"
+      ],
+      "feedback": "Em đã làm được phần chính. Vẫn còn điểm cần đối chiếu lại với yêu cầu của đề."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S15",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp",
+        "Lỗi hàm"
+      ],
+      "feedback": "Ở phần kiểm tra số Armstrong gần dòng 4, hàm có kiểu trả về nhưng có đường chạy kết thúc mà không trả giá trị. Đầu vào gây lỗi là 7. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn. Vòng lặp có vấn đề về điều kiện dừng, chỉ số hoặc biến được cập nhật trong thân lặp. Em thử lần theo từng nhánh của hàm và đối chiếu giá trị trả về."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S17",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp"
+      ],
+      "feedback": "Với số 7, phép nhân ở dòng 23 làm tràn số nguyên nên kết quả trung gian có thể sai. Em thử ghi lại hai toán hạng của phép nhân qua từng lượt lặp trong hàm để tìm lúc giá trị vượt giới hạn."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S18",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S19",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi thuật toán"
+      ],
+      "feedback": "Ở dòng 18, bài kiểm tra số Armstrong dùng hàm pow để tính lũy thừa dù đề cấm dùng hàm này. Em thử mô phỏng phép tính lũy thừa của một chữ số mà không gọi hàm đó."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S20",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S21",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp",
+        "Lỗi hàm"
+      ],
+      "feedback": "Ở phần kiểm tra số Armstrong, chương trình bỏ sót một số thỏa điều kiện Armstrong. Đầu vào gây lỗi là 7. Vòng lặp có vấn đề về điều kiện dừng, chỉ số hoặc biến được cập nhật trong thân lặp. Hàm tự viết chưa trả về đúng giá trị hoặc được gọi chưa đúng cách. Em thử đối chiếu số mũ với số chữ số và theo dõi tổng qua từng lượt."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S23",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S25",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S26",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S27",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 7, cột 12. Biểu thức chưa có toán hạng hợp lệ tại vị trí được báo."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S28",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi thuật toán"
+      ],
+      "feedback": "Em đã làm được phần chính. Vẫn còn điểm cần đối chiếu lại với yêu cầu của đề."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S29",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S30",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic"
+      ],
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S32",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S34",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S35",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S36",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 4, cột 1. Kiểu trả về của hàm chính chưa đúng quy định của C++11. Em thử đối chiếu kiểu trả về trong khai báo hàm chính với quy định của C++11."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S38",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp"
+      ],
+      "feedback": "Ở phần kiểm tra số Armstrong, chương trình không kết thúc trong thời gian thử. Đầu vào gây lỗi là 123. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn. Em thử theo dõi điều kiện dừng và số lần lặp khi kích thước đầu vào tăng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S39",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S40",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S41",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S43",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S45",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S46",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S47",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S48",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi style"
+      ],
+      "feedback": "Em đã làm được phần chính. Vẫn còn điểm cần đối chiếu lại với yêu cầu của đề."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S49",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S50",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S51",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S52",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S53",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp",
+        "Lỗi hàm"
+      ],
+      "feedback": "Với số 1634, phép nhân ở dòng 22 làm tràn số nguyên nên kết quả trung gian có thể sai. Em thử ghi lại hai toán hạng của phép nhân qua từng lượt lặp trong hàm để tìm lúc giá trị vượt giới hạn."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S54",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S55",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S56",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S58",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch",
+        "Lỗi style"
+      ],
+      "feedback": "Bài nộp này chưa thể đánh giá đầy đủ. Em xem lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S60",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S61",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S62",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S63",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi hàm"
+      ],
+      "feedback": "Em đã làm được phần chính. Vẫn còn điểm cần đối chiếu lại với yêu cầu của đề."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S64",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp"
+      ],
+      "feedback": "Ở phần kiểm tra số Armstrong, chương trình không kết thúc trong thời gian thử. Đầu vào gây lỗi là 123. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn. Em thử theo dõi điều kiện dừng và số lần lặp khi kích thước đầu vào tăng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S66",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S67",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S69",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S70",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "Ở phần kiểm tra số Armstrong gần dòng 3, hàm có kiểu trả về nhưng có đường chạy kết thúc mà không trả giá trị. Đầu vào gây lỗi là 7. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn. Em thử lần theo từng nhánh của hàm và đối chiếu giá trị trả về."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S71",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S72",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất"
+      ],
+      "feedback": "Em đã làm được phần chính. Vẫn còn điểm cần đối chiếu lại với yêu cầu của đề."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S73",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-1-S74",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S01",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S02",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với mảng gồm các giá trị (-1, -1, 0, 0), phép truy cập ở dòng 17 sai vì dùng chỉ số âm -1 cho mảng có 10000 phần tử. Ở một ca khác, đầu ra thiếu số lượng giá trị phân biệt. Em thử lần ngược xem chỉ số này nhận giá trị âm ở lượt nào."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S03",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với mảng có 240 phần tử, phép truy cập ở dòng 8 sai vì dùng chỉ số 101 cho mảng chỉ có 100 phần tử. Em thử đối chiếu chỉ số ở lượt gặp lỗi với vị trí cuối cùng hợp lệ của mảng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S04",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S05",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với mảng gồm 10000 phần tử đều bằng 3, phép truy cập ở dòng 21 sai vì dùng chỉ số 1001 cho mảng chỉ có 1000 phần tử. Em thử đối chiếu chỉ số ở lượt gặp lỗi với vị trí cuối cùng hợp lệ của mảng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S06",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S07",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S08",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Ở phần loại trùng, chương trình dừng bất thường trước khi trả đủ kết quả. Ca thử dùng dãy 7. Cách đọc hoặc in dữ liệu chưa đúng định dạng mà đề yêu cầu. Thao tác trên mảng hoặc chuỗi chưa đúng, chẳng hạn chỉ số hoặc kích thước vùng lưu trữ. Em thử thu nhỏ đầu vào để tìm bước chương trình ngừng chạy."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S09",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S10",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi vòng lặp",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Ở phần loại trùng, đầu ra có dãy giá trị nhưng thiếu số lượng phần tử phân biệt ở đầu. Ca thử dùng dãy 7. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn. Vòng lặp có vấn đề về điều kiện dừng, chỉ số hoặc biến được cập nhật trong thân lặp. Em thử đối chiếu riêng hai phần của đầu ra với ví dụ trong đề."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S11",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S12",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S13",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Khi biên dịch theo C++11, thiếu điểm bắt đầu chương trình. Em thử kiểm tra sự có mặt và chữ ký của các hàm cần thiết."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S14",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với mảng có 240 phần tử, phép truy cập ở dòng 29 sai vì dùng chỉ số 101 cho mảng chỉ có 100 phần tử. Em thử đối chiếu chỉ số ở lượt gặp lỗi với vị trí cuối cùng hợp lệ của mảng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S15",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic"
+      ],
+      "feedback": "Ở phần xuất kết quả, không thấy lệnh in ra màn hình. Bài chưa đúng vì chương trình kết thúc với đầu ra trống ở tất cả các ca thử."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S16",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S17",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Kết quả phù hợp với yêu cầu trên các ca đã kiểm tra. Em có thể thử thêm dãy có số âm lặp lại ở hai đầu."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S18",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S19",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S20",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi vòng lặp"
+      ],
+      "feedback": "Ở phần loại trùng, đầu ra chứa nội dung ngoài các số nguyên được yêu cầu. Ca thử dùng dãy 7. Vòng lặp có vấn đề về điều kiện dừng, chỉ số hoặc biến được cập nhật trong thân lặp. Em thử đối chiếu từng phần được in với định dạng của đề."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S21",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S22",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với mảng gồm các giá trị (-1, -1, 0, 0), phép truy cập ở dòng 16 sai vì dùng chỉ số âm -1 cho mảng có 10000 phần tử. Ở một ca khác, đầu ra thiếu số lượng giá trị phân biệt. Em thử lần ngược xem chỉ số này nhận giá trị âm ở lượt nào."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S23",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S24",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 4, cột 28. Biểu thức còn thiếu dấu đóng ngoặc tròn trước khi câu lệnh kết thúc."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S25",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 6, cột 17. Kích thước mảng tại vị trí khai báo không phải biểu thức hằng nguyên theo yêu cầu."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S26",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Em đã làm được phần chính. Vẫn còn điểm cần đối chiếu lại với yêu cầu của đề."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S27",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S28",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với mảng có 240 phần tử, phép truy cập ở dòng 15 sai vì dùng chỉ số 101 cho mảng chỉ có 100 phần tử. Ở một ca khác, đầu ra thiếu số lượng giá trị phân biệt. Em thử đối chiếu chỉ số ở lượt gặp lỗi với vị trí cuối cùng hợp lệ của mảng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S29",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi vòng lặp"
+      ],
+      "feedback": "Với mảng chỉ chứa phần tử 7, số đầu tiên trong đầu ra chưa đúng vì lớn hơn số giá trị phân biệt. Em thử ghi lại số giá trị khác nhau đã gặp sau từng lượt duyệt mảng và đối chiếu với số đã in."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S30",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S31",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Khi biên dịch theo C++11, thiếu điểm bắt đầu chương trình."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S32",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 25, cột 42. Câu lệnh hoặc khai báo phía trước thiếu dấu kết thúc."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S33",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Chương trình trả đúng số lượng và các giá trị phân biệt theo thứ tự xuất hiện đầu tiên trên các ca đã thử. Em thử giải thích vì sao thứ tự này vẫn được giữ khi một giá trị lặp lại nhiều lần."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S34",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 3, cột 1. Kiểu trả về của hàm chính chưa đúng quy định của C++11. Em thử đối chiếu kiểu trả về trong khai báo hàm chính với quy định của C++11."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S35",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi vòng lặp",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Ở phần loại trùng, đầu ra có dãy giá trị nhưng thiếu số lượng phần tử phân biệt ở đầu. Ca thử dùng dãy 3, 2, 1. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn. Vòng lặp có vấn đề về điều kiện dừng, chỉ số hoặc biến được cập nhật trong thân lặp. Em thử đối chiếu riêng hai phần của đầu ra với ví dụ trong đề."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S36",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi vòng lặp",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Ở phần loại trùng, số lượng phần tử phân biệt ở đầu kết quả chưa đúng. Ca thử dùng dãy 3, 2, 1. Cách đọc hoặc in dữ liệu chưa đúng định dạng mà đề yêu cầu. Vòng lặp có vấn đề về điều kiện dừng, chỉ số hoặc biến được cập nhật trong thân lặp. Em thử theo dõi bộ đếm khi một giá trị xuất hiện lần thứ hai."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S37",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với mảng gồm các giá trị (-1, -1, 0, 0), phép truy cập ở dòng 28 sai vì dùng chỉ số âm -1 cho mảng có 100001 phần tử. Em thử lần ngược xem chỉ số này nhận giá trị âm ở lượt nào."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S38",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Kết quả phù hợp với yêu cầu trên các ca đã kiểm tra. Em có thể thử thêm dãy có số âm lặp lại ở hai đầu."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S39",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi vòng lặp"
+      ],
+      "feedback": "Em đã làm đúng nhiều ca thử. Vẫn còn một số trường hợp cho kết quả chưa đúng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S40",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Phần kết quả khớp với yêu cầu trên các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S41",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S42",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Em đã làm được phần chính. Vẫn còn điểm cần đối chiếu lại với yêu cầu của đề."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S43",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Kết quả phù hợp với yêu cầu trên các ca đã kiểm tra. Em có thể thử thêm dãy có số âm lặp lại ở hai đầu."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S44",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S45",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Kết quả phù hợp với yêu cầu trên các ca đã kiểm tra. Em có thể thử thêm dãy có số âm lặp lại ở hai đầu."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S46",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 36, cột 19. Trình biên dịch không nhận ra tên hợp lệ trong khai báo."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S47",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Kết quả phù hợp với yêu cầu trên các ca đã kiểm tra. Em có thể thử thêm dãy có số âm lặp lại ở hai đầu."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S48",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với mảng có 240 phần tử, phép truy cập ở dòng 13 sai vì dùng chỉ số 51 cho mảng chỉ có 50 phần tử. Em thử đối chiếu chỉ số ở lượt gặp lỗi với vị trí cuối cùng hợp lệ của mảng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S49",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S50",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S51",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với mảng có 240 phần tử, phép truy cập ở dòng 22 sai vì dùng chỉ số 101 cho mảng chỉ có 100 phần tử."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S52",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Chương trình trả đúng số lượng và các giá trị phân biệt theo thứ tự xuất hiện đầu tiên trên các ca đã thử."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S53",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Kết quả phù hợp với yêu cầu trên các ca đã kiểm tra. Em có thể thử thêm dãy có số âm lặp lại ở hai đầu."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S54",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với mảng gồm các giá trị (0, 0, 0, 0), phép truy cập ở dòng 60 sai vì dùng chỉ số 100 cho mảng chỉ có 100 phần tử. Em thử đối chiếu chỉ số ở lượt gặp lỗi với vị trí cuối cùng hợp lệ của mảng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S55",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Ở phần loại trùng, số lượng báo ra đúng nhưng các phần tử còn lại chưa khớp. Thao tác trên mảng hoặc chuỗi chưa đúng, chẳng hạn chỉ số hoặc kích thước vùng lưu trữ."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S56",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch",
+        "Lỗi style"
+      ],
+      "feedback": "Tệp được nộp đang trống nên chưa có chương trình để chạy. Mã còn phần dư thừa hoặc trình bày khó theo dõi."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S57",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với mảng gồm 10000 phần tử đều bằng 3, phép truy cập ở dòng 30 sai vì dùng chỉ số 10000 cho mảng chỉ có 10000 phần tử. Em thử đối chiếu chỉ số ở lượt gặp lỗi với vị trí cuối cùng hợp lệ của mảng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S58",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S59",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S60",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với mảng gồm 10000 phần tử đều bằng 3, phép truy cập ở dòng 12 sai vì dùng chỉ số 1001 cho mảng chỉ có 1000 phần tử. Ở một ca khác, chương trình kết thúc mà không in kết quả. Em thử đối chiếu chỉ số ở lượt gặp lỗi với vị trí cuối cùng hợp lệ của mảng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S61",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Ở bước loại trùng, mảng cho kết quả đúng với số dương lặp lại nhưng sai khi cùng các vị trí đó chứa số 0. Một số ca có số 0 cũng báo sai số lượng giá trị phân biệt. Em thử theo dõi biến đếm ở lần gặp số 0 đầu tiên và lần gặp tiếp theo."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S62",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi vòng lặp",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Ở phần loại trùng, dãy kết quả vẫn chứa giá trị lặp. Cách đọc hoặc in dữ liệu chưa đúng định dạng mà đề yêu cầu. Vòng lặp có vấn đề về điều kiện dừng, chỉ số hoặc biến được cập nhật trong thân lặp."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S63",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với mảng gồm các giá trị (-1, -1, 0, 0), phép truy cập ở dòng 20 sai vì dùng chỉ số âm -1 cho mảng có 10000 phần tử. Em thử lần ngược xem chỉ số này nhận giá trị âm ở lượt nào."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S64",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S65",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp"
+      ],
+      "feedback": "Với mảng gồm các giá trị (2, 1, 2, 4, 1), số đầu tiên trong đầu ra chưa đúng vì lớn hơn số giá trị phân biệt. Em thử ghi lại số giá trị khác nhau đã gặp sau từng lượt duyệt mảng và đối chiếu với số đã in."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S66",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Ở phần loại trùng, chương trình dừng bất thường trước khi trả đủ kết quả. Ca thử dùng dãy 7. Thao tác trên mảng hoặc chuỗi chưa đúng, chẳng hạn chỉ số hoặc kích thước vùng lưu trữ. Em thử thu nhỏ đầu vào để tìm bước chương trình ngừng chạy."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S67",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi vòng lặp"
+      ],
+      "feedback": "Ở phần loại trùng, đầu ra chứa nội dung ngoài các số nguyên được yêu cầu. Ca thử dùng dãy 0. Vòng lặp có vấn đề về điều kiện dừng, chỉ số hoặc biến được cập nhật trong thân lặp. Em thử đối chiếu từng phần được in với định dạng của đề."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S68",
+    "output": {
+      "taxonomy_error": [],
+      "feedback": "Bài làm của em đạt các ca đã thử. Em tiếp tục phát huy nhé!"
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S69",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "Với mảng gồm 10000 phần tử khác nhau, số lượng ở đầu kết quả đúng nhưng số phần tử in phía sau ít hơn nên đầu ra vẫn sai. Em thử so sánh số phần tử thực sự được in với số lượng chương trình đã báo."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S70",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi nhập/xuất",
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Với mảng có 240 phần tử, phép truy cập ở dòng 13 sai vì dùng chỉ số 101 cho mảng chỉ có 100 phần tử. Ở một ca khác, đầu ra thiếu số lượng giá trị phân biệt. Em thử đối chiếu chỉ số ở lượt gặp lỗi với vị trí cuối cùng hợp lệ của mảng."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S71",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S72",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "Bài làm chưa đáp ứng hết yêu cầu. Em tự kiểm tra lại nhé."
+    }
+  },
+  {
+    "sample_id": "Class03-Midterm-2-S73",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Khi biên dịch theo C++11, thiếu điểm bắt đầu chương trình."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S01",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 29, cột 9. Hàm có kiểu trả về khác void nhưng một nhánh kết thúc mà không trả lại giá trị."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S05",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 15, cột 28. Khai báo cấu trúc General thiếu dấu kết thúc sau phần định nghĩa."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S06",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P4 tại dòng 162, cột 32. Kiểu dữ liệu không khớp vì giá trị là một bản ghi tướng nhưng vị trí này yêu cầu con trỏ tới nút."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S08",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 19, cột 18. Biểu thức chưa có toán hạng hợp lệ tại vị trí được báo."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S09",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 30, cột 9. Hàm có kiểu trả về khác void nhưng một nhánh kết thúc mà không trả lại giá trị."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S10",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch",
+        "Lỗi hàm"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 25, cột 12. Lời gọi hàm getline không khớp với khai báo vì đối số thứ ba có kiểu số nguyên."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S15",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "P1 sai khi đọc tệp CSV. Hàm stoi báo lỗi chuyển dữ liệu sang số trên cả tệp gốc và tệp rút gọn. P1 là câu tiên quyết để chấm P2–P4."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S16",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp, chương trình dừng bất thường trước khi trả đủ kết quả. P1 là câu tiên quyết nên P2–P4 không được chấm. Kiểm tra riêng (không tính điểm): Ở P4 gần dòng 133, chương trình truy cập dữ liệu qua con trỏ rỗng."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S17",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi mảng/chuỗi"
+      ],
+      "feedback": "P1 sai trên cả ba tệp thử. Với số lượng ban đầu bằng không, hàm trả sai số bản ghi. Khi được truyền sẵn số dòng dữ liệu, hàm dừng bất thường. P1 là câu tiên quyết nên P2–P4 không được chấm. Thao tác trên mảng hoặc chuỗi chưa đúng, chẳng hạn chỉ số hoặc kích thước vùng lưu trữ."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S18",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 45, cột 31. Hằng ký tự đang để trống."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S19",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P2 tại dòng 84, cột 45. Kiểu dữ liệu không khớp vì giá trị là một bản ghi tướng nhưng vị trí này yêu cầu chuỗi."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S20",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 30, cột 9. Hàm được khai báo trả về con trỏ tới bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S24",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 36, cột 18. Tên được sử dụng nằm ngoài phạm vi khai báo hoặc chưa được khai báo."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S25",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai trên cả ba tệp thử. Với số lượng ban đầu bằng không, hàm trả sai số bản ghi. Khi được truyền sẵn số dòng dữ liệu, hàm dừng bất thường. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S26",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "P1 sai khi đọc tệp CSV. Hàm stoi báo lỗi chuyển dữ liệu sang số trên cả tệp gốc và tệp rút gọn. P1 là câu tiên quyết để chấm P2–P4."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S27",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai trên cả ba tệp thử. Với số lượng ban đầu bằng không, hàm trả sai số bản ghi. Khi được truyền sẵn số dòng dữ liệu, hàm dừng bất thường. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S28",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "Hàm đọc tệp ở P1 chưa được cài đặt đầy đủ và kết thúc mà không trả về giá trị. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S29",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi hàm"
+      ],
+      "feedback": "P1 chưa có phần cài đặt hàm đọc tệp theo giao diện đề bài. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S30",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 54, cột 24. Định nghĩa hàm nằm trong phạm vi không cho phép."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S31",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 7, cột 5. Trình biên dịch chưa nhận diện được General là tên kiểu dữ liệu tại điểm sử dụng."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S32",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 17, cột 13. Tên khai báo trùng với tên tham số trong cùng phạm vi."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S33",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai trên cả ba tệp thử. Với số lượng ban đầu bằng không, hàm trả sai số bản ghi. Khi được truyền sẵn số dòng dữ liệu, hàm dừng bất thường. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S35",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P3 tại dòng 152, cột 30. Hàm được khai báo trả về một bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S36",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "Ở P1, khi chỉ kiểm tra số lượng, tên và thứ tự trên tệp gốc, hàm đọc cho kết quả đúng. Khi kiểm tra thêm các trường chi tiết trên bản CSV ghi lại, kết quả chưa khớp và số tên đọc đúng thay đổi giữa các lần chạy. P1 là câu tiên quyết để chấm P2–P4."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S37",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 22, cột 5. Tên được sử dụng nằm ngoài phạm vi khai báo hoặc chưa được khai báo."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S38",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai. Ở P1, số bản ghi trả về khác số dòng dữ liệu trong tệp thử. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S41",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi hàm"
+      ],
+      "feedback": "P1 sai khi đọc tệp CSV. Hàm stoi báo lỗi chuyển dữ liệu sang số trên cả tệp gốc và tệp rút gọn. P1 là câu tiên quyết để chấm P2–P4."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S42",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 68, cột 24. Hàm được khai báo trả về con trỏ tới bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S43",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi hard-code"
+      ],
+      "feedback": "Trong P1, hàm mở tệp có tên cố định trùng với tên tham số. Đường dẫn người gọi truyền vào không được dùng ở lần mở này. Ở P1, số bản ghi trả về khác số dòng dữ liệu trong tệp thử. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S45",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "P1 chưa được cài đặt nên chưa đọc được dữ liệu từ tệp. P1 là câu tiên quyết nên P2–P4 không được chấm. Hàm tự viết chưa trả về đúng giá trị hoặc được gọi chưa đúng cách."
+    }
+  },
+  {
+    "sample_id": "Class01-Test1-S46",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi thuật toán",
+        "Lỗi style"
+      ],
+      "feedback": "P1 đúng trên các tệp thử. P2 đúng trên ca thử. Ở P3, kết quả tìm người nhiều tuổi nhất khác kết quả mong đợi trong ca thử. Khi thử riêng, kết quả đúng ở ca một bản ghi nhưng sai ở cả bốn ca nhiều bản ghi. P4 đúng trên ca thử. Mã còn phần dư thừa hoặc trình bày khó theo dõi."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S01",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 34, cột 9. Hàm được khai báo trả về danh sách các bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S02",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "P1 đúng trên các tệp thử. Ở P2, thứ tự của các nút trong cây tìm kiếm khác kết quả mong đợi trong ca thử. Khi thử riêng, kết quả đúng ở ca một bản ghi nhưng sai ở cả bốn ca nhiều bản ghi. Ở P3, số người sinh trong năm yêu cầu khác kết quả mong đợi trong ca thử. P4 chưa làm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S03",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 đúng trên các tệp thử. P2 đúng trên ca thử. P3 đúng trên ca thử. P4 chưa làm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S04",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 103, cột 12. Tên được sử dụng nằm ngoài phạm vi khai báo hoặc chưa được khai báo."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S05",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 16, cột 2. Chỉ thị tiền xử lý không hợp lệ."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S06",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 53, cột 9. Hàm được khai báo trả về danh sách các bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S07",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P2 tại dòng 155, cột 9. Khai báo trước đó chưa được phân cách hoặc kết thúc hợp lệ."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S08",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 48, cột 22. Kiểu dữ liệu không khớp vì giá trị là danh sách các bản ghi tướng nhưng vị trí này yêu cầu một bản ghi tướng."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S09",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 12, cột 1. Trình biên dịch chưa nhận diện được General là tên kiểu dữ liệu tại điểm sử dụng."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S10",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "P1 đúng trên các tệp thử. Ở P2 gần dòng 84, hàm có kiểu trả về nhưng có đường chạy kết thúc mà không trả giá trị. P3 đúng trên ca thử. Ở P4, tập nút còn lại sau khi loại người không tham gia trận khác kết quả mong đợi trong ca thử."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S11",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp, chương trình dừng bất thường trước khi trả đủ kết quả. P1 là câu tiên quyết nên P2–P4 không được chấm. Kiểm tra riêng (không tính điểm): Ở P4, chương trình dừng bất thường trước khi trả đủ kết quả."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S12",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P3 tại dòng 127, cột 9. Hàm được khai báo trả về số nguyên nhưng lệnh trả về ở vị trí này không có giá trị."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S13",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P2 tại dòng 125, cột 22. Phép toán không hỗ trợ kiểu của các toán hạng."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S14",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp, chương trình dừng bất thường trước khi trả đủ kết quả. P1 là câu tiên quyết nên P2–P4 không được chấm. Kiểm tra riêng (không tính điểm): P3 cho kết quả sai trong ca thử."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S15",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 25, cột 27. Phần khởi tạo của khai báo không hợp lệ."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S16",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "P1 đúng trên các tệp thử. P2 đúng trên ca thử. Ở P3, dữ liệu được tách ra không chuyển được thành số. P4 chưa làm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S17",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 5, cột 10. Trình biên dịch không tìm thấy tệp được chỉ định trong phần nạp thư viện."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S18",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 25, cột 9. Hàm được khai báo trả về danh sách các bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S19",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp gần dòng 29, hàm có kiểu trả về nhưng có đường chạy kết thúc mà không trả giá trị. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S20",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi hàm",
+        "Lỗi style"
+      ],
+      "feedback": "P1 chưa được cài đặt nên chưa đọc được dữ liệu từ tệp. P1 là câu tiên quyết nên P2–P4 không được chấm. Hàm tự viết chưa trả về đúng giá trị hoặc được gọi chưa đúng cách. Mã còn phần dư thừa hoặc trình bày khó theo dõi."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S21",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 31, cột 22. Biểu thức chưa có toán hạng hợp lệ tại vị trí được báo."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S22",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 25, cột 9. Hàm được khai báo trả về danh sách các bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S23",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp, chương trình dừng bất thường trước khi trả đủ kết quả. P1 là câu tiên quyết nên P2–P4 không được chấm. Kiểm tra riêng (không tính điểm): P2 cho kết quả sai trong ca thử."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S24",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai. Ở P1, số bản ghi trả về ít hơn số dòng dữ liệu trong tệp thử. P1 là câu tiên quyết nên P2–P4 không được chấm. Kiểm tra riêng (không tính điểm): Ở P2 gần dòng 73, chương trình truy cập dữ liệu qua con trỏ rỗng."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S25",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp, chương trình dừng bất thường trước khi trả đủ kết quả. P1 là câu tiên quyết nên P2–P4 không được chấm. Kiểm tra riêng (không tính điểm): Ở P2, chương trình dừng bất thường trước khi trả đủ kết quả."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S26",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "Hàm đọc tệp ở P1 chưa được cài đặt đầy đủ và kết thúc mà không trả về giá trị. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S27",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 10, cột 1. Trình biên dịch chưa nhận diện được General là tên kiểu dữ liệu tại điểm sử dụng."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S28",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 28, cột 11. Biểu thức chưa có toán hạng hợp lệ tại vị trí được báo."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S29",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "P1 đọc đủ bản ghi, đúng tên và thứ tự, nhưng năm mất chưa khớp với tệp. Ở P2 gần dòng 75, chương trình truy cập dữ liệu qua con trỏ rỗng. Ở P3, số người sinh trong năm yêu cầu khác kết quả mong đợi trong ca thử. Khi thử riêng, kết quả vẫn sai ngay cả với một bản ghi. P4 chưa làm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S30",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 127, cột 6. Một thành phần được định nghĩa nhiều lần."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S31",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 đọc đủ bản ghi, đúng tên và thứ tự, nhưng năm sinh, năm mất chưa khớp với tệp. Khi thử riêng hàm P2, thứ tự tên khi duyệt cây theo thứ tự giữa chưa khớp với kết quả mong đợi ở một số ca. Kết quả đúng ở ca một bản ghi nhưng sai ở cả bốn ca nhiều bản ghi. P3 chưa làm. P4 chưa làm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S32",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 15, cột 2. Khai báo cấu trúc thiếu dấu kết thúc."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S33",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 đúng trên các tệp thử. P2 chưa làm. P3 chưa làm. P4 chưa làm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S34",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 11, cột 5. Trình biên dịch chưa nhận diện được General là tên kiểu dữ liệu tại điểm sử dụng."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S35",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch",
+        "Lỗi hàm"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 40, cột 22. Lời gọi hàm getline không khớp với khai báo vì đối số phân cách được truyền dưới dạng chuỗi."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S36",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "P1 đọc đủ bản ghi, đúng tên và thứ tự, nhưng số lượng trận đánh, năm sinh, năm mất chưa khớp với tệp. Ở P2, thứ tự của các nút trong cây tìm kiếm khác kết quả mong đợi trong ca thử. Khi thử riêng, kết quả vẫn sai ngay cả với một bản ghi. P3 chưa làm. Ở P4, chương trình không kết thúc trong thời gian thử."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S37",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 42, cột 26. Kiểu giá trị không tương thích với kiểu dữ liệu được yêu cầu."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S38",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 96, cột 5. Hàm được khai báo trả về danh sách các bản ghi tướng nhưng lệnh trả về ở vị trí này không có giá trị."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S39",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi vòng lặp",
+        "Lỗi hard-code"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp, chương trình không kết thúc trong thời gian thử. P1 là câu tiên quyết nên P2–P4 không được chấm. Trong P1 có thao tác mở tệp bằng tên cố định, không lấy tên từ tham số ở lần mở này."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S40",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 37, cột 25. Tên được sử dụng nằm ngoài phạm vi khai báo hoặc chưa được khai báo."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S41",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "P1 đúng trên các tệp thử. P2 đúng trên ca thử. P3 đúng trên ca thử. Ở P4, tập nút còn lại sau khi loại người không tham gia trận khác kết quả mong đợi trong ca thử. Khi thử riêng, kết quả vẫn sai ngay cả khi không cần xóa nút nào."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S42",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi hàm"
+      ],
+      "feedback": "Hàm đọc tệp ở P1 chưa được cài đặt theo giao diện đề bài. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class01-Test2-S43",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "P1 đọc đủ bản ghi, đúng tên và thứ tự, nhưng năm sinh, năm mất chưa khớp với tệp. P2 đúng trên ca thử. P3 đúng trên ca thử. Ở P4, tập nút còn lại sau khi loại người không tham gia trận khác kết quả mong đợi trong ca thử."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S01",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hard-code"
+      ],
+      "feedback": "P1 sai. P1 trả đủ số bản ghi nhưng tên hoặc thứ tự không khớp với tệp. P1 là câu tiên quyết nên P2–P4 không được chấm. Kiểm tra riêng (không tính điểm): Ở P2 gần dòng 89, chương trình truy cập vùng nhớ không hợp lệ. Trong P1 có thao tác mở tệp bằng tên cố định, không lấy tên từ tham số ở lần mở này."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S02",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "P1 trả sai số bản ghi khi tham số số lượng ban đầu bằng không. Khi được truyền sẵn số dòng dữ liệu, hàm trả đúng số lượng, tên và thứ tự trên ba tệp thử. Ở P2, thứ tự danh sách các trận khác kết quả mong đợi trong ca thử. Khi thử riêng, kết quả đúng ở ca một bản ghi nhưng sai ở cả bốn ca nhiều bản ghi. P3 chưa làm. P4 chưa làm."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S03",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp, chương trình dừng bất thường trước khi trả đủ kết quả. P1 là câu tiên quyết nên P2–P4 không được chấm. Kiểm tra riêng (không tính điểm): Ở P2, chương trình dừng bất thường trước khi trả đủ kết quả."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S04",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai. Ở P1, số bản ghi trả về ít hơn số dòng dữ liệu trong tệp thử. P1 là câu tiên quyết nên P2–P4 không được chấm. Kiểm tra riêng (không tính điểm): P2 cho kết quả sai trong ca thử."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S05",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai. P1 trả đủ số bản ghi nhưng tên hoặc thứ tự không khớp với tệp. P1 là câu tiên quyết nên P2–P4 không được chấm. P1 dùng ngay giá trị ban đầu của tham số số lượng để cấp phát mảng trước khi đếm các bản ghi."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S06",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "P1 đọc đủ bản ghi, đúng tên và thứ tự, nhưng số lượng tướng chưa khớp với tệp. P2 đúng trên ca thử. Ở P3, số trận trong khoảng năm kể cả hai đầu mút khác kết quả mong đợi trong ca thử. Khi thử riêng, kết quả đúng ở ca một bản ghi nhưng sai ở cả bốn ca nhiều bản ghi. Ở P4, chương trình dừng bất thường trước khi trả đủ kết quả."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S07",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 10, cột 9. Trình biên dịch chưa nhận diện được Battle là tên kiểu dữ liệu tại điểm sử dụng."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S08",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "P1 đọc đủ bản ghi, đúng tên và thứ tự, nhưng số lượng tướng chưa khớp với tệp. Ở P2 gần dòng 108, hàm có kiểu trả về nhưng có đường chạy kết thúc mà không trả giá trị. P3 chưa làm. P4 chưa làm. Cách giải hiện tại chưa đáp ứng đúng yêu cầu thuật toán của đề."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S09",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp, chương trình dừng bất thường trước khi trả đủ kết quả. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S10",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp, chương trình dừng bất thường trước khi trả đủ kết quả. P1 là câu tiên quyết nên P2–P4 không được chấm. Hàm tự viết chưa trả về đúng giá trị hoặc được gọi chưa đúng cách."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S11",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch",
+        "Lỗi hàm"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 57, cột 16. Kiểu giá trị được trả về không khớp với kiểu trả về đã khai báo của hàm."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S12",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 15, cột 21. Tên được sử dụng nằm ngoài phạm vi khai báo hoặc chưa được khai báo."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S13",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 47, cột 24. Kiểu dữ liệu không khớp vì giá trị là một bản ghi trận đánh nhưng vị trí này yêu cầu con trỏ tới bản ghi trận đánh."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S14",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "Trên ba tệp thử, P1 dừng bất thường khi số lượng ban đầu bằng không. Khi được truyền sẵn số dòng dữ liệu, hàm trả đúng số lượng, tên và thứ tự. Ở P2, thứ tự danh sách các trận khác kết quả mong đợi trong ca thử. Khi thử riêng, kết quả đúng ở ca một bản ghi nhưng sai ở cả bốn ca nhiều bản ghi. Ở P3, số trận trong khoảng năm kể cả hai đầu mút khác kết quả mong đợi trong ca thử. Ở P4 gần dòng 143, chương trình truy cập dữ liệu qua con trỏ rỗng."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S15",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P4 tại dòng 117, cột 9. Trình biên dịch không nhận ra tên hợp lệ trong khai báo."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S16",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi hàm"
+      ],
+      "feedback": "Ở P1, cấu trúc dữ liệu khác khai báo của đề nên chưa kiểm tra được các trường chi tiết. Hàm tự viết chưa trả về đúng giá trị hoặc được gọi chưa đúng cách."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S17",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp, chương trình dừng bất thường trước khi trả đủ kết quả. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S18",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 1, cột 1. Tên dùng làm kiểu dữ liệu chưa được nhận diện tại vị trí khai báo."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S19",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch",
+        "Lỗi hàm"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 28, cột 12. Lời gọi hàm getline không khớp với khai báo vì đối số phân cách được truyền dưới dạng chuỗi."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S20",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 13, cột 13. Tên khai báo trùng với tên tham số trong cùng phạm vi."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S21",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 34, cột 19. Cách khởi tạo mảng không phù hợp với kiểu khai báo."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S22",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp gần dòng 13, hàm có kiểu trả về nhưng có đường chạy kết thúc mà không trả giá trị. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S23",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp gần dòng 74, chương trình truy cập vùng nhớ không hợp lệ. P1 là câu tiên quyết nên P2–P4 không được chấm. Kiểm tra riêng (không tính điểm): P3 cho kết quả sai trong ca thử."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S24",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "P1 đúng trên các tệp thử. Ở P2, thứ tự danh sách các trận khác kết quả mong đợi trong ca thử. Khi thử riêng, kết quả đúng ở ca một bản ghi nhưng sai ở cả bốn ca nhiều bản ghi. P3 chưa làm. P4 chưa làm."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S25",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi vòng lặp"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp, chương trình dừng bất thường trước khi trả đủ kết quả. P1 là câu tiên quyết nên P2–P4 không được chấm. Kiểm tra riêng (không tính điểm): Ở P2, chương trình không kết thúc trong thời gian thử."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S26",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 1, cột 1. Tên dùng làm kiểu dữ liệu chưa được nhận diện tại vị trí khai báo."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S27",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P4 tại dòng 136, cột 16. Tên được sử dụng nằm ngoài phạm vi khai báo hoặc chưa được khai báo."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S28",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 13, cột 2. Khai báo cấu trúc thiếu dấu kết thúc."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S29",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 14, cột 2. Khai báo cấu trúc Node thiếu dấu kết thúc sau phần định nghĩa."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S30",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi hàm"
+      ],
+      "feedback": "P1 chưa có phần cài đặt hàm đọc tệp theo giao diện đề bài. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S31",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "Trên ba tệp thử, P1 dừng bất thường khi số lượng ban đầu bằng không. Khi được truyền sẵn số dòng dữ liệu, hàm trả đúng số lượng, tên và thứ tự. Ở P1, tướng đầu tiên trong danh sách chưa khớp với tệp. Ở P2 gần dòng 99, hàm có kiểu trả về nhưng có đường chạy kết thúc mà không trả giá trị. P3 chưa làm. P4 chưa làm."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S32",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch",
+        "Lỗi hàm"
+      ],
+      "feedback": "Lỗi biên dịch ở P2 tại dòng 44, cột 25. Biểu thức dùng kết quả của hàm không trả giá trị."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S33",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm",
+        "Lỗi hard-code"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp gần dòng 19, hàm có kiểu trả về nhưng có đường chạy kết thúc mà không trả giá trị. P1 là câu tiên quyết nên P2–P4 không được chấm. Trong P1 có thao tác mở tệp bằng tên cố định, không lấy tên từ tham số ở lần mở này."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S34",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 10, cột 2. Khai báo cấu trúc Battle thiếu dấu kết thúc sau phần định nghĩa."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S35",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi hàm"
+      ],
+      "feedback": "P1 chưa có phần cài đặt hàm đọc tệp theo giao diện đề bài. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S36",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 13, cột 2. Khai báo cấu trúc Battle thiếu dấu kết thúc sau phần định nghĩa."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S37",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 31, cột 42. Kiểu dữ liệu không khớp vì giá trị là con trỏ tới chuỗi nhưng vị trí này yêu cầu con trỏ tới số nguyên."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S38",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 trả sai số bản ghi khi tham số số lượng ban đầu bằng không. Khi được truyền sẵn số dòng dữ liệu, hàm trả đúng số lượng, tên và thứ tự trên ba tệp thử. P2 đúng trên ca thử. P3 đúng trên ca thử. Ở P4 gần dòng 166, chương trình truy cập dữ liệu qua con trỏ rỗng. Kết quả xử lý còn sai ở một số ca thử, logic tính toán chưa đúng hoàn toàn."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S39",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi hàm"
+      ],
+      "feedback": "P1 chưa có phần cài đặt hàm đọc tệp theo giao diện đề bài. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S40",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi thuật toán"
+      ],
+      "feedback": "P1 đọc đủ bản ghi, đúng tên và thứ tự, nhưng số lượng tướng và tướng đầu tiên trong danh sách chưa khớp với tệp. P2 đúng trên ca thử. Ở P3, số trận trong khoảng năm kể cả hai đầu mút khác kết quả mong đợi trong ca thử. Khi thử riêng, kết quả đúng ở ca một bản ghi nhưng sai ở cả bốn ca nhiều bản ghi. P4 chưa làm."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S41",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 3, cột 5. Trình biên dịch chưa nhận diện được string là tên kiểu dữ liệu tại điểm sử dụng."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S42",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch",
+        "Lỗi hàm"
+      ],
+      "feedback": "Lỗi biên dịch ở P2 tại dòng 38, cột 53. Không có hàm khởi tạo nút nào phù hợp với cặp đối số gồm bản ghi trận đánh và con trỏ rỗng."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S43",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 7, cột 1. Trình biên dịch chưa nhận diện được Battle là tên kiểu dữ liệu tại điểm sử dụng."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S44",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch ở P1 tại dòng 31, cột 1. Phần khởi tạo của khai báo không hợp lệ."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S45",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 29, cột 39. Định nghĩa hàm nằm trong phạm vi không cho phép."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S46",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "P1 sai. Ở P1 khi đọc tệp, dữ liệu được tách ra không chuyển được thành số. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S47",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic",
+        "Lỗi hàm"
+      ],
+      "feedback": "P1 sai trên cả ba tệp thử. Với số lượng ban đầu bằng không, hàm trả sai số bản ghi. Khi được truyền sẵn số dòng dữ liệu, hàm dừng bất thường. P1 là câu tiên quyết nên P2–P4 không được chấm."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S48",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi logic"
+      ],
+      "feedback": "P1 trả sai số bản ghi khi tham số số lượng ban đầu bằng không. Khi được truyền sẵn số dòng dữ liệu, hàm trả đúng số lượng, tên và thứ tự trên ba tệp thử. Ở P1, tướng đầu tiên trong danh sách chưa khớp với tệp. P3 chưa làm. P4 chưa làm."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S49",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 15, cột 27. Tên đang dùng chưa được khai báo trong phạm vi này."
+    }
+  },
+  {
+    "sample_id": "Class02-Test1-S50",
+    "output": {
+      "taxonomy_error": [
+        "Lỗi biên dịch"
+      ],
+      "feedback": "Lỗi biên dịch tại dòng 6, cột 32. Biểu thức chưa có toán hạng hợp lệ tại vị trí được báo."
+    }
+  }
+]

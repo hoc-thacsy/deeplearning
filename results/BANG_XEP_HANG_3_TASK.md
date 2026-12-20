@@ -1,21 +1,21 @@
-# Bảng xếp hạng public theo ảnh ngày 19/12/2026
+# Bảng xếp hạng public theo ảnh ngày 20/12/2026
 
-**Trương Long hạng 1/9 public lúc 20:21**, trung bình (2 + 1 + 2) / 3 = 1,67. Nhóm tiếp theo có trung bình 2,00. Hạng chính thức phụ thuộc tập private.
+**Trương Long hạng 1/9 public lúc 07:00**, trung bình (2 + 1 + 1) / 3 = 1,33. Nhóm tiếp theo có trung bình 2,33. Hạng chính thức phụ thuộc tập private.
 
-[Ba tệp đang tính điểm](NOP_BAI/03_DA_NOP/2026-12-19_2021/manifest.json) · [Bản sao lúc 20:19](NOP_BAI/03_DA_NOP/2026-12-19_2019/manifest.json) · [Bản sao lúc 20:03](NOP_BAI/03_DA_NOP/2026-12-19_2003/manifest.json) · [Bản sao lúc 15:09](NOP_BAI/03_DA_NOP/2026-12-19_1509/manifest.json) · [Bản sao lúc 12:01](NOP_BAI/03_DA_NOP/2026-12-19_1201/manifest.json) · [Bản sao lúc 11:40](NOP_BAI/03_DA_NOP/2026-12-19_1140/manifest.json) · [Bản sao lúc 11:05](NOP_BAI/03_DA_NOP/2026-12-19/manifest.json). Điểm và hạng lấy từ ảnh người học gửi. Tên V13 cho lượt 20:21 dựa trên trình tự nộp và tệp đang mở trong IDE. Máy chủ không hiển thị mã băm.
+[Bộ lúc 07:00](NOP_BAI/03_DA_NOP/2026-12-20_0700/manifest.json) · [Bản sao lúc 20:21](NOP_BAI/03_DA_NOP/2026-12-19_2021/manifest.json) · [Bản sao lúc 20:19](NOP_BAI/03_DA_NOP/2026-12-19_2019/manifest.json) · [Bản sao lúc 20:03](NOP_BAI/03_DA_NOP/2026-12-19_2003/manifest.json) · [Bản sao lúc 15:09](NOP_BAI/03_DA_NOP/2026-12-19_1509/manifest.json) · [Bản sao lúc 12:01](NOP_BAI/03_DA_NOP/2026-12-19_1201/manifest.json) · [Bản sao lúc 11:40](NOP_BAI/03_DA_NOP/2026-12-19_1140/manifest.json) · [Bản sao lúc 11:05](NOP_BAI/03_DA_NOP/2026-12-19/manifest.json). Điểm và hạng lấy từ ảnh người học gửi. Tên V16a cho lượt 07:00 và V13 cho lượt 20:21 dựa trên trình tự nộp và tệp đang mở trong IDE. Máy chủ không hiển thị mã băm.
 
-| Task | Lúc 20:21 | Lúc 20:03 | Chênh lệch | Hạng mới | Điểm cao nhất bảng |
+| Task | 07:00 ngày 20/12 | 20:21 ngày 19/12 | Chênh lệch | Hạng mới | Điểm cao nhất bảng |
 |---|---|---|---:|---:|---:|
 | 1 · QWK | V15 · 0,9180 | V15 · 0,9180 | 0 | 2 | 0,9286 |
-| 2 · Macro-F1 | V13 · 0,3718 | V11 · 0,3665 | +0,0053 | 1 | 0,3718 |
-| 3 · Phản hồi | V15b · 0,5198 | V15b · 0,5198 | 0 | 2 | 0,5198 |
+| 2 · Macro-F1 | V13 · 0,3718 | V13 · 0,3718 | 0 | 1 | 0,3718 |
+| 3 · Phản hồi | V16a · 0,5252 | V15b · 0,5198 | +0,0054 | 1 | 0,5252 |
 
 ## Bảng tổng theo ảnh
 
 | Hạng | Người nộp | Hạng Task 1 | Hạng Task 2 | Hạng Task 3 | Trung bình |
 |---:|---|---:|---:|---:|---:|
-| **1** | **Trương Long** | **2** | **1** | **2** | **1,67** |
-| 2 | Nhóm 4 | 1 | 4 | 1 | 2,00 |
+| **1** | **Trương Long** | **2** | **1** | **1** | **1,33** |
+| 2 | Nhóm 4 | 1 | 4 | 2 | 2,33 |
 | 3 | Nhóm 1 | 4 | 2 | 3 | 3,00 |
 | 4 | Nhóm 3 | 3 | 3 | 5 | 3,67 |
 | 5 | Nhóm 5 | 5 | 5 | 4 | 4,67 |
@@ -37,7 +37,7 @@ QWK càng cao càng tốt. MAE là sai số tuyệt đối trung bình của t�
 | 3 | Nhóm 3 | 0,8924 | 1,1067 | 0,9146 | 0,8750 | 0,6829 | 0,7409 | 0,9177 | 0,9207 |
 | 4 | Nhóm 1 | 0,8917 | 1,0427 | 0,9177 | 0,8506 | 0,7134 | 0,7470 | 0,8872 | 0,9024 |
 | 5 | Nhóm 5 | 0,8668 | 1,2652 | 0,9207 | 0,8567 | 0,6738 | 0,7012 | 0,8811 | 0,8262 |
-| 6 | Nhóm 6 | 0,6690 | 2,1159 | 0,8994 | 0,7317 | 0,6402 | 0,7226 | 0,7043 | 0,4787 |
+| 6 | Nhóm 6 | 0,8610 | 1,1250 | 0,9055 | 0,8689 | 0,6860 | 0,8049 | 0,8567 | 0,9207 |
 
 [V15](../docs/TASK1_V15.md) nộp 20:03, còn cách hạng nhất 0,0106 QWK. MAE giảm từ 0,8567 xuống 0,8323. Tổng sai số tuyệt đối ước tính giảm từ 281 xuống 273, còn cao hơn đầu bảng 19 điểm. Nhân tỷ lệ khớp với 328 và làm tròn cho số lượt gần đúng sau đây.
 
@@ -63,7 +63,7 @@ Task 1 V3 giảm 0,0038 QWK và có MAE cao hơn so với V2. Tỷ lệ đúng v
 | 3 | Nhóm 3 | 0,3605 | 0,4409 | 13:19 ngày 18/12 |
 | 4 | Nhóm 4 | 0,3425 | 0,4466 | 15:36 ngày 18/12 |
 | 5 | Nhóm 5 | 0,2748 | 0,4542 | 17:30 ngày 18/12 |
-| 6 | Nhóm 6 | 0,1219 | 0,2154 | 19:08 ngày 19/12 |
+| 6 | Nhóm 6 | 0,1658 | 0,2615 | 23:06 ngày 19/12 |
 
 [V12 và V13](../docs/TASK2_V12.md) đều xuất phát từ V11. V12 đạt 0,3659 / 0,4906 lúc 20:19. V13 tăng 0,0059 Macro-F1 và 0,0032 Micro-F1 so với V12. So với V11, V13 tăng 0,0053 Macro-F1 và 0,0024 Micro-F1. Khoảng cách với hạng 2 là 0,0088 Macro-F1.
 
@@ -73,23 +73,15 @@ Lúc 11:05, V11 đạt 0,3665 Macro-F1 và 0,4914 Micro-F1, hơn hạng hai 0,00
 
 | Hạng | Người nộp | Điểm | Lúc nộp |
 |---:|---|---:|---|
-| 1 | Nhóm 4 | 0,5198 | 15:37 ngày 18/12 |
-| **2** | **Trương Long** | **0,5198** | 15:09 ngày 19/12 |
+| **1** | **Trương Long** | **0,5252** | 07:00 ngày 20/12 |
+| 2 | Nhóm 4 | 0,5198 | 15:37 ngày 18/12 |
 | 3 | Nhóm 1 | 0,5023 | 12:25 ngày 18/12 |
 | 4 | Nhóm 5 | 0,4878 | 16:24 ngày 17/12 |
 | 5 | Nhóm 3 | 0,3727 | 13:09 ngày 18/12 |
 | 6 | Nhóm 6 | 0,1341 | 21:48 ngày 18/12 |
 
-Cả hai vị trí đầu cùng hiển thị 0,5198. Ảnh không cho biết có chênh lệch ở phần thập phân ẩn hay có quy tắc phụ khi bằng điểm.
+Lúc 15:09 ngày 19/12, V15b đạt 0,5198 và đứng thứ hai. Lần mới dẫn 0,0054 điểm. V16a thay 38 nhận xét mức 2, giữ nguyên toàn bộ nhãn.
 
 ## Mục tiêu tiếp theo
 
-Giữ nguyên điểm của các đối thủ và Task 2. Mốc hiển thị nhắm đến cao hơn đối thủ 0,0001 để tránh phụ thuộc quy tắc phá hòa.
-
-| Kịch bản | Mức tăng cần đạt | Hạng từng task | Trung bình | Trung bình Nhóm 4 |
-|---|---:|---:|---:|---:|
-| Chỉ Task 3 đạt 0,5199 | +0,0001 | 2 / 1 / 1 | 1,33 | 2,33 |
-| Chỉ Task 1 đạt 0,9287 | +0,0107 | 1 / 1 / 2 | 1,33 | 2,33 |
-| Cả hai đạt mục tiêu | Cả hai mức trên | 1 / 1 / 1 | 1,00 | 2,67 |
-
-Khoảng cách với hạng sau ở Task 3 là 0,0175. Nếu mất một bậc ở bất kỳ task nào và các hạng của Nhóm 4 giữ nguyên thì hai bên cùng đạt 2,00. [Thí nghiệm và kế hoạch](../docs/KE_HOACH_TOP_1.md).
+Nếu các đối thủ giữ nguyên điểm, Task 1 cần lên 0,9287 để dẫn đầu theo số hiển thị. Khi đó hạng trung bình của nhóm là 1,00 và của Nhóm 4 là 2,67. Giữ ưu thế ở Task 2 (+0,0088) và Task 3 (+0,0054). [Thí nghiệm và giới hạn](../docs/THU_NGHIEM_20.md).

@@ -1,6 +1,6 @@
 # Kiểm toán dữ liệu và sai số ba task
 
-**Bộ V15 / V13 / V15b lúc 20:21 ngày 19/12/2026.** Phân tích dùng 32 bài mẫu đã có nhãn và 328 bài public chưa có nhãn. Mỗi tập có cùng danh sách mã bài, đề và tệp nguồn giữa ba task. Các phép đo có nhãn bên dưới dùng tập mẫu đã được xem trong quá trình phát triển. Chưa có đánh giá độc lập trên private.
+**Bộ V15 / V13 / V16a lúc 07:00 ngày 20/12/2026.** Phân tích dùng 32 bài mẫu đã có nhãn và 328 bài public chưa có nhãn. Mỗi tập có cùng danh sách mã bài, đề và tệp nguồn giữa ba task. Các phép đo có nhãn bên dưới dùng tập mẫu đã được xem trong quá trình phát triển. Chưa có đánh giá độc lập trên private.
 
 [Kiểm tra bổ sung hai bản V11](KIEM_TRA_V11.md) gồm kiểm thử đủ trường CSV ở P1, đối chiếu Macro-F1 từng nhãn và đánh giá ảnh hưởng của chương trình tổng hợp listB.
 
@@ -38,7 +38,7 @@
 
 Cả 124 bài nhiều câu đều ở mức 2. Chúng chiếm 124/163 = 76,1% số bài mức 2, trong khi mức 1 và 3 chỉ có bài một câu. Ở mức 3, bài lọc trùng chiếm 33/50. Vì cấu trúc đề thay đổi theo mức, so sánh trực tiếp điểm hoặc độ dài giữa các mức có thể trộn hai ảnh hưởng. Cần tạo bộ đối chứng ở nhiều mức cho cùng mã nguồn, giữ cùng chẩn đoán và tách hai tiêu chí đúng nguyên nhân và đúng mức. Không điền điểm 0 cho tổ hợp thiếu dữ liệu.
 
-Trong 163 đầu ra mức 2 của V15b, 38 có trích dẫn GCC ở cuối theo mẫu của bộ sinh. Trong đó 35 bài nhiều câu gồm 14 bài trận đánh, 13 danh sách tướng và 8 cây. Ba bài một câu chia đều cho ba dạng còn lại. Vì vậy [V16a](../results/NOP_BAI/README.md#task-3-v16a) chủ yếu thử trên lỗi biên dịch của bài nhiều câu. Chưa có bằng chứng cho thấy 38 câu trích dẫn đều tiết lộ lời giải.
+Trong 163 đầu ra mức 2 của V15b, 38 có trích dẫn GCC ở cuối theo mẫu của bộ sinh. Trong đó 35 bài nhiều câu gồm 14 bài trận đánh, 13 danh sách tướng và 8 cây. Ba bài một câu chia đều cho ba dạng còn lại. Vì vậy [V16a](../results/NOP_BAI/README.md#task-3-v16a) chủ yếu thử trên lỗi biên dịch của bài nhiều câu. V16a còn 0/163 trích dẫn theo mẫu này. Điểm public tăng từ 0,5198 lên 0,5252. Chưa có bằng chứng cho thấy cả 38 câu trích dẫn đều tiết lộ lời giải.
 
 ## 2. Độ nhạy của thước đo
 
@@ -75,8 +75,8 @@ Hai mốc mới có cùng dự đoán trên 32 bài mẫu so với V11 của t�
 | Task 1 V15 | Khớp tổng điểm | 25 | 16 | 9 |
 | Task 2 V13 | Khớp bộ nhãn | 22 | 9 | 13 |
 | Task 2 V13 | Lượt thừa / thiếu | 9 / 4 | 7 / 4 | 2 / 0 |
-| Task 3 V15b | Khớp bộ nhãn | 18 | 6 | 12 |
-| Task 3 V15b | Lượt thừa / thiếu | 14 / 3 | 11 / 3 | 3 / 0 |
+| Task 3 V16a | Khớp bộ nhãn | 18 | 6 | 12 |
+| Task 3 V16a | Lượt thừa / thiếu | 14 / 3 | 11 / 3 | 3 / 0 |
 
 **Task 1.** Cả 7 sai lệch đều theo hướng chấm thấp. Danh sách liên kết chiếm 22/26 điểm sai lệch tuyệt đối. Trong 15 bài danh sách, 3 bài không biên dịch, 4 bài qua P1 và 8 bài bị bộ kiểm tra P1 chặn ở cả hai môi trường GCC 11 và 15. Tám bài bị chặn đều được V15 cho 1 điểm, trong khi 5 bài có điểm tham chiếu trên 1. Nhóm này tạo 21/26 sai lệch tuyệt đối và 127/144 sai lệch bình phương toàn mẫu. Chênh lệch phản ánh sự bất đồng giữa phép thử và điểm tham chiếu. Cần đối chiếu giao diện P1, số bản ghi, tham số khởi tạo và tiêu chí của giảng viên trước khi thay đổi cơ chế tiên quyết. Trên 124 bài public nhiều phần, trạng thái P1 khác nhau ở 2 bài giữa hai môi trường.
 
@@ -90,11 +90,11 @@ Không nên tự động quy mọi bài không biên dịch về 0 điểm. Tron
 
 **Task 2.** V13 đạt Macro-F1 0,77674 và Micro-F1 0,85057. Cả 4 lượt nhãn thiếu nằm ở Armstrong, gồm 2 lỗi vòng lặp, 1 lỗi hàm và 1 lỗi logic. Nên thêm các chương trình đối chứng cùng cho kết quả sai nhưng khác nguyên nhân, chẳng hạn sai số mũ và sai điều kiện dừng.
 
-**Task 3.** V15b có 7/14 lượt gán thừa thuộc lớp logic. Trên public, bộ nhãn Task 2 và 3 khác nhau ở 66/328 bài. Kiểm tra tĩnh về mức phản hồi và lộ lời giải không gắn cờ bài nào trên cả hai tập. Đây là phép sàng lọc cú pháp. Điểm F1 phần nhãn 0,81458 là trung bình từng bài, tính 1 cho hai tập nhãn cùng rỗng. Cần giảng viên đánh giá mù nội dung phản hồi để đo độ đúng chẩn đoán và mức trợ giúp. Không dùng F1 này thay cho điểm Task 3 trên bảng xếp hạng.
+**Task 3.** V16a có 7/14 lượt gán thừa thuộc lớp logic. Trên public, bộ nhãn Task 2 và 3 khác nhau ở 66/328 bài. Kiểm tra tĩnh về mức phản hồi và lộ lời giải không gắn cờ bài nào trên cả hai tập. Đây là phép sàng lọc cú pháp. Điểm F1 phần nhãn 0,81458 là trung bình từng bài, tính 1 cho hai tập nhãn cùng rỗng. Cần giảng viên đánh giá mù nội dung phản hồi để đo độ đúng chẩn đoán và mức trợ giúp. Không dùng F1 này thay cho điểm Task 3 trên bảng xếp hạng.
 
 ## 4. Bất đồng giữa hai bộ nhãn
 
-So sánh tập nhãn sau khi bỏ qua thứ tự. [Báo cáo 15:09](../results/runs/experiments/course_audit/report_1509.json) đếm được 67 bài khác nhãn khi so Task 2 V11 với Task 3 V15b. **Số mới là 66/328 (20,1%)** khi dùng V13. Hai nhánh tối ưu cho mục tiêu khác nhau. Không có nhãn thật từng bài public để quyết định nhánh nào đúng hơn ở các trường hợp này.
+So sánh tập nhãn sau khi bỏ qua thứ tự. [Báo cáo 15:09](../results/runs/experiments/course_audit/report_1509.json) đếm được 67 bài khác nhãn khi so Task 2 V11 với Task 3 V15b. **Số mới là 66/328 (20,1%)** khi dùng V13 và V16a. Hai nhánh tối ưu cho mục tiêu khác nhau. Không có nhãn thật từng bài public để quyết định nhánh nào đúng hơn ở các trường hợp này.
 
 | Dạng | Bất đồng | Số bài | Tỷ lệ |
 |---|---:|---:|---:|
@@ -105,7 +105,7 @@ So sánh tập nhãn sau khi bỏ qua thứ tự. [Báo cáo 15:09](../results/r
 | Cây tìm kiếm | 6 | 43 | 14,0% |
 | Danh sách trận đánh | 10 | 50 | 20,0% |
 
-V13 dự đoán 371 lượt nhãn, 87 bài rỗng. V15b dự đoán 368 lượt, 89 bài rỗng. Trong 66 bài bất đồng, 64 bài có nhãn ở cả hai nhánh và hai bài chỉ có nhãn ở Task 2. Các nhóm thường khác nhau là logic (16), hàm (14) và ca biên (13). Một bài có thể khác nhiều nhãn. Task 2 dự đoán 13 lượt ca biên, Task 3 không dự đoán lượt nào, còn tập mẫu không có ca dương. Cần tập kiểm tra ca biên có nhãn độc lập trước khi thay đổi bộ lọc hoặc chia sẻ nhãn.
+V13 dự đoán 371 lượt nhãn, 87 bài rỗng. V16a dự đoán 368 lượt, 89 bài rỗng. Trong 66 bài bất đồng, 64 bài có nhãn ở cả hai nhánh và hai bài chỉ có nhãn ở Task 2. Các nhóm thường khác nhau là logic (16), hàm (14) và ca biên (13). Một bài có thể khác nhiều nhãn. Task 2 dự đoán 13 lượt ca biên, Task 3 không dự đoán lượt nào, còn tập mẫu không có ca dương. Cần tập kiểm tra ca biên có nhãn độc lập trước khi thay đổi bộ lọc hoặc chia sẻ nhãn.
 
 Trên 32 mẫu, so bộ nhãn với đáp án Task 2 giúp đánh giá phần chẩn đoán. Trong tám bài bất đồng, chỉ Task 2 đúng trọn bộ ở năm bài, chỉ Task 3 đúng ở một bài và cả hai cùng sai ở hai bài. Trong 24 bài đồng thuận, hai nhánh cùng sai ở bảy bài. Có thể ưu tiên rà các bất đồng nhưng vẫn phải lấy mẫu ngẫu nhiên trong nhóm còn lại. Kết quả gợi ý không nên tự động chép nhãn giữa hai nhiệm vụ.
 
@@ -119,4 +119,4 @@ Cần [dữ liệu môn học](../data/README.md) và hai bộ cache đã lưu. 
 .venv/bin/python -m src.experiments.course_audit
 ```
 
-[Tệp kết quả lúc 20:21](../results/runs/experiments/course_audit/report_2021.json), chỉ chứa số liệu tổng hợp và nguồn phép đo. Chương trình từ chối ghi mã bài, văn bản tự do và các bản ghi dự đoán vào tệp này.
+[Tệp kết quả lúc 07:00 ngày 20/12](../results/runs/experiments/course_audit/report_20261220.json), chỉ chứa số liệu tổng hợp và nguồn phép đo. Chương trình từ chối ghi mã bài, văn bản tự do và các bản ghi dự đoán vào tệp này.

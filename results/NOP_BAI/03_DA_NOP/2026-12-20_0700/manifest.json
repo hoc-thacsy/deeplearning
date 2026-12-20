@@ -1,0 +1,33 @@
+{
+  "Task1_V15": {
+    "file": "Task1_V15_0.9180/predictions.json",
+    "public_score": 0.918,
+    "rank": 2,
+    "sha256": "1a077c1536b8f5f3478c2e7f7cad7465c1741b642d907ff861742074f86f5759",
+    "rows": 328,
+    "submitted_at": "2026-12-19T20:03:00+07:00"
+  },
+  "Task2_V13": {
+    "file": "Task2_V13_0.3718/predictions.json",
+    "public_score": 0.3718,
+    "rank": 1,
+    "sha256": "e1bb446a533e11d9b45225a79c592a5380f0e43999f8be8741c4407b9c81ca62",
+    "rows": 328,
+    "submitted_at": "2026-12-19T20:21:00+07:00",
+    "macro_f1": 0.3718,
+    "micro_f1": 0.4938,
+    "score_source": "user_leaderboard",
+    "sha256_source": "local_file"
+  },
+  "Task3_V16a": {
+    "file": "Task3_V16a_0.5252/predictions.json",
+    "public_score": 0.5252,
+    "rank": 1,
+    "sha256": "bebef59a37c90ab27c8e0ce553f251e55bb21e87b8da1b1864ae08cd0baca4da",
+    "rows": 328,
+    "submitted_at": "2026-12-20T07:00:00+07:00",
+    "score_source": "user_leaderboard",
+    "sha256_source": "local_file",
+    "version_source": "inferred_from_handoff_and_active_file"
+  }
+}

@@ -7,15 +7,15 @@ Kiểm thử chương trình giúp mô hình ngôn ngữ phân biệt các lỗi
 
 Với bài lọc trùng, nhóm thử đổi riêng cận đầu của vòng lặp trên một bản sao tạm. Đầu ra đúng tăng từ 0 lên 70 trong 70 lượt chạy. Khi thêm nhãn vòng lặp cho bài thỏa quy tắc, Macro-F1 public tăng từ 0,3665 lên 0,3718. Một phép thử tương tự với chuỗi lại làm điểm giảm. Phát hiện lỗi thực thi và dự đoán cách giảng viên phân loại lỗi là hai bước cần đánh giá riêng.
 
-## Kết quả public lúc 20:21 ngày 19/12/2026
+## Kết quả public lúc 07:00 ngày 20/12/2026
 
 | Nhiệm vụ | Phiên bản | Chỉ số chính | Hạng public |
 |---|---|---|---|
 | Chấm theo sáu tiêu chí | V15 | QWK 0,9180 | 2/9 |
 | Phân loại mười nhóm lỗi | V13 | Macro-F1 0,3718 | 1/9 |
-| Phản hồi theo mức | V15b | Điểm 0,5198 | 2/9 |
+| Phản hồi theo mức | V16a | Điểm 0,5252 | 1/9 |
 
-Trên 328 bài public, trung bình thứ hạng là 1,67, đứng đầu trong chín tài khoản. Nhóm đã dùng kết quả public để điều chỉnh hệ thống. Đánh giá chính thức cần tập private độc lập.
+Trên 328 bài public, trung bình thứ hạng là 1,33, đứng đầu trong chín tài khoản. Nhóm đã dùng điểm public để chọn cấu hình. Phiên bản V16a được đối chiếu theo nhật ký cục bộ vì ảnh chỉ hiện điểm và giờ nộp. Đánh giá chính thức cần tập private độc lập.
 
 ## Ba giới hạn của phép đo
 
@@ -244,7 +244,7 @@ Khi đánh giá nội bộ, nhóm lần lượt giữ riêng một dạng đề 
 
 | Mức và số bài public | Minh họa tự tạo với dãy chứa số 0 |
 |---|---|
-| Mức 1 · 115 bài | Có trường hợp số lượng giá trị phân biệt in ra chưa đúng. |
+| Mức 1 · 115 bài | Có ca thử chưa đạt. Em kiểm tra lại bài nhé. |
 | Mức 2 · 163 bài | Ở bước lọc phần tử trùng, giá trị 0 đầu tiên đã bị xem như một phần tử lặp. |
 | Mức 3 · 50 bài | Hãy theo dõi trạng thái đánh dấu sau mỗi bước với dãy 0, 32, 0. Kiểm tra xem giá trị chưa gặp và giá trị 0 có bị biểu diễn giống nhau hay không. |
 
@@ -252,14 +252,15 @@ Khi đánh giá nội bộ, nhóm lần lượt giữ riêng một dạng đề 
 
 So với V13 của Task 3, V15b thay 70 nhận xét và 15 bộ nhãn, trong đó 12 bài đổi cả hai. Khi chương trình in thêm lời nhắc trước lúc đọc, hệ thống kiểm tra tiền tố có cố định và phần trả lời có khớp qua nhiều ca thử hay không. Với lỗi đọc tệp, hệ thống chỉ thu hẹp chẩn đoán khi phát hiện tên tham số được đặt trong dấu nháy và được dùng như tên tệp cố định.
 
-| Phép đo | V13 | V15b |
-|---|---:|---:|
-| F1 nhãn trung bình từng bài trên 32 mẫu | 0,75417 | 0,81458 |
-| Bộ nhãn khớp hoàn toàn trên 32 mẫu | 15/32 | 18/32 |
-| Lượt gán thừa / bỏ sót trên mẫu | 19 / 3 | 14 / 3 |
-| Điểm Task 3 do máy chủ trả về | 0,5114 | 0,5198 |
+| Phép đo | V13 | V15b | V16a |
+|---|---:|---:|---:|
+| F1 nhãn theo bài trên mẫu | 0,75417 | 0,81458 | 0,81458 |
+| Khớp cả bộ nhãn trên mẫu | 15/32 | 18/32 | 18/32 |
+| Lượt thừa / thiếu trên mẫu | 19 / 3 | 14 / 3 | 14 / 3 |
+| Điểm Task 3 trên public | 0,5114 | 0,5198 | 0,5252 |
 
-F1 từng bài bằng 1 khi cả hai tập nhãn đều rỗng. Điểm public tăng 0,0084. Vì lời nhận xét và nhãn cùng thay đổi, chưa thể tách đóng góp từng phần. Bộ lọc tĩnh không gắn cờ bài nào. Có 38 nhận xét mức 2 trích dẫn GCC, trong đó 35 bài nhiều câu. Cần người duyệt phân biệt trích dẫn lỗi với việc lộ cách sửa.
+F1 từng bài bằng 1 khi cả hai tập nhãn đều rỗng. V16a bỏ trích dẫn GCC trong 38/163 phản hồi mức 2, giữ vị trí, nguyên nhân tiếng Việt và toàn bộ nhãn. Điểm tăng 0,0054. Chưa rõ cách máy chủ kết hợp các tiêu chí. Trong 38 bài, có 35 bài nhiều câu nên chưa thể suy rộng sang mọi dạng đề.
+
 
 ---
 # Sai số tập trung ở câu đọc tệp
@@ -330,13 +331,13 @@ Thí nghiệm LLM ban đầu dùng hai Xeon E5-2680 v4, RAM 64 GiB, RTX 2060 6 G
 | Mistral 7B | 64 lượt | 916,9 s | Hai cấu hình lời nhắc |
 | Huấn luyện LoRA | 3 vòng | 393,7 s | Đỉnh cấp phát 2.372 MiB |
 | Suy luận LoRA | 360 bài | 19,33 s | Sau khi nạp, đã có đặc trưng |
-| Tái lập ba tệp | 328 bài | 64,00 s | Có cache và các phiên bản nền |
+| Tái lập ba tệp | 328 bài | 65,13 s | Có cache và các phiên bản nền |
 
 LoRA có 157 bước cập nhật, 8 bước bị bỏ qua khi điều chỉnh độ lớn gradient. Chi phí API thương mại cho các lần huấn luyện và suy luận cục bộ là 0 USD. Chưa đo điện năng, thời gian xây bộ thử cho đề mới, khấu hao, phí công cụ phát triển và thời gian kiểm duyệt. Bảng không đo độ trễ từ lúc nhận một bài mới.
 
 ## Tái lập và vận hành
 
-Lệnh python -m src.replay_1201 --current chạy trong thư mục tạm với dữ liệu lớp, các phiên bản nền và bằng chứng đã lưu. Ba tệp trùng SHA-256 với bộ lúc 20:21. Hai bước của Task 2 mất 30,49 và 18,78 giây. Đây là một lần đo trên máy đã có cache. Kho hiện tại không có bộ điều chỉnh LoRA đã huấn luyện và toàn bộ nhật ký thô của thí nghiệm cũ. Muốn kiểm chứng độc lập giai đoạn này phải huấn luyện lại.
+Lệnh python -m src.replay_1201 --current chạy trong thư mục tạm với dữ liệu lớp, các phiên bản nền và bằng chứng đã lưu. Ba tệp trùng SHA-256 với bộ lúc 07:00 ngày 20/12. Hai bước của Task 2 mất 30,92 và 19,06 giây. Đây là một lần đo trên máy đã có cache. Kho hiện tại không có bộ điều chỉnh LoRA đã huấn luyện và toàn bộ nhật ký thô của thí nghiệm cũ. Muốn kiểm chứng độc lập giai đoạn này phải huấn luyện lại.
 
 ## Điều kiện trước khi dùng để chấm thật
 
@@ -352,9 +353,9 @@ Chỉ chạy mã sinh viên trong môi trường cách ly dùng một lần, gi�
 
 Hai nhánh chẩn đoán khác nhau ở 66/328 bài public. Trong 8 bài mẫu có bất đồng, chỉ Task 2 khớp trọn bộ nhãn ở 5 bài, chỉ Task 3 khớp ở 1 bài và cả hai đều sai ở 2 bài. Ngay cả khi hai nhánh đồng ý, 7/24 bài vẫn sai bộ nhãn. Có thể dùng bất đồng để chọn bài cần duyệt, nhưng đồng thuận chưa bảo đảm đúng.
 
-## Hướng kiểm chứng tiếp theo
+## Thử nghiệm ngày 20/12 và bước kiểm chứng
 
-Ưu tiên một tập giữ riêng có đủ sáu dạng đề, có nhiều bài điểm trung bình và lỗi hiếm. Khóa quy tắc trước khi đo, tách theo đề và nhóm mã tương tự. Với P1, cố định giao diện và dùng chương trình đối chứng đúng, sai độc lập. Với phản hồi, đo riêng tỷ lệ tiết lộ lời giải, độ đúng nguyên nhân và mức hữu ích theo từng mức trợ giúp. Dừng dùng tự động khi gặp dạng đề chưa kiểm chứng.
+Ba bản mới chưa chấm public. V16 chỉnh một điểm ở 10 bài một câu, giữ nguyên P1. V14 thêm một nhãn vòng lặp khi thay điều kiện dừng trên bản sao làm số ca Armstrong đúng tăng từ 48 lên 55/55. V17 rút gọn 8 nhận xét về P1 và chỉ kết luận lỗi đầu ra ở 5 bài không in kết quả. Các chỉ số điểm và nhãn trên 32 mẫu giữ nguyên. Cần đánh giá trên bộ đề độc lập đủ sáu dạng và chấm mù phản hồi.
 
 ## Nguồn và phương pháp đối chiếu
 
@@ -366,7 +367,7 @@ Hai nhánh chẩn đoán khác nhau ở 66/328 bài public. Trong 8 bài mẫu c
 
 [4] Mitchell, M. và cộng sự (2019). Model Cards for Model Reporting. arXiv:1810.03993.
 
-Số liệu lấy từ đề và dữ liệu lớp, nhật ký thí nghiệm, kiểm toán course_audit và bảng public lúc 20:21 ngày 19/12/2026. Thẻ mô hình riêng trình bày phạm vi sử dụng theo [4]. Mã nguồn và dự đoán chỉ lưu trong kho học phần có kiểm soát truy cập.
+Số liệu lấy từ đề và dữ liệu lớp, nhật ký thí nghiệm, kiểm toán course_audit và bảng public lúc 07:00 ngày 20/12/2026. Thẻ mô hình riêng trình bày phạm vi sử dụng theo [4]. Mã nguồn và dự đoán chỉ lưu trong kho học phần có kiểm soát truy cập.
 
 ## Công cụ AI đã sử dụng
 

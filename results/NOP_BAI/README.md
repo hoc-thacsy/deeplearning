@@ -1,44 +1,20 @@
-# Chọn tệp nộp và theo dõi thí nghiệm
+# Chọn tệp nộp và khôi phục
 
-[Máy mới và kế hoạch cải tiến](../../docs/BAN_GIAO_PC.md) · Chạy `python -m src.handoff` để tìm đúng tệp local.
+**Hạng 1/9 public lúc 07:00 ngày 20/12/2026**, trung bình hạng 1,33. [Ảnh chép thành bảng](../BANG_XEP_HANG_3_TASK.md) · [Đánh giá ba bản thử](../../docs/THU_NGHIEM_20.md) · [Chuyển máy](../../docs/BAN_GIAO_PC.md).
 
-## Task 2 V13 đang dẫn đầu
+| Task | Bản mới chưa chấm | Tệp để nộp lại nếu giảm điểm | Hạng đang giữ | Đầu SHA-256 bản khôi phục |
+|---|---|---|---|---|
+| 1 | [V16](02_THU_NGHIEM/Task1_V16/predictions.json) | [V15 · 0,9180](01_TOT_NHAT/Task1_V15_0.9180/predictions.json) | 2 | `1a077c1536b8` |
+| 2 | [V14](02_THU_NGHIEM/Task2_V14/predictions.json) | [V13 · 0,3718](01_TOT_NHAT/Task2_V13_0.3718/predictions.json) | 1 | `e1bb446a533e` |
+| 3 | [V17](02_THU_NGHIEM/Task3_V17/predictions.json) | [V16a · 0,5252](01_TOT_NHAT/Task3_V16a_0.5252/predictions.json) | 1 | `bebef59a37c9` |
 
-[**V13 · 0,3718**](01_TOT_NHAT/Task2_V13_0.3718/predictions.json) là bản cần giữ. Lần nộp 20:21 ngày 19/12/2026 đạt 0,4938 Micro-F1, hơn hạng 2 là 0,0088 Macro-F1. V11 và V12 được giữ để đối chiếu. [So sánh từng lượt](../../docs/TASK2_V12.md).
+Chạy `python -m src.handoff` từ thư mục gốc để in đường dẫn trên chính máy đang dùng. [ZIP bản thử](02_THU_NGHIEM/V16_V14_V17.zip) và [ZIP khôi phục](01_TOT_NHAT/V15_V13_V16a.zip) dùng để chuyển máy. Chỉ tải lên đúng tệp `predictions.json` trong thư mục tương ứng. [Manifest hiện hành](01_TOT_NHAT/manifest.json) lưu điểm, giờ nộp và SHA-256.
 
-## Task 1 V15
-
-[**V15 · 0,9180**](01_TOT_NHAT/Task1_V15_0.9180/predictions.json) đã nộp lúc 20:03 ngày 19/12, tăng 0,0034 QWK so với V11. [Xem chi tiết](../../docs/TASK1_V15.md).
+Đề tính lượt mới nhất, kể cả tệp lỗi cũng tốn lượt. Xem số lượt thực trên cổng. Nếu chỉ còn một lượt, nên giữ nguyên. Nếu còn ít nhất hai lượt áp dụng cho cùng task và muốn thử, nộp một bản rồi xem điểm. Nộp lại bản ở cột khôi phục nếu giảm điểm hoặc mất hạng. Lưu ảnh kèm phiên bản và thời gian. Chưa có thao tác nộp tự động.
 
 ## Task 3 V16a
 
-**Lịch nộp ngày 20/12/2026.** V16a đã sẵn sàng và chưa nộp. Kiểm tra số lượt trên cổng trước khi thử riêng Task 3.
-
-| Dùng khi nào | Tệp cần chọn | Đầu SHA-256 |
-|---|---|---|
-| Lượt đầu khi đã có lượt mới | [Task 3 V16a · predictions.json](02_THU_NGHIEM/Task3_V16a/predictions.json) | `bebef59a37c9` |
-| Dự phòng nếu điểm giảm hoặc tệp bị lỗi | [Task 3 V15b · predictions.json](01_TOT_NHAT/Task3_V15b_0.5198/predictions.json) | `f2855ec37a9a` |
-
-1. Trên PC khác, đăng nhập GitHub bằng tài khoản có quyền xem kho riêng. Mở liên kết **V16a** ở hàng đầu và chọn **Download raw file**. Lưu vào thư mục trống `Task3_V16a` để giữ tên `predictions.json`. Có thể tải trước V15b vào thư mục riêng `Task3_V15b`.
-2. Nếu đã có bản sao Git trên nhánh `main`, chạy `git pull --ff-only origin main` từ thư mục dự án. Đường dẫn tệp mới là `results/NOP_BAI/02_THU_NGHIEM/Task3_V16a/predictions.json`. Tệp có sẵn, không cần cài mô hình, tải dữ liệu hay chạy lại.
-3. Khi cổng thi đã cấp lượt mới, kiểm tra lịch sử để tránh nộp trùng. Nên có đủ hai lượt để dự phòng. Chọn **Task 3**, tải lên đúng một tệp JSON của V16a. Gói ZIP và thư mục `01_TOT_NHAT` chứa bộ đã chấm ngày 19/12.
-4. Lưu ảnh điểm, hạng và giờ nộp. Nếu điểm tăng hoặc vẫn là 0,5198 và hạng không giảm, giữ V16a. Nếu điểm thấp hơn 0,5198, mất hạng do bài mới hoặc tệp bị từ chối, dùng lượt còn lại nộp lại **V15b**. [Đề bài](../../data/debai.md) tính lần nộp mới nhất, kể cả khi bị lỗi.
-
-### Kiểm tra tệp nếu cần
-
-V16a có 328 bài, dung lượng 110.149 byte. SHA-256 đầy đủ là `bebef59a37c90ab27c8e0ce553f251e55bb21e87b8da1b1864ae08cd0baca4da`. Trên Windows, mở PowerShell trong thư mục chứa tệp đã tải và chạy
-
-```powershell
-Get-FileHash -Algorithm SHA256 -Path .\predictions.json
-```
-
-So sánh toàn bộ mã, bỏ qua khác biệt chữ hoa và chữ thường. Nếu khác, tải lại tệp gốc trước khi nộp. Với bản sao Git và Python 3.10 trở lên, có thể chạy `python -m src.experiments.task3_v16a` ở thư mục gốc. Lệnh chỉ kiểm tra bản mới và in đường dẫn, không gửi bài.
-
-### Thay đổi so với V15b
-
-V16a bỏ trích dẫn GCC ở cuối 38/163 phản hồi Level 2. Vị trí dòng, cột và nguyên nhân bằng tiếng Việt vẫn được giữ. Cả 115 bài Level 1, 50 bài Level 3 và nhãn của 328 bài đều giữ nguyên. Trên 32 mẫu, chỉ một nhận xét Level 2 thay đổi. Bộ kiểm tra tĩnh không phát hiện vi phạm. Việc bỏ trích dẫn có thể làm giảm chi tiết chẩn đoán, chưa có điểm máy chủ để kết luận.
-
-[Mã tạo tệp](../../src/experiments/task3_v16a.py) · [Kết quả kiểm tra](../runs/experiments/task3_v16a/report.json). Khi cần tái lập, chuẩn bị [dữ liệu lớp](../../data/README.md) và [môi trường](../../docs/REPRODUCE.md), chạy `python -m src.portable_results restore` rồi `python -m src.experiments.task3_v16a --build`.
+V16a được đối chiếu theo trình tự bàn giao và tệp mở khi nhận ảnh 07:00. Ảnh không có tên tệp hay SHA-256. Từ V15b lên V16a, điểm tăng 0,0054 và hạng từ 2 lên 1. V16a bỏ 38 trích dẫn GCC ở cuối phản hồi mức 2, giữ nguyên chẩn đoán và nhãn. [Mã tạo tệp](../../src/experiments/task3_v16a.py) · [Bản lưu 07:00](03_DA_NOP/2026-12-20_0700/manifest.json).
 
 ## Bộ đã chấm ngày 19/12/2026
 
@@ -50,7 +26,7 @@ V16a bỏ trích dẫn GCC ở cuối 38/163 phản hồi Level 2. Vị trí dò
 | [Task 2 V13](01_TOT_NHAT/Task2_V13_0.3718/predictions.json) | 0,3718 | +0,0053 | 1 | `e1bb446a533e` |
 | [Task 3 V15b](01_TOT_NHAT/Task3_V15b_0.5198/predictions.json) | 0,5198 | Giữ nguyên | 2 | `f2855ec37a9a` |
 
-[ZIP cả ba tệp](01_TOT_NHAT/V15_V13_V15b.zip) · [Điểm, giờ nộp và SHA-256](01_TOT_NHAT/manifest.json) · [Bản sao 20:21](03_DA_NOP/2026-12-19_2021/) · [Bản sao 20:19](03_DA_NOP/2026-12-19_2019/) · [Bản sao 20:03](03_DA_NOP/2026-12-19_2003/) · [Bản sao 15:09](03_DA_NOP/2026-12-19_1509/) · [Bản sao 12:01](03_DA_NOP/2026-12-19_1201/) · [Bản sao 11:40](03_DA_NOP/2026-12-19_1140/) · [Bản sao 11:05](03_DA_NOP/2026-12-19/). Các mã băm kiểm tra tệp trên máy. Ảnh người học gửi xác nhận điểm và thứ hạng.
+[ZIP cả ba tệp](01_TOT_NHAT/V15_V13_V15b.zip) · [Điểm, giờ nộp và SHA-256](03_DA_NOP/2026-12-19_2021/manifest.json) · [Bản sao 20:21](03_DA_NOP/2026-12-19_2021/) · [Bản sao 20:19](03_DA_NOP/2026-12-19_2019/) · [Bản sao 20:03](03_DA_NOP/2026-12-19_2003/) · [Bản sao 15:09](03_DA_NOP/2026-12-19_1509/) · [Bản sao 12:01](03_DA_NOP/2026-12-19_1201/) · [Bản sao 11:40](03_DA_NOP/2026-12-19_1140/) · [Bản sao 11:05](03_DA_NOP/2026-12-19/). Các mã băm kiểm tra tệp trên máy. Ảnh người học gửi xác nhận điểm và thứ hạng.
 
 Chạy `python -m src.verify_submissions --current` để kiểm tra trên máy mới. Chỉ cần Python 3.10 trở lên. Khi có dữ liệu lớp, lệnh kiểm tra thêm định dạng và các mức yêu cầu. Xem [cách lấy lại kết quả thí nghiệm](../../docs/REPRODUCE.md).
 

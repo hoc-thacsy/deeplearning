@@ -1,5 +1,5 @@
 # Thẻ mô hình hỗ trợ chấm C++11
-> Bộ V15 / V13 / V15b, ngày 19/12/2026 lúc 20:21. Giảng viên có thể dùng kết quả để duyệt điểm, rà lỗi và soạn nhận xét cho sáu dạng đề của học phần.
+> Bộ V15 / V13 / V16a, ngày 20/12/2026 lúc 07:00. Giảng viên có thể dùng kết quả để duyệt điểm, rà lỗi và soạn nhận xét cho sáu dạng đề của học phần.
 
 ## Thành phần và kết quả
 
@@ -7,9 +7,9 @@
 |---|---|---|---|
 | Điểm V15 | GCC, luật sáu chiều, kiểm tra P1, Qwen | QWK 0,8375 | QWK 0,9180 |
 | Nhãn V13 | GCC, Qwen, đối chứng vòng lặp | Macro-F1 0,77674 | Macro-F1 0,3718 |
-| Gợi ý V15b | Hồi quy logistic, lọc nhãn, mẫu câu | F1 nhãn theo bài 0,81458 | Điểm 0,5198 |
+| Gợi ý V16a | Hồi quy logistic, mẫu câu, lọc trích dẫn GCC | F1 nhãn theo bài 0,81458 | Điểm 0,5252 |
 
-V15 có MAE public 0,8323. V13 có Micro-F1 public 0,4938. F1 nhãn của V15b chỉ đo phần chẩn đoán. Nhóm đã dùng dữ liệu mẫu và điểm public để chọn phiên bản. Chưa có kết quả private độc lập.
+V15 có MAE public 0,8323. V13 có Micro-F1 public 0,4938. V16a bỏ 38 trích dẫn GCC ở mức 2. F1 nhãn chỉ đo phần chẩn đoán. Nhóm đã dùng dữ liệu mẫu và điểm public để chọn phiên bản. Chưa có kết quả private độc lập.
 
 ## Đầu vào, dữ liệu và cấu hình
 

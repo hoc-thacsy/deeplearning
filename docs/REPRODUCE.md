@@ -2,7 +2,7 @@
 
 [Máy mới và kế hoạch cải tiến](BAN_GIAO_PC.md) · Chạy `python -m src.handoff` để tìm đúng tệp local.
 
-## Một lệnh tính lại kết quả 20:21 ngày 19/12
+## Một lệnh tính lại kết quả 07:00 ngày 20/12
 
 Môi trường đã kiểm tra dùng Linux, Python 3.12.14, g++ 15.2 với C++11, Bubblewrap và các gói trong `src/requirements.txt`. Trên Debian hoặc Ubuntu, cài g++ và bubblewrap bằng trình quản lý gói, sau đó tạo môi trường Python và đặt [dữ liệu lớp](../data/README.md) đúng vị trí.
 
@@ -18,13 +18,13 @@ Lệnh tái lập ba kết quả public đã chọn là
 python -m src.replay_1201 --current
 ```
 
-Lệnh giải nén bằng chứng trong thư mục tạm, bỏ bản sao các đầu ra cần tính rồi chạy Task 1 V9–V11 và V15, Task 2 V11 cùng hai nhánh V12 và V13, Task 3 V13–V15b. Bỏ `--current` để tái lập mốc 12:01. Cả ba phải khớp từng byte với SHA-256 ở [manifest](../results/NOP_BAI/01_TOT_NHAT/manifest.json). Khi thiếu cách ly, hệ thống dừng. Thí nghiệm dùng dữ liệu có sẵn, kết quả kiểm thử, phiên bản nền và một số bước kiểm thử bổ sung. Lệnh không huấn luyện LoRA hay tạo lại mọi lượt LLM. Bản sao hiện tại thiếu adapter LoRA và nhật ký thô đầy đủ từ lần huấn luyện cũ.
+Lệnh giải nén bằng chứng trong thư mục tạm, bỏ bản sao các đầu ra cần tính rồi chạy Task 1 V9–V11 và V15, Task 2 V11 cùng hai nhánh V12 và V13, Task 3 V13–V16a. Bỏ `--current` để tái lập mốc 12:01. Cả ba phải khớp từng byte với SHA-256 ở [manifest](../results/NOP_BAI/01_TOT_NHAT/manifest.json). Khi thiếu cách ly, hệ thống dừng. Thí nghiệm dùng dữ liệu có sẵn, kết quả kiểm thử, phiên bản nền và một số bước kiểm thử bổ sung. Lệnh không huấn luyện LoRA hay tạo lại mọi lượt LLM. Bản sao hiện tại thiếu adapter LoRA và nhật ký thô đầy đủ từ lần huấn luyện cũ.
 
 Để chạy [kiểm toán](KIEM_TOAN_DU_LIEU.md), dùng `python -m src.portable_results restore` rồi `python -m src.experiments.course_audit`. Phép đo lấy 32 mẫu và 328 bài public. Các mô hình trong đối chứng đã ghim mã băm Mistral ở `src/experiments/compare_v9.py`, Qwen Coder ở `src/models/joint_llm.py` và `src/models/finetune_v5.py`, Qwen đánh giá mù ở `src/experiments/review_round14.py`. Seed 42.
 
 ## Lấy tệp nộp trên máy mới
 
-Dùng tài khoản đã có quyền truy cập kho riêng tư. Sau khi clone, [ba tệp đạt hạng 1 tổng](../results/NOP_BAI/01_TOT_NHAT/) và [ZIP dự phòng](../results/NOP_BAI/01_TOT_NHAT/V15_V13_V15b.zip) dùng được ngay. Hai lệnh kiểm tra bên dưới chỉ dùng Python 3.10+ và thư viện chuẩn.
+Dùng tài khoản đã có quyền truy cập kho riêng tư. Sau khi clone, [ba tệp đạt hạng 1 tổng](../results/NOP_BAI/01_TOT_NHAT/) và [ZIP dự phòng](../results/NOP_BAI/01_TOT_NHAT/V15_V13_V16a.zip) dùng được ngay. Hai lệnh kiểm tra bên dưới chỉ dùng Python 3.10+ và thư viện chuẩn.
 
 ```bash
 git clone --branch main https://github.com/hoc-thacsy/deeplearning.git
@@ -41,9 +41,11 @@ Hai bản đã chấm [Task 2 V12 và V13](TASK2_V12.md) có thể kiểm tra đ
 
 Các mục sau hướng dẫn tái lập thí nghiệm lịch sử. V4/V9/V6 là bộ ngày 18/12. Tệp gốc của bộ này không còn trên máy và hai lần dựng lại khác mã băm cũ. Bộ đã chấm lúc 11:40 ngày 19/12 là V8/V11/V12.
 
-## Bằng chứng của bộ nộp lúc 20:21
+## Bằng chứng của bộ nộp lúc 07:00 ngày 20/12
 
-[Nhật ký chạy](../results/REPLAY_2021.md) ghi một lần tạo lại ba tệp trên máy CPU. Khi chạy lại, thời gian thay đổi theo máy. SHA-256 của ba đầu ra phải khớp, mỗi tệp có 328 mã bài. [Báo cáo kiểm toán](KIEM_TOAN_DU_LIEU.md) giải thích các nhóm bất đồng giữa hai bộ nhãn và cách phân tích mà không xuất mã bài. Có thể đọc trực tiếp [số liệu tổng hợp](../results/runs/experiments/course_audit/report_2021.json) trong Git.
+[Nhật ký chạy](../results/REPLAY_20261220.md) ghi một lần tạo lại ba tệp trên máy CPU. Khi chạy lại, thời gian thay đổi theo máy. SHA-256 của ba đầu ra phải khớp, mỗi tệp có 328 mã bài. [Báo cáo kiểm toán](KIEM_TOAN_DU_LIEU.md) giải thích các nhóm bất đồng giữa hai bộ nhãn và cách phân tích mà không xuất mã bài. Có thể đọc trực tiếp [số liệu tổng hợp](../results/runs/experiments/course_audit/report_20261220.json) trong Git.
+
+Sau khi khôi phục cache, chạy `python -m src.experiments.round20 --build` để tạo lại ba [bản thử](THU_NGHIEM_20.md). Chạy không có `--build` để xác minh tệp đã có trên máy mới.
 
 ## 1. Chuẩn bị máy
 

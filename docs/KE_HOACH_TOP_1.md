@@ -1,24 +1,16 @@
-# Kế hoạch lên hạng 1 · 19/12/2026
+# Kế hoạch lên hạng 1 · 20/12/2026
 
 [Máy mới và kế hoạch cải tiến](BAN_GIAO_PC.md) · Chạy `python -m src.handoff` để tìm đúng tệp local.
 
 [Ảnh đã chép thành bảng](../results/BANG_XEP_HANG_3_TASK.md) · [Nhật ký nộp](../results/NOP_BAI/README.md) · [Kiểm tra hai môi trường](../results/runs/experiments/stability/report.json)
 
-**Trương Long đang hạng 1/9 public** với hạng trung bình 1,67 lúc 20:21. Đã lưu [bộ V15/V13/V15b](../results/NOP_BAI/01_TOT_NHAT/). [Chuyển máy](REPRODUCE.md) không cần chạy lại mô hình.
+**Trương Long đang hạng 1/9 public** với hạng trung bình 1,33 lúc 07:00. Đã lưu [bộ V15/V13/V16a](../results/NOP_BAI/01_TOT_NHAT/). [Chuyển máy](REPRODUCE.md) không cần chạy lại mô hình.
 
 Giữ [Task 2 V13](TASK2_V12.md) ở 0,3718. Khoảng cách với hạng 2 tăng từ 0,0035 khi dùng V11 lên 0,0088. [Task 1 V15](TASK1_V15.md) đạt 0,9180. Hạng trung bình chỉ đổi khi thứ hạng từng task thay đổi.
 
-Ngày 20/12/2026, ưu tiên [Task 3 V16a](../results/NOP_BAI/README.md#task-3-v16a) sau khi đã có lượt mới. Bản này tách riêng tác động của việc bỏ 38 trích dẫn GCC ở Level 2. Dành một lượt cho V15b nếu kết quả kém hơn. Kiểm tra hạn mức trước khi thử từng task.
+Task 3 đạt 0,5252, dẫn đầu 0,0054. Giữ [V16a](../results/NOP_BAI/README.md#task-3-v16a). Chỉ Task 1 có thể trực tiếp cải thiện hạng nếu những người khác giữ nguyên điểm. Cần 0,9287 để cao hơn mức hiển thị 0,9286. Khi đó trung bình là 1,00. Chưa biết điểm private.
 
-| Task | Điểm hiện tại | Mốc hiển thị để dẫn đầu | Mức cần tăng |
-|---|---:|---:|---:|
-| 1 | 0,9180 | 0,9287 | +0,0107 |
-| 3 | 0,5198 | 0,5199 | +0,0001 |
-| 2 | 0,3718 | Đã dẫn đầu | Giữ V13 |
-
-[Thử nghiệm 17](TASK1_V14.md) cho thấy chỉnh cục bộ 20 bài như V14 chưa đủ để bằng 0,9286. Ưu tiên đối chiếu cách gọi hàm đọc tệp P1 với bộ kiểm thử chuẩn. Với Task 3, hai người cùng hiển thị 0,5198 nhưng bảng vẫn xếp V15b thứ hai. Chưa rõ quy tắc phụ.
-
-Nếu các hạng còn lại giữ nguyên, vươn lên đầu Task 1 hoặc Task 3 sẽ đưa trung bình về 1,33. Dẫn đầu cả ba đạt 1,00. Điểm private quyết định hạng chính thức.
+[Xem ba thử nghiệm ngày 20/12](THU_NGHIEM_20.md). V16 chỉ đổi 10 dự đoán Task 1. Chưa có bằng chứng đủ vượt đầu bảng. V14 thử một nhãn Task 2 với rủi ro có thể giới hạn dưới các giả định đã ghi. V17 còn cần chấm mù. Dự trữ một lượt khôi phục trước khi thử.
 
 ## Lịch sử trước 15:09 · [Thử nghiệm 16](THU_NGHIEM_16.md)
 

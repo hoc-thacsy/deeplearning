@@ -75,3 +75,6 @@ __pycache__/
 /results/portable/*
 !/results/portable/experiments.zip
 !/results/portable/index.json
+!/results/NOP_BAI/01_TOT_NHAT/V15_V13_V16a.zip
+!/results/NOP_BAI/03_DA_NOP/2026-12-20*/Task*/predictions.json
+!/results/NOP_BAI/03_DA_NOP/2026-12-20*/*.zip
