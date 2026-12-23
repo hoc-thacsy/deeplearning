@@ -4,7 +4,7 @@
 
 ## Thí nghiệm lọc trùng
 
-Chạy `python -m src.experiments.replay_contrast23` khi có bộ nhớ đệm. [Dữ liệu cần chuẩn bị, mô hình và cách chạy lại](DOI_CHUNG_LOC_TRUNG.md).
+Xác minh hai tệp đã chấm trong Git bằng `python -m src.contrast_archive`. Chạy `python -m src.experiments.replay_contrast23` khi có bộ nhớ đệm. [Dữ liệu cần chuẩn bị, mô hình và cách chạy lại](DOI_CHUNG_LOC_TRUNG.md).
 
 ## Bộ public sau Hybrid
 

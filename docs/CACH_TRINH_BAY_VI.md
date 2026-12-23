@@ -4,7 +4,7 @@ Mở PowerPoint ở chế độ diễn giả để xem ghi chú. Dành 10 phút 
 
 ## 00:00 – 00:40  ·  1. Chấm bài C++ và phản hồi tiếng Việt
 
-Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày hay chương trình đã làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết. Ngày 23/12, Task 2 Hybrid đạt 0,3727 và Task 3 Hybrid 2 đạt 0,5305. Task 1 dùng mốc tái lập V15. Nhánh Claude V4 đạt 0,9283. Hạng 4/15 là mốc trước Hybrid. Chưa có xác nhận thứ hạng mới. Đây là điểm public. Chưa có điểm private.
+Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày hay chương trình đã làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết. Ngày 23/12, hai bản Contrast cùng hạng 4/15 từng task. Task 2 đạt 0,3798, Micro-F1 0,5000. Task 3 đạt 0,5305. Task 1 dùng mốc V15. Nhánh Claude V4 đạt 0,9283. Chưa có ảnh tổng mới. Đây là điểm public. Chưa có điểm private.
 
 ## 00:40 – 01:40  ·  2. Bốn dạng đề chưa có mẫu gắn nhãn
 
@@ -40,7 +40,7 @@ Trong 15 bài danh sách, 3 bài không biên dịch, 4 bài qua P1 và 8 bài b
 
 ## 10:00 – 11:05  ·  10. Thêm hai nhãn vòng lặp làm giảm điểm public
 
-V12 và V13 xuất phát từ V11. Chỉ V13 tăng điểm, nhờ thêm một nhãn vòng lặp ở bài lọc trùng. Từ V13, nhóm thử riêng V14 với số Armstrong và V15 với hai lỗi vòng lặp. Hai lỗi ở V15 có bằng chứng chạy chương trình. Trên dữ liệu tổng hợp, Macro-F1 tăng 0,00566 nhờ bốn biến thể cùng gốc. Trên public, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. Điểm 0,3797 từ lượt nộp nhầm tệp Task 3 đã được loại khỏi thí nghiệm. Hybrid bỏ hai nhãn thuật toán sau khi kiểm tra dãy lớn, đạt 0,3727. Hybrid 2 đạt 0,3676 và hạng 5/15. Sáu nhãn thuật toán dương tính mô phỏng đều ở bài Armstrong. Trong 36 đối chứng, cây nhận đúng 28 loại hành vi. Thử riêng hai nhãn mới ở bài lọc trùng, chưa có điểm. V16 xóa nhầm ba nhãn logic trong 13 lần lọc trên bài mô phỏng. V17b chỉ tin lỗi đầu tiên được hai bản GCC xác nhận hoặc một thay đổi cận sửa được cả 32 ca thử. Cách này sửa một nhãn mẫu và giữ nguyên toàn bộ dự đoán public của V13.
+V12 và V13 xuất phát từ V11. Chỉ V13 tăng điểm, nhờ thêm một nhãn vòng lặp ở bài lọc trùng. Từ V13, nhóm thử riêng V14 với số Armstrong và V15 với hai lỗi vòng lặp. Hai lỗi ở V15 có bằng chứng chạy chương trình. Trên dữ liệu tổng hợp, Macro-F1 tăng 0,00566 nhờ bốn biến thể cùng gốc. Trên public, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. Điểm 0,3797 từ lượt nộp nhầm tệp Task 3 đã được loại khỏi thí nghiệm. Hybrid bỏ hai nhãn thuật toán sau khi kiểm tra dãy lớn, đạt 0,3727. Hybrid 2 đạt 0,3676 và hạng 5/15. Sáu nhãn thuật toán dương tính mô phỏng đều ở bài Armstrong. Trong 36 đối chứng, cây nhận đúng 28 loại hành vi. Contrast thêm hai nhãn thuật toán ở bài chỉ loại trùng liền kề, đạt 0,3798. V16 xóa nhầm ba nhãn logic trong 13 lần lọc trên bài mô phỏng. V17b chỉ tin lỗi đầu tiên được hai bản GCC xác nhận hoặc một thay đổi cận sửa được cả 32 ca thử. Cách này sửa một nhãn mẫu và giữ nguyên toàn bộ dự đoán public của V13.
 
 ## 11:05 – 12:15  ·  11. Cùng một lỗi, ba mức trợ giúp
 
@@ -48,7 +48,7 @@ Hai dãy có cùng hai giá trị phân biệt nhưng vị trí lặp khác nhau
 
 ## 12:15 – 13:20  ·  12. Đổi lời nhận xét có thể làm điểm giảm
 
-Hybrid 2 giữ nguyên lời và bỏ 12 nhãn logic. Điểm tăng 0,0008. Hybrid 3 đổi cả nhãn và lời về tên tệp cố định ở bốn bài. Điểm giảm 0,0107 còn 0,5198. Chưa xác định được phần nào làm giảm điểm. Khi có ví dụ truy xuất, Qwen và Mistral đều đổi lựa chọn khi đảo thứ tự trên hai mẫu chuyển chuỗi sang số. Bản thử mới chỉ sửa ba lời mức 3, chưa nộp. V18a và V18b được thử riêng từ V16a. Ở V18b, nhóm sửa 17 lời về câu đọc tệp và đạt 0,5282. Khi cụ thể hóa thêm sáu lời ở V19, điểm giảm 0,0061. Người nộp xác nhận điểm tổng. Chưa biết câu nào bị trừ. V20 quay lại V18b và thử trên 31 chương trình loại trùng. Cả mười đối chứng đúng kỳ vọng, nhưng thiếu mẫu thật cho dạng này. Trong một đánh giá trước, khi đảo thứ tự hai phiên bản, Qwen đổi đánh giá sư phạm ở 52 trong 70 cặp. Vì vậy cần hai người chấm độc lập và đảo thứ tự trình bày.
+Hybrid 2 giữ nguyên lời và bỏ 12 nhãn logic. Điểm tăng 0,0008. Hybrid 3 đổi cả nhãn và lời về tên tệp cố định ở bốn bài. Điểm giảm 0,0107 còn 0,5198. Chưa xác định được phần nào làm giảm điểm. Khi có ví dụ truy xuất, Qwen và Mistral đều đổi lựa chọn khi đảo thứ tự trên hai mẫu chuyển chuỗi sang số. Contrast sửa ba lời mức 3 và đạt 0,5305, bằng Hybrid 2. V18a và V18b được thử riêng từ V16a. Ở V18b, nhóm sửa 17 lời về câu đọc tệp và đạt 0,5282. Khi cụ thể hóa thêm sáu lời ở V19, điểm giảm 0,0061. Người nộp xác nhận điểm tổng. Chưa biết câu nào bị trừ. V20 quay lại V18b và thử trên 31 chương trình loại trùng. Cả mười đối chứng đúng kỳ vọng, nhưng thiếu mẫu thật cho dạng này. Trong một đánh giá trước, khi đảo thứ tự hai phiên bản, Qwen đổi đánh giá sư phạm ở 52 trong 70 cặp. Vì vậy cần hai người chấm độc lập và đảo thứ tự trình bày.
 
 ## 13:20 – 14:15  ·  13. Tách chi phí huấn luyện và tái lập từ cache
 
@@ -56,4 +56,4 @@ Hai hàng đầu lấy từ nhật ký, hàng ba đo lại trên RTX 2060 6 GiB.
 
 ## 14:15 – 15:00  ·  14. Giảng viên giữ quyền quyết định điểm
 
-Nhóm đề xuất dùng kết quả để hỗ trợ giảng viên. Hai nhánh chẩn đoán khác nhau ở 68 trong 328 bài lúc 10 giờ 44 ngày 20/12. Sau Hybrid còn 64 bài. Sau Hybrid 2 còn 52 bài. Nên duyệt các bất đồng và kiểm tra ngẫu nhiên cả những bài đồng thuận. Task 1 V16 và V17 đều giảm so với V15. Thử nghiệm tiếp theo cần kiểm tra giao diện đọc tệp và các trường dữ liệu lồng nhau. Nhóm chưa có điểm private. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.
+Nhóm đề xuất dùng kết quả để hỗ trợ giảng viên. Hai nhánh chẩn đoán khác nhau ở 68 trong 328 bài lúc 10 giờ 44 ngày 20/12. Sau Hybrid còn 64 bài. Sau Hybrid 2 còn 52 bài. Với Contrast là 54 bài. Nên duyệt các bất đồng và kiểm tra ngẫu nhiên cả những bài đồng thuận. Task 1 V16 và V17 đều giảm so với V15. Thử nghiệm tiếp theo cần kiểm tra giao diện đọc tệp và các trường dữ liệu lồng nhau. Nhóm chưa có điểm private. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.

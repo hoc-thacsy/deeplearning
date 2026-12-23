@@ -1,12 +1,10 @@
-# Bàn giao cho máy khác · 20/12/2026
+# Bàn giao cho máy khác · 23/12/2026
 
 **Task 1, 23/12 lúc 16:28** · Bản **đang nộp trên bảng là Claude V6 · 0,9266**, hạng 4/15 (`claude/NOP_BAI/Task1_v6`, SHA-256 `81abf0c0d0eb`). Bản **tốt nhất vẫn là Claude V4 · 0,9283** (`3b0e95474453`), cần nộp lại khi còn lượt. Các dòng ghi Task 1 V15 bên dưới là mốc cũ. [Đủ các lượt Task 1](TASK1_CLAUDE_23_12.md).
 
-**23/12 lúc 15:24** · Hai bản vừa nộp cùng hạng 5/15. [Khôi phục các bản đã chấm tốt hơn](HYBRID_TIEP_THEO.md) khi còn lượt. Chạy `python -m src.experiments.hybrid_regression` để kiểm tra.
+**Task 2 và 3, 23/12 lúc 16:37** · Cả hai bản Contrast đã nộp và cùng hạng 4/15. Tiếp tục từ [Task 2 Contrast 0,3798](../results/NOP_BAI/01_TOT_NHAT/Task2_Contrast_0.3798/predictions.json) và [Task 3 Contrast 0,5305](../results/NOP_BAI/01_TOT_NHAT/Task3_Contrast_0.5305/predictions.json). Task 3 bằng Hybrid 2. [So sánh, thử nghiệm và hướng tiếp](DOI_CHUNG_LOC_TRUNG.md). Chạy `python -m src.contrast_archive` để kiểm tra ngay sau khi lấy mã.
 
-[Hai tệp đối chứng lọc trùng](DOI_CHUNG_LOC_TRUNG.md) chưa được chấm. Không thay thế các tệp khôi phục.
-
-[Tái lập](REPRODUCE.md) bằng `python -m src.replay_hybrid`. [Mốc đã chấm](HYBRID_TIEP_THEO.md) gồm Task 2 Hybrid · 0,3727 và Task 3 Hybrid 2 · 0,5305. Lệnh cũng dựng Task 1 V15 · 0,9180 làm đối chứng.
+Các mốc trước Contrast gồm Task 2 Hybrid · 0,3727, Task 3 Hybrid 2 · 0,5305 và Task 1 V15 · 0,9180. [Tái lập các bản nền](REPRODUCE.md) bằng `python -m src.replay_hybrid`. Các chỉ dẫn nộp cũ bên dưới chỉ dùng tra cứu lịch sử.
 
 Trước lượt V19, Trương Long đứng **1/9 public**, hạng trung bình 1,33. [Bảng lúc 10:44](../results/NOP_BAI/03_DA_NOP/2026-12-20_1044/manifest.json) dùng Task 1 V15 · 0,9180, Task 2 V15 · 0,3695 và Task 3 V18b · 0,5282. Bảng dưới chọn **điểm cao nhất từng task trong các lượt nộp đúng tệp**, nên dùng V13 ở Task 2. Người nộp xác nhận hai phiên bản mới. Mã băm tính trên máy. Hạng chính thức phụ thuộc private.
 

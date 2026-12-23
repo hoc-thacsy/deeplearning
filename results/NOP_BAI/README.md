@@ -2,7 +2,7 @@
 
 **Cập nhật 16:28 ngày 23/12/2026** · Task 1 đang hiển thị Claude V6 · 0,9266. Bản tốt nhất vẫn là [Claude V4 · 0,9283](01_TOT_NHAT/Task1_Claude_V4_0.9283/predictions.json), thay cho V15 nêu ở dưới. [Các lượt Task 1](../../docs/TASK1_CLAUDE_23_12.md).
 
-**Khôi phục khi có lượt** · [Hai lượt vừa giảm điểm](03_DA_NOP/2026-12-23_GIAM_DIEM/manifest.json) cùng hạng 5/15. Chọn [Task 2 Hybrid · 0,3727](01_TOT_NHAT/Task2_Hybrid_0.3727/predictions.json) và [Task 3 Hybrid 2 · 0,5305](01_TOT_NHAT/Task3_Hybrid2_0.5305/predictions.json). [Xác minh](03_DA_NOP/2026-12-23_Hybrid2/manifest.json) bằng `python -m src.replay_hybrid --check`. [Đối chiếu và lý do loại hai bản mới](../../docs/HYBRID_TIEP_THEO.md).
+**Lượt mới nhất ngày 23/12 lúc 16:36 và 16:37** · [Task 2 Contrast 0,3798](01_TOT_NHAT/Task2_Contrast_0.3798/predictions.json) và [Task 3 Contrast 0,5305](01_TOT_NHAT/Task3_Contrast_0.5305/predictions.json), cùng hạng 4/15. Task 3 đồng điểm với Hybrid 2. [Nhật ký](03_DA_NOP/2026-12-23_Contrast/manifest.json) · [Kế hoạch](../../docs/DOI_CHUNG_LOC_TRUNG.md). Kiểm tra bằng `python -m src.contrast_archive`.
 
 ## Lịch sử trước Hybrid
 

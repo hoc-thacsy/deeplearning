@@ -2,7 +2,14 @@
 
 **Cập nhật 16:28 · Task 1** đạt 0,9283 với bản Claude V4 lúc 14:38, hạng 4/15. Lượt lúc 14:26 đạt 0,9218. Lượt 14:44 (Claude V5) đạt 0,9276, kém V4. Lượt 16:28 (Claude V6) đạt 0,9266, kém V4 và đang là bản hiển thị trên bảng. Các lượt này thay cho V15 · 0,9180 ở các đoạn dưới. [Chỉ số và tệp đã nộp](../docs/TASK1_CLAUDE_23_12.md).
 
-**Cập nhật 15:24 ngày 23/12/2026** · Task 2 Hybrid 2 hạng 5/15, Macro-F1 0,3676, Micro-F1 0,4968. Task 3 Hybrid 3 hạng 5/15, điểm 0,5198. [Hai bản khôi phục](../docs/HYBRID_TIEP_THEO.md) đạt 0,3727 và 0,5305. Chưa có ảnh hạng tổng mới.
+**Hai bản [Contrast](../docs/DOI_CHUNG_LOC_TRUNG.md) đã nộp ngày 23/12/2026**. Cả hai lên hạng 4/15. Chưa xác nhận lại hạng tổng.
+
+| Giờ | Bản | Điểm chính | Micro-F1 | So với lượt trước | So với tốt nhất trước đó | Điểm hạng 3 |
+|---|---|---:|---:|---:|---:|---:|
+| 16:36 | Task 2 Contrast | 0,3798 | 0,5000 | +0,0122 | +0,0071 | 0,3812 |
+| 16:37 | Task 3 Contrast | 0,5305 | — | +0,0107 | 0,0000 | 0,5678 |
+
+Lịch sử lúc 15:24 ngày 23/12/2026, Task 2 Hybrid 2 hạng 5/15, Macro-F1 0,3676 và Micro-F1 0,4968. Task 3 Hybrid 3 hạng 5/15 với 0,5198.
 
 ## Trước Hybrid
 

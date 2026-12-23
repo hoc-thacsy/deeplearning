@@ -129,7 +129,8 @@ def run():
         dest=TARGET/"predictions.json"
         require(not dest.exists() or read(dest)==records,"Local trial differs")
         write(dest,records,prediction=True)
-        report["sha256"]=digest(dest)
+        from src.contrast_archive import scored_result
+        report.update(scored_result(2,dest))
     write(TARGET/"report.json",report)
     print({k:v for k,v in report.items() if k!="matches"})
 

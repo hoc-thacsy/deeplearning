@@ -12,10 +12,10 @@ Với bài lọc trùng, nhóm thử đổi riêng cận đầu của vòng lặ
 | Nhiệm vụ | Phiên bản | Chỉ số chính | So với mốc cũ |
 |---|---|---|---|
 | Chấm theo sáu tiêu chí | V15 | QWK 0,9180 | Giữ nguyên |
-| Phân loại mười nhóm lỗi | Hybrid | Macro-F1 0,3727 | +0,0009 so với V13 |
-| Phản hồi theo mức | Hybrid 2 | Điểm 0,5305 | +0,0008 so với Hybrid |
+| Phân loại mười nhóm lỗi | Contrast | Macro-F1 0,3798 | +0,0071 so với Hybrid |
+| Phản hồi theo mức | Contrast | Điểm 0,5305 | Bằng Hybrid 2 |
 
-Trước Hybrid, nhóm đứng thứ 4/15, hạng trung bình 4,67. Task 2 V15 đạt 0,3695 và Task 3 V19 đạt 0,5221. Bảng dùng V15 làm mốc tái lập Task 1. Nhánh Claude V4 đạt 0,9283. Task 2 và 3 ghi điểm người nộp xác nhận. Chưa có hạng tổng mới.
+Trước Hybrid, nhóm đứng thứ 4/15, hạng trung bình 4,67. Task 2 V15 đạt 0,3695 và Task 3 V19 đạt 0,5221. Bảng dùng V15 làm mốc tái lập Task 1. Nhánh Claude V4 đạt 0,9283. Hai bản Contrast cùng hạng 4/15. Micro-F1 Task 2 là 0,5000. Chưa có hạng tổng mới.
 
 Nhóm dùng public để chọn cấu hình và cần kiểm định độc lập trên private. Task 1 V18, Task 2 V16 và Task 3 V20 chưa có điểm public.
 
@@ -364,13 +364,13 @@ Chỉ chạy mã sinh viên trong môi trường cách ly dùng một lần, gi�
 
 Ở bài chấm điểm, kiểm thử theo từng phần giúp phân biệt kết quả đúng một phần với sai hoàn toàn. Sai số vẫn tập trung ở quyết định đọc tệp. Ở phân loại, tín hiệu Qwen giúp giảm bỏ sót trong đối chứng V7, nhưng lớp hiếm làm kết quả mẫu dễ dao động. Ở phản hồi, số nhãn thừa giảm sau lọc, còn chất lượng diễn đạt cần đánh giá độc lập.
 
-Số bài public có nhãn khác nhau giữa Task 2 và 3 giảm từ 66 xuống 64 rồi 52/328 sau Hybrid 2. Trong 8 mẫu ban đầu có bất đồng, chỉ Task 2 khớp toàn bộ ở 5 bài, chỉ Task 3 khớp ở 1 bài và cả hai đều sai ở 2 bài. Ngay cả khi đồng thuận, cả hai vẫn sai ở 7/24 bài.
+Số bài public có nhãn khác nhau giữa Task 2 và 3 giảm từ 66 xuống 64 rồi 52/328 sau Hybrid 2, rồi tăng lên 54/328 với Contrast. Trong 8 mẫu ban đầu có bất đồng, chỉ Task 2 khớp toàn bộ ở 5 bài, chỉ Task 3 khớp ở 1 bài và cả hai đều sai ở 2 bài. Ngay cả khi đồng thuận, cả hai vẫn sai ở 7/24 bài.
 
 ## Các quyết định và bước kiểm chứng tiếp theo
 
-Chọn Task 2 Hybrid và Task 3 Hybrid 2. Hai lượt sau đều hạng 5/15. Task 2 Hybrid 2 giảm 0,0051. Task 3 Hybrid 3 thêm nhãn và câu về tên tệp cố định ở 4 bài mức 2, giảm 0,0107 còn 0,5198. Điểm tổng không tách được ảnh hưởng từng thay đổi. Loại lượt nộp nhầm Task 2 đạt 0,3797.
+Hai bản trước Contrast đều hạng 5/15. Task 2 Hybrid 2 giảm 0,0051. Task 3 Hybrid 3 thêm nhãn và câu về tên tệp cố định ở 4 bài mức 2, giảm 0,0107 còn 0,5198. Điểm tổng không tách được ảnh hưởng từng thay đổi. Loại lượt nộp nhầm Task 2 đạt 0,3797.
 
-Ở hai mẫu lỗi chuyển chuỗi sang số, Qwen và Mistral đều đổi lựa chọn khi đảo thứ tự hai nhận xét có ví dụ truy xuất. Nhóm giữ lời cũ. Sau 40 ca ban đầu và 96 ca bổ sung, hai bản thử lọc trùng chỉ thêm nhãn ở 2 bài Task 2 và chỉ đổi lời ở 3 bài Task 3. Chưa có điểm public.
+Ở hai mẫu lỗi chuyển chuỗi sang số, Qwen và Mistral đều đổi lựa chọn khi đảo thứ tự hai nhận xét có ví dụ truy xuất. Nhóm giữ lời cũ. Sau 40 ca đầu và 96 ca bổ sung, Contrast thêm nhãn thuật toán ở 2 bài chỉ loại trùng liền kề. Macro-F1 tăng từ 0,3727 lên 0,3798. Đổi riêng 3 gợi ý mức 3 giữ nguyên điểm hiển thị 0,5305.
 
 ## Nguồn và phương pháp đối chiếu
 

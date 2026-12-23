@@ -59,11 +59,13 @@ def main():
             "Task 3 V19 archive mismatch")
     print("Trước Hybrid 23/12/2026 | 4/15 | V15, V15, V19 | 0,9180 / 0,3695 / 0,5221 | hạng 5, 5, 4")
     from src.replay_hybrid import check
-    print("Khôi phục Task 2 Hybrid 0,3727 và Task 3 Hybrid 2 0,5305 khi còn lượt")
+    print("Các mốc lịch sử trước Contrast")
     check()
     from src.experiments.hybrid_regression import check as check_regressions
     check_regressions()
-    print("Hai lượt giảm điểm", DOCS / "HYBRID_TIEP_THEO.md")
+    from src.contrast_archive import check as check_contrast
+    print("Hai lượt Contrast mới nhất ngày 23/12", DOCS / "DOI_CHUNG_LOC_TRUNG.md")
+    check_contrast()
     for name, baseline in zip(("Task1_V18", "Task2_V16", "Task3_V20"), current_files(), strict=True):
         directory = RESULTS_DIR / "NOP_BAI/02_THU_NGHIEM" / name
         info = read(directory / "manifest.json")

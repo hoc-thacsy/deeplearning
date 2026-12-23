@@ -6,6 +6,7 @@ import sys
 from src.paths import RUNS
 from src.quickcheck import read, require
 from src.submission_archive import digest
+from src.contrast_archive import HASHES, scored_result
 
 
 def main():
@@ -25,11 +26,11 @@ def main():
     for options in ([],["--mistral"]):
         run("experiments.task3_style23",*options,*(["--refresh"] if args.refresh_models else []))
     root=RUNS/"experiments/contrast23"
-    for trial,expected in (
-            ("Task2_contrast","f9384a26fad36eae3384c4c4737bc9185218f7e4b907dfc431d5abe945839dd7"),
-            ("Task3_contrast","d81f27a3fdb1ebf7d35a3d18846cdebb5b17d418f1ef36de7a1e94d48feaf165")):
+    for task,expected in HASHES.items():
+        trial=f"Task{task}_contrast"
         report=read(root/trial/"report.json")
         require(report["sha256"]==digest(root/trial/"predictions.json")==expected,trial+" changed")
+        require(report["public_score"]==scored_result(task,root/trial/"predictions.json")["public_score"],"Score drift")
         print("Reproduced",trial,expected)
 
 

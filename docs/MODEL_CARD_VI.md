@@ -6,8 +6,8 @@
 | Đầu ra | Phương pháp | 32 mẫu | 328 bài public |
 |---|---|---|---|
 | Điểm V15 | GCC, luật sáu chiều, kiểm tra P1, Qwen | QWK 0,8375 | QWK 0,9180 |
-| Nhãn Hybrid | V13 và kiểm thử dãy lớn | V13 đạt 0,77674 | Macro-F1 0,3727 |
-| Gợi ý Hybrid 2 | Giữ lời, lọc nhãn logic | F1 nhãn 0,83542 | Điểm 0,5305 |
+| Nhãn Contrast | Hybrid và kiểm thử lọc trùng | V13 đạt 0,77674 | Macro-F1 0,3798 |
+| Gợi ý Contrast | Sửa 3 lời mức 3 từ Hybrid 2 | F1 nhãn 0,83542 | Điểm 0,5305 |
 
 Task 1 Claude V4 đạt 0,9283 ngoài bộ này. Mốc cũ là Task 2 V13 (0,3718), Task 3 V18b (0,5282) và Hybrid (0,5297). Trước Hybrid, V19 đạt 0,5221. V20 chưa có điểm public. Chưa có điểm private.
 
@@ -19,7 +19,7 @@ Nhóm phát triển luật trên 32 bài có nhãn. Bộ chọn nhãn phản h�
 
 ## Rủi ro và điều kiện sử dụng
 
-Bốn dạng đề chiếm 239/328 bài public vắng trên mẫu. Có 5/8 bài mẫu bị chặn P1 có điểm tham chiếu cao hơn 1. Task 2 và 3 bất đồng ở 52/328 bài public. Loại Task 2 Hybrid 2 (0,3676) và Task 3 Hybrid 3 (0,5198), cùng hạng 5/15. Hai bản thử lọc trùng chưa có điểm và thiếu mẫu thật cùng dạng. Chưa kiểm chứng mức 4 hay đề mới.
+Bốn dạng đề chiếm 239/328 bài public vắng trên mẫu. Có 5/8 bài mẫu bị chặn P1 có điểm tham chiếu cao hơn 1. Task 2 và 3 bất đồng ở 54/328 bài public. Loại Task 2 Hybrid 2 (0,3676) và Task 3 Hybrid 3 (0,5198), cùng hạng 5/15. Contrast cùng hạng 4/15 ở hai task. Mẫu thiếu bài lọc trùng. Chưa kiểm chứng mức 4 hay đề mới.
 
 Giảng viên cần duyệt bất đồng P1, đề có cận chưa rõ, lỗi môi trường và dấu hiệu lộ lời giải mức 1–2. Dừng chạy khi thiếu cách ly. Lưu bằng chứng trong phạm vi lớp và cho phép phúc khảo. Không tự động quyết định điểm cuối hay suy đoán gian lận.
 

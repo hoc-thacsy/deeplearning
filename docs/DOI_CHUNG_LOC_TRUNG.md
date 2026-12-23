@@ -1,15 +1,24 @@
 # Kiểm thử lọc trùng và lựa chọn phản hồi ngày 23/12/2026
 
-## Kết luận cho lượt nộp
+## Kết quả public và mốc phát triển
 
-Hai bản thử dưới đây chưa có điểm. Ưu tiên [khôi phục bản tốt nhất khi còn lượt](HYBRID_TIEP_THEO.md). Cả hai thử nghiệm được xây dựng trên bản tốt nhất tương ứng. Không ghép các thay đổi từ hai lượt giảm điểm.
+Cả hai nhiệm vụ từ hạng 5 lên **4/15**. Chưa có ảnh bảng tổng mới. Người nộp xác nhận phiên bản. Hai ảnh ngày 23/12/2026 cho biết điểm và thời gian. [Nhật ký](../results/NOP_BAI/03_DA_NOP/2026-12-23_Contrast/manifest.json) ghi mã băm các tệp cục bộ, đã tái lập trùng từng byte.
 
-| Nhiệm vụ | Bản nên giữ | Thử nghiệm cục bộ | Phạm vi |
+| Lượt nộp | Tệp đã chấm | So với lượt liền trước | So với bản nền tốt nhất |
 |---|---|---|---|
-| Task 2 | [Hybrid 0,3727](../results/NOP_BAI/01_TOT_NHAT/Task2_Hybrid_0.3727/predictions.json) | [Task2_contrast](../results/runs/experiments/contrast23/Task2_contrast/predictions.json) | Thêm đúng một nhãn thuật toán ở mỗi bài trong 2 bài, giữ 326 bài |
-| Task 3 | [Hybrid 2 0,5305](../results/NOP_BAI/01_TOT_NHAT/Task3_Hybrid2_0.5305/predictions.json) | [Task3_contrast](../results/runs/experiments/contrast23/Task3_contrast/predictions.json) | Chỉ sửa 3 gợi ý mức 3, giữ cả 328 bộ nhãn |
+| 16:36 · Task 2 | [Contrast 0,3798](../results/NOP_BAI/01_TOT_NHAT/Task2_Contrast_0.3798/predictions.json) | +0,0122 so với Hybrid 2 (0,3676) | +0,0071 so với [Hybrid 0,3727](../results/NOP_BAI/01_TOT_NHAT/Task2_Hybrid_0.3727/predictions.json) |
+| 16:37 · Task 3 | [Contrast 0,5305](../results/NOP_BAI/01_TOT_NHAT/Task3_Contrast_0.5305/predictions.json) | +0,0107 so với Hybrid 3 (0,5198) | Bằng [Hybrid 2 0,5305](../results/NOP_BAI/01_TOT_NHAT/Task3_Hybrid2_0.5305/predictions.json) theo điểm hiển thị |
 
-Các ca kiểm thử chứng minh hành vi đầu ra. Chưa có bài lọc trùng trong 32 mẫu có nhãn thật để xác nhận giảng viên chọn nhãn nào. Nếu Task 3 lấy trung bình đều trên 328 bài, mỗi bài từ 0 đến 1 và chấm ổn định, mức tăng tối đa khi chỉ sửa 3 bài là 3/328 ≈ 0,00915. Công thức thật chưa được công bố chi tiết. Chưa kỳ vọng vượt hạng 3 bằng hai thay đổi nhỏ này.
+**Task 2** đạt Macro-F1 cao nhất trong các tệp hợp lệ của nhóm. Micro-F1 từ 0,4968 lên 0,5000 (+0,0032 so với Hybrid 2). Hai bản trước từng giảm điểm được ghi ở [nhật ký riêng](HYBRID_TIEP_THEO.md). Contrast được dựng từ Hybrid, chỉ thêm nhãn thuật toán ở hai bài lọc trùng, giữ nguyên 326 bài khác. Mức tăng 0,0071 đo được khi so hai bản này. Không thể quy toàn bộ mức phục hồi 0,0122 cho hai nhãn. Kết quả ủng hộ việc kiểm thử hành vi với ca đối chứng, chưa đủ để gán nhãn thuật toán cho mọi bài sai logic.
+
+**Task 3** dùng Hybrid 2 làm nền, giữ đủ 328 bộ nhãn, chỉ đổi 3 lời mức 3. Tất cả đều qua bộ rà soát tự động. Không thấy điểm tăng sau khi làm rõ ba phản hồi. Điểm tổng làm tròn chưa cho biết điểm từng bài hoặc giá trị sư phạm. Giữ Contrast để tiếp tục và giữ Hybrid 2 làm đối chứng. Không cần nộp lại Hybrid 2 chỉ vì đổi tên bản. Hai tệp Contrast bất đồng nhãn ở 54/328 bài, tăng từ 52 ở hai bản nền. Không tự động chép nhãn từ Task 3 sang Task 2.
+
+## Lần làm tiếp theo
+
+- **Ưu tiên Task 2**. Hạng 3 đang đạt 0,3812, cao hơn 0,0014. Để vượt ở bốn chữ số cần 0,3813 (+0,0015) nếu bảng đứng yên. Hạng 1 đạt 0,4103. Thử riêng nhóm sai thứ tự sau khi lọc và nhóm giữ lần xuất hiện cuối. Bổ sung các chương trình đúng và sai từ nhiều nguồn độc lập. Phân biệt lỗi thuật toán với lỗi mảng và vòng lặp trước khi thay nhãn. Không dùng phản hồi hoặc mức gợi ý làm đầu vào.
+- **Task 3** cần 0,5679 (+0,0374) để vượt 0,5678 của hạng 3 nếu bảng đứng yên. Hạng 1 đạt 0,5998. Tách riêng đánh giá nhãn và lời, ưu tiên nhóm P1 và lỗi biên dịch mức 2 có mẫu đối chiếu. Đánh giá mù trên nhiều bài để tránh chọn theo độ dài hay vị trí. Nếu máy chủ lấy trung bình đều trên 328 bài, điểm từng bài trong [0,1] và chấm ổn định, ba thay đổi chỉ có thể tăng tối đa 3/328 ≈ 0,00915. Công thức chi tiết chưa công bố.
+
+Chạy `python -m src.contrast_archive` trên bản sao Git để xác minh cả hai tệp mà không cần dữ liệu lớp. Các bước tái chạy thí nghiệm ở cuối tài liệu.
 
 ## Task 2
 

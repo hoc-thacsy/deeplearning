@@ -69,6 +69,8 @@ def run():
     write(dest,records,prediction=True)
     report=dict(base=SHA,sha256=digest(dest),changed=changed,level=3,audited=len(new),
                 public_score=None,labels_changed=0)
+    from src.contrast_archive import scored_result
+    report.update(scored_result(3,dest))
     write(TARGET/"report.json",report)
     print(report)
 

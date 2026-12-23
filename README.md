@@ -2,7 +2,7 @@
 
 **Máy mới** · [Đọc bàn giao và kế hoạch cho từng task](docs/BAN_GIAO_PC.md). Chạy `python -m src.handoff` từ gốc dự án để xác minh bộ kết quả và xem đường dẫn trên máy này. Chỉ cần Python 3.10 trở lên.
 
-> **23/12/2026 lúc 15:24** · Task 2 Hybrid 2 đạt 0,3676 và Task 3 Hybrid 3 đạt 0,5198. Cả hai hạng 5/15. [Khôi phục Task 2 Hybrid 0,3727 và Task 3 Hybrid 2 0,5305](docs/HYBRID_TIEP_THEO.md) khi còn lượt. [Task 1 Claude V4](docs/TASK1_CLAUDE_23_12.md) đạt 0,9283 ở nhánh riêng. `python -m src.replay_hybrid` dựng Task 1 V15 và hai bản khôi phục trên WSL/Linux.
+> **23/12/2026 lúc 16:37** · Task 2 Contrast đạt 0,3798 (Micro-F1 0,5000), Task 3 Contrast đạt 0,5305. Cả hai hạng 4/15. [Điểm, tệp và hướng tiếp theo](docs/DOI_CHUNG_LOC_TRUNG.md). [Task 1 Claude V4](docs/TASK1_CLAUDE_23_12.md) đạt 0,9283.
 >
 > **20/12/2026 lúc 10:44 · Hạng 1/9 public, trung bình 1,33.** Task 3 V18b đạt 0,5282, tăng 0,0030 so với V16a. Task 2 V15 đạt 0,3695, thấp hơn V13 đúng 0,0023. Task 1 V15 giữ 0,9180.
 >
@@ -35,9 +35,9 @@
 
 **Ảnh cũ ngày 20/12 · Hạng 1/9 public**, trung bình 1,33. Hạng chính thức phụ thuộc tập private. [Bảng điểm](results/BANG_XEP_HANG_3_TASK.md) · [Task 1 V15](docs/TASK1_V15.md) · [Thử nghiệm 20/12](docs/THU_NGHIEM_20.md).
 
-[Thử nghiệm tiếp theo về lọc trùng và phản hồi có truy xuất](docs/DOI_CHUNG_LOC_TRUNG.md) · Hai tệp chưa có điểm, được giữ riêng trong thư mục chạy cục bộ.
+[Task 2 Contrast](results/NOP_BAI/01_TOT_NHAT/Task2_Contrast_0.3798/predictions.json) · [Task 3 Contrast](results/NOP_BAI/01_TOT_NHAT/Task3_Contrast_0.5305/predictions.json). Xác minh cả hai bằng `python -m src.contrast_archive`. [Cách tái lập](docs/DOI_CHUNG_LOC_TRUNG.md).
 
-## Bộ tái lập đã chấm
+## Các bản nền trước Contrast
 
 [Task 1 V15](results/NOP_BAI/01_TOT_NHAT/Task1_V15_0.9180/predictions.json) · [Task 2 Hybrid](results/NOP_BAI/01_TOT_NHAT/Task2_Hybrid_0.3727/predictions.json) · [Task 3 Hybrid 2](results/NOP_BAI/01_TOT_NHAT/Task3_Hybrid2_0.5305/predictions.json). Xác minh bằng `python -m src.replay_hybrid --check`.
 

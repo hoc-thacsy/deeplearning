@@ -80,7 +80,7 @@ def check():
                         and NAMES[8] not in old[k]["taxonomy_error"]
                         and new[k]["feedback"].startswith(old[k]["feedback"])
                         and new[k]["feedback"] != old[k]["feedback"] for k in changed), "Unexpected feedback")
-        print(name, item["public_score"], "DO NOT SUBMIT. Restore", item["restore"])
+        print(name, item["public_score"], "Historical regression. Baseline", item["restore"])
 
 
 if __name__ == "__main__":

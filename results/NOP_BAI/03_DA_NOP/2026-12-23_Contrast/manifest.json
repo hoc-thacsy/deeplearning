@@ -1,0 +1,41 @@
+{
+  "Task2_Contrast": {
+    "file": "NOP_BAI/01_TOT_NHAT/Task2_Contrast_0.3798/predictions.json",
+    "sha256": "f9384a26fad36eae3384c4c4737bc9185218f7e4b907dfc431d5abe945839dd7",
+    "source": "user_leaderboard_screenshot",
+    "version_source": "user_confirmation",
+    "submitted_at": "2026-12-23T16:36:00+07:00",
+    "rank": 4,
+    "participants": 15,
+    "metric": "macro_f1",
+    "public_score": 0.3798,
+    "third_place": 0.3812,
+    "previous_score": 0.3676,
+    "baseline": "Task2_Hybrid",
+    "base_score": 0.3727,
+    "base_sha256": "569788b682c063311f9f4179658932f6f3486872194546fff061802d31155d5c",
+    "changed": 2,
+    "change": "add_algorithm",
+    "generator": "src.experiments.task2_contrast23",
+    "micro_f1": 0.5
+  },
+  "Task3_Contrast": {
+    "file": "NOP_BAI/01_TOT_NHAT/Task3_Contrast_0.5305/predictions.json",
+    "sha256": "d81f27a3fdb1ebf7d35a3d18846cdebb5b17d418f1ef36de7a1e94d48feaf165",
+    "source": "user_leaderboard_screenshot",
+    "version_source": "user_confirmation",
+    "submitted_at": "2026-12-23T16:37:00+07:00",
+    "rank": 4,
+    "participants": 15,
+    "metric": "score",
+    "public_score": 0.5305,
+    "third_place": 0.5678,
+    "previous_score": 0.5198,
+    "baseline": "Task3_Hybrid2",
+    "base_score": 0.5305,
+    "base_sha256": "9cdec3f67e79374388c9cecb4a8b490eca10510a88eb1c91644c09af97d3375f",
+    "changed": 3,
+    "change": "level_3_feedback_only",
+    "generator": "src.experiments.task3_contrast23"
+  }
+}

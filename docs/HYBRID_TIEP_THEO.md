@@ -1,6 +1,6 @@
 # Hai lượt giảm điểm ngày 23/12/2026
 
-**Dừng dùng Task 2 Hybrid 2 và Task 3 Hybrid 3.** Hai ảnh của người nộp cho thấy cả hai đang hạng 5/15. Bảng dưới ghi các tệp nên khôi phục khi còn lượt. Chưa có xác nhận nộp lại.
+**Mốc lịch sử lúc 15:24.** Hai bản [Contrast đã nộp sau đó](DOI_CHUNG_LOC_TRUNG.md) đạt 0,3798 và 0,5305, cùng hạng 4/15. Các phương án khôi phục dưới đây thuộc lượt cũ.
 
 | Lượt nộp | Điểm trên ảnh | Chênh lệch | Tệp khôi phục | Điểm hạng 4 |
 |---|---:|---:|---|---:|
@@ -11,7 +11,7 @@ Nếu tái lập được điểm cũ và các đội giữ nguyên điểm, c�
 
 [Nhật ký hai lượt](../results/NOP_BAI/03_DA_NOP/2026-12-23_GIAM_DIEM/manifest.json) ghi SHA-256, điểm, giờ, hạng và tệp khôi phục. Hai tệp trong thư mục thí nghiệm đã đổi đuôi thành `predictions.KHONG_NOP.json`.
 
-[Thí nghiệm sau hai lượt giảm điểm](DOI_CHUNG_LOC_TRUNG.md) tách thay đổi nhãn và lời nhận xét. Cả hai bản thử mới chưa được chấm.
+[Thí nghiệm sau hai lượt giảm điểm](DOI_CHUNG_LOC_TRUNG.md) tách thay đổi nhãn và lời nhận xét. Cả hai đã được chấm.
 
 ## Vì sao loại hai bản
 

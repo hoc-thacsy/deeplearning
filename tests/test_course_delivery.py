@@ -89,9 +89,13 @@ class CourseDelivery(unittest.TestCase):
             end = deck.read("ppt/slides/slide14.xml").decode()
             self.assertIn("4/15", end)
             self.assertIn("4,67", end)
-            from src.replay_hybrid import check, SCORED, LATEST_SCORE
+            from src.replay_hybrid import check
+            from src.contrast_archive import check as check_contrast, MANIFEST
             check()
-            snapshot = [("V15", CURRENT[0][1]), ("Hybrid", SCORED[2][0]), ("Hybrid 2", str(LATEST_SCORE))]
+            check_contrast()
+            scores = json.loads(MANIFEST.read_bytes())
+            snapshot = [("V15", CURRENT[0][1])] + [
+                ("Contrast", f"{scores[key]['public_score']:.4f}") for key in ("Task2_Contrast", "Task3_Contrast")]
             for name, value in snapshot:
                 shown = value.replace(".", ",")
                 self.assertIn(shown, title)

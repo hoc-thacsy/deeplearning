@@ -9,6 +9,19 @@ from src.probes.synthetic_data_generator import NAMES
 
 
 class ContrastTests(unittest.TestCase):
+    def test_submitted_contrast_scores(self):
+        from src.contrast_archive import MANIFEST, check
+        from src.quickcheck import read
+        check()
+        records = read(MANIFEST)
+        a,b = records["Task2_Contrast"],records["Task3_Contrast"]
+        self.assertEqual((a["public_score"],a["micro_f1"],b["public_score"]),(.3798,.5000,.5305))
+        self.assertEqual(b["base_score"],b["public_score"])
+        for r,clock in [(a,"16:36"),(b,"16:37")]:
+            self.assertEqual((r["rank"],r["participants"]),(4,15))
+            self.assertEqual(r["submitted_at"],f"2026-12-23T{clock}:00+07:00")
+            self.assertGreater(r["public_score"],r["previous_score"])
+
     def test_control_design(self):
         variants=list(controls())
         self.assertEqual(len({v[0] for v in variants}),36)
