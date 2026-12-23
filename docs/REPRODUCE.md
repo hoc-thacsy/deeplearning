@@ -2,6 +2,34 @@
 
 [Máy mới và kế hoạch cải tiến](BAN_GIAO_PC.md) · Chạy `python -m src.handoff` để tìm đúng tệp local.
 
+## Thí nghiệm lọc trùng
+
+Chạy `python -m src.experiments.replay_contrast23` khi có bộ nhớ đệm. [Dữ liệu cần chuẩn bị, mô hình và cách chạy lại](DOI_CHUNG_LOC_TRUNG.md).
+
+## Bộ public sau Hybrid
+
+Trên Linux hoặc WSL với môi trường và dữ liệu lớp như mục dưới, chạy `python -m src.replay_hybrid`. Lệnh kiểm tra và khôi phục cache, dựng ba bản nền, rồi tính lại Hybrid cho cả hai nhiệm vụ và Hybrid 2 cho Task 3 từ kiểm thử, điểm và nhãn đã dựng. Không cần thư mục Claude. Tệp tại `results/runs/best_public/` mang tên thư mục Task1_V15, Task2_Hybrid, Task3_Hybrid và Task3_Hybrid2. Khi chỉ xác minh các tệp đã lưu, chạy `python -m src.replay_hybrid --check`. [Điểm và hai bản đã loại](HYBRID_TIEP_THEO.md).
+
+## Tái lập riêng bộ nền V15, V13 và V18b
+
+Sau khi đặt [dữ liệu gốc được cấp](../data/README.md) và cài g++, Bubblewrap, Python 3.10+ cùng `src/requirements.txt` trong Linux hoặc WSL, chạy từ gốc kho.
+
+```bash
+python -m src.replay_best
+```
+
+Lệnh dùng thư mục tạm mới, kiểm tra bộ lưu trữ, khôi phục cache và tính lại các quyết định cuối. Tệp dự đoán đích được loại khỏi thư mục tính toán trung gian trước khi chạy. Tệp công bố chỉ dùng làm mốc kiểm tra. Task 1 chạy V15 từ V11, Task 2 chạy V13 từ V11, Task 3 tính lại V16a từ V15b rồi dựng V18b. Trong giai đoạn Task 1 và Task 2, tiến trình từ chối mở `task3_feedback.json` và `task3_requested_levels.json`. Xem [phạm vi tái lập và kiểm tra theo đề](DOI_CHIEU_DE_FULL.md).
+
+Đầu ra dưới `results/runs/best_public/` gồm `Task1_V15`, `Task2_V13` và `Task3_V18b`. Mỗi thư mục có `predictions.json`. Nếu một tệp có sẵn khác mã băm, lệnh dừng để bảo toàn tệp. Mỗi tệp cần khớp 328 mã public và SHA-256 của bản đã chấm. Lệnh không huấn luyện lại LoRA, không gọi LLM mới và không tạo bài private.
+
+Hai lần kiểm tra trên WSL Ubuntu 22.04, Python 3.10.12, GCC 11.4.0 dùng NumPy 2.2.6 và scikit-learn 1.6.1. Tại máy Windows này, các công cụ nằm trong thư mục cục bộ đã loại khỏi Git. Cách gọi tương ứng từ PowerShell ở thư mục dự án là
+
+```powershell
+wsl.exe -d Ubuntu-22.04 --exec /usr/bin/env PATH=/mnt/d/baitapthacsy/runs/tools/usr/bin:/usr/bin:/bin PYTHONPATH=/mnt/d/baitapthacsy/runs/rank23_lib /usr/bin/python3 -m src.replay_best
+```
+
+Khi đổi máy, ưu tiên cài công cụ vào môi trường Linux rồi dùng lệnh Python trên. Tên thư mục tuyệt đối ở lệnh PowerShell chỉ áp dụng cho máy này.
+
 ## Kiểm tra kết quả và báo cáo sau lượt V19
 
 Trên bản sao Git mới, chạy các lệnh sau từ gốc dự án với Python 3.10 trở lên. Các kiểm tra này đọc tệp đã lưu và chạy được khi chưa có dữ liệu lớp.
@@ -133,7 +161,7 @@ Nếu thiếu thư mục kiểm thử, script gọi WSL tạo bằng chứng, Ol
 
 Bước cơ sở tự tính điểm và nhãn, huấn luyện lại mô hình tuyến tính của Task 3, dựng phản hồi rồi kiểm tra ba tệp. Thư mục cơ sở là `results/runs/reproduced/task1`, `task2` và `task3`, mỗi thư mục có predictions.json. SHA-256 phải trùng ba mã trong EXPECTED của submission_archive.py. Chạy `py -3.10 -m src.verify_submissions` để đối chiếu các tệp với danh mục trên máy hoặc với mã băm đã cố định khi thiếu danh mục. Tệp được tạo theo cách xuống dòng Windows. Không cần tệp dự đoán cũ hay danh mục lưu trữ để sinh kết quả.
 
-**Kết quả cần chọn khi dùng -BestPublic.** Tham số này chạy thêm ca đối chứng V9, bộ gọi hàm V4 trong WSL và kiểm tra mã băm ba bản. Các thư mục dưới `results/NOP_BAI/01_TOT_NHAT/` là `Task1_V4_0.8991`, `Task2_V9_0.3631` và `Task3_V6_0.4802`. Mỗi thư mục có predictions.json. Các đầu ra Task 1 và Task 2 ở results/runs/reproduced chỉ là mốc V2 và V7. Bản Task 3 V7 đạt 0,4611 được giữ trong kho điểm thấp.
+**Mốc lịch sử của -BestPublic.** Tham số này từng tạo bộ V4/V9/V6 đạt 0,8991, 0,3631 và 0,4802. Các thư mục lưu phiên bản này có thể vắng trên bản sao mới. Dùng `python -m src.replay_best` ở đầu tài liệu để tái lập bộ mới.
 
 Lần tái lập trước khi chuyển máy dùng dữ liệu và cache có sẵn. Khác phiên bản trình biên dịch, giới hạn thời gian hoặc Ollama có thể làm thay đổi kết quả. Không ghi đè file khác nội dung.
 
@@ -144,7 +172,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\scripts\run_projec
 py -3.10 -m src.experiments.compare_v9 --prompt
 ```
 
-EDA lưu tại `results/runs/v9/eda.json`. V9 dùng ca thử đối chứng, không phụ thuộc V8. Tệp V9 nằm trong `results/NOP_BAI/01_TOT_NHAT/Task2_V9_0.3631/`. Lệnh so sánh dựng lại bốn phần chia, kiểm tra 64 prompt và gọi Mistral khi thiếu cache. Các bản ghi Mistral lịch sử chỉ lưu khóa prompt. Digest ở bảng là của phiên bản đang cài, không chứng minh được digest tại thời điểm tạo từng bản ghi cũ. Có thể dùng thư mục làm việc sạch để tái tạo.
+EDA lưu tại `results/runs/v9/eda.json`. V9 dùng ca thử đối chứng, không phụ thuộc V8. Lệnh so sánh dựng lại bốn phần chia, kiểm tra 64 prompt và gọi Mistral khi thiếu cache. Các bản ghi Mistral lịch sử chỉ lưu khóa prompt. Digest ở bảng là của phiên bản đang cài, không chứng minh được digest tại thời điểm tạo từng bản ghi cũ. Có thể dùng thư mục làm việc sạch để tái tạo.
 
 Cài GPU riêng. Lệnh tải trọng số chỉ tải từ phiên bản đã ghim. Tập huấn luyện LoRA V9 gồm 439 bài tổng hợp. Chọn ngưỡng 0,5 trước đánh giá, giữ seed 42, dùng CUBLAS_WORKSPACE_CONFIG và thuật toán xác định. Không học từ tập public.
 
@@ -157,6 +185,18 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\scripts\run_projec
 ```
 
 Dùng `-Replay` thay `-Train` để nạp lại bộ trọng số và so xác suất. Thư mục `results/runs/v9/controlled/` gồm adapter_head.safetensors, training.json và inference.json. Sau khi chạy lại, so số liệu ở `results/runs/v9/comparison.json` với báo cáo. Phiên bản GPU và hạt giống giúp giảm biến thiên, không bảo đảm số thực giống tuyệt đối trên máy khác.
+
+### Kiểm tra LoRA gốc trên máy có bộ lưu trữ cũ
+
+Trong PowerShell tại gốc dự án, dùng môi trường GPU ở trên và chạy riêng tiến trình sau.
+
+```powershell
+.\.venv-gpu\Scripts\python.exe -m src.replay_lora
+```
+
+Cần dữ liệu lớp, đặc trưng kiểm thử gốc, mô hình nền tại `runs/finetune/base/`, `runs/v5/synthetic/dataset.json` và ba tệp `adapter_head.safetensors`, `training.json`, `inference.json` tại `runs/v9/controlled/`. Các tệp này nằm ngoài Git. Không thay dataset bằng bản cùng tên ở `results/runs/` vì SHA-256 khác. Xem [mã kiểm tra](../src/replay_lora.py) để đối chiếu hai mã băm đã ghim.
+
+Chế độ ngoại tuyến nạp adapter và đầu phân loại, kiểm tra cấu hình, trọng số nền và mã băm, sau đó lưu riêng `results/runs/lora_recheck/inference.json`. Trên RTX 2060, thời gian sau khi nạp là 25,27 giây. Sai lệch tuyệt đối lớn nhất trong 360 × 10 xác suất float32 bằng 0, không đổi quyết định ở ngưỡng 0,5. Phép kiểm tra này xác nhận suy luận với trọng số gốc. Muốn đo độ ổn định huấn luyện phải chạy lại từ đầu trong môi trường riêng.
 
 ### Tái lập phép so sánh Task 1 V4 và Task 3 V7
 

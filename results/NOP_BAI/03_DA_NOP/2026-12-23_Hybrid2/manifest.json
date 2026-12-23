@@ -1,0 +1,12 @@
+{
+  "Task3_Hybrid2": {
+    "file": "NOP_BAI/01_TOT_NHAT/Task3_Hybrid2_0.5305/predictions.json",
+    "sha256": "9cdec3f67e79374388c9cecb4a8b490eca10510a88eb1c91644c09af97d3375f",
+    "public_score": 0.5305,
+    "source": "user_report",
+    "rank": null,
+    "baseline": "Task3_Hybrid",
+    "base_sha256": "f2a14cd2fd4f931a0f888a4fd3b0f3b0a7af13c48a53a9c9e964ac8ebef25ca9",
+    "changed": 12
+  }
+}

@@ -1,6 +1,8 @@
 # Bài nộp của Claude trên nền bài Codex · 23/12/2026
 
-Mỗi thư mục trong `NOP_BAI/` có `predictions.json` để nộp và `CACH_LAM.md` giải thích cách làm.
+**Tạm dừng Task 1 ở [V4 · 0,9283](../results/NOP_BAI/01_TOT_NHAT/Task1_Claude_V4_0.9283/predictions.json).** Theo nhật ký, V6 đạt 0,9266 ở lần nộp gần nhất. [Ghi chú bàn giao, đối chiếu V4–V6 và cách dựng lại](../docs/TASK1_CLAUDE_23_12.md).
+
+Bảng dưới lưu kế hoạch thử ban đầu. Xem [trạng thái các tệp đã chấm](../results/NOP_BAI/README.md) trước khi chọn tệp. Các thư mục trong `claude/NOP_BAI/` chứa tài liệu, còn các tệp dự đoán ở đó được sinh cục bộ.
 
 | Task | Lượt 1 | Lượt 2 | Bản khôi phục nếu giảm |
 |---|---|---|---|
@@ -8,7 +10,7 @@ Mỗi thư mục trong `NOP_BAI/` có `predictions.json` để nộp và `CACH_L
 | 2 | `Task2_luot1` | `Task2_luot2` | V13 · 0,3718 |
 | 3 | `Task3_luot1` | `Task3_luot2` | V18b · 0,5282 |
 
-Nộp lượt 1 trước, xem điểm rồi mới quyết định lượt 2. Bản khôi phục nằm trong `results/NOP_BAI/01_TOT_NHAT/`.
+Bản khôi phục nằm trong `results/NOP_BAI/01_TOT_NHAT/`.
 
 `Task1_luot1`, `Task1_luot2` , `Task1_moi_luot2` và `Task1_v3`: không nộp.
 

@@ -1,6 +1,10 @@
 # Tệp đang được chấm và tệp dự phòng
 
-**Task 3 sau lượt V19** · [Bản đã nộp](03_DA_NOP/2026-12-20_Task3_V19/manifest.json) đạt 0,5221. Nếu cổng vẫn hiển thị điểm này và còn lượt, nộp lại [Task3_V18b · 0,5282](01_TOT_NHAT/Task3_V18b_0.5282/predictions.json). Chưa xác nhận đã khôi phục.
+**Cập nhật 16:28 ngày 23/12/2026** · Task 1 đang hiển thị Claude V6 · 0,9266. Bản tốt nhất vẫn là [Claude V4 · 0,9283](01_TOT_NHAT/Task1_Claude_V4_0.9283/predictions.json), thay cho V15 nêu ở dưới. [Các lượt Task 1](../../docs/TASK1_CLAUDE_23_12.md).
+
+**Khôi phục khi có lượt** · [Hai lượt vừa giảm điểm](03_DA_NOP/2026-12-23_GIAM_DIEM/manifest.json) cùng hạng 5/15. Chọn [Task 2 Hybrid · 0,3727](01_TOT_NHAT/Task2_Hybrid_0.3727/predictions.json) và [Task 3 Hybrid 2 · 0,5305](01_TOT_NHAT/Task3_Hybrid2_0.5305/predictions.json). [Xác minh](03_DA_NOP/2026-12-23_Hybrid2/manifest.json) bằng `python -m src.replay_hybrid --check`. [Đối chiếu và lý do loại hai bản mới](../../docs/HYBRID_TIEP_THEO.md).
+
+## Lịch sử trước Hybrid
 
 **Bảng trước V19 ngày 20/12/2026 lúc 10:44** · Hạng tổng 1/9 public, hạng trung bình 1,33. [Bảng điểm](../BANG_XEP_HANG_3_TASK.md) · [Kế hoạch 21/12](../../docs/KE_HOACH_TOP_1.md) · [Bàn giao](../../docs/BAN_GIAO_PC.md).
 
@@ -10,9 +14,9 @@
 | 2 | [V15 · 0,3695](03_DA_NOP/2026-12-20_1044/Task2_V15_0.3695/predictions.json) | [V13 · 0,3718](01_TOT_NHAT/Task2_V13_0.3718/predictions.json) | `e1bb446a533e` |
 | 3 | [V18b · 0,5282](03_DA_NOP/2026-12-20_1044/Task3_V18b_0.5282/predictions.json) | [V18b · 0,5282](01_TOT_NHAT/Task3_V18b_0.5282/predictions.json) | `d59855d5380f` |
 
-**Task 2** · [V15](../../docs/TASK2_V15.md) có đầu SHA-256 `78c05e4e3894`. So với V13, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. Nếu cần khôi phục, chỉ dùng Task2_V13. [Lượt nhầm 0,3797](../../docs/RA_SOAT_NOP_NHAM_TASK2.md) đã được thay thế và bị loại khỏi so sánh.
+**Task 2** · [V15](../../docs/TASK2_V15.md) có đầu SHA-256 `78c05e4e3894`. So với V13, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. V13 là mốc trước Hybrid. [Lượt nhầm 0,3797](../../docs/RA_SOAT_NOP_NHAM_TASK2.md) đã được thay thế và bị loại khỏi so sánh.
 
-**Task 3** · Bản tốt nhất là [V18b](../../docs/TASK3_V18.md). Điểm tăng 0,0053 so với V18a và 0,0030 so với V16a. Không ghép lại 49 sửa đổi của V18a. [V19 đã chấm](03_DA_NOP/2026-12-20_Task3_V19/Task3_V19_0.5221/predictions.json) được lưu riêng.
+**Task 3** · Bản tốt nhất trước Hybrid là [V18b](../../docs/TASK3_V18.md). Điểm tăng 0,0053 so với V18a và 0,0030 so với V16a. Không ghép lại 49 sửa đổi của V18a. [V19 đã chấm](03_DA_NOP/2026-12-20_Task3_V19/Task3_V19_0.5221/predictions.json) được lưu riêng.
 
 **Thử nghiệm chưa có điểm public** · [Task 1 V18](02_THU_NGHIEM/Task1_V18/predictions.json), [Task 2 V16](02_THU_NGHIEM/Task2_V16/predictions.json), [Task 3 V20](02_THU_NGHIEM/Task3_V20/predictions.json). Xem [phép thử ba nhiệm vụ](../../docs/DOI_CHUNG_3_TASK_20_12.md) và [sáu phản hồi mới ở V20](../../docs/TASK3_V20.md).
 

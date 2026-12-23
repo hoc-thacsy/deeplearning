@@ -1,8 +1,25 @@
-# Bảng xếp hạng public ngày 20/12/2026
+# Bảng xếp hạng public ngày 23/12/2026
 
-## Task 3 V19 · 0,5221 theo xác nhận của người nộp
+**Cập nhật 16:28 · Task 1** đạt 0,9283 với bản Claude V4 lúc 14:38, hạng 4/15. Lượt lúc 14:26 đạt 0,9218. Lượt 14:44 (Claude V5) đạt 0,9276, kém V4. Lượt 16:28 (Claude V6) đạt 0,9266, kém V4 và đang là bản hiển thị trên bảng. Các lượt này thay cho V15 · 0,9180 ở các đoạn dưới. [Chỉ số và tệp đã nộp](../docs/TASK1_CLAUDE_23_12.md).
 
-[V19](NOP_BAI/03_DA_NOP/2026-12-20_Task3_V19/manifest.json) giảm **0,0061** so với [V18b · 0,5282](NOP_BAI/01_TOT_NHAT/Task3_V18b_0.5282/predictions.json). So với mốc 0,5198 lúc 10:44, khoảng cách còn 0,0023 nếu đối thủ giữ nguyên điểm. Chưa có xác nhận về hạng mới, giờ nộp hay việc khôi phục. [Đối chiếu sáu thay đổi](../docs/DOI_CHUNG_3_TASK_20_12.md).
+**Cập nhật 15:24 ngày 23/12/2026** · Task 2 Hybrid 2 hạng 5/15, Macro-F1 0,3676, Micro-F1 0,4968. Task 3 Hybrid 3 hạng 5/15, điểm 0,5198. [Hai bản khôi phục](../docs/HYBRID_TIEP_THEO.md) đạt 0,3727 và 0,5305. Chưa có ảnh hạng tổng mới.
+
+## Trước Hybrid
+
+Nguồn gồm ảnh tổng và ba ảnh chi tiết. Nhóm đứng **4/15**, tổng hạng 14 và trung bình 4,67. Ba dòng đầu có tổng hạng 5, 6 và 7. [Phân tích và đối chứng](../docs/RA_SOAT_23_12.md).
+
+| Vị trí tổng | Task 1 · QWK | Task 2 · Macro-F1 | Task 3 | Hạng từng task | Trung bình |
+|---|---:|---:|---:|---|---:|
+| 1 | 0,9344 | 0,4040 | 0,5892 | 2, 1, 2 | 1,67 |
+| 2 | 0,9314 | 0,3906 | 0,5998 | 3, 2, 1 | 2,00 |
+| 3 | 0,9379 | 0,3812 | 0,5678 | 1, 3, 3 | 2,33 |
+| 4 · Trương Long | 0,9180 | 0,3695 | 0,5221 | 5, 5, 4 | 4,67 |
+
+Task 1 V15 nộp lúc 09:37 ngày 20/12, MAE 0,8323. Tỷ lệ đúng theo thứ tự biên dịch, nhập/xuất, logic, ca biên, độ phức tạp và chất lượng mã lần lượt là 0,9085, 0,8537, 0,7652, 0,8049, 0,8994 và 0,9299. Hạng 4 đạt QWK 0,9188.
+
+Task 2 V15 lúc 10:44 đạt Micro-F1 0,4922. Hạng 4 đạt Macro-F1 0,3711 và Micro-F1 0,5058. Task 3 V19 lúc 12:45 đạt 0,5221. [V18b](NOP_BAI/01_TOT_NHAT/Task3_V18b_0.5282/predictions.json) cao hơn 0,0061. Hai lượt đều ngày 20/12.
+
+# Lịch sử ngày 20/12/2026
 
 ## Cập nhật lúc 10:44 · Trương Long hạng 1/9
 

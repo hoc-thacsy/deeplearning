@@ -41,7 +41,7 @@ def main():
         print(f"{name} | {score} | hạng {rank} | SHA-256 {expected[:12]}")
         print(path)
     print("Nhật ký nộp", RESULTS_DIR / LIVE / "manifest.json")
-    print("Điểm tốt nhất từng task trong các lần nộp đúng tệp")
+    print("Bộ nền trước Hybrid")
     for path, (name, score, rank, expected) in zip(current_files(), CURRENT, strict=True):
         hour = manifest[name]["submitted_at"][11:16]
         print(f"{name} | {score} | hạng {rank} | {hour} | SHA-256 {expected[:12]}")
@@ -57,8 +57,13 @@ def main():
     trial = RESULTS_DIR / "NOP_BAI/02_THU_NGHIEM/Task3_V19/predictions.json"
     require(v19["public_score"] == 0.5221 and digest(folder / v19["file"]) == v19["sha256"] == digest(trial),
             "Task 3 V19 archive mismatch")
-    print("Sau 10:44 | Task 3 V19 đạt 0,5221 theo người nộp | chưa xác nhận hạng mới")
-    print("Nếu vẫn ở V19, khôi phục Task 3 V18b đạt 0,5282 | cao hơn 0,0061", current_files()[2])
+    print("Trước Hybrid 23/12/2026 | 4/15 | V15, V15, V19 | 0,9180 / 0,3695 / 0,5221 | hạng 5, 5, 4")
+    from src.replay_hybrid import check
+    print("Khôi phục Task 2 Hybrid 0,3727 và Task 3 Hybrid 2 0,5305 khi còn lượt")
+    check()
+    from src.experiments.hybrid_regression import check as check_regressions
+    check_regressions()
+    print("Hai lượt giảm điểm", DOCS / "HYBRID_TIEP_THEO.md")
     for name, baseline in zip(("Task1_V18", "Task2_V16", "Task3_V20"), current_files(), strict=True):
         directory = RESULTS_DIR / "NOP_BAI/02_THU_NGHIEM" / name
         info = read(directory / "manifest.json")
@@ -67,7 +72,7 @@ def main():
         require(info["sha256"] == digest(path), f"{name} prediction mismatch")
         require(info["public_score"] is None, f"Update the release status for {name}")
         print(f"{name} | thử nghiệm chưa có điểm public | SHA-256 {info['sha256'][:12]}", path)
-    print("Kế hoạch 21/12", DOCS / "KE_HOACH_TOP_1.md")
+    print("Kế hoạch và lịch sử", DOCS / "KE_HOACH_TOP_1.md")
     for name, path in (
         ("Mẫu", SAMPLE / "exams.json"),
         ("Public", RELEASE / "exams.json"),

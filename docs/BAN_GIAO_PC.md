@@ -2,7 +2,11 @@
 
 **Task 1, 23/12 lúc 16:28** · Bản **đang nộp trên bảng là Claude V6 · 0,9266**, hạng 4/15 (`claude/NOP_BAI/Task1_v6`, SHA-256 `81abf0c0d0eb`). Bản **tốt nhất vẫn là Claude V4 · 0,9283** (`3b0e95474453`), cần nộp lại khi còn lượt. Các dòng ghi Task 1 V15 bên dưới là mốc cũ. [Đủ các lượt Task 1](TASK1_CLAUDE_23_12.md).
 
-**Task 3 V19 đạt 0,5221.** Người nộp đã xác nhận mức giảm 0,0061 so với [V18b](../results/NOP_BAI/01_TOT_NHAT/Task3_V18b_0.5282/predictions.json). Nếu V19 vẫn đang được tính điểm, ưu tiên khôi phục V18b khi có lượt. [Lịch sử V19](../results/NOP_BAI/03_DA_NOP/2026-12-20_Task3_V19/manifest.json).
+**23/12 lúc 15:24** · Hai bản vừa nộp cùng hạng 5/15. [Khôi phục các bản đã chấm tốt hơn](HYBRID_TIEP_THEO.md) khi còn lượt. Chạy `python -m src.experiments.hybrid_regression` để kiểm tra.
+
+[Hai tệp đối chứng lọc trùng](DOI_CHUNG_LOC_TRUNG.md) chưa được chấm. Không thay thế các tệp khôi phục.
+
+[Tái lập](REPRODUCE.md) bằng `python -m src.replay_hybrid`. [Mốc đã chấm](HYBRID_TIEP_THEO.md) gồm Task 2 Hybrid · 0,3727 và Task 3 Hybrid 2 · 0,5305. Lệnh cũng dựng Task 1 V15 · 0,9180 làm đối chứng.
 
 Trước lượt V19, Trương Long đứng **1/9 public**, hạng trung bình 1,33. [Bảng lúc 10:44](../results/NOP_BAI/03_DA_NOP/2026-12-20_1044/manifest.json) dùng Task 1 V15 · 0,9180, Task 2 V15 · 0,3695 và Task 3 V18b · 0,5282. Bảng dưới chọn **điểm cao nhất từng task trong các lượt nộp đúng tệp**, nên dùng V13 ở Task 2. Người nộp xác nhận hai phiên bản mới. Mã băm tính trên máy. Hạng chính thức phụ thuộc private.
 
@@ -53,7 +57,7 @@ V17 cách hạng đầu **0,0163 QWK**. V15 cách 0,0106. Mốc hiển thị đ�
 
 Task 2 V15 đạt 0,3695 lúc 10:44, Micro-F1 0,4922. Hơn hạng nhì 0,0065. [Lượt nhầm 0,3797](RA_SOAT_NOP_NHAM_TASK2.md) đã được thay thế và loại khỏi so sánh. Chưa có thông tin về phản hồi của giảng viên.
 
-[Task 2 V15](TASK2_V15.md) thử thêm hai nhãn, giảm 0,0023 so với V13. Nếu có lượt riêng, khôi phục V13 để tăng khoảng cách lên 0,0088 nếu các điểm khác giữ nguyên.
+[Task 2 V15](TASK2_V15.md) thử thêm hai nhãn, giảm 0,0023 so với V13. Trước khi có Hybrid, nhóm cân nhắc khôi phục V13 để tăng khoảng cách lên 0,0088 nếu các điểm khác giữ nguyên.
 
 V13 và V15 đều từng đứng đầu Task 2. V12 thêm nhãn mảng/chuỗi và giảm 0,0006 so với V11. V13 thêm nhãn vòng lặp ở bài khác và tăng 0,0053. Hai kết quả này cho thấy cần thử từng luật riêng. Không gộp V12 vào V13 theo mặc định.
 
@@ -76,8 +80,8 @@ python -m unittest -q
 
 Lệnh replay tái lập bộ lịch sử lúc 07:00, gồm V15, V13 và V16a. Kiểm tra hai lượt mới bằng python -m src.experiments.task2_v15 và python -m src.experiments.task3_v18. Lần đo trên i5-14400 mất 65,13 giây. Thời gian tùy máy. Nếu restore báo đụng tệp khác nội dung, dùng bản clone sạch để giữ các kết quả riêng. Khi sửa tài liệu, chạy `python -m src.render` rồi kiểm thử lại. [Kiểm toán](KIEM_TOAN_DU_LIEU.md) · [Cấu hình](REPRODUCE.md) · [Lịch sử điểm](../results/BANG_XEP_HANG_3_TASK.md).
 
-**Phần còn thiếu.** Tập private chưa được cấp trong kho. Lệnh `-Private` hiện dùng các phiên bản cũ V2/V7/V6. Trước khi chấm chính thức cần chuyển các luật mới sang hàm nhận tập đầu vào, thay đường dẫn và mã băm cố định cho public, dùng cache riêng, kiểm thử lại trên dữ liệu đúng lược đồ. Không tái sử dụng 328 dự đoán public cho private. Bộ trọng số LoRA cũ cùng một phần nhật ký thô chưa có trong kho. Đối chứng LoRA cần huấn luyện lại nếu muốn xác minh từ đầu.
+**Phần còn thiếu.** Tập private chưa được cấp trong kho. Lệnh `-Private` hiện dùng các phiên bản cũ V2/V7/V6. Trước khi chấm chính thức cần chuyển các luật mới sang hàm nhận tập đầu vào, thay đường dẫn và mã băm cố định cho public, dùng cache riêng, kiểm thử lại trên dữ liệu đúng lược đồ. Không tái sử dụng 328 dự đoán public cho private. Máy hiện tại có bộ LoRA gốc ở `runs/` ngoài Git. [Kiểm tra lại mô hình](REPRODUCE.md) cho 3.600 xác suất khớp nhật ký. Bản sao Git riêng lẻ thiếu trọng số và một phần nhật ký thô.
 
 ## Lời nhắn để tiếp tục với trợ lý trên PC khác
 
-> Đọc docs/KE_HOACH_TOP_1.md, docs/TASK1_SAU_V16.md và data/debai.md. Chạy python -m src.handoff. Tập trung kiểm tra P1, giữ Task 3 V18b, ưu tiên V13 khi khôi phục Task 2. Không tự gửi bài.
+> Đọc debaifull.md nếu có trên máy, docs/DOI_CHIEU_DE_FULL.md và docs/RA_SOAT_23_12.md. Chạy python -m src.handoff. Đọc docs/HYBRID_23_12.md. Tập trung kiểm tra P1 và dùng hai bản Hybrid nếu cần khôi phục Task 2 hoặc Task 3. Không tự gửi bài.

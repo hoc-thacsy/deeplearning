@@ -16,13 +16,26 @@ Nguồn: ảnh bảng xếp hạng do người nộp gửi. SHA-256 và giờ n�
 
 **Chưa từng nộp:** `Task1_luot1`, `Task1_luot2`, `Task1_moi_luot2`, `Task1_v3`. Không dùng các tệp này.
 
-## Luật của Claude V4
+## Bàn giao Task 1 sau khi đối chiếu mã và tệp
 
-Mã: `claude/task1_v4.py`. Chi tiết: `claude/NOP_BAI/Task1_v4/CACH_LAM.md`.
+**Tạm dừng ở V4 làm mốc so sánh.** Nhánh `claude/task1-23-12`, commit `c5ab629`, chứa mã và các lượt Task 1 đã chấm. Không thay đổi luật, không nộp lại. Theo nhật ký, V6 là lần nộp gần nhất. V4 cao hơn V15 0,0103 QWK và cao hơn V6 0,0017. V5 có MAE tốt nhất trong ba bản, còn bảng xếp hạng ưu tiên QWK.
 
-- P1 không văng lỗi và làm đủ P2-P4: ít nhất 8. Hai bài bị V15 chặn ở 1 điểm thuộc nhóm này. Cột chất lượng mã tăng từ 305 lên 307 lượt khớp, đúng bằng hai bài đó, nên chặn cứng P1 là quá nghiêm với chúng.
-- P1 sai và mới làm một hoặc hai câu: 2. Lượt 1 cho 4-6 và mất điểm.
-- Bài một câu đúng trên 2/3 ca thử: ít nhất 9. Đúng hết: 10.
+Đã kiểm tra SHA-256 của cả bốn tệp trong nhật ký và so sánh trực tiếp bản V4 ở thư mục tốt nhất với bản lưu. Đã gọi lại hàm `score` của V4, V5 và V6 trong bộ nhớ từ V15, mã nguồn và kết quả thử trên máy. Mỗi bản khớp cả 328 đầu ra với tệp tương ứng. Phép kiểm tra này xác minh khả năng dựng lại dự đoán. Điểm public lấy từ nhật ký, không có nhãn public để tính lại QWK.
+
+### Luồng xử lý của V4
+
+1. [build.py](../claude/build.py) đọc bản V15, mã C++ và kết quả chạy. [task1_moi.py](../claude/task1_moi.py) ước lượng các phần đã làm từ thân hàm sau khi bỏ chú thích và lệnh trả về. P2 cần dấu hiệu vòng lặp hoặc đệ quy. Đây chỉ là dấu hiệu triển khai, chưa chứng minh hàm đúng.
+2. [hieu_chuan.py](../claude/hieu_chuan.py) phân nhóm qua `group`. [task1_v4.py](../claude/task1_v4.py) áp dụng quy tắc theo nhóm. Không dùng phản hồi, mức gợi ý hoặc nhãn Task 2 và 3. Việc phân tích số liệu tổng hợp từ các lần nộp được thực hiện riêng khi thiết kế luật. Tạo lại V4 không cần gọi API.
+3. V4 đổi 20 bài so với V15. Có 10 bài một câu đúng trên hai phần ba số ca và được nâng lên 9, một bài đúng hết được nâng lên 10, một bài nằm trong chú thích có điểm logic tối đa được nâng lên 10. Với P1 trả được kết quả, 4 bài có dấu hiệu làm đủ ba phần sau được nâng lên 8. Bốn bài có tổng cũ là 1 và làm dở được nâng lên 2.
+4. [V5](../claude/task1_v5.py) đổi thêm 13 bài so với V4. Có 8 bài từ 3 lên 4, 3 bài từ 2 lên 3 và 2 bài từ 7 lên 9. MAE giảm 0,0214 nhưng QWK giảm 0,0007. Không gộp các luật này vào V4.
+5. [V6](../claude/task1_v6.py) xuất phát từ V4, thay cách xét P1 ở bài nhiều câu. Chỉ cần một trong bốn lần gọi trả được dữ liệu thì cổng mở. Ba bài khác V4 tăng lần lượt từ 1 lên 2, 6 lên 7 và 6 lên 8. QWK giảm 0,0017 và MAE tăng 0,0061.
+
+### Khi chuyển máy
+
+- Lấy [tệp V4 đã xác minh](../results/NOP_BAI/01_TOT_NHAT/Task1_Claude_V4_0.9283/predictions.json) trong Git. SHA-256 bắt đầu bằng `3b0e95474453`. Tệp sinh ra trong `claude/NOP_BAI/Task1_v4/` là bản cục bộ. Tệp lịch sử V5 và V6 có đường dẫn trong [manifest](../results/NOP_BAI/03_DA_NOP/2026-12-23_Task1_Claude/manifest.json).
+- Kiểm thử luật bằng `python -m unittest discover -s claude -p "test*.py"`. Khi đã chuẩn bị dữ liệu lớp và cache theo [hướng dẫn](REPRODUCE.md), chạy `python claude/task1_v4.py` từ gốc kho để sinh lại. Cần V15, `results/runs/rl/tests/` và `results/runs/experiments/task1_v15/sample.json`. Trên Linux, so sánh nội dung JSON vì ký tự xuống dòng có thể khác Windows.
+- Khi tiếp tục, kiểm tra riêng nhóm sai ca biên và nhóm P1 trả dữ liệu nhưng sai nội dung. Cần phân biệt các phần có thân hàm với các phần thật sự qua kiểm thử. Không suy ra từng bài được giảng viên chấm ra sao từ điểm tổng. Đối chiếu điều kiện tiên quyết trong đề trước khi áp dụng cho private.
+- Khi chốt báo cáo, tách chi phí thử Claude trên mẫu (8,97 USD quy đổi theo CLI, xem bảng dưới) khỏi chi phí tạo dự đoán bằng luật. Điểm V15 trong tài liệu tái lập là mốc nền. V4 là kết quả của nhánh riêng.
 
 ## Lưu ý khi làm tiếp
 
@@ -73,6 +86,6 @@ Mã: `claude/api_cham.py`, gọi qua Claude CLI 2.1.357. **Chỉ 32 bài mẫu, 
 
 ## Nguyên tắc câu tiên quyết P1 (V6, đã nộp: 0,9266, kém V4)
 
-Nhãn mẫu cho thấy P2-P4 chỉ bị bỏ khi P1 văng lỗi, treo hoặc thiếu ở **mọi** cách gọi. Nếu P1 chạy xong ở ít nhất một cách gọi, dù dữ liệu sai, các câu sau vẫn được chấm. Ranh giới này tách đúng 9/9 bài mẫu hỏng P1. Bảng điểm: `claude/NOP_BAI/Task1_v6/CACH_LAM.md`, mã: hàm `gate` trong `claude/task1_v6.py`.
+Trên 9 mẫu P1 hỏng đã xem, quy tắc chỉ bỏ P2–P4 khi P1 văng lỗi, treo hoặc thiếu ở mọi cách gọi tách đúng 9/9. Cần coi đây là quan sát trên tập phát triển, chưa đủ để kết luận chính sách áp dụng cho mọi đề. Bảng điểm: `claude/NOP_BAI/Task1_v6/CACH_LAM.md`, mã: hàm `gate` trong `claude/task1_v6.py`.
 
 V6 chỉ khác V4 ba bài public và giảm 0,0017 QWK, tổng lệch tăng 2. Mức "ít nhất 7-8 khi cổng mở" vì vậy chưa được xác nhận ngoài đề mẫu. Giữ V4 cho cả public lẫn luật mặc định. Đã loại luật "cổng mở, P2 hỏng thì 3 điểm" vì các lần hiệu chuẩn mâu thuẫn và không có bài mẫu.

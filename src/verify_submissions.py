@@ -257,7 +257,7 @@ def check_bundle():
 
 def current_catalog():
     for i, (path, (name, score, rank, expected)) in enumerate(zip(current_files(), CURRENT), 1):
-        yield i, path, expected, f"{name} public {score} rank {rank}"
+        yield i, path, expected, f"{name} public {score} historical rank {rank}"
 
 
 def catalog():

@@ -4,7 +4,7 @@ Mở PowerPoint ở chế độ diễn giả để xem ghi chú. Dành 10 phút 
 
 ## 00:00 – 00:40  ·  1. Chấm bài C++ và phản hồi tiếng Việt
 
-Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày hay chương trình đã làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết. Lúc 10:44 ngày 20/12, Task 1 và Task 2 đều dùng phiên bản V15 của từng nhiệm vụ, Task 3 dùng V18b. Ba thứ hạng là 2, 1, 1, trung bình 1,33. Đây là ảnh tại một thời điểm. V13 là bản tốt nhất riêng cho Task 2. Sau mốc trên, Task 3 V19 giảm còn 0,5221. Chúng tôi chưa có thứ hạng mới hay kết quả private.
+Một chương trình in thiếu một số. Lỗi nằm ở cách trình bày hay chương trình đã làm mất một phần tử? Nhóm dùng các cặp đầu vào để phân biệt hai giả thuyết. Ngày 23/12, Task 2 Hybrid đạt 0,3727 và Task 3 Hybrid 2 đạt 0,5305. Task 1 dùng mốc tái lập V15. Nhánh Claude V4 đạt 0,9283. Hạng 4/15 là mốc trước Hybrid. Chưa có xác nhận thứ hạng mới. Đây là điểm public. Chưa có điểm private.
 
 ## 00:40 – 01:40  ·  2. Bốn dạng đề chưa có mẫu gắn nhãn
 
@@ -12,7 +12,7 @@ Tập 32 bài thật chỉ có số Armstrong và danh sách tướng. Dữ li�
 
 ## 01:40 – 02:45  ·  3. Ba vấn đề có thể làm lệch đánh giá
 
-Thứ nhất, nếu chép nhãn ở đầu vào Task 3 mẫu thì Micro-F1 của Task 2 đạt 1 mà chưa cần đọc mã. Trường này vắng ở cả 328 bài public. Nhóm loại nó khỏi suy luận. Thứ hai, hai đề mất dấu so sánh ở ba khoảng giá trị. Có 131 bài dùng hai đề đó, chưa biết bao nhiêu bài bị chấm sai. Thứ ba, nhìn vào biểu đồ bên phải. Cả 124 bài nhiều câu đều yêu cầu mức 2, chiếm 76,1% mức này. Để so sánh công bằng, cần chấm nhiều mức trên cùng một chương trình.
+Thứ nhất, nếu chép nhãn ở đầu vào Task 3 mẫu thì Micro-F1 của Task 2 đạt 1 mà chưa cần đọc mã. Trường này vắng ở cả 328 bài public. Nhóm loại nó khỏi suy luận. Thứ hai, phần mô tả hai đề mất dấu so sánh ở ba khoảng giá trị. Trường ràng buộc vẫn ghi đủ cận. Có 131 bài dùng hai đề đó, chưa biết bao nhiêu bài bị chấm sai. Thứ ba, nhìn vào biểu đồ bên phải. Cả 124 bài nhiều câu đều yêu cầu mức 2, chiếm 76,1% mức này. Để so sánh công bằng, cần chấm nhiều mức trên cùng một chương trình.
 
 ## 02:45 – 03:55  ·  4. Macro-F1 nhạy với lỗi hiếm trong 32 bài mẫu
 
@@ -40,7 +40,7 @@ Trong 15 bài danh sách, 3 bài không biên dịch, 4 bài qua P1 và 8 bài b
 
 ## 10:00 – 11:05  ·  10. Thêm hai nhãn vòng lặp làm giảm điểm public
 
-V12 và V13 xuất phát từ V11. Chỉ V13 tăng điểm, nhờ thêm một nhãn vòng lặp ở bài lọc trùng. Từ V13, nhóm thử riêng V14 với số Armstrong và V15 với hai lỗi vòng lặp. Hai lỗi ở V15 có bằng chứng chạy chương trình. Trên dữ liệu tổng hợp, Macro-F1 tăng 0,00566 nhờ bốn biến thể cùng gốc. Trên public, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. Điểm 0,3797 từ lượt nộp nhầm tệp Task 3 đã được loại khỏi thí nghiệm. V13 là mốc tốt nhất. V16 chỉ thử lọc nhãn logic trên nền V13. Trong 13 lần xóa nhãn trên bài mô phỏng có ba lần xóa nhầm. Trên mẫu thật, dự đoán giữ nguyên.
+V12 và V13 xuất phát từ V11. Chỉ V13 tăng điểm, nhờ thêm một nhãn vòng lặp ở bài lọc trùng. Từ V13, nhóm thử riêng V14 với số Armstrong và V15 với hai lỗi vòng lặp. Hai lỗi ở V15 có bằng chứng chạy chương trình. Trên dữ liệu tổng hợp, Macro-F1 tăng 0,00566 nhờ bốn biến thể cùng gốc. Trên public, Macro-F1 giảm 0,0023 và Micro-F1 giảm 0,0016. Điểm 0,3797 từ lượt nộp nhầm tệp Task 3 đã được loại khỏi thí nghiệm. Hybrid bỏ hai nhãn thuật toán sau khi kiểm tra dãy lớn, đạt 0,3727. Hybrid 2 đạt 0,3676 và hạng 5/15. Sáu nhãn thuật toán dương tính mô phỏng đều ở bài Armstrong. Trong 36 đối chứng, cây nhận đúng 28 loại hành vi. Thử riêng hai nhãn mới ở bài lọc trùng, chưa có điểm. V16 xóa nhầm ba nhãn logic trong 13 lần lọc trên bài mô phỏng. V17b chỉ tin lỗi đầu tiên được hai bản GCC xác nhận hoặc một thay đổi cận sửa được cả 32 ca thử. Cách này sửa một nhãn mẫu và giữ nguyên toàn bộ dự đoán public của V13.
 
 ## 11:05 – 12:15  ·  11. Cùng một lỗi, ba mức trợ giúp
 
@@ -48,12 +48,12 @@ Hai dãy có cùng hai giá trị phân biệt nhưng vị trí lặp khác nhau
 
 ## 12:15 – 13:20  ·  12. Đổi lời nhận xét có thể làm điểm giảm
 
-V18a và V18b được thử riêng từ V16a. Ở V18b, nhóm sửa 17 lời về câu đọc tệp và đạt 0,5282. Khi cụ thể hóa thêm sáu lời ở V19, điểm giảm 0,0061. Người nộp xác nhận điểm tổng. Chưa biết câu nào bị trừ. V20 quay lại V18b và thử trên 31 chương trình loại trùng. Cả mười đối chứng đúng kỳ vọng, nhưng thiếu mẫu thật cho dạng này. Trong một đánh giá trước, khi đảo thứ tự hai phiên bản, Qwen đổi đánh giá sư phạm ở 52 trong 70 cặp. Vì vậy cần hai người chấm độc lập và đảo thứ tự trình bày.
+Hybrid 2 giữ nguyên lời và bỏ 12 nhãn logic. Điểm tăng 0,0008. Hybrid 3 đổi cả nhãn và lời về tên tệp cố định ở bốn bài. Điểm giảm 0,0107 còn 0,5198. Chưa xác định được phần nào làm giảm điểm. Khi có ví dụ truy xuất, Qwen và Mistral đều đổi lựa chọn khi đảo thứ tự trên hai mẫu chuyển chuỗi sang số. Bản thử mới chỉ sửa ba lời mức 3, chưa nộp. V18a và V18b được thử riêng từ V16a. Ở V18b, nhóm sửa 17 lời về câu đọc tệp và đạt 0,5282. Khi cụ thể hóa thêm sáu lời ở V19, điểm giảm 0,0061. Người nộp xác nhận điểm tổng. Chưa biết câu nào bị trừ. V20 quay lại V18b và thử trên 31 chương trình loại trùng. Cả mười đối chứng đúng kỳ vọng, nhưng thiếu mẫu thật cho dạng này. Trong một đánh giá trước, khi đảo thứ tự hai phiên bản, Qwen đổi đánh giá sư phạm ở 52 trong 70 cặp. Vì vậy cần hai người chấm độc lập và đảo thứ tự trình bày.
 
 ## 13:20 – 14:15  ·  13. Tách chi phí huấn luyện và tái lập từ cache
 
-Ba hàng đầu là nhật ký của máy RTX 2060 6 GiB. Hai hàng cuối đo trên i5-14400. Tái lập bộ lúc 7 giờ cần kết quả có sẵn. Riêng V20 được tạo từ V18b với 31 bài và 10 chương trình đối chứng. Ba lần chạy cho cùng mã băm, trung vị 9,44 giây. Chi phí API cho huấn luyện và suy luận cục bộ bằng 0, còn điện, công xây ca thử và kiểm duyệt chưa đo. Không có adapter LoRA gốc trong kho để xác nhận lại phép đo lịch sử. Với bài mới, cần tính thêm chi phí tạo bằng chứng.
+Hai hàng đầu lấy từ nhật ký, hàng ba đo lại trên RTX 2060 6 GiB. Hai hàng cuối đo trên i5-14400. Tái lập bộ lúc 7 giờ cần kết quả có sẵn. Bộ tốt nhất V15, V13 và V18b đã được tính lại hai lần từ bản nền và cache trên WSL, mất 74,33 và 73,09 giây. Cả hai lần khớp cả ba mã băm. Riêng V20 được tạo từ V18b với 31 bài và 10 chương trình đối chứng. Ba lần chạy cho cùng mã băm, trung vị 9,44 giây. Chi phí API cho huấn luyện và suy luận cục bộ bằng 0, còn điện, công xây ca thử và kiểm duyệt chưa đo. Nạp lại LoRA gốc cho cả 3.600 xác suất khớp nhật ký ở độ chính xác float32. Với bài mới, cần tính thêm chi phí tạo bằng chứng.
 
 ## 14:15 – 15:00  ·  14. Giảng viên giữ quyền quyết định điểm
 
-Nhóm đề xuất dùng kết quả để hỗ trợ giảng viên. Hai nhánh chẩn đoán khác nhau ở 68 trong 328 bài lúc 10 giờ 44. Khi dùng bản tốt nhất từng task, con số là 66. Nên duyệt các bất đồng và kiểm tra ngẫu nhiên cả những bài đồng thuận. Task 1 V16 và V17 đều giảm so với V15. Thử nghiệm tiếp theo cần kiểm tra giao diện đọc tệp và các trường dữ liệu lồng nhau. Nhóm chưa có điểm private. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.
+Nhóm đề xuất dùng kết quả để hỗ trợ giảng viên. Hai nhánh chẩn đoán khác nhau ở 68 trong 328 bài lúc 10 giờ 44 ngày 20/12. Sau Hybrid còn 64 bài. Sau Hybrid 2 còn 52 bài. Nên duyệt các bất đồng và kiểm tra ngẫu nhiên cả những bài đồng thuận. Task 1 V16 và V17 đều giảm so với V15. Thử nghiệm tiếp theo cần kiểm tra giao diện đọc tệp và các trường dữ liệu lồng nhau. Nhóm chưa có điểm private. Xin cảm ơn thầy cô và các bạn. Nhóm xin chuyển sang phần trao đổi 10 phút.

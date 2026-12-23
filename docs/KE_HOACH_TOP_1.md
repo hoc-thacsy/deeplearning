@@ -1,4 +1,8 @@
-# Kế hoạch ngày 21/12/2026 · Ưu tiên Task 1
+# Kế hoạch cải thiện thứ hạng
+
+**23/12/2026** · Giữ Task 2 Hybrid 0,3727 và Task 3 Hybrid 2 0,5305. [Hai lượt giảm điểm và kế hoạch khôi phục](HYBRID_TIEP_THEO.md) · [Task 1](TASK1_CLAUDE_23_12.md). Các mốc bên dưới thuộc lịch sử.
+
+## Kế hoạch ngày 21/12/2026 · Ưu tiên Task 1
 
 [Ảnh lúc 10:44 ngày 20/12](../results/BANG_XEP_HANG_3_TASK.md) ghi **hạng 1/9 public**. Hạng trung bình 1,33 so với 2,67 của hạng nhì. Chỉ Task 1 có thể nâng hạng trung bình lên 1,00 nếu các kết quả khác giữ nguyên. Tập private quyết định hạng chính thức.
 

@@ -87,12 +87,17 @@ class CourseDelivery(unittest.TestCase):
         with ZipFile(docs / "SLIDES_VI.pptx") as deck:
             title = deck.read("ppt/slides/slide1.xml").decode()
             end = deck.read("ppt/slides/slide14.xml").decode()
-            self.assertIn("1/9", end)
-            for name, score, rank, _ in LATEST:
-                shown = score.replace(".", ",")
+            self.assertIn("4/15", end)
+            self.assertIn("4,67", end)
+            from src.replay_hybrid import check, SCORED, LATEST_SCORE
+            check()
+            snapshot = [("V15", CURRENT[0][1]), ("Hybrid", SCORED[2][0]), ("Hybrid 2", str(LATEST_SCORE))]
+            for name, value in snapshot:
+                shown = value.replace(".", ",")
                 self.assertIn(shown, title)
-                self.assertIn(name.split("_")[1], title)
-                self.assertIn(f"{shown} | {rank}/9 |", text.split("\n---\n")[0])
+                self.assertIn(name, title)
+                self.assertIn(shown, text.split("\n---\n")[0])
+            self.assertIn("V19 đạt 0,5221", text)
         guide = (docs / "CACH_TRINH_BAY_VI.md").read_text(encoding="utf8")
         self.assertEqual(guide.count("## "), 14)
         self.assertIn("15:00", guide)

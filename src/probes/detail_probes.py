@@ -19,10 +19,11 @@ def signature(code, kind):
     return hashlib.sha256((str(REVISION)+kind+code).encode()).hexdigest()
 
 
-def build_checked(folder, source):
+def build_checked(folder, source, *, debug_containers=False):
     (folder/"main.cpp").write_text(source, encoding="utf8")
     rc, msg = sandbox(folder, ["g++", "-std=c++11", "-O0", "-w", "-fmax-errors=3",
-        "-D_GLIBCXX_ASSERTIONS", "-fsanitize=undefined", "-fno-sanitize-recover=undefined",
+        "-D_GLIBCXX_DEBUG" if debug_containers else "-D_GLIBCXX_ASSERTIONS",
+        "-fsanitize=undefined", "-fno-sanitize-recover=undefined",
         "main.cpp", "-o", "main"], compile=True)
     require(rc in (0,1) and "Killed signal" not in msg, "compiler resource limit")
     return rc==0

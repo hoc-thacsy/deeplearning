@@ -7,17 +7,17 @@ Kiểm thử chương trình giúp mô hình ngôn ngữ phân biệt các lỗi
 
 Với bài lọc trùng, nhóm thử đổi riêng cận đầu của vòng lặp trên một bản sao tạm. Đầu ra đúng tăng từ 0 lên 70 trong 70 lượt chạy. Khi thêm nhãn vòng lặp cho bài thỏa quy tắc, Macro-F1 public tăng từ 0,3665 lên 0,3718. Một phép thử tương tự với chuỗi lại làm điểm giảm. Phát hiện lỗi thực thi và dự đoán cách giảng viên phân loại lỗi là hai bước cần đánh giá riêng.
 
-## Kết quả public lúc 10:44 ngày 20/12/2026
+## Các bản tham chiếu public ngày 23/12/2026
 
-| Nhiệm vụ | Phiên bản | Chỉ số chính | Hạng public |
+| Nhiệm vụ | Phiên bản | Chỉ số chính | So với mốc cũ |
 |---|---|---|---|
-| Chấm theo sáu tiêu chí | V15 | QWK 0,9180 | 2/9 |
-| Phân loại mười nhóm lỗi | V15 | Macro-F1 0,3695 | 1/9 |
-| Phản hồi theo mức | V18b | Điểm 0,5282 | 1/9 |
+| Chấm theo sáu tiêu chí | V15 | QWK 0,9180 | Giữ nguyên |
+| Phân loại mười nhóm lỗi | Hybrid | Macro-F1 0,3727 | +0,0009 so với V13 |
+| Phản hồi theo mức | Hybrid 2 | Điểm 0,5305 | +0,0008 so với Hybrid |
 
-Ở thời điểm trên, nhóm đứng thứ 1/9, hạng trung bình 1,33. Nếu chọn riêng kết quả cao nhất của từng nhiệm vụ trong các lượt nộp đúng tệp, bộ tham chiếu là V15 (0,9180), V13 (0,3718) và V18b (0,5282). Nhóm đã dùng điểm public để chọn phiên bản nên cần kiểm định độc lập trên tập private.
+Trước Hybrid, nhóm đứng thứ 4/15, hạng trung bình 4,67. Task 2 V15 đạt 0,3695 và Task 3 V19 đạt 0,5221. Bảng dùng V15 làm mốc tái lập Task 1. Nhánh Claude V4 đạt 0,9283. Task 2 và 3 ghi điểm người nộp xác nhận. Chưa có hạng tổng mới.
 
-Sau mốc này, người nộp báo Task 3 V19 đạt 0,5221, giảm 0,0061 so với V18b. Chưa có ảnh thứ hạng sau V19. Task 1 V18, Task 2 V16 và Task 3 V20 chưa có điểm public.
+Nhóm dùng public để chọn cấu hình và cần kiểm định độc lập trên private. Task 1 V18, Task 2 V16 và Task 3 V20 chưa có điểm public.
 
 ## Ba giới hạn của phép đo
 
@@ -60,9 +60,9 @@ Bộ tạo đặc trưng chỉ nhận đề, mã nguồn và các quan sát đư
 
 ## 2. Các khoảng ràng buộc mất dấu so sánh
 
-Trong hai đề public, ba khoảng giá trị chỉ còn các số và tên biến cách nhau bằng khoảng trắng. Đề Armstrong mẫu ghi đủ cận từ 1 đến 10⁹. Cách biểu diễn public làm mất thông tin về việc có lấy hai đầu mút hay không. Có 58 bài Armstrong và 73 bài loại trùng dùng hai đề này, tức 131/328 bài, tương đương 39,9%.
+Trong trường statement, ba khoảng của hai đề public bị mất dấu so sánh. Trường problems[].constraints vẫn ghi rõ các cận cho số Armstrong, độ dài dãy và giá trị phần tử. Nếu chỉ đọc statement, hệ thống có thể bỏ sót hai đầu mút. Hai đề có 58 và 73 bài, tổng cộng 131/328 bài (39,9%).
 
-Đây là số bài có nguy cơ bị diễn giải sai. Chưa có cơ sở nói cả 131 bài bị chấm sai. Nên lưu riêng cận dưới, cận trên và hai cờ bao hàm. Khi xuất đề, cần kiểm tra lại công thức và so với đề gốc trước khi sinh ca biên.
+Đây là nguy cơ do cách đọc dữ liệu. Chưa có bằng chứng 131 bài bị chấm sai. Khi xuất đề, cần kiểm tra tính nhất quán giữa hai trường, lưu rõ cận và đối chiếu đề gốc nếu có mâu thuẫn.
 
 ## 3. Mức phản hồi phụ thuộc vào dạng đề
 
@@ -176,7 +176,7 @@ Từ cùng mốc V10, bật riêng từng quy tắc rồi bật cả hai. Các g
 | Chỉ kiểm tra điều kiện | 0,76340 | 0,65159 |
 | Cả hai quy tắc | 0,77674 | 0,65159 |
 
-Một bài thật và ba bài tổng hợp thay đổi so với V10. Các hàng mô hình, V7 và LoRA lấy từ nhật ký lịch sử. Nhóm đã xem mẫu khi đặt luật. Trang 9 kiểm tra riêng hai thay đổi tiếp theo trên cùng mốc V11.
+Một bài thật và ba bài tổng hợp thay đổi so với V10. Mistral và V7 lấy từ nhật ký. Nhóm đã nạp lại LoRA và kiểm tra từng xác suất. Nhóm đã xem mẫu khi đặt luật. Trang 9 kiểm tra riêng hai thay đổi tiếp theo trên cùng mốc V11.
 
 ---
 # Chấm điểm theo sáu tiêu chí
@@ -232,10 +232,12 @@ V12 thay cận cuối trong vòng lặp đọc chuỗi. Ký tự NUL biến mấ
 | V14 | 0,65769 | 0,3706 | Dừng ở chữ số 0, từ V13 |
 | V15 | 0,66335 | 0,3695 | Hai ca vòng lặp, từ V13 |
 | V16 | 0,65841 | Chưa chấm | Lọc nhãn logic, từ V13 |
+| V17 | 0,67408 | Chưa chấm | Kiểm tra biến và cận vòng lặp |
+| V17b | 0,67700 | Trùng V13 | Chỉ xét lỗi biên dịch đầu tiên |
 
-Bảng ghi Macro-F1 trên 439 bài mô phỏng với GCC 11 và 328 bài public. Từ V13 đến V15, Micro-F1 public giảm từ 0,4938 xuống 0,4922. Trên 32 mẫu thật, dự đoán không đổi từ V13 đến V16.
+Cột tổng hợp dùng 439 bài mô phỏng trên GCC 11. Hybrid bỏ 2 nhãn thuật toán ở bài loại trùng, đạt 0,3727. Hybrid 2 bỏ thêm 10 nhãn, đạt 0,65909 trên mô phỏng nhưng chỉ 0,3676 trên public. Cả 6 nhãn thuật toán dương tính mô phỏng đều thuộc dạng Armstrong, vắng ở các dạng vừa sửa.
 
-V16 chỉ bỏ nhãn logic khi cả hai cách huấn luyện hồi quy logistic trên hai môi trường GCC đều cho điểm logic dưới 0,15 và cùng một nhãn khác trên 0,85. Hai cách tách lần lượt theo nhóm chương trình gốc và theo dạng đề. Trong 13 lượt xóa trên dữ liệu mô phỏng, 10 nhãn thừa được loại nhưng mất 3 nhãn đúng. Với GCC 15, Macro-F1 tăng từ 0,64170 lên 0,64239. Chỉ hai bài public đổi nhãn. Cần đánh giá trên mẫu mới vì nhóm đã xem kết quả khi chọn ngưỡng.
+V17b sửa một nhãn mẫu, giữ nguyên public. Gộp mọi nhãn của LoRA vào V13 làm Macro-F1 mẫu giảm từ 0,77674 xuống 0,56255. Thay vào đó, nhóm dùng 36 chương trình đối chứng. Cây quyết định dự đoán đúng loại hành vi ở 28/36 khi loại cả dạng đề đang xét khỏi huấn luyện. Đây là phân loại hành vi mô phỏng, khác với nhãn giảng viên.
 
 ---
 # Phản hồi đúng mức trợ giúp
@@ -262,7 +264,7 @@ Hệ thống học một bộ hồi quy logistic cho từng nhãn với trọng 
 | V19 | V18b | Sửa 6 nhận xét P1 ở mức 2 | 0,5221 | −0,0061 |
 | V20 | V18b | Sửa 6 bài loại trùng ở mức 3 | Chưa chấm | — |
 
-Trên 32 mẫu, F1 nhãn trung bình theo bài là 0,81458, với 18 bộ nhãn khớp, 14 lượt thừa và 3 lượt thiếu. Hai bộ rỗng được tính 1. Điểm public tổng hợp chưa cho biết nhận xét nào ở V19 bị trừ.
+Hybrid đổi 19 lời mức 1 và đạt 0,5297. Hybrid 2 giữ nguyên lời, chỉ bỏ nhãn logic ở 12 bài khi Task 2 cùng nhận diện lỗi cụ thể còn lại. Điểm đạt 0,5305. F1 nhãn trung bình trên mẫu tăng từ 0,81458 lên 0,83542. Hai bộ rỗng được tính 1.
 
 V20 xuất phát từ V18b. Trong 33 bài loại trùng mức 3, nhóm bỏ qua hai bài mang nhãn lỗi biên dịch. Với 31 bài còn lại, 12 ca chính và 24 ca bổ sung phải cùng cho một kiểu lỗi ở cả hai mức tối ưu. Mười chương trình đối chứng đều cho kết quả dự kiến. Không mẫu thật nào thuộc nhóm này và 85 bài mô phỏng không kích hoạt quy tắc. Cần chấm mù sáu cặp nhận xét để đánh giá ích lợi cho người học.
 
@@ -305,11 +307,15 @@ Bỏ chú thích và tệp không còn mã, sau đó so tập các cụm năm to
 | Macro-F1 phân loại | 0,77674 | 0,76340 |
 | F1 nhãn phản hồi theo bài | 0,81458 | 0,81935 |
 
-Đây là thử độ nhạy khi tính điểm. Để đo ảnh hưởng ở khâu huấn luyện, cần chia nhóm mã tương tự trước khi học lại. Dữ liệu hiện có chưa đủ để kết luận xảy ra sao chép hay rò rỉ giữa hai tập.
+Phép thử chỉ thay tập tính điểm. Muốn đo ảnh hưởng khi huấn luyện, cần tách nhóm mã tương tự trước khi học lại.
 
 ## Quyết định P1 có lặp lại trên môi trường khác?
 
-Trong 124 bài nhiều câu, 63 bài không biên dịch ở cả hai môi trường. Với 61 bài còn lại, GCC 11 chặn 40 bài ở P1 và GCC 15 chặn 38. V15 giới hạn điểm ở 1 cho cả 40 bài bị chặn. Khi kiểm tra đủ các trường, 34 bài không khớp và sáu bài thiếu định nghĩa đúng giao diện. Trong 21 bài qua P1, chín bài khớp đầy đủ, ba bài chỉ khớp khi truyền sẵn số dòng và chín bài vẫn sai khác. Nếu siết điều kiện P1, QWK mẫu giảm từ 0,8375 xuống 0,7156. Cần xác minh cách khởi tạo biến đếm với giảng viên trước khi sửa luật.
+Trong 61 bài biên dịch được, GCC 11 chặn 40 bài ở P1 và GCC 15 chặn 38. Một luật do Claude Code đề xuất tăng từ 1 lên 5 hoặc 7 nếu hàm đọc tệp trả kết quả. QWK mẫu tăng từ 0,8375 lên 0,9518 hoặc 0,9714 nhờ ba bài đã dùng để đặt luật. Trên public, 14/15 bài không khớp đầy đủ ở bất kỳ lượt thử nào. Bài còn lại qua P1 nhưng chưa làm P2–P4. Nhóm giữ V15.
+
+## Có nên bỏ nhãn ở bài điểm cao?
+
+Trong 20 bài được đề xuất bỏ nhãn dựa trên điểm logic, chỉ hai bài qua tất cả bộ thử. Bản kết hợp Task 2 chỉ thử bỏ nhãn thuật toán ở hai bài đó. Với Task 3, bỏ nhãn và khen bài mức 1 giúp F1 nhãn theo bài tăng từ 0,81458 lên 0,87708 trên mẫu. Tuy nhiên, 24/28 bài public thuộc nhóm này trượt ca biên. Nhóm thử giữ nhãn và đổi 19 lời gợi ý. Hybrid 2 của Task 3 chỉ đổi nhãn ở 9 bài mức 2 và 3 bài mức 3.
 
 ## Mô hình đọc phản hồi có nhất quán?
 
@@ -328,13 +334,13 @@ Khi chấm riêng từng nhận xét trên thang 0–3, mô hình cho V15b đi�
 
 ## Hai môi trường đo
 
-Thí nghiệm LLM ban đầu dùng hai Xeon E5-2680 v4, RAM 64 GiB, RTX 2060 6 GiB, Windows và WSL Ubuntu 22.04. Nhật ký ghi PyTorch 2.14.1+cu126, Transformers 4.52.4 và PEFT 0.21.3. Ba dòng đầu của bảng lấy từ nhật ký này. Hai dòng cuối đo trên Linux, Core i5-14400, RAM 32 GB và Python 3.12.14.
+Thí nghiệm LLM ban đầu dùng hai Xeon E5-2680 v4, RAM 64 GiB, RTX 2060 6 GiB, Windows và WSL Ubuntu 22.04. Nhật ký ghi PyTorch 2.14.1+cu126, Transformers 4.52.4 và PEFT 0.21.3. Hai dòng đầu lấy từ nhật ký, dòng ba đo lại trên RTX 2060. Hai dòng cuối đo trên Linux, Core i5-14400, RAM 32 GB và Python 3.12.14.
 
 | Công đoạn | Khối lượng | Thời gian | Phạm vi |
 |---|---|---:|---|
 | Mistral 7B | 64 lượt | 916,9 s | Hai cấu hình lời nhắc |
 | Huấn luyện LoRA | 3 vòng | 393,7 s | Đỉnh cấp phát 2.372 MiB |
-| Suy luận LoRA | 360 bài | 19,33 s | Sau khi nạp, đã có đặc trưng |
+| Suy luận LoRA | 360 bài | 25,27 s | Sau khi nạp, đã có đặc trưng |
 | Tái lập bộ 07:00 | 328 bài | 65,13 s | Có cache và phiên bản nền |
 | Tạo Task 3 V20 | 31 bài + 10 đối chứng | 9,44 s | Trung vị ba lần, đã có V18b |
 
@@ -342,7 +348,7 @@ LoRA có 157 bước cập nhật, 8 bước bị bỏ qua khi điều chỉnh �
 
 ## Tái lập và vận hành
 
-Lần chạy 65,13 giây khớp SHA-256 của V15/V13/V16a. Bộ kết quả tốt nhất được kiểm tra riêng về định dạng và mã băm. Kho thiếu trọng số LoRA cũ và một phần nhật ký gốc.
+Lệnh python -m src.replay_hybrid dựng Hybrid và Hybrid 2 của Task 3 cùng Task 2 Hybrid sau khi tính lại V15/V13/V18b. Riêng bước dựng ba bản nền dùng cache. Hai lần trên WSL Ubuntu 22.04 với GCC 11.4 mất 74,33 và 73,09 giây, khớp cả ba SHA-256. Chế độ debug của thư viện C++ xác nhận ba ca vượt giới hạn mà lần chạy thường chỉ báo dừng. Nạp lại LoRA gốc trên RTX 2060 cho 3.600 xác suất khớp nhật ký ở độ chính xác float32. Trọng số lưu ngoài Git.
 
 Ba lần tạo V20 mất 9,44, 9,30 và 9,48 giây. Mỗi lần gồm biên dịch, chạy đối chứng và kiểm tra tệp với GCC 15.2, C++11, hai mức tối ưu và bộ phát hiện hành vi không xác định UBSan. Cả ba tệp đều có cùng mã băm. Phép đo chỉ tính bước cập nhật từ V18b.
 
@@ -358,13 +364,13 @@ Chỉ chạy mã sinh viên trong môi trường cách ly dùng một lần, gi�
 
 Ở bài chấm điểm, kiểm thử theo từng phần giúp phân biệt kết quả đúng một phần với sai hoàn toàn. Sai số vẫn tập trung ở quyết định đọc tệp. Ở phân loại, tín hiệu Qwen giúp giảm bỏ sót trong đối chứng V7, nhưng lớp hiếm làm kết quả mẫu dễ dao động. Ở phản hồi, số nhãn thừa giảm sau lọc, còn chất lượng diễn đạt cần đánh giá độc lập.
 
-Tại 10:44, hai nhánh khác bộ nhãn ở 68/328 bài public, so với 66/328 khi dùng Task 2 V13. Trong 8 mẫu có bất đồng, chỉ Task 2 khớp toàn bộ ở 5 bài, chỉ Task 3 khớp ở 1 bài và cả hai đều sai ở 2 bài. Ngay cả khi đồng thuận, cả hai vẫn sai ở 7/24 bài.
+Số bài public có nhãn khác nhau giữa Task 2 và 3 giảm từ 66 xuống 64 rồi 52/328 sau Hybrid 2. Trong 8 mẫu ban đầu có bất đồng, chỉ Task 2 khớp toàn bộ ở 5 bài, chỉ Task 3 khớp ở 1 bài và cả hai đều sai ở 2 bài. Ngay cả khi đồng thuận, cả hai vẫn sai ở 7/24 bài.
 
 ## Các quyết định và bước kiểm chứng tiếp theo
 
-Nhóm chọn V15, V13 và V18b làm bộ tham chiếu. Cần xác minh cách gọi hàm đọc tệp trước khi thay đổi điểm câu phụ thuộc. Khi so sánh Task 2, nhóm loại điểm 0,3797 của lượt chọn nhầm tệp Task 3. Để đánh giá bộ lọc V16, cần thêm bài có đồng thời lỗi logic và thuật toán.
+Chọn Task 2 Hybrid và Task 3 Hybrid 2. Hai lượt sau đều hạng 5/15. Task 2 Hybrid 2 giảm 0,0051. Task 3 Hybrid 3 thêm nhãn và câu về tên tệp cố định ở 4 bài mức 2, giảm 0,0107 còn 0,5198. Điểm tổng không tách được ảnh hưởng từng thay đổi. Loại lượt nộp nhầm Task 2 đạt 0,3797.
 
-V19 giảm điểm dù mô tả rõ hơn sự khác nhau giữa khai báo và định nghĩa hàm. Điểm tổng không cho biết nguyên nhân. Với V20, hai giảng viên nên chấm độc lập sáu cặp đã đảo thứ tự, ghi riêng độ đúng của chẩn đoán, tính hữu ích và mức tiết lộ lời giải.
+Ở hai mẫu lỗi chuyển chuỗi sang số, Qwen và Mistral đều đổi lựa chọn khi đảo thứ tự hai nhận xét có ví dụ truy xuất. Nhóm giữ lời cũ. Sau 40 ca ban đầu và 96 ca bổ sung, hai bản thử lọc trùng chỉ thêm nhãn ở 2 bài Task 2 và chỉ đổi lời ở 3 bài Task 3. Chưa có điểm public.
 
 ## Nguồn và phương pháp đối chiếu
 
@@ -376,8 +382,8 @@ V19 giảm điểm dù mô tả rõ hơn sự khác nhau giữa khai báo và đ
 
 [4] Mitchell, M. và cộng sự (2019). Model Cards for Model Reporting. arXiv:1810.03993.
 
-Nguồn số liệu gồm dữ liệu lớp, nhật ký, kiểm toán course_audit, bảng public lúc 10:44 ngày 20/12/2026, điểm V19 do người nộp xác nhận và các phép thử cục bộ. Thẻ mô hình trình bày phạm vi sử dụng theo [4]. Mã nguồn và dự đoán chỉ lưu trong kho học phần có kiểm soát truy cập.
+Nguồn số liệu gồm dữ liệu lớp, nhật ký, kiểm toán course_audit, các bảng public ngày 20 và 23/12/2026 và các phép thử cục bộ. Thẻ mô hình trình bày phạm vi sử dụng theo [4]. Mã nguồn và dự đoán chỉ lưu trong kho học phần có kiểm soát truy cập.
 
 ## Công cụ AI đã sử dụng
 
-Nhóm dùng OpenAI Codex để hỗ trợ lập trình, thiết kế kiểm thử, phân tích số liệu, viết báo cáo và slide. Quy trình ml-research-paper hỗ trợ rà soát bằng chứng. Claude CLI hỗ trợ thí nghiệm và phản biện ở các vòng trước. Mistral và Qwen chạy cục bộ cho các thí nghiệm mô tả trong báo cáo.
+Nhóm dùng OpenAI Codex để hỗ trợ lập trình, thiết kế kiểm thử, phân tích số liệu, viết báo cáo và slide. Quy trình ml-research-paper hỗ trợ rà soát bằng chứng. Claude Code hỗ trợ đề xuất luật, lập trình và phản biện thí nghiệm. Mistral và Qwen chạy cục bộ cho các thí nghiệm mô tả trong báo cáo.

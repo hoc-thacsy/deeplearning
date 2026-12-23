@@ -38,6 +38,8 @@ def color(hex_):
 def register():
     for name, style in zip(("R", "B", "H"), ("Regular", "Bold", "Heavy")):
         path = Path("/usr/share/fonts/truetype/lato") / f"Lato-{style}.ttf"
+        if not path.exists() and Path("C:/Windows/Fonts/arial.ttf").exists():
+            path = Path("C:/Windows/Fonts") / ("arial.ttf" if name == "R" else "arialbd.ttf")
         if not path.exists():
             path = Path(
                 subprocess.check_output(["fc-match", "-f", "%{file}", f"Lato:style={style}"], text=True)
@@ -63,7 +65,7 @@ sections = [
     "Thẻ mô hình",
 ]
 sources = [
-    "Bảng public · 10:44 ngày 20/12/2026   /   32 bài mẫu và 328 bài public",
+    "Bảng public · 23/12/2026   /   32 bài mẫu và 328 bài public",
     "Kiểm toán dữ liệu · Đếm theo mã bài trong từng tập",
     "Kiểm toán dữ liệu · Đối chiếu trường đầu vào, đề và mức yêu cầu",
     "Thử nghiệm giả lập · Mười lớp, quy ước F1 bằng 0 khi vắng lớp",
@@ -71,12 +73,12 @@ sources = [
     "Cấu hình đã lưu · Mistral f974a74358d6, Qwen d7372fd82851, 8123ea2e9354 và 845dbda0ea48",
     "Đối chứng · Nhật ký V7, V9 và báo cáo Task 2 V11",
     "Task 1 · Bảng public và kiểm tra biên 110 bài đơn của V15",
-    "Task 2 · Macro-F1 trên dữ liệu mô phỏng và public · V16 chỉ đo cục bộ",
-    "Task 3 · Điểm V19 do người nộp xác nhận · V20 chỉ đo cục bộ",
+    "Task 2 · Macro-F1 trên dữ liệu mô phỏng và public · V16–V17b chỉ đo cục bộ",
+    "Task 3 · Bảng public ngày 23/12 · V20 chỉ đo cục bộ",
     "Phân tích lỗi · 32 bài có điểm tham chiếu",
     "Độ nhạy · Kiểm toán dữ liệu và đánh giá mù V13, V15b",
     "Tái lập · Bộ lúc 07:00 ngày 20/12/2026 và ba lần tạo V20",
-    "Học phần Large Language Model · 20/12/2026",
+    "Học phần Large Language Model · 23/12/2026",
     "Thẻ mô hình · Bản dành cho giảng viên và trợ giảng",
 ]
 widths = {
@@ -278,7 +280,7 @@ def layout(page, i, size):
 
 
 def report(name, num):
-    pages = (DOC / (name + ".md")).read_text().strip().split("\n---\n")
+    pages = (DOC / (name + ".md")).read_text(encoding="utf8").strip().split("\n---\n")
     assert len(pages) == num
     c = Canvas(str(DOC / (name + ".pdf")), pagesize=A4, invariant=True)
     c.setTitle(pages[0].splitlines()[0][2:])

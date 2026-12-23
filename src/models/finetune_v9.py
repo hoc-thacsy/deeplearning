@@ -38,7 +38,7 @@ def predict(model, tok, rows, codes):
     return output
 
 
-def run(train=False):
+def run(train=False, *, inference_path=None):
     OUT.mkdir(exist_ok=True, parents=True)
     verify_weights()
     require(torch.cuda.is_available(), "CUDA required")
@@ -81,7 +81,7 @@ def run(train=False):
     report = dict(weights=saved["weights"], trainable=sum(p.numel() for p in tensors.values()),
                   seconds=round(time.monotonic()-start,2), sample=scores,
                   probabilities={r["id"]:p for r,p in zip(sample+public,probs+pub)})
-    write(OUT / "inference.json",report)
+    write(inference_path or OUT / "inference.json",report)
     print("Completed",len(report["probabilities"]),"programs", report["seconds"],flush=True)
 
 

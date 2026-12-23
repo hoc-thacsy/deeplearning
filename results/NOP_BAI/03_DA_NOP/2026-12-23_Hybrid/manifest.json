@@ -1,0 +1,22 @@
+{
+  "Task2_Hybrid": {
+    "file": "NOP_BAI/01_TOT_NHAT/Task2_Hybrid_0.3727/predictions.json",
+    "public_score": 0.3727,
+    "source": "user_report",
+    "rank": null,
+    "sha256": "569788b682c063311f9f4179658932f6f3486872194546fff061802d31155d5c",
+    "baseline": "Task2_V13",
+    "base_sha256": "e1bb446a533e11d9b45225a79c592a5380f0e43999f8be8741c4407b9c81ca62",
+    "changed": 2
+  },
+  "Task3_Hybrid": {
+    "file": "NOP_BAI/01_TOT_NHAT/Task3_Hybrid_0.5297/predictions.json",
+    "public_score": 0.5297,
+    "source": "user_report",
+    "rank": null,
+    "sha256": "f2a14cd2fd4f931a0f888a4fd3b0f3b0a7af13c48a53a9c9e964ac8ebef25ca9",
+    "baseline": "Task3_V18b",
+    "base_sha256": "d59855d5380f889b7e43955f6163b54e29197a7a9608b7482e0d56b21d96bb14",
+    "changed": 19
+  }
+}

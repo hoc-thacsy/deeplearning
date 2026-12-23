@@ -79,3 +79,5 @@ __pycache__/
 !/results/NOP_BAI/01_TOT_NHAT/V15_V13_V18b.zip
 !/results/NOP_BAI/03_DA_NOP/2026-12-20*/Task*/predictions.json
 !/results/NOP_BAI/03_DA_NOP/2026-12-20*/*.zip
+!/results/NOP_BAI/03_DA_NOP/2026-12-23_GIAM_DIEM/Task2_Hybrid2_0.3676.KHONG_NOP.json
+!/results/NOP_BAI/03_DA_NOP/2026-12-23_GIAM_DIEM/Task3_Hybrid3_0.5198.KHONG_NOP.json

@@ -156,13 +156,15 @@ def inputs(root):
     return samples, levels, space["taxonomy_error"]
 
 
-def generate(root, probes, gates):
+def generate(root, probes, gates, *, public_base=None):
     from src.experiments.task3_v7 import part_at
     from src.probes.task3_v18 import GCC11, fingerprint, csv_for, KINDS
     from src.grading.refined import write
     samples, levels, labels = inputs(root)
     public = root == RELEASE
-    path = BASE if public else RUNS / "experiments/task3_v16a/sample.json"
+    path = (public_base or BASE) if public else RUNS / "experiments/task3_v16a/sample.json"
+    if public:
+        require(digest(path) == FILE_SHA, "Wrong V16a input")
     base = validate(read(path), set(samples), 3, {}, labels)
     exams = {r["exam_id"]:r for r in read(root / "exams.json")["exams"]}
     updates = {"a": {}, "b": {}}

@@ -33,7 +33,13 @@ def syntax(folder, source):
     return {}
 
 
-def probe(job):
+def debug_index_error(rc, output):
+    message = " ".join(output.split())
+    return (rc in (134, -6) and "/debug/vector:" in message and "operator[]" in message
+            and "attempt to subscript container with out-of-bounds index" in message)
+
+
+def probe(job, *, debug_containers=False):
     key, kind, source, data = job
     result = dict(stamp=fingerprint(source, data))
     with TemporaryDirectory(dir="/tmp") as tmp:
@@ -44,7 +50,7 @@ def probe(job):
         # Inspect only the names. Do not read any student's nested pointers here.
         result["csv"] = {}
         result["details"] = {}
-        if not build_checked(folder, driver(kind, source, names_only=True)):
+        if not build_checked(folder, driver(kind, source, names_only=True), debug_containers=debug_containers):
             return key, result
         for label, name, buf, targets in variants(kind, data):
             if label not in ("original", "reversed", "subset"):
@@ -55,6 +61,9 @@ def probe(job):
                 rc, raw = sandbox(folder, ["./main", name, initial, n])
                 issue, line = symptom(rc, raw, len(source.splitlines())+1)
                 key_case = label+("_zero" if initial == "0" else "_size")
+                if debug_containers and debug_index_error(rc, raw):
+                    issue = "bounds"
+                    result["details"][key_case] = "index"
                 if issue == "conversion":
                     operation = re.search(r"what\(\):\s*(stoi|stol|stod|stof)\b", raw)
                     if operation:
@@ -70,6 +79,18 @@ def probe(job):
                     issue = "ok" if names == [t[0] for t in targets] else "order"
                 result["csv"][key_case] = [issue, line-1 if line and line > 1 else None]
             (folder / name).unlink()
+    return key, result
+
+
+def confirmed_probe(job):
+    """Some libstdc++ versions abort without an assertion message. Confirm on all three files."""
+    key, result = probe(job)
+    trials = result.get("csv", {})
+    if job[1] == "tree" and len(trials) == 3 and all(x[0] == "crash" for x in trials.values()):
+        _, retry = probe(job, debug_containers=True)
+        if retry["csv"].keys() == trials.keys() and all(
+                retry["csv"][k][0] == "bounds" and retry["details"].get(k) == "index" for k in trials):
+            return key, retry
     return key, result
 
 
@@ -95,6 +116,6 @@ def jobs():
 if __name__ == "__main__":
     work = list(jobs())
     with ThreadPoolExecutor(max_workers=4) as pool:
-        result = dict(pool.map(probe, work))
+        result = dict(pool.map(confirmed_probe, work))
     require(len(result) == len(work), "Repeated key")
     print(json.dumps(result, sort_keys=True))
