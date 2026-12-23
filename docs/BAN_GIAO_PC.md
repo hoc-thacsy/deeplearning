@@ -1,5 +1,7 @@
 # Bàn giao cho máy khác · 20/12/2026
 
+**Task 1, 23/12 lúc 16:28** · Bản **đang nộp trên bảng là Claude V6 · 0,9266**, hạng 4/15 (`claude/NOP_BAI/Task1_v6`, SHA-256 `81abf0c0d0eb`). Bản **tốt nhất vẫn là Claude V4 · 0,9283** (`3b0e95474453`), cần nộp lại khi còn lượt. Các dòng ghi Task 1 V15 bên dưới là mốc cũ. [Đủ các lượt Task 1](TASK1_CLAUDE_23_12.md).
+
 **Task 3 V19 đạt 0,5221.** Người nộp đã xác nhận mức giảm 0,0061 so với [V18b](../results/NOP_BAI/01_TOT_NHAT/Task3_V18b_0.5282/predictions.json). Nếu V19 vẫn đang được tính điểm, ưu tiên khôi phục V18b khi có lượt. [Lịch sử V19](../results/NOP_BAI/03_DA_NOP/2026-12-20_Task3_V19/manifest.json).
 
 Trước lượt V19, Trương Long đứng **1/9 public**, hạng trung bình 1,33. [Bảng lúc 10:44](../results/NOP_BAI/03_DA_NOP/2026-12-20_1044/manifest.json) dùng Task 1 V15 · 0,9180, Task 2 V15 · 0,3695 và Task 3 V18b · 0,5282. Bảng dưới chọn **điểm cao nhất từng task trong các lượt nộp đúng tệp**, nên dùng V13 ở Task 2. Người nộp xác nhận hai phiên bản mới. Mã băm tính trên máy. Hạng chính thức phụ thuộc private.

@@ -1,0 +1,90 @@
+{
+  "Task1_Claude_luot1": {
+    "file": "NOP_BAI/03_DA_NOP/2026-12-23_Task1_Claude/Task1_Claude_luot1_0.9218/predictions.json",
+    "public_score": 0.9218,
+    "mae_total": 0.8354,
+    "exact": {
+      "compilable": 0.9085,
+      "io_format": 0.8537,
+      "logic": 0.7561,
+      "edge_case": 0.8018,
+      "complexity": 0.9024,
+      "code_quality": 0.9207
+    },
+    "rank": 4,
+    "source": "user_leaderboard_screenshot",
+    "submitted_at": "2026-12-23T14:26:00+07:00",
+    "sha256": "3902cf4de2f5083524d02fe03f29d09b6dfbea0c95b6a44066bafdaccb30e532",
+    "sha256_source": "local_file",
+    "version_source": "user_confirmation",
+    "baseline": "Task1_V15",
+    "changed": 8,
+    "generator": "claude/task1_moi.py"
+  },
+  "Task1_Claude_V4": {
+    "file": "NOP_BAI/03_DA_NOP/2026-12-23_Task1_Claude/Task1_Claude_V4_0.9283/predictions.json",
+    "public_score": 0.9283,
+    "mae_total": 0.7866,
+    "exact": {
+      "compilable": 0.9116,
+      "io_format": 0.8567,
+      "logic": 0.7866,
+      "edge_case": 0.8049,
+      "complexity": 0.9085,
+      "code_quality": 0.936
+    },
+    "rank": 4,
+    "source": "user_leaderboard_screenshot",
+    "submitted_at": "2026-12-23T14:38:00+07:00",
+    "sha256": "3b0e9547445391e660b8441826612426cae4d9a47b977820524f63c7e56fa18b",
+    "sha256_source": "local_file",
+    "version_source": "user_confirmation",
+    "baseline": "Task1_V15",
+    "changed": 20,
+    "generator": "claude/task1_v4.py"
+  },
+  "Task1_Claude_V5": {
+    "file": "NOP_BAI/03_DA_NOP/2026-12-23_Task1_Claude/Task1_Claude_V5_0.9276/predictions.json",
+    "public_score": 0.9276,
+    "mae_total": 0.7652,
+    "exact": {
+      "compilable": 0.9116,
+      "io_format": 0.8598,
+      "logic": 0.7713,
+      "edge_case": 0.8079,
+      "complexity": 0.9207,
+      "code_quality": 0.936
+    },
+    "rank": 4,
+    "source": "user_leaderboard_screenshot",
+    "submitted_at": "2026-12-23T14:44:00+07:00",
+    "sha256": "c89425d19507c56ac3467b8dd6a4538e53abef4b4a94bf264b3220ec7bcdaac1",
+    "sha256_source": "local_file",
+    "version_source": "user_confirmation",
+    "baseline": "Task1_Claude_V4",
+    "changed": 13,
+    "generator": "claude/task1_v5.py"
+  },
+  "Task1_Claude_V6": {
+    "file": "NOP_BAI/03_DA_NOP/2026-12-23_Task1_Claude/Task1_Claude_V6_0.9266/predictions.json",
+    "public_score": 0.9266,
+    "mae_total": 0.7927,
+    "exact": {
+      "compilable": 0.9116,
+      "io_format": 0.8598,
+      "logic": 0.7896,
+      "edge_case": 0.8018,
+      "complexity": 0.9085,
+      "code_quality": 0.936
+    },
+    "rank": 4,
+    "source": "user_leaderboard_screenshot",
+    "submitted_at": "2026-12-23T16:28:00+07:00",
+    "sha256": "81abf0c0d0eb58b0081232b273f66011fc2a23682115d9416862460bfcfbce55",
+    "sha256_source": "local_file",
+    "version_source": "user_confirmation",
+    "baseline": "Task1_Claude_V4",
+    "changed": 3,
+    "generator": "claude/task1_v6.py"
+  }
+}
