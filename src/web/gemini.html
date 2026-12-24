@@ -85,11 +85,16 @@ footer{padding:18px 0 24px}
 <section class="box">
 <div class="row"><h2 id="title">Câu hỏi cho model</h2><button class="mini" id="restore">Khôi phục mẫu</button></div>
 <div class="settings"><label>Model chính<select id="a" aria-label="Model chính"></select></label><label>Model so sánh<select id="b" aria-label="Model so sánh"></select></label></div>
+<div id="briefBox" hidden style="margin-bottom:14px">
+<label><input id="brief" type="checkbox"> Đính kèm đề gốc cho Gemini Carbon</label>
+<small>Gồm đề đồ án, 6 đề C++, tiêu chí chấm và tóm tắt thí nghiệm. Mỗi lần gửi thêm khoảng 8.500 token đầu vào. Chỉ Carbon nhận phần này.</small>
+</div>
 <textarea aria-label="Prompt" id="prompt" placeholder="Viết câu hỏi hoặc chỉnh nội dung mẫu…" maxlength="24000" spellcheck="false"></textarea>
 <div class="row tools"><small id="count"></small><div class="actions"><button id="copy" class="mini">Sao chép prompt</button><button class="mini" id="clear">Xóa nội dung</button></div></div>
 <div class="row" id="sendbar"><small id="charge"></small><button id="send" disabled>Gửi câu hỏi →</button></div>
 </section>
 <section class="box"><div class="row"><h2>Ý kiến phản biện</h2><span id="badge" role="status">Chưa gửi</span></div>
+<div><button class="mini" id="carbonDebate" hidden style="margin-top:10px">Xem 4 vòng Codex và Carbon có đề gốc · 25/12</button></div>
 <button class="mini" id="debate" hidden style="margin-top:10px">Xem đối thoại Codex và Gemini Pro · 3 task</button>
 <div class="actions" id="history" hidden style="margin-top:12px"><button class="mini" id="first">Xem 2 phản biện đã lưu</button><button class="mini" id="final">Xem tổng hợp Gemini</button></div>
 <div id="welcome">
@@ -103,21 +108,26 @@ footer{padding:18px 0 24px}
 <div class="actions" id="next" hidden><button id="synthesize">Soạn câu hỏi tổng hợp</button><button id="download">Tải kết quả .md</button></div>
 </section>
 </div>
-<footer class="fine">Trang chạy trên máy của bạn. Chỉ nội dung trong ô prompt được đưa vào yêu cầu cho model. Không dán khóa, thông tin cá nhân hoặc mã bài chưa được phép chia sẻ. Trang không tự nộp bài.</footer>
+<footer class="fine">Trang gửi câu hỏi và phần đính kèm bạn chọn. Không dán khóa, thông tin cá nhân hoặc mã bài chưa được phép chia sẻ. Trang không tự nộp bài.</footer>
 </main>
 <script>
 "use strict";
 const el=id=>document.getElementById(id);
 const refs={
-  1:["Chấm điểm C++","23/12 · Claude V6","QWK","0,9266","0,9320","+0,0055","Bản tốt nhất đã ghi nhận là Claude V4 với QWK 0,9283. V6 là lượt nộp gần nhất trong kho."],
-  2:["Phân loại lỗi","24/12 · Order24 · Hạng 4/15","Macro-F1","0,3820","0,4155","+0,0336","Micro-F1 đạt 0,5008. Focus24 thêm 3 nhãn vòng lặp và 2 nhãn hard-code. Bản này chưa được chấm trên cổng."],
-  3:["Phản hồi sư phạm","23/12 · Contrast","Điểm","0,5305","0,5678","+0,0374","Brief24 thay đổi 76 lời khen mức 1. Chưa đủ bằng chứng để thay bản Contrast."]};
+  1:["Chấm điểm C++","24/12 · Claude V6","QWK","0,9266","0,9423","+0,0158","Bản tốt nhất đã ghi nhận là Claude V4 với QWK 0,9283."],
+  2:["Phân loại lỗi","25/12 · Proof25 · Hạng 5/15","Macro-F1","0,3779","0,4155","+0,0377","Proof25 đạt Micro-F1 0,4985. Mốc trước của Order24 là 0,3820 Macro-F1 và 0,5008 Micro-F1."],
+  3:["Phản hồi sư phạm","24/12 · Hạng 4/15","Điểm","0,5320","0,5739","+0,0420","Chưa xác định được tệp nộp đạt 0,5320. Giữ bản đang hiển thị trên cổng."]};
 let task="2",cfg,busy=false,results=[],original="",drafts={};
 const tabs=[...document.querySelectorAll("[data-task]")];
 function warn(message){el("notice").textContent=message;el("notice").hidden=!message}
 function refresh(){
  const text=el("prompt").value, left=el("a").value, right=el("b").value;
  const names=[left,right].filter(Boolean), api=names.filter(x=>cfg?.models.includes(x)).length;
+ const canAttach=!!cfg?.carbon&&names.includes(cfg.carbon);
+ el("briefBox").hidden=!canAttach;
+ if(!canAttach)el("brief").checked=false;
+ el("brief").disabled=busy||!canAttach;
+ el("carbonDebate").hidden=busy||!cfg?.brief_debate;
  const cap=names.some(x=>cfg?.local.includes(x))?11000:24000;
  el("count").textContent=text.length.toLocaleString("vi")+" / "+cap.toLocaleString("vi")+" ký tự";
  el("charge").textContent=left===right?"Hãy chọn hai model khác nhau.":text.length>cap?"Prompt quá dài. Vui lòng rút gọn.":api?api+" yêu cầu tới Gemini, có thể tính phí theo dự án.":"Chạy Qwen tại máy này bằng GPU hoặc CPU.";
@@ -143,13 +153,32 @@ async function run(model,index){
  make("h3",model,top);
  const box=make("pre","Đang đợi phản hồi…",node);
  try{
-  const res=await fetch("/ask",{method:"POST",headers:{"Content-Type":"application/json","X-Review":"1"},body:JSON.stringify({model,prompt:original})});
+  const attach=model===cfg.carbon&&el("brief").checked;
+  const res=await fetch("/ask",{method:"POST",headers:{"Content-Type":"application/json","X-Review":"1"},body:JSON.stringify({model,prompt:original,include_brief:attach})});
   const obj=await res.json();if(!res.ok)throw Error(obj.error||"Không nhận được kết quả.");
   results[index]=obj;box.textContent=obj.text;
   const btn=make("button","Sao chép",top);btn.className="mini";btn.onclick=()=>copy(btn,obj.text);
   make("small",obj.version+" · "+obj.tokens.totalTokenCount+" token"+(String(obj.finish).toUpperCase()==="STOP"?"":" · Có thể bị ngắt"),node);
  }catch(e){box.className="bad";box.textContent=e.message}
 }
+el("carbonDebate").onclick=async()=>{
+ const current=task;
+ try{
+  const res=await fetch("/carbon-debate");if(!res.ok)throw Error();
+  const {rounds}=await res.json();
+  if(busy||current!==task)return;
+  const panel=el("answers");panel.replaceChildren();results=[];
+  el("next").hidden=true;el("welcome").hidden=true;el("badge").textContent="Đã lưu · 25/12";
+  make("p","Vòng cuối đính chính kết luận về cây và Macro-F1. Bộ đọc Task 3 đã loại nhãn lỗi có sẵn ở mẫu.",panel);
+  rounds.forEach(({question,answer},i)=>{
+   const item=make("details","",panel);item.open=i===rounds.length-1;
+   make("summary","Vòng "+(i+1)+" · "+answer.version,item);
+   make("h3","Codex",item);make("pre",question,item);
+   make("h3","Carbon",item);make("pre",answer.text,item);
+  });
+  warn("Đang đọc bản lưu trên máy. Xem lại không gọi API. Các vòng đầu có nhận định đã bị bác bỏ.");
+ }catch{warn("Không đọc được đối thoại với Carbon.")}
+};
 el("debate").onclick=async()=>{
  const current=task;
  try{

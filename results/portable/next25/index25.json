@@ -1,0 +1,12 @@
+{
+  "n": 12,
+  "programs": {
+    "parse_error": 0,
+    "decimal_array": 5,
+    "decimal_below_10000": 1,
+    "symbol_or_expression": 8,
+    "loop_decimal_upper": 0,
+    "loop_decimal_upper_with_subscript": 0,
+    "possible_direct_write": 0
+  }
+}

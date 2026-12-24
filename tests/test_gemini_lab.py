@@ -13,6 +13,21 @@ from src import gemini_lab as lab
 
 
 class GeminiLabTest(unittest.TestCase):
+    def test_carbon_is_opt_in_with_limited_thinking(self):
+        self.assertIn(lab.CARBON, lab.MODELS)
+        self.assertNotEqual(lab.CARBON, lab.MODELS[0])
+        with patch.dict(os.environ, {"GEMINI_API": "test-credential-12345"}), patch.object(
+            lab, "build_opener"
+        ) as op:
+            reply = {"candidates": [{"content": {"parts": [{"text": "OK"}]}, "finishReason": "STOP"}]}
+            op.return_value.open.return_value = io.BytesIO(json.dumps(reply).encode())
+            result = lab.ask(lab.CARBON, "Test")
+            req = op.return_value.open.call_args.args[0]
+            self.assertTrue(req.full_url.endswith("/gemini-4-carbon:generateContent"))
+            config = json.loads(req.data)["generationConfig"]
+            self.assertEqual(config["thinkingConfig"], {"thinkingLevel": "LOW"})
+            self.assertEqual(result["model"], lab.CARBON)
+
     def test_no_secret_in_request_body_or_answer(self):
         dummy = "not-real-credential-1234"
         mock = dict(
@@ -49,6 +64,22 @@ class GeminiLabTest(unittest.TestCase):
             )
             with self.assertRaisesRegex(lab.LabError, "trần chi tiêu tháng"):
                 lab.ask(lab.MODELS[0], "Question")
+
+    def test_empty_answer_reports_token_usage_without_thought_content(self):
+        reply = {
+            "candidates": [{
+                "content": {"parts": [{"text": "hidden", "thought": True}]},
+                "finishReason": "MAX_TOKENS",
+            }],
+            "usageMetadata": {"totalTokenCount": 8234},
+        }
+        with patch.dict(os.environ, {"GEMINI_API": "test-credential-12345"}), patch.object(
+            lab, "build_opener"
+        ) as op:
+            op.return_value.open.return_value = io.BytesIO(json.dumps(reply).encode())
+            with self.assertRaisesRegex(lab.LabError, "hết ngân sách token.*8234") as error:
+                lab.ask(lab.CARBON, "Question")
+            self.assertNotIn("hidden", str(error.exception))
 
     def test_require_same_origin_and_block_file_reads(self):
         host = "127.0.0.1"

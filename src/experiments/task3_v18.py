@@ -141,9 +141,16 @@ def check_rows(base, candidate, levels, labels):
     return changed
 
 
+def feedback_input(row):
+    # The labelled sample embeds the Task 2 answer. Only expose public input fields.
+    fields = ("exam_id", "exam_type", "language", "code_file", "compile_log", "test_report",
+              "target_feedback_level")
+    return {key: row[key] for key in fields if key in row}
+
+
 def inputs(root):
     table = read(root / "task3_feedback.json")
-    samples = {r["sample_id"]:r["input"] for r in table["samples"]}
+    samples = {r["sample_id"]:feedback_input(r["input"]) for r in table["samples"]}
     require(len(samples) == len(table["samples"]) == table["n_samples"], "Duplicate IDs")
     space = read(root / "label_space.json")
     allowed = {d["level"]:int(d["level"].split()[1]) for d in space["feedback_level"]}

@@ -1,0 +1,180 @@
+{
+  "sample_scores": {
+    "main_definition": {
+      "count": 10,
+      "positive_score": 9,
+      "score_ten": 1
+    },
+    "outside_header_list": {
+      "count": 3,
+      "positive_score": 2,
+      "score_ten": 0
+    },
+    "compile_failed_multi": {
+      "count": 3,
+      "positive_score": 0,
+      "score_ten": 0
+    },
+    "pow_with_definition": {
+      "count": 1,
+      "positive_score": 1,
+      "score_ten": 0
+    }
+  },
+  "v4_predictions": {
+    "pow_without_visible_definition": {
+      "count": 2,
+      "positive_score": 2,
+      "score_ten": 1
+    },
+    "pow_with_definition": {
+      "count": 1,
+      "positive_score": 1,
+      "score_ten": 1
+    },
+    "compile_failed_multi": {
+      "count": 63,
+      "positive_score": 0,
+      "score_ten": 0
+    },
+    "main_definition": {
+      "count": 66,
+      "positive_score": 42,
+      "score_ten": 0
+    },
+    "outside_header_list": {
+      "count": 12,
+      "positive_score": 2,
+      "score_ten": 0
+    }
+  },
+  "tree": {
+    "controls": {
+      "successor": {
+        "leaf_successor": "ok",
+        "successor_has_right": "ok",
+        "remove_both": "ok",
+        "internal": "ok",
+        "keep_all": "ok"
+      },
+      "predecessor": {
+        "leaf_successor": "inorder_only",
+        "successor_has_right": "inorder_only",
+        "remove_both": "ok",
+        "internal": "inorder_only",
+        "keep_all": "ok"
+      },
+      "lost_right": {
+        "leaf_successor": "ok",
+        "successor_has_right": "wrong_keys_or_order",
+        "remove_both": "ok",
+        "internal": "ok",
+        "keep_all": "ok"
+      }
+    },
+    "cohort": {
+      "total": 43,
+      "compiled": 20,
+      "complete_measured_p1": 6,
+      "p4_nonempty": 2
+    },
+    "public": {
+      "leaf_successor": {
+        "runtime_or_missing": 1,
+        "wrong_keys_or_order": 1
+      },
+      "successor_has_right": {
+        "runtime_or_missing": 1,
+        "wrong_keys_or_order": 1
+      },
+      "remove_both": {
+        "runtime_or_missing": 1,
+        "wrong_keys_or_order": 1
+      },
+      "internal": {
+        "runtime_or_missing": 1,
+        "wrong_keys_or_order": 1
+      },
+      "keep_all": {
+        "runtime_or_missing": 1,
+        "wrong_keys_or_order": 1
+      }
+    },
+    "passes_single_fails_double": 0
+  },
+  "feedback": {
+    "sample": {
+      "2": {
+        "n": 18,
+        "flagged": 13,
+        "code": 13,
+        "first_semicolon": 6,
+        "first_arrow": 6,
+        "fix": 1,
+        "first_other": 1
+      },
+      "1": {
+        "n": 4,
+        "flagged": 0
+      }
+    },
+    "Contrast": {
+      "2": {
+        "n": 163,
+        "flagged": 0
+      },
+      "1": {
+        "n": 115,
+        "flagged": 0
+      }
+    },
+    "Evidence24": {
+      "2": {
+        "n": 163,
+        "flagged": 0
+      },
+      "1": {
+        "n": 115,
+        "flagged": 0
+      }
+    },
+    "Ground25": {
+      "2": {
+        "n": 163,
+        "flagged": 0
+      },
+      "1": {
+        "n": 115,
+        "flagged": 0
+      }
+    }
+  },
+  "task2_metric": {
+    "n": 32,
+    "self": {
+      "macro": 0.9,
+      "micro": 1.0,
+      "fp": 0,
+      "fn": 0,
+      "exact": 32
+    },
+    "extra_edge": {
+      "macro": 0.9,
+      "micro": 0.7193,
+      "fp": 32,
+      "fn": 0,
+      "exact": 0
+    }
+  },
+  "task3_sample": {
+    "n": 32,
+    "taxonomy_present": 32,
+    "invariant_to_label_changes": 32,
+    "matches_task2": 32
+  },
+  "task3_public": {
+    "n": 328,
+    "taxonomy_present": 0,
+    "invariant_to_label_changes": 328
+  }
+}

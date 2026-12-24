@@ -1,0 +1,267 @@
+{
+  "base_sha256": "7bf34b4912fa2c2aedb3aa1e0ea3d6b5f31a66a5f90e28699a016d0099a187b3",
+  "associations": {
+    "8-5": {
+      "total": 32,
+      "a": 4,
+      "b": 1,
+      "both": 0,
+      "expected": 0.125,
+      "pmi_bits": null,
+      "fisher_less": 0.875
+    },
+    "8-3": {
+      "total": 32,
+      "a": 4,
+      "b": 12,
+      "both": 1,
+      "expected": 1.5,
+      "pmi_bits": -0.5849625007211563,
+      "fisher_less": 0.5151557285873193
+    },
+    "5-3": {
+      "total": 32,
+      "a": 1,
+      "b": 12,
+      "both": 1,
+      "expected": 0.375,
+      "pmi_bits": 1.4150374992788437,
+      "fisher_less": 1.0
+    }
+  },
+  "true_multilabel_exceptions": 2,
+  "diagnostics": {
+    "total": 73,
+    "different": 0,
+    "capacity": {
+      "sizes": [
+        100,
+        1000,
+        1001,
+        10000
+      ],
+      "panel_count": 4,
+      "optimizations": [
+        "-O0",
+        "-O2"
+      ],
+      "controls": {
+        "correct": "passed",
+        "capacity1000": "fails_large",
+        "capacity8": "fails_small",
+        "loop1000": "fails_large",
+        "zero_skipped": "fails_small"
+      },
+      "identical_capped_and_iteration_outputs": true,
+      "public": {
+        "unstable": 4,
+        "runtime": 3,
+        "passed": 3,
+        "fails_small": 2
+      },
+      "by_case": {
+        "100": {
+          "few": {
+            "unstable": 1,
+            "runtime": 2,
+            "ok": 5,
+            "different_values": 1,
+            "wrong_count": 3
+          },
+          "last": {
+            "unstable": 1,
+            "runtime": 2,
+            "ok": 5,
+            "different_values": 1,
+            "wrong_count": 3
+          },
+          "zero": {
+            "runtime": 3,
+            "ok": 4,
+            "different_values": 1,
+            "wrong_count": 4
+          },
+          "distinct": {
+            "unstable": 1,
+            "runtime": 2,
+            "ok": 5,
+            "missing_count": 1,
+            "wrong_count": 2,
+            "duplicate": 1
+          }
+        },
+        "1000": {
+          "few": {
+            "unstable": 1,
+            "runtime": 4,
+            "ok": 5,
+            "different_values": 1,
+            "wrong_count": 1
+          },
+          "last": {
+            "runtime": 3,
+            "ok": 5,
+            "different_values": 1,
+            "unstable": 1,
+            "wrong_count": 2
+          },
+          "zero": {
+            "runtime": 3,
+            "ok": 4,
+            "different_values": 1,
+            "unstable": 1,
+            "wrong_count": 3
+          },
+          "distinct": {
+            "runtime": 4,
+            "unstable": 1,
+            "ok": 5,
+            "missing_count": 1,
+            "wrong_count": 1
+          }
+        },
+        "1001": {
+          "few": {
+            "unstable": 2,
+            "ok": 5,
+            "different_values": 1,
+            "runtime": 3,
+            "wrong_count": 1
+          },
+          "last": {
+            "runtime": 3,
+            "ok": 5,
+            "different_values": 1,
+            "unstable": 1,
+            "wrong_count": 2
+          },
+          "zero": {
+            "runtime": 3,
+            "unstable": 1,
+            "ok": 4,
+            "different_values": 1,
+            "wrong_count": 3
+          },
+          "distinct": {
+            "unstable": 2,
+            "ok": 5,
+            "missing_count": 1,
+            "runtime": 3,
+            "wrong_count": 1
+          }
+        },
+        "10000": {
+          "few": {
+            "runtime": 6,
+            "ok": 3,
+            "different_values": 1,
+            "wrong_count": 2
+          },
+          "last": {
+            "runtime": 5,
+            "ok": 3,
+            "different_values": 1,
+            "wrong_count": 3
+          },
+          "zero": {
+            "runtime": 5,
+            "ok": 3,
+            "different_values": 1,
+            "wrong_count": 3
+          },
+          "distinct": {
+            "runtime": 6,
+            "ok": 3,
+            "missing_count": 1,
+            "unstable": 1,
+            "wrong_count": 1
+          }
+        }
+      }
+    },
+    "array": {
+      "predicted": 32,
+      "diagnostics": 20,
+      "both": 20,
+      "union": 32,
+      "jaccard": 0.625
+    },
+    "edge": {
+      "predicted": 6,
+      "diagnostics": 20,
+      "both": 0,
+      "union": 26,
+      "jaccard": 0.0
+    }
+  },
+  "controls": {
+    "zero_based": {
+      "1": "ok",
+      "9999": "ok",
+      "10000": "ok"
+    },
+    "one_based": {
+      "1": "ok",
+      "9999": "ok",
+      "10000": "bounds"
+    },
+    "one_based_safe": {
+      "1": "ok",
+      "9999": "ok",
+      "10000": "ok"
+    },
+    "drop_last": {
+      "1": "wrong",
+      "9999": "wrong",
+      "10000": "wrong"
+    }
+  },
+  "scores": {
+    "gcc11": {
+      "before": {
+        "macro": 0.77674,
+        "micro": 0.85057,
+        "fp": 9,
+        "fn": 4,
+        "exact": 22
+      },
+      "hierarchy": {
+        "macro": 0.77394,
+        "micro": 0.84337,
+        "fp": 7,
+        "fn": 6,
+        "exact": 22
+      },
+      "only_algo_over_logic": {
+        "macro": 0.77908,
+        "micro": 0.85714,
+        "fp": 7,
+        "fn": 5,
+        "exact": 23
+      }
+    },
+    "gcc15": {
+      "before": {
+        "macro": 0.7134,
+        "micro": 0.82759,
+        "fp": 10,
+        "fn": 5,
+        "exact": 21
+      },
+      "hierarchy": {
+        "macro": 0.70498,
+        "micro": 0.80488,
+        "fp": 8,
+        "fn": 8,
+        "exact": 21
+      },
+      "only_algo_over_logic": {
+        "macro": 0.71574,
+        "micro": 0.83333,
+        "fp": 8,
+        "fn": 6,
+        "exact": 22
+      }
+    }
+  }
+}

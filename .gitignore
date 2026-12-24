@@ -118,3 +118,10 @@ __pycache__/
 !/results/portable/next25/jury.json
 !/results/portable/next25/precision.json
 !/results/portable/next25/stack.json
+!/results/portable/next25/critique.json
+!/results/portable/next25/gemini_after_proof25.json
+!/results/portable/next25/index25.json
+!/results/portable/next25/carbon25.json
+!/results/portable/next25/carbon_checks.json
+!/results/portable/next25/carbon_with_brief.json
+!/results/portable/next25/brief_checks.json

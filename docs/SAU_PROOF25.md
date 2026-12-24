@@ -1,5 +1,9 @@
 # Task 2 sau lượt 00:13 ngày 25/12/2026
 
+[Năm lượt phản biện với Gemini Carbon](CARBON_25_12.md) và phép thử trên 328 bài cho thấy lấy giao nhãn giữa hai bản GCC chỉ có thể tăng tối đa khoảng 0,0060 Macro-F1 nếu giữ nguyên các bước sau V13.
+
+[Ba lượt phản biện Gemini và kiểm tra 12 bài lọc trùng](PHAN_BIEN_GEMINI_SAU_PROOF25.md) xác nhận khuyến nghị giữ Order24.
+
 **Nếu cổng còn hiển thị 0,3779 và còn lượt, nộp lại [Order24](../results/NOP_BAI/01_TOT_NHAT/Task2_Order24_0.3820/predictions.json).** Bản lưu có SHA-256 bắt đầu bằng `7bf34b4912fa`. Tên bản được suy ra từ trao đổi trước đây. Nếu lặp lại được 0,3820, kết quả sẽ hơn hạng 4 trong ảnh mới 0,0007. Cần 0,4156 để vượt hạng 3 theo điểm hiển thị.
 
 | Bản | Macro-F1 public | Micro-F1 public | Hạng khi nộp |

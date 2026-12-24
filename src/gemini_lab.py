@@ -12,12 +12,15 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from src.paths import PROJECT_ROOT
 from src import local_review
+from src import carbon_context
 
 WEB = Path(__file__).parent / "web"
 PRO = "gemini-3.1-pro-preview"
-MODELS = ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.5-flash", PRO)
+CARBON = "gemini-4-carbon"
+MODELS = ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.5-flash", PRO, CARBON)
 HISTORY = PROJECT_ROOT / "results/portable/diagnosis24/gemini.json"
 DEBATE = HISTORY.with_name("debate.json")
+BRIEF_DEBATE = PROJECT_ROOT / "results/portable/next25/carbon_with_brief.json"
 LIMIT = 24000
 SLOTS = BoundedSemaphore(2)
 
@@ -48,13 +51,23 @@ def get_key():
     return value
 
 
-def ask(model, prompt):
+def ask(model, prompt, *, include_brief=False):
     if model not in MODELS or not isinstance(prompt, str) or not prompt.strip() or len(prompt) > LIMIT:
         raise LabError("Kiểm tra tên model và độ dài câu hỏi.")
+    if include_brief:
+        if model != CARBON:
+            raise LabError("Chỉ đính kèm đề cho Gemini Carbon.")
+        try:
+            context = carbon_context.build()
+        except (OSError, ValueError, KeyError):
+            raise LabError("Thiếu tệp đề hoặc nội dung đã thay đổi. Chưa gửi yêu cầu.") from None
+        prompt = context + "\n\nCÂU HỎI CỦA CODEX\n" + prompt
     key = get_key()
     if key in prompt or re.search(r"AIza[0-9A-Za-z_-]{30,}|(?:GEMINI_API|API_KEY)\s*=", prompt, re.I):
         raise LabError("Câu hỏi có vẻ chứa khóa API. Vui lòng bỏ khóa trước khi gửi.")
     config = {"maxOutputTokens": 6144 if model == PRO else 3000}
+    if model == CARBON:
+        config.update(maxOutputTokens=12288, thinkingConfig={"thinkingLevel": "LOW"})
     if model.startswith("gemini-2.5"):
         config.update(temperature=0.25, thinkingConfig={"thinkingBudget": 0})
     request = Request(
@@ -66,7 +79,7 @@ def ask(model, prompt):
         method="POST",
     )
     try:
-        with build_opener(NoRedirect).open(request, timeout=85) as response:
+        with build_opener(NoRedirect).open(request, timeout=300 if model == CARBON else 85) as response:
             data = json.loads(response.read(2_000_000))
     except HTTPError as e:
         if e.code == 429 and b"monthly spending cap" in e.read(8192).lower():
@@ -93,9 +106,15 @@ def ask(model, prompt):
         for p in candidate.get("content", {}).get("parts", [])
         if p.get("text") and not p.get("thought")
     )
-    if not answer.strip():
-        raise LabError("Model không trả về văn bản. Thử rút ngắn câu hỏi.")
     usage = data.get("usageMetadata", {})
+    if not answer.strip():
+        message = "Model không trả về văn bản."
+        if candidate.get("finishReason") == "MAX_TOKENS":
+            message += " Đã hết ngân sách token."
+        count = usage.get("totalTokenCount")
+        if isinstance(count, int):
+            message += f" API ghi nhận {count} token."
+        raise LabError(message)
     return dict(
         model=model,
         version=data.get("modelVersion", model),
@@ -124,6 +143,8 @@ def available(binary, folder):
         ready = False
     return dict(
         models=list(MODELS),
+        carbon=CARBON,
+        brief_debate=BRIEF_DEBATE.is_file(),
         local=local,
         configured=ready,
         archive=HISTORY.is_file(),
@@ -174,6 +195,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, json.loads(HISTORY.read_bytes()))
         if self.path == "/debate" and DEBATE.is_file():
             return self.reply(200, json.loads(DEBATE.read_bytes()))
+        if self.path == "/carbon-debate" and BRIEF_DEBATE.is_file():
+            return self.reply(200, json.loads(BRIEF_DEBATE.read_bytes()))
         if self.path == "/state":
             return self.reply(200, available(self.server.binary, self.server.folder))
         self.reply(404, {})
@@ -189,6 +212,9 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(obj, dict) or not isinstance(obj.get("model"), str):
                 raise ValueError
             model, prompt = obj["model"], obj.get("prompt")
+            attach = obj.get("include_brief", False)
+            if not isinstance(attach, bool) or (attach and model != CARBON):
+                return self.reply(400, {"error": "Chỉ đính kèm đề cho Gemini Carbon."})
             if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > LIMIT:
                 raise ValueError
         except (ValueError, RecursionError):
@@ -205,7 +231,7 @@ class Handler(BaseHTTPRequestHandler):
                     self.server.binary, self.server.folder, model, prompt, NoRedirect
                 )
             else:
-                result = ask(model, prompt)
+                result = ask(model, prompt, include_brief=attach)
         except LabError as e:
             return self.reply(422, {"error": str(e)})
         except (OSError, ValueError, KeyError, IndexError, RuntimeError, TypeError):

@@ -1,0 +1,448 @@
+{
+  "task1": {
+    "sample": {
+      "counts": {
+        "names": 3,
+        "complete": 2,
+        "not_compiled": 3,
+        "blocked": 7,
+        "blocked_total_gt_one": 4
+      },
+      "blocked_io": {
+        "gt_one": {
+          "fstream": 1,
+          "getline": 4,
+          "file_stream_and_getline": 4,
+          "cin": 1,
+          "ifstream": 3
+        },
+        "le_one": {
+          "fstream": 2,
+          "getline": 3,
+          "file_stream_and_getline": 3,
+          "ifstream": 1
+        }
+      }
+    },
+    "public": {
+      "counts": {
+        "not_compiled": 63,
+        "blocked": 32,
+        "unstable": 1,
+        "unknown": 6,
+        "names": 10,
+        "blocked_total_gt_one": 4,
+        "complete": 12
+      },
+      "blocked_io": {
+        "gt_one": {
+          "getline": 3,
+          "ifstream": 2,
+          "file_stream_and_getline": 3,
+          "fstream": 2
+        },
+        "le_one": {
+          "fstream": 3,
+          "getline": 24,
+          "file_stream_and_getline": 23,
+          "ifstream": 21,
+          "cin": 2
+        }
+      }
+    }
+  },
+  "task3": {
+    "control_shorter_correct": 1,
+    "control_shorter_wrong": 5,
+    "control_ties": 0,
+    "text_only": 47,
+    "order_agreement": 40,
+    "flags_contrast": 0,
+    "flags_ground": 0,
+    "distinct_text_pairs": 46
+  },
+  "task2": {
+    "gcc11": {
+      "sample": {
+        "gold_compile": 6,
+        "gold_compile_plus_other": 3,
+        "base": {
+          "macro": 0.77674,
+          "micro": 0.85057,
+          "fp": 9,
+          "fn": 4,
+          "exact": 22
+        },
+        "compile_only": {
+          "macro": 0.75674,
+          "micro": 0.83721,
+          "fp": 9,
+          "fn": 5,
+          "exact": 21
+        },
+        "bounds_off": {
+          "macro": 0.77674,
+          "micro": 0.85057,
+          "fp": 9,
+          "fn": 4,
+          "exact": 22
+        },
+        "changed": 0
+      },
+      "public_flagged": {
+        "n": 20,
+        "array_before": 20,
+        "removed": 3,
+        "became_empty": 1
+      }
+    },
+    "gcc15": {
+      "sample": {
+        "gold_compile": 6,
+        "gold_compile_plus_other": 3,
+        "base": {
+          "macro": 0.7134,
+          "micro": 0.82759,
+          "fp": 10,
+          "fn": 5,
+          "exact": 21
+        },
+        "compile_only": {
+          "macro": 0.6934,
+          "micro": 0.81395,
+          "fp": 10,
+          "fn": 6,
+          "exact": 20
+        },
+        "bounds_off": {
+          "macro": 0.74674,
+          "micro": 0.83721,
+          "fp": 9,
+          "fn": 5,
+          "exact": 22
+        },
+        "changed": 1
+      },
+      "public_flagged": {
+        "n": 20,
+        "array_before": 20,
+        "removed": 3,
+        "became_empty": 1
+      }
+    },
+    "sample_comparison": {
+      "differing_rows": 2,
+      "intersection": {
+        "macro": 0.74674,
+        "micro": 0.83721,
+        "fp": 9,
+        "fn": 5,
+        "exact": 22
+      },
+      "union": {
+        "macro": 0.7434,
+        "micro": 0.84091,
+        "fp": 10,
+        "fn": 4,
+        "exact": 21
+      }
+    },
+    "public_comparison": {
+      "n": 328,
+      "v13_to_order_changes": 7,
+      "different_rows": 15,
+      "gcc15_relative_to_gcc11": {
+        "arm": {
+          "+Lỗi hàm": 1,
+          "+Lỗi logic": 1
+        },
+        "battle": {
+          "-Lỗi thuật toán": 1,
+          "+Lỗi mảng/chuỗi": 1,
+          "+Lỗi logic": 1
+        },
+        "list": {
+          "+Lỗi mảng/chuỗi": 1
+        },
+        "name": {
+          "-Lỗi logic": 1,
+          "+Lỗi mảng/chuỗi": 1,
+          "-Lỗi mảng/chuỗi": 1
+        },
+        "tree": {
+          "+Lỗi logic": 1,
+          "+Lỗi mảng/chuỗi": 4
+        },
+        "uniq": {
+          "-Lỗi vòng lặp": 1
+        }
+      },
+      "order24_support": {
+        "Lỗi biên dịch": 79,
+        "Lỗi nhập/xuất": 20,
+        "Lỗi logic": 115,
+        "Lỗi vòng lặp": 20,
+        "Lỗi mảng/chuỗi": 36,
+        "Lỗi hàm": 42,
+        "Lỗi edge case": 13,
+        "Lỗi thuật toán": 32,
+        "Lỗi hard-code": 11,
+        "Lỗi style": 6
+      },
+      "order24_by_kind": {
+        "arm": {
+          "n": 58,
+          "multi_label": 11,
+          "empty": 35,
+          "differences": 2,
+          "predicted": {
+            "Lỗi biên dịch": 4,
+            "Lỗi nhập/xuất": 3,
+            "Lỗi logic": 13,
+            "Lỗi vòng lặp": 4,
+            "Lỗi mảng/chuỗi": 0,
+            "Lỗi hàm": 6,
+            "Lỗi edge case": 4,
+            "Lỗi thuật toán": 3,
+            "Lỗi hard-code": 0,
+            "Lỗi style": 1
+          }
+        },
+        "battle": {
+          "n": 50,
+          "multi_label": 21,
+          "empty": 0,
+          "differences": 3,
+          "predicted": {
+            "Lỗi biên dịch": 24,
+            "Lỗi nhập/xuất": 0,
+            "Lỗi logic": 19,
+            "Lỗi vòng lặp": 1,
+            "Lỗi mảng/chuỗi": 0,
+            "Lỗi hàm": 15,
+            "Lỗi edge case": 0,
+            "Lỗi thuật toán": 6,
+            "Lỗi hard-code": 8,
+            "Lỗi style": 0
+          }
+        },
+        "list": {
+          "n": 31,
+          "multi_label": 9,
+          "empty": 0,
+          "differences": 1,
+          "predicted": {
+            "Lỗi biên dịch": 16,
+            "Lỗi nhập/xuất": 0,
+            "Lỗi logic": 10,
+            "Lỗi vòng lặp": 0,
+            "Lỗi mảng/chuỗi": 1,
+            "Lỗi hàm": 12,
+            "Lỗi edge case": 0,
+            "Lỗi thuật toán": 0,
+            "Lỗi hard-code": 1,
+            "Lỗi style": 1
+          }
+        },
+        "name": {
+          "n": 73,
+          "multi_label": 21,
+          "empty": 32,
+          "differences": 3,
+          "predicted": {
+            "Lỗi biên dịch": 3,
+            "Lỗi nhập/xuất": 6,
+            "Lỗi logic": 30,
+            "Lỗi vòng lặp": 3,
+            "Lỗi mảng/chuỗi": 3,
+            "Lỗi hàm": 0,
+            "Lỗi edge case": 3,
+            "Lỗi thuật toán": 14,
+            "Lỗi hard-code": 0,
+            "Lỗi style": 3
+          }
+        },
+        "tree": {
+          "n": 43,
+          "multi_label": 12,
+          "empty": 0,
+          "differences": 5,
+          "predicted": {
+            "Lỗi biên dịch": 23,
+            "Lỗi nhập/xuất": 0,
+            "Lỗi logic": 14,
+            "Lỗi vòng lặp": 2,
+            "Lỗi mảng/chuỗi": 0,
+            "Lỗi hàm": 9,
+            "Lỗi edge case": 0,
+            "Lỗi thuật toán": 6,
+            "Lỗi hard-code": 2,
+            "Lỗi style": 1
+          }
+        },
+        "uniq": {
+          "n": 73,
+          "multi_label": 32,
+          "empty": 22,
+          "differences": 1,
+          "predicted": {
+            "Lỗi biên dịch": 9,
+            "Lỗi nhập/xuất": 11,
+            "Lỗi logic": 29,
+            "Lỗi vòng lặp": 10,
+            "Lỗi mảng/chuỗi": 32,
+            "Lỗi hàm": 0,
+            "Lỗi edge case": 6,
+            "Lỗi thuật toán": 3,
+            "Lỗi hard-code": 0,
+            "Lỗi style": 0
+          }
+        }
+      },
+      "intersection_removed": {
+        "Lỗi logic": 1,
+        "Lỗi vòng lặp": 1,
+        "Lỗi mảng/chuỗi": 1,
+        "Lỗi thuật toán": 1
+      },
+      "conditional_gain_cap": 0.0059965360783369274,
+      "conditional_loss_cap": 0.022713958920855475
+    },
+    "panel": {
+      "cases": 16,
+      "controls": {
+        "set/clean": [
+          "passed"
+        ],
+        "set/one_ok": [
+          "passed"
+        ],
+        "set/cap": [
+          "bounds_from_101"
+        ],
+        "set/index": [
+          "extra_zero",
+          "bounds_from_10000"
+        ],
+        "set/one_short": [
+          "bounds_from_10000"
+        ],
+        "set/zero": [
+          "drops_zero"
+        ],
+        "set/sort": [
+          "sorts"
+        ],
+        "set/one": [
+          "singleton"
+        ],
+        "set/zero_sort": [
+          "drops_zero",
+          "sorts"
+        ],
+        "scan/clean": [
+          "passed"
+        ],
+        "scan/one_ok": [
+          "passed"
+        ],
+        "scan/cap": [
+          "bounds_from_1001"
+        ],
+        "scan/index": [
+          "extra_zero",
+          "bounds_from_10000"
+        ],
+        "scan/one_short": [
+          "bounds_from_10000"
+        ],
+        "scan/zero": [
+          "drops_zero"
+        ],
+        "scan/sort": [
+          "sorts"
+        ],
+        "scan/one": [
+          "singleton"
+        ],
+        "scan/zero_sort": [
+          "drops_zero",
+          "sorts"
+        ]
+      },
+      "groups": {
+        "flagged": {
+          "bounds_other_input": 8,
+          "bounds_from_101": 2,
+          "bounds_from_1001": 2,
+          "bounds_from_999": 1,
+          "bounds_from_100": 2,
+          "bounds_from_10000": 1,
+          "bounds_from_99": 2,
+          "bounds_irregular+other_runtime": 1,
+          "sorts+bounds_from_10000": 1
+        },
+        "predicted_only": {
+          "other_runtime": 5,
+          "unclassified": 6,
+          "passed": 1
+        },
+        "other_compiled": {
+          "other_runtime": 1,
+          "passed": 23,
+          "unclassified": 7,
+          "drops_zero": 1
+        }
+      }
+    },
+    "value_study": {
+      "n": [
+        10,
+        50
+      ],
+      "repeats": 3,
+      "order": [
+        "base",
+        "negative",
+        "zero",
+        "large"
+      ],
+      "controls": {
+        "set/clean": "ok/ok/ok/ok",
+        "set/zero": "ok/ok/omits_zero/ok",
+        "set/sort": "sorted/sorted/sorted/sorted",
+        "mark": "ok/bounds/ok/bounds",
+        "short_output": "bounds/bounds/bounds/bounds"
+      },
+      "groups": {
+        "flagged": {
+          "other/bounds/other/bounds": 4,
+          "ok/ok/ok/ok": 3,
+          "other/other/other/other": 4,
+          "ok/bounds/ok/other": 1,
+          "unstable": 2,
+          "ok/bounds/ok/bounds": 2,
+          "ok/bounds/ok/ok": 1,
+          "length_sensitive": 1,
+          "bounds/bounds/bounds/bounds": 1,
+          "sorted/sorted/sorted/sorted": 1
+        },
+        "predicted_only": {
+          "unstable": 1,
+          "other/other/other/other": 5,
+          "ok/ok/ok/ok": 2,
+          "ok/ok/omits_zero/ok": 1,
+          "length_sensitive": 1,
+          "crash/crash/crash/crash": 1,
+          "ok/other/ok/crash": 1
+        },
+        "other_compiled": {
+          "ok/ok/ok/ok": 24,
+          "length_sensitive": 1,
+          "other/other/other/other": 6,
+          "ok/ok/omits_zero/ok": 1
+        }
+      }
+    }
+  }
+}
