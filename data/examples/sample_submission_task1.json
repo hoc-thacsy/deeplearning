@@ -1,0 +1,16 @@
+[
+	{
+		"sample_id":"Class03-Final-1-S01",
+		"output":{
+			"total_score": 0,
+			"rubric": {
+				"edge_case":0,
+				"logic":0,
+				"complexity": 0,
+				"io_format":0,
+				"code_quality": 0,
+				"compilable":0
+			}
+		}
+	}
+]

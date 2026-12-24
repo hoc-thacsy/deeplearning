@@ -1,0 +1,11 @@
+[
+	{
+		"output": {
+			"taxonomy_error":[
+				"Lỗi logic"
+			],
+			"feedback":"Hãy đọc lại đề và kiểm tra lại logic của chương trình."
+		},
+		"sample_id": "Class03-Final-1-S01"
+	}
+]

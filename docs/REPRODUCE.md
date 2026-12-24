@@ -12,7 +12,7 @@ Trên Linux hoặc WSL với môi trường và dữ liệu lớp như mục dư
 
 ## Tái lập riêng bộ nền V15, V13 và V18b
 
-Sau khi đặt [dữ liệu gốc được cấp](../data/README.md) và cài g++, Bubblewrap, Python 3.10+ cùng `src/requirements.txt` trong Linux hoặc WSL, chạy từ gốc kho.
+Dùng [dữ liệu đi kèm kho riêng](../data/README.md). Sau khi cài g++, Bubblewrap, Python 3.10+ cùng `src/requirements.txt` trong Linux hoặc WSL, chạy từ gốc kho.
 
 ```bash
 python -m src.replay_best
@@ -62,7 +62,7 @@ Nếu thiếu tệp mức phản hồi riêng, bước kiểm tra Task 3 chỉ k
 
 ## Một lệnh tính lại kết quả 07:00 ngày 20/12
 
-Môi trường đã kiểm tra dùng Linux, Python 3.12.14, g++ 15.2 với C++11, Bubblewrap và các gói trong `src/requirements.txt`. Trên Debian hoặc Ubuntu, cài g++ và bubblewrap bằng trình quản lý gói, sau đó tạo môi trường Python và đặt [dữ liệu lớp](../data/README.md) đúng vị trí.
+Môi trường đã kiểm tra dùng Linux, Python 3.12.14, g++ 15.2 với C++11, Bubblewrap và các gói trong `src/requirements.txt`. Trên Debian hoặc Ubuntu, cài g++ và bubblewrap bằng trình quản lý gói, sau đó tạo môi trường Python và kiểm tra [dữ liệu lớp](../data/README.md) đã có trong kho riêng.
 
 ```bash
 python3 -m venv .venv
@@ -93,7 +93,7 @@ python -m src.portable_results check
 
 Lệnh đầu với Python xác minh SHA-256, nội dung ZIP và 328 mã bài cho mỗi task. Lệnh sau kiểm tra [danh mục](../results/portable/index.json) và từng mục trong [kho thí nghiệm](../results/portable/experiments.zip). Trên Windows có thể dùng `py -3` thay cho `python`. Không gửi ZIP cho cổng chấm, mỗi task nhận một tệp JSON.
 
-Khi cần xem báo cáo JSON và dùng lại bằng chứng, chạy `python -m src.portable_results restore`. Lệnh giải nén vào `results/runs/`, chỉ thêm tệp còn thiếu. Nếu đã có tệp cùng tên khác nội dung, lệnh dừng trước khi ghi. Dùng thư mục clone mới để giữ riêng từng đợt. Bên trong có kết quả các ca thử GCC 11 và 15, dữ liệu tổng hợp do nhóm tạo, dự đoán trung gian, số liệu, phiếu so sánh và lịch sử thí nghiệm. Cần bổ sung [dữ liệu gốc](../data/README.md) nếu muốn chạy chương trình chấm hoặc huấn luyện lại. Kho không chứa bài nộp C++ gốc của sinh viên, trọng số tải từ Ollama, khóa đăng nhập hay môi trường Python.
+Khi cần xem báo cáo JSON và dùng lại bằng chứng, chạy `python -m src.portable_results restore`. Lệnh giải nén vào `results/runs/`, chỉ thêm tệp còn thiếu. Nếu đã có tệp cùng tên khác nội dung, lệnh dừng trước khi ghi. Dùng thư mục clone mới để giữ riêng từng đợt. Bên trong có kết quả các ca thử GCC 11 và 15, dữ liệu tổng hợp do nhóm tạo, dự đoán trung gian, số liệu, phiếu so sánh và lịch sử thí nghiệm. Kho riêng đã có [dữ liệu mẫu và public](../data/README.md). Trọng số tải từ Ollama, khóa đăng nhập và môi trường Python được giữ riêng.
 
 Hai bản đã chấm [Task 2 V12 và V13](TASK2_V12.md) có thể kiểm tra độc lập bằng `python -m src.experiments.task2_v12` ngay sau khi clone.
 
@@ -129,7 +129,7 @@ Nếu thiếu mô hình, lấy bản cục bộ bằng `ollama pull qwen2.5-code
 
 ## 2. Dữ liệu do lớp cấp
 
-Xem [bảng chuyển thư mục từ máy cũ](../data/README.md). Giải nén dữ liệu trên máy được phép sử dụng theo cấu trúc sau.
+Xem [ghi chú về nguồn và kiểm tra dữ liệu](../data/README.md). Sau khi clone kho riêng, các thư mục đã có cấu trúc sau.
 
 ```text
 data/public-test-cham-diem-phan-hoi-2-files/
@@ -194,7 +194,7 @@ Trong PowerShell tại gốc dự án, dùng môi trường GPU ở trên và ch
 .\.venv-gpu\Scripts\python.exe -m src.replay_lora
 ```
 
-Cần dữ liệu lớp, đặc trưng kiểm thử gốc, mô hình nền tại `runs/finetune/base/`, `runs/v5/synthetic/dataset.json` và ba tệp `adapter_head.safetensors`, `training.json`, `inference.json` tại `runs/v9/controlled/`. Các tệp này nằm ngoài Git. Không thay dataset bằng bản cùng tên ở `results/runs/` vì SHA-256 khác. Xem [mã kiểm tra](../src/replay_lora.py) để đối chiếu hai mã băm đã ghim.
+Cần dữ liệu lớp, đặc trưng kiểm thử gốc, mô hình nền tại `runs/finetune/base/`, `runs/v5/synthetic/dataset.json` và ba tệp `adapter_head.safetensors`, `training.json`, `inference.json` tại `runs/v9/controlled/`. Các tệp huấn luyện cũ trong `runs/` nằm ngoài Git. Không thay dataset bằng bản cùng tên ở `results/runs/` vì SHA-256 khác. Xem [mã kiểm tra](../src/replay_lora.py) để đối chiếu hai mã băm đã ghim.
 
 Chế độ ngoại tuyến nạp adapter và đầu phân loại, kiểm tra cấu hình, trọng số nền và mã băm, sau đó lưu riêng `results/runs/lora_recheck/inference.json`. Trên RTX 2060, thời gian sau khi nạp là 25,27 giây. Sai lệch tuyệt đối lớn nhất trong 360 × 10 xác suất float32 bằng 0, không đổi quyết định ở ngưỡng 0,5. Phép kiểm tra này xác nhận suy luận với trọng số gốc. Muốn đo độ ổn định huấn luyện phải chạy lại từ đầu trong môi trường riêng.
 

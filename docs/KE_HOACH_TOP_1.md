@@ -163,7 +163,7 @@ py -3.10 -m unittest -q
 git switch -c experiment/task3-v8
 ```
 
-Nếu đã clone trên máy đó, kiểm tra `git status -sb`, bảo lưu thay đổi đang làm rồi chạy `git switch main` và `git pull --ff-only origin main`. Có thể sửa code và chạy kiểm thử đơn vị ngay khi có Python 3.10 cùng các thư viện. Kho lưu riêng dự đoán và bản nén cache. Mã sinh viên, trọng số mô hình, môi trường Python và checkpoint nằm ngoài Git.
+Nếu đã clone trên máy đó, kiểm tra `git status -sb`, bảo lưu thay đổi đang làm rồi chạy `git switch main` và `git pull --ff-only origin main`. Có thể sửa code và chạy kiểm thử đơn vị ngay khi có Python 3.10 cùng các thư viện. Kho lưu riêng dự đoán và bản nén cache. Kho riêng đã có bộ mẫu và public của lớp. Môi trường Python và trọng số mô hình nền nằm ngoài Git.
 
 Để tái lập, đặt lại dữ liệu được cấp quyền theo [mục 2](REPRODUCE.md#2-dữ-liệu-do-lớp-cấp), kể cả `data/t3-feedback/task3_requested_levels.json`. Cài WSL Ubuntu 22.04, g++, Bubblewrap và Ollama theo hướng dẫn. Nếu chuyển cache giữa hai máy được phép dùng dữ liệu, dùng kênh riêng, giữ nguyên đường dẫn dưới `results/runs/`, phiên bản mô hình và dấu kiểm tra đầu vào. Khi thiếu một phần cache, thêm `-Prepare`. Khi dữ liệu hoặc phiên bản thay đổi, tạo lại từ thư mục sạch. Không chạy mã sinh viên ngoài sandbox.
 

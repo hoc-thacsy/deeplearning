@@ -26,6 +26,8 @@ Trước lượt V19, Trương Long đứng **1/9 public**, hạng trung bình 1
 
 ## Mở ngay trên máy mới
 
+[Dữ liệu](../data/README.md) đi kèm nhánh main gồm 32 bài mẫu, 328 bài public, hai CSV, bảng mức phản hồi và ví dụ nộp của cả ba task. Không cần giải nén hoặc chép dữ liệu từ máy cũ. Giữ kho riêng tư và bảo vệ cả lịch sử Git. Nếu máy cũ có bản dữ liệu đã chỉnh sửa, sao lưu bản đó trước khi pull.
+
 Dùng tài khoản có quyền với kho riêng. Nếu chưa có dự án, chạy hai lệnh sau.
 
 ```bash

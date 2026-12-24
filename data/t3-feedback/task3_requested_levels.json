@@ -1,0 +1,2802 @@
+[
+	{
+		"requested_level": 2,
+		"sample_id":"Class03-Final-1-S01"
+	},
+	{
+		"sample_id":"Class03-Final-1-S02",
+		"requested_level": 3
+	},
+	{
+		"sample_id":"Class03-Final-1-S03",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class03-Final-1-S04",
+		"requested_level": 1
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Final-1-S05"
+	},
+	{
+		"sample_id":"Class03-Final-1-S06",
+		"requested_level": 1
+	},
+	{
+		"sample_id":"Class03-Final-1-S07",
+		"requested_level": 1
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class03-Final-1-S08"
+	},
+	{
+		"sample_id": "Class03-Final-1-S09",
+		"requested_level":3
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class03-Final-1-S10"
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Final-1-S11"
+	},
+	{
+		"sample_id": "Class03-Final-1-S12",
+		"requested_level":2
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Final-1-S13"
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Final-1-S14"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class03-Final-1-S15"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class03-Final-1-S16"
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Final-1-S17"
+	},
+	{
+		"sample_id":"Class03-Final-1-S18",
+		"requested_level":1
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Final-1-S19"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class03-Final-1-S20"
+	},
+	{
+		"sample_id":"Class03-Final-1-S21",
+		"requested_level":1
+	},
+	{
+		"sample_id": "Class03-Final-1-S22",
+		"requested_level": 1
+	},
+	{
+		"sample_id":"Class03-Final-1-S23",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class03-Final-1-S24"
+	},
+	{
+		"sample_id":"Class03-Final-1-S25",
+		"requested_level": 1
+	},
+	{
+		"sample_id": "Class03-Final-1-S26",
+		"requested_level":2
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Final-1-S27"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Final-1-S28"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class03-Final-1-S29"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class03-Final-1-S30"
+	},
+	{
+		"sample_id": "Class03-Final-1-S31",
+		"requested_level":1
+	},
+	{
+		"sample_id":"Class03-Final-1-S32",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class03-Final-1-S33",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class03-Final-1-S34",
+		"requested_level": 1
+	},
+	{
+		"sample_id":"Class03-Final-1-S35",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class03-Final-1-S36",
+		"requested_level": 1
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Final-1-S37"
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Final-1-S38"
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Final-1-S39"
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Final-1-S40"
+	},
+	{
+		"sample_id": "Class03-Final-1-S41",
+		"requested_level":2
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Final-1-S42"
+	},
+	{
+		"sample_id":"Class03-Final-1-S43",
+		"requested_level": 1
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Final-1-S44"
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class03-Final-1-S45"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Final-1-S46"
+	},
+	{
+		"sample_id": "Class03-Final-1-S47",
+		"requested_level":1
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Final-1-S48"
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Final-1-S49"
+	},
+	{
+		"sample_id": "Class03-Final-1-S50",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class03-Final-1-S51"
+	},
+	{
+		"sample_id": "Class03-Final-1-S52",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class03-Final-1-S53",
+		"requested_level": 1
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Final-1-S54"
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Final-1-S55"
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Final-1-S56"
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class03-Final-1-S57"
+	},
+	{
+		"sample_id": "Class03-Final-1-S58",
+		"requested_level":2
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Final-1-S59"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class03-Final-1-S60"
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Final-1-S61"
+	},
+	{
+		"sample_id":"Class03-Final-1-S62",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class03-Final-1-S63",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class03-Final-1-S64"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Final-1-S65"
+	},
+	{
+		"sample_id":"Class03-Final-1-S66",
+		"requested_level":1
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Final-1-S67"
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class03-Final-1-S68"
+	},
+	{
+		"sample_id":"Class03-Final-1-S69",
+		"requested_level":2
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Final-1-S70"
+	},
+	{
+		"sample_id":"Class03-Final-1-S71",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class03-Final-1-S72",
+		"requested_level": 1
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Final-1-S73"
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Midterm-1-S03"
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Midterm-1-S04"
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Midterm-1-S05"
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Midterm-1-S06"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Midterm-1-S07"
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Midterm-1-S09"
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class03-Midterm-1-S10"
+	},
+	{
+		"sample_id":"Class03-Midterm-1-S11",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class03-Midterm-1-S13",
+		"requested_level":1
+	},
+	{
+		"sample_id": "Class03-Midterm-1-S14",
+		"requested_level":1
+	},
+	{
+		"sample_id": "Class03-Midterm-1-S15",
+		"requested_level": 3
+	},
+	{
+		"sample_id": "Class03-Midterm-1-S17",
+		"requested_level":3
+	},
+	{
+		"sample_id": "Class03-Midterm-1-S18",
+		"requested_level":1
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class03-Midterm-1-S19"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Midterm-1-S20"
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class03-Midterm-1-S21"
+	},
+	{
+		"sample_id": "Class03-Midterm-1-S23",
+		"requested_level": 1
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Midterm-1-S25"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Midterm-1-S26"
+	},
+	{
+		"sample_id":"Class03-Midterm-1-S27",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class03-Midterm-1-S28",
+		"requested_level": 1
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Midterm-1-S29"
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Midterm-1-S30"
+	},
+	{
+		"sample_id": "Class03-Midterm-1-S32",
+		"requested_level": 1
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Midterm-1-S34"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Midterm-1-S35"
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class03-Midterm-1-S36"
+	},
+	{
+		"sample_id": "Class03-Midterm-1-S38",
+		"requested_level": 3
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Midterm-1-S39"
+	},
+	{
+		"sample_id": "Class03-Midterm-1-S40",
+		"requested_level":1
+	},
+	{
+		"sample_id":"Class03-Midterm-1-S41",
+		"requested_level":1
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Midterm-1-S43"
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Midterm-1-S45"
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Midterm-1-S46"
+	},
+	{
+		"sample_id":"Class03-Midterm-1-S47",
+		"requested_level": 1
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Midterm-1-S48"
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Midterm-1-S49"
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Midterm-1-S50"
+	},
+	{
+		"sample_id":"Class03-Midterm-1-S51",
+		"requested_level":1
+	},
+	{
+		"sample_id":"Class03-Midterm-1-S52",
+		"requested_level":1
+	},
+	{
+		"sample_id": "Class03-Midterm-1-S53",
+		"requested_level":3
+	},
+	{
+		"sample_id": "Class03-Midterm-1-S54",
+		"requested_level": 1
+	},
+	{
+		"sample_id":"Class03-Midterm-1-S55",
+		"requested_level":1
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Midterm-1-S56"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Midterm-1-S58"
+	},
+	{
+		"sample_id":"Class03-Midterm-1-S60",
+		"requested_level": 1
+	},
+	{
+		"sample_id":"Class03-Midterm-1-S61",
+		"requested_level":1
+	},
+	{
+		"sample_id":"Class03-Midterm-1-S62",
+		"requested_level": 1
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Midterm-1-S63"
+	},
+	{
+		"requested_level": 3,
+		"sample_id":"Class03-Midterm-1-S64"
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Midterm-1-S66"
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Midterm-1-S67"
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Midterm-1-S69"
+	},
+	{
+		"requested_level": 3,
+		"sample_id":"Class03-Midterm-1-S70"
+	},
+	{
+		"sample_id": "Class03-Midterm-1-S71",
+		"requested_level":1
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Midterm-1-S72"
+	},
+	{
+		"sample_id":"Class03-Midterm-1-S73",
+		"requested_level": 1
+	},
+	{
+		"sample_id": "Class03-Midterm-1-S74",
+		"requested_level":1
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Midterm-2-S01"
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class03-Midterm-2-S02"
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S03",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S04",
+		"requested_level": 1
+	},
+	{
+		"requested_level": 3,
+		"sample_id":"Class03-Midterm-2-S05"
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Midterm-2-S06"
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Midterm-2-S07"
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class03-Midterm-2-S08"
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Midterm-2-S09"
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class03-Midterm-2-S10"
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Midterm-2-S11"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Midterm-2-S12"
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S13",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S14",
+		"requested_level": 3
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class03-Midterm-2-S15"
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S16",
+		"requested_level": 1
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S17",
+		"requested_level": 3
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S18",
+		"requested_level":1
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Midterm-2-S19"
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S20",
+		"requested_level":3
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S21",
+		"requested_level": 1
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class03-Midterm-2-S22"
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S23",
+		"requested_level": 1
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S24",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S25",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S26",
+		"requested_level": 1
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S27",
+		"requested_level": 1
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S28",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S29",
+		"requested_level":3
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S30",
+		"requested_level":1
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class03-Midterm-2-S31"
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S32",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S33",
+		"requested_level":3
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class03-Midterm-2-S34"
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S35",
+		"requested_level": 3
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class03-Midterm-2-S36"
+	},
+	{
+		"requested_level": 3,
+		"sample_id":"Class03-Midterm-2-S37"
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S38",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S39",
+		"requested_level":1
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S40",
+		"requested_level": 1
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Midterm-2-S41"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Midterm-2-S42"
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class03-Midterm-2-S43"
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S44",
+		"requested_level":1
+	},
+	{
+		"requested_level": 3,
+		"sample_id":"Class03-Midterm-2-S45"
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class03-Midterm-2-S46"
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class03-Midterm-2-S47"
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S48",
+		"requested_level": 3
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Midterm-2-S49"
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Midterm-2-S50"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class03-Midterm-2-S51"
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S52",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S53",
+		"requested_level":3
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class03-Midterm-2-S54"
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S55",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S56",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S57",
+		"requested_level":3
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Midterm-2-S58"
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S59",
+		"requested_level": 1
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S60",
+		"requested_level": 3
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S61",
+		"requested_level": 3
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class03-Midterm-2-S62"
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class03-Midterm-2-S63"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Midterm-2-S64"
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S65",
+		"requested_level":3
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S66",
+		"requested_level":3
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class03-Midterm-2-S67"
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S68",
+		"requested_level":1
+	},
+	{
+		"sample_id":"Class03-Midterm-2-S69",
+		"requested_level": 3
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class03-Midterm-2-S70"
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S71",
+		"requested_level": 1
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S72",
+		"requested_level": 1
+	},
+	{
+		"sample_id": "Class03-Midterm-2-S73",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class01-Test1-S01",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class01-Test1-S05",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class01-Test1-S06"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class01-Test1-S08"
+	},
+	{
+		"sample_id": "Class01-Test1-S09",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class01-Test1-S10"
+	},
+	{
+		"sample_id": "Class01-Test1-S15",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class01-Test1-S16"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class01-Test1-S17"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class01-Test1-S18"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class01-Test1-S19"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class01-Test1-S20"
+	},
+	{
+		"sample_id":"Class01-Test1-S24",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class01-Test1-S25"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class01-Test1-S26"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class01-Test1-S27"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class01-Test1-S28"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class01-Test1-S29"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class01-Test1-S30"
+	},
+	{
+		"sample_id": "Class01-Test1-S31",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class01-Test1-S32"
+	},
+	{
+		"sample_id": "Class01-Test1-S33",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class01-Test1-S35",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class01-Test1-S36",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class01-Test1-S37"
+	},
+	{
+		"sample_id": "Class01-Test1-S38",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class01-Test1-S41",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class01-Test1-S42"
+	},
+	{
+		"sample_id":"Class01-Test1-S43",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class01-Test1-S45"
+	},
+	{
+		"sample_id": "Class01-Test1-S46",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class01-Test2-S01",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class01-Test2-S02",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class01-Test2-S03",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class01-Test2-S04",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class01-Test2-S05",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class01-Test2-S06",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class01-Test2-S07"
+	},
+	{
+		"sample_id":"Class01-Test2-S08",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class01-Test2-S09"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class01-Test2-S10"
+	},
+	{
+		"sample_id":"Class01-Test2-S11",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class01-Test2-S12",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class01-Test2-S13"
+	},
+	{
+		"sample_id":"Class01-Test2-S14",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class01-Test2-S15",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class01-Test2-S16",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class01-Test2-S17"
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class01-Test2-S18"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class01-Test2-S19"
+	},
+	{
+		"sample_id": "Class01-Test2-S20",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class01-Test2-S21"
+	},
+	{
+		"sample_id":"Class01-Test2-S22",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class01-Test2-S23"
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class01-Test2-S24"
+	},
+	{
+		"sample_id": "Class01-Test2-S25",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class01-Test2-S26"
+	},
+	{
+		"sample_id": "Class01-Test2-S27",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class01-Test2-S28"
+	},
+	{
+		"sample_id":"Class01-Test2-S29",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class01-Test2-S30"
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class01-Test2-S31"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class01-Test2-S32"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class01-Test2-S33"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class01-Test2-S34"
+	},
+	{
+		"sample_id":"Class01-Test2-S35",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class01-Test2-S36"
+	},
+	{
+		"sample_id":"Class01-Test2-S37",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class01-Test2-S38",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class01-Test2-S39"
+	},
+	{
+		"sample_id":"Class01-Test2-S40",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class01-Test2-S41"
+	},
+	{
+		"sample_id":"Class01-Test2-S42",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class01-Test2-S43"
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class02-Test1-S01"
+	},
+	{
+		"sample_id":"Class02-Test1-S02",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class02-Test1-S03",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class02-Test1-S04"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class02-Test1-S05"
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class02-Test1-S06"
+	},
+	{
+		"sample_id": "Class02-Test1-S07",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class02-Test1-S08",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class02-Test1-S09"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class02-Test1-S10"
+	},
+	{
+		"sample_id":"Class02-Test1-S11",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class02-Test1-S12"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class02-Test1-S13"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class02-Test1-S14"
+	},
+	{
+		"sample_id":"Class02-Test1-S15",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class02-Test1-S16",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class02-Test1-S17",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class02-Test1-S18",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class02-Test1-S19",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class02-Test1-S20"
+	},
+	{
+		"sample_id":"Class02-Test1-S21",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class02-Test1-S22",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class02-Test1-S23"
+	},
+	{
+		"sample_id": "Class02-Test1-S24",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class02-Test1-S25",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class02-Test1-S26"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class02-Test1-S27"
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class02-Test1-S28"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class02-Test1-S29"
+	},
+	{
+		"sample_id": "Class02-Test1-S30",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class02-Test1-S31",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class02-Test1-S32",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class02-Test1-S33",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class02-Test1-S34",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class02-Test1-S35"
+	},
+	{
+		"sample_id":"Class02-Test1-S36",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class02-Test1-S37",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class02-Test1-S38",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class02-Test1-S39"
+	},
+	{
+		"sample_id":"Class02-Test1-S40",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class02-Test1-S41",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class02-Test1-S42"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class02-Test1-S43"
+	},
+	{
+		"sample_id":"Class02-Test1-S44",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class02-Test1-S45"
+	},
+	{
+		"sample_id":"Class02-Test1-S46",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class02-Test1-S47",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class02-Test1-S48",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class02-Test1-S49"
+	},
+	{
+		"sample_id": "Class02-Test1-S50",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class03-Final-2-S01"
+	},
+	{
+		"sample_id": "Class03-Final-2-S02",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class03-Final-2-S03",
+		"requested_level":1
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Final-2-S04"
+	},
+	{
+		"sample_id": "Class03-Final-2-S05",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class03-Final-2-S06",
+		"requested_level": 1
+	},
+	{
+		"sample_id":"Class03-Final-2-S07",
+		"requested_level": 1
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class03-Final-2-S08"
+	},
+	{
+		"sample_id":"Class03-Final-2-S09",
+		"requested_level": 2
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Final-2-S10"
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class03-Final-2-S11"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Final-2-S12"
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class03-Final-2-S13"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class03-Final-2-S14"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class03-Final-2-S15"
+	},
+	{
+		"sample_id": "Class03-Final-2-S16",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class03-Final-2-S17",
+		"requested_level": 3
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Final-2-S18"
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Final-2-S19"
+	},
+	{
+		"sample_id":"Class03-Final-2-S20",
+		"requested_level": 1
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Final-2-S21"
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class03-Final-2-S22"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Final-2-S23"
+	},
+	{
+		"sample_id":"Class03-Final-2-S24",
+		"requested_level": 3
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Final-2-S25"
+	},
+	{
+		"sample_id":"Class03-Final-2-S26",
+		"requested_level":3
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class03-Final-2-S27"
+	},
+	{
+		"sample_id": "Class03-Final-2-S28",
+		"requested_level":1
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Final-2-S29"
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Final-2-S30"
+	},
+	{
+		"sample_id":"Class03-Final-2-S31",
+		"requested_level":3
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Final-2-S32"
+	},
+	{
+		"sample_id": "Class03-Final-2-S33",
+		"requested_level": 1
+	},
+	{
+		"sample_id": "Class03-Final-2-S34",
+		"requested_level":1
+	},
+	{
+		"sample_id": "Class03-Final-2-S35",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class03-Final-2-S36",
+		"requested_level":3
+	},
+	{
+		"sample_id": "Class03-Final-2-S37",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class03-Final-2-S38",
+		"requested_level": 1
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Final-2-S39"
+	},
+	{
+		"sample_id":"Class03-Final-2-S40",
+		"requested_level":1
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Final-2-S41"
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class03-Final-2-S42"
+	},
+	{
+		"sample_id":"Class03-Final-2-S43",
+		"requested_level":1
+	},
+	{
+		"sample_id": "Class03-Final-2-S44",
+		"requested_level":1
+	},
+	{
+		"sample_id": "Class03-Final-2-S45",
+		"requested_level": 1
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Final-2-S46"
+	},
+	{
+		"sample_id": "Class03-Final-2-S47",
+		"requested_level":1
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class03-Final-2-S48"
+	},
+	{
+		"sample_id": "Class03-Final-2-S49",
+		"requested_level": 1
+	},
+	{
+		"sample_id": "Class03-Final-2-S50",
+		"requested_level": 3
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class03-Final-2-S51"
+	},
+	{
+		"sample_id":"Class03-Final-2-S52",
+		"requested_level":1
+	},
+	{
+		"sample_id": "Class03-Final-2-S53",
+		"requested_level":1
+	},
+	{
+		"sample_id": "Class03-Final-2-S54",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class03-Final-2-S55",
+		"requested_level":1
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class03-Final-2-S56"
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class03-Final-2-S57"
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class03-Final-2-S58"
+	},
+	{
+		"sample_id": "Class03-Final-2-S59",
+		"requested_level": 1
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class03-Final-2-S60"
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Final-2-S61"
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class03-Final-2-S62"
+	},
+	{
+		"sample_id":"Class03-Final-2-S63",
+		"requested_level":1
+	},
+	{
+		"sample_id":"Class03-Final-2-S64",
+		"requested_level": 1
+	},
+	{
+		"sample_id":"Class03-Final-2-S65",
+		"requested_level":1
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class03-Final-2-S66"
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class03-Final-2-S67"
+	},
+	{
+		"sample_id": "Class03-Final-2-S68",
+		"requested_level": 1
+	},
+	{
+		"sample_id":"Class03-Final-2-S69",
+		"requested_level": 1
+	},
+	{
+		"sample_id": "Class03-Final-2-S70",
+		"requested_level":1
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Final-2-S71"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class03-Final-2-S72"
+	},
+	{
+		"sample_id": "Class03-Final-2-S73",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class03-Final-2-S74"
+	},
+	{
+		"sample_id": "Class02-Test2-S01",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class02-Test2-S02",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class02-Test2-S03",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class02-Test2-S04"
+	},
+	{
+		"sample_id":"Class02-Test2-S05",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class02-Test2-S06"
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class02-Test2-S07"
+	},
+	{
+		"sample_id":"Class02-Test2-S08",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class02-Test2-S09",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class02-Test2-S10",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class02-Test2-S11"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class02-Test2-S12"
+	},
+	{
+		"sample_id":"Class02-Test2-S13",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class02-Test2-S14"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class02-Test2-S15"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class02-Test2-S16"
+	},
+	{
+		"sample_id":"Class02-Test2-S17",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class02-Test2-S18"
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class02-Test2-S19"
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class02-Test2-S20"
+	},
+	{
+		"sample_id": "Class02-Test2-S21",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class02-Test2-S22"
+	},
+	{
+		"sample_id":"Class02-Test2-S23",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class02-Test2-S24"
+	},
+	{
+		"sample_id":"Class02-Test2-S25",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class02-Test2-S26",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class02-Test2-S27"
+	},
+	{
+		"sample_id": "Class02-Test2-S28",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class02-Test2-S29",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class02-Test2-S30",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class02-Test2-S31"
+	},
+	{
+		"sample_id":"Class02-Test2-S32",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class02-Test2-S33",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class02-Test2-S34",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class02-Test2-S35",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class02-Test2-S36"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class02-Test2-S37"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class02-Test2-S38"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class02-Test2-S39"
+	},
+	{
+		"sample_id":"Class02-Test2-S40",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class02-Test2-S41"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class02-Test2-S42"
+	},
+	{
+		"sample_id":"Class02-Test2-S43",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class02-Test2-S44",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class02-Test2-S45",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class05-Test1-S01",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class05-Test1-S02",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class05-Test1-S03"
+	},
+	{
+		"sample_id": "Class05-Test1-S04",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class05-Test1-S05"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class05-Test1-S06"
+	},
+	{
+		"sample_id":"Class05-Test1-S07",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class05-Test1-S08"
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class05-Test1-S09"
+	},
+	{
+		"sample_id": "Class05-Test1-S10",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class05-Test1-S11"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class05-Test1-S12"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class05-Test1-S13"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class05-Test1-S14"
+	},
+	{
+		"sample_id": "Class05-Test1-S15",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class05-Test1-S16"
+	},
+	{
+		"sample_id": "Class05-Test1-S17",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class05-Test1-S18"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class05-Test1-S19"
+	},
+	{
+		"sample_id":"Class05-Test1-S20",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class05-Test1-S21",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class05-Test1-S22",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class05-Test1-S23",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class05-Test1-S24"
+	},
+	{
+		"sample_id":"Class05-Test1-S25",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class05-Test1-S26"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class05-Test1-S27"
+	},
+	{
+		"sample_id": "Class05-Test1-S28",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class05-Test1-S29",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class05-Test1-S30"
+	},
+	{
+		"sample_id":"Class05-Test1-S31",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class05-Test1-S32"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class05-Test1-S33"
+	},
+	{
+		"sample_id": "Class05-Test1-S34",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class05-Test1-S35",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class05-Test1-S36",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class05-Test1-S37"
+	},
+	{
+		"sample_id": "Class05-Test1-S38",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class05-Test1-S39"
+	},
+	{
+		"sample_id":"Class05-Test1-S40",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class05-Test1-S41",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class06-Test1-S01",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class06-Test1-S02"
+	},
+	{
+		"sample_id":"Class06-Test1-S03",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class06-Test1-S04",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class06-Test1-S05",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test1-S06"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test1-S07"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class06-Test1-S08"
+	},
+	{
+		"sample_id":"Class06-Test1-S09",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class06-Test1-S10",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class06-Test1-S11"
+	},
+	{
+		"sample_id": "Class06-Test1-S12",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class06-Test1-S13"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class06-Test1-S14"
+	},
+	{
+		"sample_id":"Class06-Test1-S15",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class06-Test1-S16"
+	},
+	{
+		"sample_id": "Class06-Test1-S17",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class06-Test1-S18"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class06-Test1-S19"
+	},
+	{
+		"sample_id": "Class06-Test1-S20",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test1-S21"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test1-S22"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class06-Test1-S23"
+	},
+	{
+		"sample_id": "Class06-Test1-S24",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class06-Test1-S25",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class06-Test1-S26",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class06-Test1-S27",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class06-Test1-S28"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class06-Test1-S29"
+	},
+	{
+		"sample_id": "Class06-Test1-S30",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class06-Test1-S31",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class06-Test1-S32",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test1-S33"
+	},
+	{
+		"sample_id": "Class06-Test1-S34",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class06-Test1-S35",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test1-S36"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test1-S37"
+	},
+	{
+		"sample_id":"Class06-Test1-S38",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class06-Test1-S39"
+	},
+	{
+		"sample_id": "Class06-Test1-S40",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class06-Test1-S41",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class06-Test1-S42",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class06-Test1-S43"
+	},
+	{
+		"sample_id":"Class06-Test1-S44",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class06-Test1-S45"
+	},
+	{
+		"sample_id":"Class06-Test1-S46",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class06-Test1-S47"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class06-Test1-S48"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class06-Test1-S49"
+	},
+	{
+		"sample_id":"Class06-Test1-S50",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class06-Test1-S51"
+	},
+	{
+		"sample_id": "Class06-Test1-S52",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class06-Test1-S53",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class06-Test1-S54",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class06-Test2-S01",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class06-Test2-S02",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class06-Test2-S03",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class06-Test2-S04",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class06-Test2-S05"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test2-S06"
+	},
+	{
+		"sample_id": "Class06-Test2-S07",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class06-Test2-S08",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class06-Test2-S09",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class06-Test2-S10",
+		"requested_level":2
+	},
+	{
+		"sample_id":"Class06-Test2-S11",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test2-S12"
+	},
+	{
+		"sample_id": "Class06-Test2-S13",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class06-Test2-S14",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class06-Test2-S15",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class06-Test2-S16",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class06-Test2-S17",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class06-Test2-S18",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class06-Test2-S19",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class06-Test2-S20",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test2-S21"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class06-Test2-S22"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test2-S23"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class06-Test2-S24"
+	},
+	{
+		"sample_id":"Class06-Test2-S25",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test2-S26"
+	},
+	{
+		"sample_id":"Class06-Test2-S27",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class06-Test2-S28",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class06-Test2-S29"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test2-S30"
+	},
+	{
+		"sample_id": "Class06-Test2-S31",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test2-S32"
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class06-Test2-S33"
+	},
+	{
+		"sample_id": "Class06-Test2-S34",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class06-Test2-S35"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test2-S36"
+	},
+	{
+		"sample_id":"Class06-Test2-S37",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class06-Test2-S38",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class06-Test2-S39",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class06-Test2-S40",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class06-Test2-S41"
+	},
+	{
+		"sample_id":"Class06-Test2-S42",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class06-Test2-S43"
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class06-Test2-S44"
+	},
+	{
+		"sample_id":"Class06-Test2-S45",
+		"requested_level":2
+	},
+	{
+		"requested_level": 2,
+		"sample_id": "Class06-Test2-S46"
+	},
+	{
+		"sample_id":"Class06-Test2-S47",
+		"requested_level":2
+	},
+	{
+		"sample_id": "Class06-Test2-S48",
+		"requested_level": 2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class06-Test2-S49"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test2-S50"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test2-S51"
+	},
+	{
+		"sample_id": "Class06-Test2-S52",
+		"requested_level":2
+	},
+	{
+		"requested_level":2,
+		"sample_id": "Class06-Test2-S53"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class06-Test2-S54"
+	},
+	{
+		"requested_level": 1,
+		"sample_id": "Class04-Final-2-S01"
+	},
+	{
+		"sample_id": "Class04-Final-2-S02",
+		"requested_level": 3
+	},
+	{
+		"requested_level": 3,
+		"sample_id":"Class04-Final-2-S03"
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class04-Final-2-S04"
+	},
+	{
+		"sample_id":"Class04-Final-2-S05",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class04-Final-2-S06",
+		"requested_level": 2
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class04-Final-2-S07"
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class04-Final-2-S08"
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class04-Final-2-S09"
+	},
+	{
+		"sample_id": "Class04-Final-2-S10",
+		"requested_level": 1
+	},
+	{
+		"requested_level":2,
+		"sample_id":"Class04-Final-2-S11"
+	},
+	{
+		"sample_id":"Class04-Final-2-S12",
+		"requested_level":3
+	},
+	{
+		"sample_id": "Class04-Final-2-S13",
+		"requested_level": 3
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class04-Final-2-S14"
+	},
+	{
+		"sample_id":"Class04-Final-2-S15",
+		"requested_level": 3
+	},
+	{
+		"sample_id":"Class04-Final-2-S16",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class04-Final-2-S17",
+		"requested_level": 3
+	},
+	{
+		"sample_id": "Class04-Final-2-S18",
+		"requested_level":1
+	},
+	{
+		"sample_id": "Class04-Final-2-S19",
+		"requested_level": 2
+	},
+	{
+		"sample_id": "Class04-Final-2-S20",
+		"requested_level": 3
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class04-Final-2-S21"
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class04-Final-2-S22"
+	},
+	{
+		"sample_id":"Class04-Final-2-S23",
+		"requested_level": 3
+	},
+	{
+		"sample_id": "Class04-Final-2-S24",
+		"requested_level":1
+	},
+	{
+		"sample_id":"Class04-Final-2-S25",
+		"requested_level":3
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class04-Final-2-S26"
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class04-Final-2-S27"
+	},
+	{
+		"sample_id":"Class04-Final-2-S28",
+		"requested_level":1
+	},
+	{
+		"sample_id": "Class04-Final-2-S29",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class04-Final-2-S30",
+		"requested_level":3
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class04-Final-2-S31"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class04-Final-2-S32"
+	},
+	{
+		"sample_id":"Class04-Final-2-S33",
+		"requested_level": 1
+	},
+	{
+		"sample_id": "Class04-Final-2-S34",
+		"requested_level": 3
+	},
+	{
+		"sample_id":"Class04-Final-2-S35",
+		"requested_level":1
+	},
+	{
+		"sample_id": "Class04-Final-2-S36",
+		"requested_level": 3
+	},
+	{
+		"sample_id": "Class04-Final-2-S37",
+		"requested_level":1
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class04-Final-2-S38"
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class04-Final-2-S39"
+	},
+	{
+		"requested_level":1,
+		"sample_id":"Class04-Final-2-S40"
+	},
+	{
+		"sample_id":"Class04-Final-2-S41",
+		"requested_level": 3
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class04-Final-2-S42"
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class04-Final-2-S43"
+	},
+	{
+		"sample_id": "Class04-Final-2-S44",
+		"requested_level": 3
+	},
+	{
+		"sample_id":"Class04-Final-2-S45",
+		"requested_level":3
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class04-Final-2-S46"
+	},
+	{
+		"sample_id":"Class04-Final-2-S47",
+		"requested_level":3
+	},
+	{
+		"sample_id": "Class04-Final-2-S48",
+		"requested_level": 2
+	},
+	{
+		"sample_id":"Class04-Final-2-S49",
+		"requested_level": 3
+	},
+	{
+		"requested_level": 1,
+		"sample_id":"Class04-Final-2-S50"
+	},
+	{
+		"sample_id": "Class04-Final-2-S51",
+		"requested_level":2
+	},
+	{
+		"requested_level": 3,
+		"sample_id":"Class04-Midterm-1-S01"
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class04-Midterm-1-S02"
+	},
+	{
+		"sample_id": "Class04-Midterm-1-S03",
+		"requested_level":3
+	},
+	{
+		"requested_level": 3,
+		"sample_id":"Class04-Midterm-1-S04"
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class04-Midterm-1-S05"
+	},
+	{
+		"requested_level": 3,
+		"sample_id":"Class04-Midterm-1-S06"
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S07",
+		"requested_level": 3
+	},
+	{
+		"requested_level":1,
+		"sample_id": "Class04-Midterm-1-S08"
+	},
+	{
+		"sample_id": "Class04-Midterm-1-S09",
+		"requested_level": 3
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class04-Midterm-1-S10"
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class04-Midterm-1-S11"
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class04-Midterm-1-S12"
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class04-Midterm-1-S13"
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class04-Midterm-1-S14"
+	},
+	{
+		"sample_id": "Class04-Midterm-1-S15",
+		"requested_level": 3
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class04-Midterm-1-S16"
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S17",
+		"requested_level": 3
+	},
+	{
+		"sample_id": "Class04-Midterm-1-S18",
+		"requested_level": 3
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S19",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S20",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S21",
+		"requested_level":3
+	},
+	{
+		"sample_id": "Class04-Midterm-1-S22",
+		"requested_level": 3
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class04-Midterm-1-S23"
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S24",
+		"requested_level": 3
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class04-Midterm-1-S25"
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class04-Midterm-1-S26"
+	},
+	{
+		"sample_id": "Class04-Midterm-1-S27",
+		"requested_level": 3
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class04-Midterm-1-S28"
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S29",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S30",
+		"requested_level": 3
+	},
+	{
+		"requested_level": 3,
+		"sample_id": "Class04-Midterm-1-S31"
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class04-Midterm-1-S32"
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S33",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S34",
+		"requested_level": 3
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class04-Midterm-1-S35"
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S36",
+		"requested_level":3
+	},
+	{
+		"sample_id": "Class04-Midterm-1-S37",
+		"requested_level": 3
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class04-Midterm-1-S38"
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class04-Midterm-1-S39"
+	},
+	{
+		"requested_level": 2,
+		"sample_id":"Class04-Midterm-1-S40"
+	},
+	{
+		"requested_level":3,
+		"sample_id":"Class04-Midterm-1-S41"
+	},
+	{
+		"sample_id": "Class04-Midterm-1-S42",
+		"requested_level": 1
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S43",
+		"requested_level": 3
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class04-Midterm-1-S44"
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S45",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S46",
+		"requested_level":3
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S47",
+		"requested_level":3
+	},
+	{
+		"requested_level": 3,
+		"sample_id":"Class04-Midterm-1-S48"
+	},
+	{
+		"sample_id": "Class04-Midterm-1-S49",
+		"requested_level":1
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S50",
+		"requested_level": 3
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class04-Midterm-1-S51"
+	},
+	{
+		"sample_id":"Class04-Midterm-1-S52",
+		"requested_level": 1
+	},
+	{
+		"requested_level":3,
+		"sample_id": "Class04-Midterm-1-S53"
+	}
+]

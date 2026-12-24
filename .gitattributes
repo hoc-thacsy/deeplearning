@@ -3,3 +3,8 @@ results/**/*.json -text whitespace=cr-at-eol
 results/**/*.zip binary
 results/**/*.sha256 -text
 results/**/*.safetensors binary
+
+# Keep the course release byte-for-byte on Windows and out of source diffs.
+data/public-test-cham-diem-phan-hoi-2-files/** binary linguist-vendored
+data/t3-feedback/*.json -text
+data/examples/*.json -text

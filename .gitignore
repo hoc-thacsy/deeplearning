@@ -1,4 +1,4 @@
-# Course data, student submissions and downloaded archives
+# Ignore new course downloads by default. The reviewed sample/public files are already tracked.
 /public-test*/
 /sample_dataset*/
 /public_test*/

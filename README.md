@@ -2,6 +2,8 @@
 
 **25/12 lúc 00:13 · [Proof25 giảm còn 0,3779, hạng 5/15](docs/SAU_PROOF25.md).** Nếu chưa khôi phục và còn lượt, nộp lại [Task 2 Order24 · 0,3820](results/NOP_BAI/01_TOT_NHAT/Task2_Order24_0.3820/predictions.json). Không nộp lại Proof25. Giữ Task 3 ở 0,5320, chưa xác định tệp. Kiểm tra bằng `python3 -S -m src.handoff`.
 
+**Dữ liệu lớp** · Kho riêng đã có [32 bài mẫu và 328 bài public](data/README.md) cho cả ba task. Sau khi clone hoặc pull, có thể dùng ngay. Giữ kho riêng tư theo mục 9 của đề. Không chia sẻ dữ liệu hoặc lịch sử Git ra ngoài nhóm.
+
 ## Lịch sử đến ngày 24/12
 
 **24/12 · [Deep Research và kết quả thử trên cả ba task](docs/NGHIEN_CUU_24_12.md).** Giữ lượt nộp. Hai bộ trọng số LoRA đã được lưu riêng. Task 3 Evidence24 thay 8 phản hồi mức 2 và chưa có điểm public.
@@ -76,7 +78,7 @@ Trên Linux đã cài g++, Bubblewrap, thư viện Python và [dữ liệu lớp
 
 ## Chạy từ thư mục gốc
 
-Trong môi trường Python đã kích hoạt, cài thư viện và kiểm thử trước khi nạp dữ liệu.
+Trong môi trường Python đã kích hoạt, cài thư viện và chạy kiểm thử.
 
 ```bash
 python -m pip install -r src/requirements.txt
@@ -92,7 +94,7 @@ python -m unittest -q
 | Dữ liệu và cache đầy đủ từ máy cũ | `python -m src.reproduce_best --best-public` |
 | Dữ liệu và môi trường Windows, WSL, Ollama để tạo lại cache | `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\scripts\run_project.ps1 -BestPublic` |
 
-Xem [hướng dẫn tái lập](docs/REPRODUCE.md) để chạy từng bước, huấn luyện LoRA và xử lý tập private. Mã nguồn dùng [đường dẫn chung](src/paths.py). Git lưu các kết quả đã chọn và bản nén thí nghiệm. Mã nguồn sinh viên, dữ liệu gốc của lớp và trọng số mô hình nằm ngoài Git.
+Xem [hướng dẫn tái lập](docs/REPRODUCE.md) để chạy từng bước, huấn luyện LoRA và xử lý tập private. Mã nguồn dùng [đường dẫn chung](src/paths.py). Kho riêng lưu dữ liệu mẫu và public, các kết quả đã chọn và bản nén thí nghiệm. Tập private chưa được cấp.
 
 ## Hồ sơ báo cáo ngày 19/12
 
