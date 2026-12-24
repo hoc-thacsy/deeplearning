@@ -1,0 +1,27 @@
+{
+  "base": "Task2_Order24",
+  "base_score": 0.382,
+  "base_sha256": "7bf34b4912fa2c2aedb3aa1e0ea3d6b5f31a66a5f90e28699a016d0099a187b3",
+  "sha256": "8f727c3afc4c2bb8dbd593226ebba5fb2ca94a73f302cdae664599380658e77e",
+  "public_score": null,
+  "status": "offline_only",
+  "rows": 328,
+  "pairs": {
+    "name": 12,
+    "tree": 3,
+    "battle": 5
+  },
+  "changed_by_kind": {
+    "name": 6,
+    "battle": 2
+  },
+  "changed": 8,
+  "logic_before": 115,
+  "logic_after": 107,
+  "added": 0,
+  "limits": {
+    "max_gain": 0.0036036036036036037,
+    "max_loss": 0.013008130081300813
+  },
+  "generator": "src.experiments.precision25"
+}

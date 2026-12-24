@@ -113,3 +113,8 @@ __pycache__/
 !/results/portable/next25/consultation.json
 !/results/portable/next25/individual.json
 !/results/portable/next25/reader.json
+
+# Task 2 after the Proof25 submission. Aggregates and offline trial, no course data.
+!/results/portable/next25/jury.json
+!/results/portable/next25/precision.json
+!/results/portable/next25/stack.json

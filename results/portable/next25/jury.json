@@ -1,0 +1,70 @@
+{
+  "numbers": {
+    "qwen3.5-4b": {
+      "macro": 0.13797,
+      "micro": 0.22807,
+      "fp": 60,
+      "fn": 28,
+      "exact": 0,
+      "weights": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+      "reviews": 360
+    },
+    "qwen3-4b": {
+      "macro": 0.13974,
+      "micro": 0.28814,
+      "fp": 60,
+      "fn": 24,
+      "exact": 3,
+      "weights": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "reviews": 360
+    },
+    "majority": {
+      "macro": 0.18908,
+      "micro": 0.35849,
+      "fp": 46,
+      "fn": 22,
+      "exact": 4
+    },
+    "add_agreed": {
+      "macro": 0.57801,
+      "micro": 0.56693,
+      "fp": 50,
+      "fn": 5,
+      "exact": 4
+    }
+  },
+  "names": {
+    "qwen3.5-4b": {
+      "macro": 0.29288,
+      "micro": 0.43478,
+      "fp": 49,
+      "fn": 16,
+      "exact": 0,
+      "weights": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+      "reviews": 32
+    },
+    "qwen3-4b": {
+      "macro": 0.2304,
+      "micro": 0.34848,
+      "fp": 68,
+      "fn": 18,
+      "exact": 0,
+      "weights": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "reviews": 32
+    },
+    "majority": {
+      "macro": 0.41858,
+      "micro": 0.58065,
+      "fp": 25,
+      "fn": 14,
+      "exact": 6
+    },
+    "add_agreed": {
+      "macro": 0.61781,
+      "micro": 0.67925,
+      "fp": 29,
+      "fn": 5,
+      "exact": 7
+    }
+  }
+}

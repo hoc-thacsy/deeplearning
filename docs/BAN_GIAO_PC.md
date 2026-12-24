@@ -1,6 +1,6 @@
 # Bàn giao cho máy khác · 25/12/2026
 
-**25/12 lúc 00:13 · [Proof25 giảm còn 0,3779, hạng 5/15](THU_NGHIEM_25_12.md).** Nếu chưa khôi phục và còn lượt, nộp lại [Task 2 Order24 · 0,3820](../results/NOP_BAI/01_TOT_NHAT/Task2_Order24_0.3820/predictions.json). Không nộp lại Proof25. Giữ Task 3 ở 0,5320, chưa xác định tệp. Kiểm tra bằng `python3 -S -m src.handoff`.
+**25/12 lúc 00:13 · [Proof25 giảm còn 0,3779, hạng 5/15](SAU_PROOF25.md).** Nếu chưa khôi phục và còn lượt, nộp lại [Task 2 Order24 · 0,3820](../results/NOP_BAI/01_TOT_NHAT/Task2_Order24_0.3820/predictions.json). Không nộp lại Proof25. Giữ Task 3 ở 0,5320, chưa xác định tệp. Kiểm tra bằng `python3 -S -m src.handoff`.
 
 ## Lịch sử đến ngày 24/12
 

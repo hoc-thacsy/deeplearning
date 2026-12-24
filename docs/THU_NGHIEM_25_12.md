@@ -1,6 +1,6 @@
 # Chọn lượt nộp ngày 25/12/2026
 
-**Dừng Proof25.** Ảnh ngày 25/12 lúc 00:13 ghi Macro-F1 0,3779, Micro-F1 0,4985, hạng 5/15. Nếu còn lượt và chưa khôi phục, chọn Task 2 và nộp [Order24 · predictions.json](../results/NOP_BAI/01_TOT_NHAT/Task2_Order24_0.3820/predictions.json), mã băm bắt đầu bằng `7bf34b4912fa`. Không nộp manifest hoặc tệp ZIP. [Đề bài](../debaifull.md) ghi giới hạn hai lượt mỗi ngày mỗi nhóm.
+**Dừng Proof25.** [Kết quả Pair25 và mô hình kết hợp sau lượt nộp](SAU_PROOF25.md). Ảnh ngày 25/12 lúc 00:13 ghi Macro-F1 0,3779, Micro-F1 0,4985, hạng 5/15. Nếu còn lượt và chưa khôi phục, chọn Task 2 và nộp [Order24 · predictions.json](../results/NOP_BAI/01_TOT_NHAT/Task2_Order24_0.3820/predictions.json), mã băm bắt đầu bằng `7bf34b4912fa`. Không nộp manifest hoặc tệp ZIP. [Đề bài](../debaifull.md) ghi giới hạn hai lượt mỗi ngày mỗi nhóm.
 
 [Proof25](../results/NOP_BAI/03_DA_NOP/2026-12-25_Proof25/manifest.json) giảm 0,0041 Macro-F1 và 0,0023 Micro-F1 so với mốc Order24. Cả bảy thay đổi gộp lại bất lợi. Không thể kết luận từng nhãn đúng hay sai từ hai điểm tổng hợp. Không dùng lại Focus24 chỉ vì bản đó có ít thay đổi hơn. Tên Order24 được suy ra từ trao đổi trước đây, ảnh không xác nhận mã băm.
 

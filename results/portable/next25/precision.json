@@ -1,0 +1,205 @@
+{
+  "sample": {
+    "arm": {
+      "before": {
+        "macro": 0.52429,
+        "micro": 0.75,
+        "fp": 7,
+        "fn": 5,
+        "exact": 9
+      },
+      "after": {
+        "macro": 0.53,
+        "micro": 0.76596,
+        "fp": 6,
+        "fn": 5,
+        "exact": 10
+      },
+      "learned": [
+        8
+      ]
+    },
+    "list": {
+      "before": {
+        "macro": 0.65758,
+        "micro": 0.92308,
+        "fp": 3,
+        "fn": 0,
+        "exact": 12
+      },
+      "after": {
+        "macro": 0.66667,
+        "micro": 0.94737,
+        "fp": 2,
+        "fn": 0,
+        "exact": 13
+      },
+      "learned": [
+        8
+      ]
+    },
+    "baseline": {
+      "macro": 0.7134,
+      "micro": 0.82759,
+      "fp": 10,
+      "fn": 5,
+      "exact": 21
+    },
+    "cross_family": {
+      "macro": 0.72045,
+      "micro": 0.84706,
+      "fp": 8,
+      "fn": 5,
+      "exact": 23
+    },
+    "drop_all_generic_with_algo": {
+      "macro": 0.71574,
+      "micro": 0.83333,
+      "fp": 8,
+      "fn": 6,
+      "exact": 22
+    },
+    "drop_all_generic_with_other": {
+      "macro": 0.64417,
+      "micro": 0.7027,
+      "fp": 7,
+      "fn": 15,
+      "exact": 18
+    },
+    "bootstrap": {
+      "seed": 25,
+      "draws": 10000,
+      "percentile95": [
+        0.0,
+        0.019323671497584537
+      ],
+      "no_change": 1231
+    }
+  },
+  "sample_gcc11": {
+    "arm": {
+      "before": {
+        "macro": 0.55429,
+        "micro": 0.77551,
+        "fp": 7,
+        "fn": 4,
+        "exact": 9
+      },
+      "after": {
+        "macro": 0.56,
+        "micro": 0.79167,
+        "fp": 6,
+        "fn": 4,
+        "exact": 10
+      },
+      "learned": [
+        8
+      ]
+    },
+    "list": {
+      "before": {
+        "macro": 0.69091,
+        "micro": 0.94737,
+        "fp": 2,
+        "fn": 0,
+        "exact": 13
+      },
+      "after": {
+        "macro": 0.7,
+        "micro": 0.97297,
+        "fp": 1,
+        "fn": 0,
+        "exact": 14
+      },
+      "learned": [
+        8
+      ]
+    },
+    "baseline": {
+      "macro": 0.77674,
+      "micro": 0.85057,
+      "fp": 9,
+      "fn": 4,
+      "exact": 22
+    },
+    "cross_family": {
+      "macro": 0.78379,
+      "micro": 0.87059,
+      "fp": 7,
+      "fn": 4,
+      "exact": 24
+    },
+    "drop_all_generic_with_algo": {
+      "macro": 0.77908,
+      "micro": 0.85714,
+      "fp": 7,
+      "fn": 5,
+      "exact": 23
+    },
+    "drop_all_generic_with_other": {
+      "macro": 0.72069,
+      "micro": 0.74667,
+      "fp": 6,
+      "fn": 13,
+      "exact": 19
+    },
+    "bootstrap": {
+      "seed": 25,
+      "draws": 10000,
+      "percentile95": [
+        0.0,
+        0.019323671497584537
+      ],
+      "no_change": 1231
+    }
+  },
+  "calibrated": [
+    8
+  ],
+  "different_base_rows": 2,
+  "candidate": {
+    "base": "Task2_Order24",
+    "base_score": 0.382,
+    "base_sha256": "7bf34b4912fa2c2aedb3aa1e0ea3d6b5f31a66a5f90e28699a016d0099a187b3",
+    "sha256": "8f727c3afc4c2bb8dbd593226ebba5fb2ca94a73f302cdae664599380658e77e",
+    "public_score": null,
+    "status": "offline_only",
+    "rows": 328,
+    "pairs": {
+      "name": 12,
+      "tree": 3,
+      "battle": 5
+    },
+    "changed_by_kind": {
+      "name": 6,
+      "battle": 2
+    },
+    "changed": 8,
+    "logic_before": 115,
+    "logic_after": 107,
+    "added": 0,
+    "limits": {
+      "max_gain": 0.0036036036036036037,
+      "max_loss": 0.013008130081300813
+    },
+    "generator": "src.experiments.precision25"
+  },
+  "controls": {
+    "correct": {
+      "False": 3
+    },
+    "algorithm": {
+      "True": 3
+    },
+    "io": {
+      "False": 3
+    },
+    "edge": {
+      "False": 3
+    },
+    "public": {
+      "False": 6,
+      "True": 6
+    }
+  }
+}

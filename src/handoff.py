@@ -109,6 +109,16 @@ def check_december25():
             print("Task 3 · giữ 0,5320 trên cổng · chưa xác định tệp nộp lúc 23:58")
     for filename in ("contrast.json", "consultation.json", "reader.json"):
         require(read(reports / filename), "Missing results " + filename)
+    pair = root / "02_THU_NGHIEM/Task2_Pair25"
+    trial = read(pair / "manifest.json")
+    require(trial == read(reports / "precision.json")["candidate"]
+            and digest(pair / "predictions.json") == trial["sha256"]
+            and trial["base_sha256"] == entry["base_sha256"]
+            and trial["status"] == "offline_only" and trial["public_score"] is None,
+            "Pair25 changed")
+    require(read(reports / "jury.json") and read(reports / "stack.json"), "Missing Task 2 comparison")
+    require((DOCS / "SAU_PROOF25.md").is_file(), "Missing post-submission guide")
+    print("Task 2 · Pair25 chỉ để nghiên cứu · chưa khuyên nộp", DOCS / "SAU_PROOF25.md")
     require((DOCS / "THU_NGHIEM_25_12.md").is_file(), "Missing 25 December guide")
     print("Hướng dẫn chọn lượt nộp ngày 25/12", DOCS / "THU_NGHIEM_25_12.md")
 
