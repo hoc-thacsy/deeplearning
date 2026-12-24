@@ -1,0 +1,5 @@
+Hãy phản biện cách cải thiện Task 1 chấm điểm C++11 theo rubric tổng 0–10, với các thành phần biên dịch 1, I/O 1, logic 4, ca biên 2, độ phức tạp 1, chất lượng code 1. Metric chính QWK, phụ MAE. Cấm dùng feedback, không can thiệp theo mã bài, cần suy luận tự động cho private. Các bài nhiều câu yêu cầu câu tiên quyết P1 đúng trước khi tính các câu sau.
+
+Mốc public 23/12. Claude V4 đạt QWK 0,9283 và MAE 0,7866. V5 đạt 0,9276 và 0,7652. V6 đạt 0,9266 và 0,7927. Hạng ba 0,9320. V4 khớp logic 0,7866 và ca biên 0,8049. V4 dựa trên biên dịch và thực thi. 61 bài nhiều câu biên dịch được, phép thử P1 đơn giản thất bại trên 38 bài cả GCC 11 lẫn 15, 2 trường hợp bất đồng. Bỏ điểm I/O ở bốn trường hợp có rủi ro chấm sai chính sách cho cận QWK 0,92989 với các giả định hiện tại. Hồi quy ExtraTrees tổng điểm 17 bài đơn Armstrong có nhãn đạt 0,6262 khi kiểm tra theo nhóm mã nguồn. 32 mẫu thật thiếu dạng đề, 328 bài public không nhãn.
+
+Đề xuất một quy trình thử khác có thể thực thi bằng Python và C++ trong sandbox, ưu tiên chính sách P1, ca biên và kiểm tra tổng quát. Viết giả mã, cách đo và tiêu chí bác bỏ. Không dự đoán điểm ẩn. Tối đa 450 từ tiếng Việt.

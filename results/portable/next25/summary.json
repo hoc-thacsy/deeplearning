@@ -1,0 +1,126 @@
+{
+  "controls": {
+    "fixtures": {
+      "correct": 9,
+      "algorithm": 9,
+      "edge": 9,
+      "io": 9
+    },
+    "holdout": {
+      "correct": 3,
+      "algorithm": 3,
+      "decoy": 3
+    },
+    "public": {
+      "abstain": 49,
+      "correct": 91,
+      "edge": 1,
+      "algorithm": 3,
+      "unknown": 5
+    },
+    "disagreements_on_decoys": [
+      30,
+      31,
+      31
+    ]
+  },
+  "compilation": {
+    "sample": 7,
+    "public": 81,
+    "multi": 63,
+    "permissive": 6,
+    "header": 2,
+    "multi_header": 0,
+    "matched": 81
+  },
+  "task1": {
+    "policy": {
+      "changed": 4,
+      "sample": {
+        "qwk": 0.8379,
+        "mae": 0.8438,
+        "abs>=3": 4
+      },
+      "conditional_ceiling": 0.9298843188548453
+    },
+    "policy_and_logic": {
+      "changed": 12,
+      "sample": {
+        "qwk": 0.8379,
+        "mae": 0.8438,
+        "abs>=3": 4
+      },
+      "conditional_ceiling": 0.9437678438217009
+    }
+  },
+  "task2": {
+    "base": "Task2_Order24",
+    "base_score": 0.382,
+    "changed": 7,
+    "removed": 0,
+    "additions": {
+      "Lỗi vòng lặp": {
+        "before": 20,
+        "added": 3
+      },
+      "Lỗi thuật toán": {
+        "before": 32,
+        "added": 2
+      },
+      "Lỗi hard-code": {
+        "before": 11,
+        "added": 2
+      }
+    },
+    "max_loss": 0.018340380549682875,
+    "max_gain": 0.060854700854700856,
+    "loop_errors": [
+      30,
+      41,
+      71
+    ],
+    "extra_pairs": [
+      {
+        "n": 386,
+        "wrong": 291,
+        "difference": 0
+      },
+      {
+        "n": 386,
+        "wrong": 291,
+        "difference": 0
+      }
+    ],
+    "base_sha256": "7bf34b4912fa2c2aedb3aa1e0ea3d6b5f31a66a5f90e28699a016d0099a187b3",
+    "sha256": "070245309a3fb2c5f92daa4eeca76720688b29cbab3c2c6f28faa1f5397d8996",
+    "rows": 328,
+    "public_score": 0.3779,
+    "generator": "src.experiments.next25",
+    "micro_f1": 0.4985
+  },
+  "task3": {
+    "base": "Task3_Contrast",
+    "base_score": 0.5305,
+    "changed": 59,
+    "groups": {
+      "concat": 1,
+      "loop1": 2,
+      "initials": 2,
+      "loop2": 1,
+      "equal": 2,
+      "diagnostic": 47,
+      "empty": 1,
+      "sorted": 1,
+      "csv": 2
+    },
+    "changed_labels": 12,
+    "level2_diagnostics": 73,
+    "recognized": 70,
+    "automatic_flags": 0,
+    "base_sha256": "d81f27a3fdb1ebf7d35a3d18846cdebb5b17d418f1ef36de7a1e94d48feaf165",
+    "sha256": "46aa76d4e23539fe4922c72eb08c9913fe1a37433edaaec88889cc1e1959b10e",
+    "rows": 328,
+    "public_score": null,
+    "generator": "src.experiments.next25"
+  }
+}

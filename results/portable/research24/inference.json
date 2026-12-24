@@ -1,0 +1,40 @@
+{
+  "partial24": {
+    "rows": 328,
+    "public_score": null,
+    "changed_rows": 224,
+    "added": 212,
+    "removed": 192,
+    "positives": [
+      76,
+      51,
+      68,
+      72,
+      19,
+      41,
+      6,
+      9,
+      19,
+      33
+    ]
+  },
+  "exclude_listB": {
+    "rows": 328,
+    "public_score": null,
+    "changed_rows": 242,
+    "added": 260,
+    "removed": 174,
+    "positives": [
+      77,
+      79,
+      74,
+      63,
+      21,
+      47,
+      0,
+      16,
+      36,
+      47
+    ]
+  }
+}

@@ -1,5 +1,11 @@
 # Tệp đang được chấm và tệp dự phòng
 
+**25/12 lúc 00:13 · [Proof25 giảm còn 0,3779, hạng 5/15](../../docs/THU_NGHIEM_25_12.md).** Nếu chưa khôi phục và còn lượt, nộp lại [Task 2 Order24 · 0,3820](01_TOT_NHAT/Task2_Order24_0.3820/predictions.json). Không nộp lại Proof25. Giữ Task 3 ở 0,5320, chưa xác định tệp. Kiểm tra bằng `python3 -S -m src.handoff`.
+
+## Lịch sử đến ngày 24/12
+
+**24/12/2026 lúc 22:24 · Task 2 hạng 4/15.** Giữ [Order24 · 0,3820](01_TOT_NHAT/Task2_Order24_0.3820/predictions.json). Chỉ thử [Focus24](02_THU_NGHIEM/Task2_Focus24/predictions.json) nếu còn lượt khôi phục. [Trang hỏi Gemini, phản biện và kiểm chứng](../../docs/GEMINI_24_12.md) · [Huấn luyện LoRA và ba task](../../docs/THU_NGHIEM_24_12.md).
+
 **Cập nhật 16:28 ngày 23/12/2026** · Task 1 đang hiển thị Claude V6 · 0,9266. Bản tốt nhất vẫn là [Claude V4 · 0,9283](01_TOT_NHAT/Task1_Claude_V4_0.9283/predictions.json), thay cho V15 nêu ở dưới. [Các lượt Task 1](../../docs/TASK1_CLAUDE_23_12.md).
 
 **Lượt mới nhất ngày 23/12 lúc 16:36 và 16:37** · [Task 2 Contrast 0,3798](01_TOT_NHAT/Task2_Contrast_0.3798/predictions.json) và [Task 3 Contrast 0,5305](01_TOT_NHAT/Task3_Contrast_0.5305/predictions.json), cùng hạng 4/15. Task 3 đồng điểm với Hybrid 2. [Nhật ký](03_DA_NOP/2026-12-23_Contrast/manifest.json) · [Kế hoạch](../../docs/DOI_CHUNG_LOC_TRUNG.md). Kiểm tra bằng `python -m src.contrast_archive`.

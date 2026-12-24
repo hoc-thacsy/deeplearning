@@ -1,3 +1,19 @@
+# Cập nhật sau lượt Task 2 ngày 25/12/2026 lúc 00:13
+
+**Proof25 đạt 0,3779 Macro-F1 và 0,4985 Micro-F1, hạng 5/15.** So với Order24, giảm lần lượt 0,0041 và 0,0023. Nếu còn lượt và chưa khôi phục, chọn [Order24](NOP_BAI/01_TOT_NHAT/Task2_Order24_0.3820/predictions.json). [Nhật ký](NOP_BAI/03_DA_NOP/2026-12-25_Proof25/manifest.json) lưu riêng kết quả thực tế và đường dẫn khôi phục. Chưa có xác nhận đã khôi phục.
+
+| Task | Điểm mới nhất | Hạng | Điểm hạng 3 | Điểm hạng 1 |
+|---|---:|---:|---:|---:|
+| 1 · Claude V6 | 0,9266 | 4 | 0,9423 | 0,9473 |
+| 2 · Proof25 | 0,3779 | 5 | 0,4155 | 0,4384 |
+| 3 · Chưa xác nhận phiên bản | 0,5320 | 4 | 0,5739 | 0,5998 |
+
+Ảnh tổng **trước Proof25** ghi hạng 4/15 với ba hạng 4 và trung bình 4,00. Sau Proof25 chỉ có ảnh Task 2. Nếu các hạng khác giữ nguyên, trung bình là 4,33. Task 2 cần vượt 0,3813 để lấy lại hạng 4. Task 3 lúc 23:58 ngày 24/12 tăng 0,0015 so với Contrast. Không gắn điểm đó cho Evidence24 hay bất kỳ tệp nào khi chưa có xác nhận.
+
+# Task 2 ngày 24/12/2026 lúc 22:24
+
+[Order24](NOP_BAI/01_TOT_NHAT/Task2_Order24_0.3820/predictions.json) đạt **0,3820 Macro-F1 và 0,5008 Micro-F1**, hạng **4/15**. Tăng 0,0022 và 0,0008 so với Contrast. Ba vị trí đầu theo Macro-F1 là 0,4384, 0,4160 và 0,4155. Cần 0,4156 để vượt điểm hạng ba đang hiển thị. [Ảnh được ghi lại trong nhật ký dưới dạng số liệu](NOP_BAI/03_DA_NOP/2026-12-24_Order24/manifest.json) · [Phản biện và hướng xử lý](../docs/GEMINI_24_12.md). Chưa có ảnh bảng tổng mới.
+
 # Bảng xếp hạng public ngày 23/12/2026
 
 **Cập nhật 16:28 · Task 1** đạt 0,9283 với bản Claude V4 lúc 14:38, hạng 4/15. Lượt lúc 14:26 đạt 0,9218. Lượt 14:44 (Claude V5) đạt 0,9276, kém V4. Lượt 16:28 (Claude V6) đạt 0,9266, kém V4 và đang là bản hiển thị trên bảng. Các lượt này thay cho V15 · 0,9180 ở các đoạn dưới. [Chỉ số và tệp đã nộp](../docs/TASK1_CLAUDE_23_12.md).

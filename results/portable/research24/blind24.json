@@ -1,0 +1,66 @@
+{
+  "sha256": "63b668bfe2166cce391422af47c659168d60e19d1e8e01a877969b83ed381504",
+  "seed": 42,
+  "results": {
+    "qwen3.5-4b": {
+      "rounds": [
+        {
+          "empty": "second",
+          "control0": "first",
+          "control1": "first",
+          "unstable_reader": "second",
+          "control2": "first",
+          "take_equal": "second",
+          "verified_reader": "first",
+          "concat": "first",
+          "initials": "first"
+        },
+        {
+          "empty": "second",
+          "control0": "first",
+          "control1": "first",
+          "unstable_reader": "first",
+          "control2": "first",
+          "take_equal": "second",
+          "verified_reader": "second",
+          "concat": "first",
+          "initials": "first"
+        }
+      ],
+      "controls_both": 3,
+      "stable_new": 2,
+      "stable_old": 2,
+      "stable_ties": 0
+    },
+    "qwen3-4b": {
+      "rounds": [
+        {
+          "empty": "second",
+          "control0": "first",
+          "control1": "first",
+          "unstable_reader": "second",
+          "control2": "first",
+          "take_equal": "second",
+          "verified_reader": "second",
+          "concat": "first",
+          "initials": "second"
+        },
+        {
+          "empty": "tie",
+          "control0": "first",
+          "control1": "first",
+          "unstable_reader": "second",
+          "control2": "first",
+          "take_equal": "first",
+          "verified_reader": "first",
+          "concat": "second",
+          "initials": "second"
+        }
+      ],
+      "controls_both": 3,
+      "stable_new": 2,
+      "stable_old": 0,
+      "stable_ties": 0
+    }
+  }
+}

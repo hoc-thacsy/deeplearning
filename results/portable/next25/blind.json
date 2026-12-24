@@ -1,0 +1,136 @@
+{
+  "sha256": "46aa76d4e23539fe4922c72eb08c9913fe1a37433edaaec88889cc1e1959b10e",
+  "seed": 42,
+  "results": {
+    "qwen3.5-4b": [
+      {
+        "rounds": [
+          {
+            "type": "first",
+            "scope": "first",
+            "control2": "first",
+            "control1": "first",
+            "shadow": "first",
+            "struct_end": "second",
+            "undeclared": "second",
+            "empty_return": "second",
+            "control0": "second"
+          },
+          {
+            "type": "first",
+            "scope": "second",
+            "control2": "first",
+            "control1": "first",
+            "shadow": "second",
+            "struct_end": "second",
+            "undeclared": "second",
+            "empty_return": "first",
+            "control0": "second"
+          }
+        ],
+        "controls_both": 2,
+        "stable": {
+          "type": "first",
+          "struct_end": "second",
+          "undeclared": "second"
+        }
+      },
+      {
+        "rounds": [
+          {
+            "csv": "first",
+            "empty": "first",
+            "control2": "first",
+            "control1": "first",
+            "loop2": "first",
+            "concat": "first",
+            "initials": "second",
+            "equal": "second",
+            "control0": "first"
+          },
+          {
+            "csv": "second",
+            "empty": "second",
+            "control2": "second",
+            "control1": "first",
+            "loop2": "second",
+            "concat": "second",
+            "initials": "second",
+            "equal": "second",
+            "control0": "first"
+          }
+        ],
+        "controls_both": 2,
+        "stable": {
+          "initials": "second",
+          "equal": "second"
+        }
+      }
+    ],
+    "qwen3-4b": [
+      {
+        "rounds": [
+          {
+            "type": "first",
+            "scope": "tie",
+            "control2": "second",
+            "control1": "first",
+            "shadow": "first",
+            "struct_end": "second",
+            "undeclared": "second",
+            "empty_return": "first",
+            "control0": "second"
+          },
+          {
+            "type": "second",
+            "scope": "second",
+            "control2": "first",
+            "control1": "first",
+            "shadow": "first",
+            "struct_end": "second",
+            "undeclared": "first",
+            "empty_return": "first",
+            "control0": "first"
+          }
+        ],
+        "controls_both": 1,
+        "stable": {
+          "shadow": "first",
+          "struct_end": "second",
+          "empty_return": "first"
+        }
+      },
+      {
+        "rounds": [
+          {
+            "csv": "first",
+            "empty": "first",
+            "control2": "first",
+            "control1": "first",
+            "loop2": "second",
+            "concat": "second",
+            "initials": "second",
+            "equal": "second",
+            "control0": "second"
+          },
+          {
+            "csv": "second",
+            "empty": "second",
+            "control2": "first",
+            "control1": "first",
+            "loop2": "second",
+            "concat": "second",
+            "initials": "first",
+            "equal": "first",
+            "control0": "first"
+          }
+        ],
+        "controls_both": 2,
+        "stable": {
+          "loop2": "second",
+          "concat": "second"
+        }
+      }
+    ]
+  }
+}

@@ -2,3 +2,4 @@
 results/**/*.json -text whitespace=cr-at-eol
 results/**/*.zip binary
 results/**/*.sha256 -text
+results/**/*.safetensors binary

@@ -1,0 +1,138 @@
+{
+  "base": "Task2_Order24",
+  "base_score": 0.382,
+  "base_sha256": "7bf34b4912fa2c2aedb3aa1e0ea3d6b5f31a66a5f90e28699a016d0099a187b3",
+  "public_score": null,
+  "rows": 328,
+  "sha256": "b5c5d370b5b8941a09061dbc96ab08bddaf93fc5002bc67787c17956d2ab4287",
+  "changed": 7,
+  "additions": {
+    "Lỗi vòng lặp": {
+      "before": 20,
+      "added": 3
+    },
+    "Lỗi hard-code": {
+      "before": 11,
+      "added": 4
+    }
+  },
+  "reasons": {
+    "guard": 1,
+    "upper": 2,
+    "csv_literal": 3,
+    "csv_binding": 1
+  },
+  "conditional_max_loss": 0.022361359570661897,
+  "probed": 194,
+  "local_reference": "V13",
+  "evaluation": {
+    "sample": {
+      "gcc11": {
+        "base": {
+          "macro": 0.77674,
+          "micro": 0.85057,
+          "added": 0,
+          "false_additions": 0
+        },
+        "loop": {
+          "macro": 0.78734,
+          "micro": 0.86364,
+          "added": 1,
+          "false_additions": 0
+        },
+        "file": {
+          "macro": 0.77674,
+          "micro": 0.85057,
+          "added": 0,
+          "false_additions": 0
+        },
+        "both": {
+          "macro": 0.78734,
+          "micro": 0.86364,
+          "added": 1,
+          "false_additions": 0
+        }
+      },
+      "gcc15": {
+        "base": {
+          "macro": 0.7134,
+          "micro": 0.82759,
+          "added": 0,
+          "false_additions": 0
+        },
+        "loop": {
+          "macro": 0.72401,
+          "micro": 0.84091,
+          "added": 1,
+          "false_additions": 0
+        },
+        "file": {
+          "macro": 0.7134,
+          "micro": 0.82759,
+          "added": 0,
+          "false_additions": 0
+        },
+        "both": {
+          "macro": 0.72401,
+          "micro": 0.84091,
+          "added": 1,
+          "false_additions": 0
+        }
+      }
+    },
+    "synthetic": {
+      "gcc11": {
+        "base": {
+          "macro": 0.65769,
+          "micro": 0.74948,
+          "added": 0,
+          "false_additions": 0
+        },
+        "loop": {
+          "macro": 0.6747,
+          "micro": 0.76066,
+          "added": 13,
+          "false_additions": 0
+        },
+        "file": {
+          "macro": 0.6614,
+          "micro": 0.7538,
+          "added": 5,
+          "false_additions": 0
+        },
+        "both": {
+          "macro": 0.6784,
+          "micro": 0.76491,
+          "added": 18,
+          "false_additions": 0
+        }
+      },
+      "gcc15": {
+        "base": {
+          "macro": 0.6417,
+          "micro": 0.73582,
+          "added": 0,
+          "false_additions": 0
+        },
+        "loop": {
+          "macro": 0.65871,
+          "micro": 0.74709,
+          "added": 13,
+          "false_additions": 0
+        },
+        "file": {
+          "macro": 0.6454,
+          "micro": 0.74018,
+          "added": 5,
+          "false_additions": 0
+        },
+        "both": {
+          "macro": 0.66241,
+          "micro": 0.75137,
+          "added": 18,
+          "false_additions": 0
+        }
+      }
+    }
+  }
+}

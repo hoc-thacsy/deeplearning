@@ -1,0 +1,102 @@
+{
+  "base": "Task2_Contrast",
+  "base_sha256": "f9384a26fad36eae3384c4c4737bc9185218f7e4b907dfc431d5abe945839dd7",
+  "base_score": 0.3798,
+  "sha256": "7bf34b4912fa2c2aedb3aa1e0ea3d6b5f31a66a5f90e28699a016d0099a187b3",
+  "public_score": 0.382,
+  "micro_f1": 0.5008,
+  "submitted_at": "2026-12-24T22:24:00+07:00",
+  "version_source": "inferred_from_conversation_and_active_file",
+  "rows": 328,
+  "changed": 3,
+  "label": "Lỗi thuật toán",
+  "before": 29,
+  "after": 32,
+  "changes": [
+    {
+      "strategy": "skip",
+      "classifier": 0.5495,
+      "challenge": {
+        "cases": 120,
+        "runtime": 0,
+        "wrong": 64,
+        "match": 120,
+        "non_prefix": 64
+      }
+    },
+    {
+      "strategy": "skip",
+      "classifier": 0.5495,
+      "challenge": {
+        "cases": 120,
+        "runtime": 0,
+        "wrong": 64,
+        "match": 120,
+        "non_prefix": 64
+      }
+    },
+    {
+      "strategy": "sorted",
+      "classifier": 0.65018,
+      "challenge": {
+        "cases": 120,
+        "runtime": 0,
+        "wrong": 75,
+        "match": 120,
+        "non_prefix": 0
+      }
+    }
+  ],
+  "conditional_max_loss": 0.004918032786885246,
+  "controls": 14,
+  "folds": {
+    "arm": {
+      "confusion": {
+        "tn": 7,
+        "tp": 4,
+        "fp": 1
+      },
+      "coef": [
+        0.7493767272878646,
+        1.282529372473909,
+        0.6403895497124604,
+        0.3467769942526669,
+        0.8947675489660128
+      ],
+      "bias": -2.4638798717655606
+    },
+    "name": {
+      "confusion": {
+        "tn": 6,
+        "fp": 2,
+        "tp": 4
+      },
+      "coef": [
+        0.6824364222267393,
+        1.2024430585888555,
+        0.6459685945944533,
+        0.3116086072616266,
+        1.624662204183061
+      ],
+      "bias": -2.4937710018548196
+    },
+    "uniq": {
+      "confusion": {
+        "tn": 8,
+        "tp": 4
+      },
+      "coef": [
+        0.6084586207887819,
+        1.434789907123952,
+        0.42198178479587206,
+        0.21238113698034639,
+        1.4162731481453237
+      ],
+      "bias": -2.408044751601984
+    }
+  },
+  "seed": 42,
+  "model": "balanced LogisticRegression C=1",
+  "public_labels_used": false,
+  "training": "24 planted controls per held-out problem family"
+}

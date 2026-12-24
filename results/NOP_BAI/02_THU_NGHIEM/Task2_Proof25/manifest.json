@@ -1,0 +1,45 @@
+{
+  "base": "Task2_Order24",
+  "base_score": 0.382,
+  "changed": 7,
+  "removed": 0,
+  "additions": {
+    "Lỗi vòng lặp": {
+      "before": 20,
+      "added": 3
+    },
+    "Lỗi thuật toán": {
+      "before": 32,
+      "added": 2
+    },
+    "Lỗi hard-code": {
+      "before": 11,
+      "added": 2
+    }
+  },
+  "max_loss": 0.018340380549682875,
+  "max_gain": 0.060854700854700856,
+  "loop_errors": [
+    30,
+    41,
+    71
+  ],
+  "extra_pairs": [
+    {
+      "n": 386,
+      "wrong": 291,
+      "difference": 0
+    },
+    {
+      "n": 386,
+      "wrong": 291,
+      "difference": 0
+    }
+  ],
+  "base_sha256": "7bf34b4912fa2c2aedb3aa1e0ea3d6b5f31a66a5f90e28699a016d0099a187b3",
+  "sha256": "070245309a3fb2c5f92daa4eeca76720688b29cbab3c2c6f28faa1f5397d8996",
+  "rows": 328,
+  "public_score": 0.3779,
+  "generator": "src.experiments.next25",
+  "micro_f1": 0.4985
+}

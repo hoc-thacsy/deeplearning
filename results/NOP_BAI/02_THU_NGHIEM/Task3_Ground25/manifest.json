@@ -1,0 +1,25 @@
+{
+  "base": "Task3_Contrast",
+  "base_score": 0.5305,
+  "changed": 59,
+  "groups": {
+    "concat": 1,
+    "loop1": 2,
+    "initials": 2,
+    "loop2": 1,
+    "equal": 2,
+    "diagnostic": 47,
+    "empty": 1,
+    "sorted": 1,
+    "csv": 2
+  },
+  "changed_labels": 12,
+  "level2_diagnostics": 73,
+  "recognized": 70,
+  "automatic_flags": 0,
+  "base_sha256": "d81f27a3fdb1ebf7d35a3d18846cdebb5b17d418f1ef36de7a1e94d48feaf165",
+  "sha256": "46aa76d4e23539fe4922c72eb08c9913fe1a37433edaaec88889cc1e1959b10e",
+  "rows": 328,
+  "public_score": null,
+  "generator": "src.experiments.next25"
+}

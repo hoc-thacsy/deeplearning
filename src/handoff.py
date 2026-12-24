@@ -25,6 +25,94 @@ def check_documents():
     require((DOCS / "DONG_GOP.docx").is_file(), "Missing separate contribution form")
 
 
+def check_december24():
+    root = RESULTS_DIR / "NOP_BAI"
+    model = RESULTS_DIR / "portable/diagnosis24"
+    require(digest(model / "adapter.safetensors") == read(model / "report.json")["checkpoint_sha256"],
+            "Qwen LoRA checkpoint changed")
+    print("Kết quả ngày 23 và 24/12", DOCS / "THU_NGHIEM_24_12.md")
+    entry = read(root / "03_DA_NOP/2026-12-24_Order24/manifest.json")["Task2_Order24"]
+    saved = RESULTS_DIR / entry["file"]
+    require(digest(saved) == entry["sha256"], "Order24 archive changed")
+    print("Task 2 · Order24 · 0,3820 · hạng 4/15 · giữ làm mốc", saved)
+    for name, changed in (("Task2_Focus24", 5), ("Task2_LoopFile24", 7)):
+        folder = root / "02_THU_NGHIEM" / name
+        trial = read(folder / "manifest.json")
+        require(trial["base_sha256"] == entry["sha256"] and trial["changed"] == changed
+                and digest(folder / "predictions.json") == trial["sha256"], "Task 2 trial mismatch")
+        if name == "Task2_Focus24":
+            print("Task 2 · Focus24 lưu để so sánh · chưa ưu tiên", folder / "predictions.json")
+    study = RESULTS_DIR / "portable/research24"
+    for info, adapter in (("partial24", "partial24"), ("size24", "exclude_listB")):
+        require(digest(study / (adapter + ".safetensors")) == read(study / (info + ".json"))["sha256"],
+                "Changed LoRA adapter " + adapter)
+    checks = read(study / "checks.json")
+    require(checks["task2"]["order_sha256"] == entry["sha256"], "Order24 baseline changed")
+    require(checks["task3"] == read(root / "02_THU_NGHIEM/Task3_Evidence24/manifest.json"),
+            "Stale Task 3 evidence summary")
+    print("Deep Research và thí nghiệm LoRA ngày 24/12", DOCS / "NGHIEN_CUU_24_12.md")
+    print("Phản biện Gemini và kiểm chứng", DOCS / "GEMINI_24_12.md")
+    ledger = read(root / "03_DA_NOP/2026-12-23_Task1_Claude/manifest.json")
+    current = ledger["Task1_Claude_V6"]
+    require(digest(RESULTS_DIR / current["file"]) == current["sha256"], "V6 archive changed")
+    print("Task 1 gần nhất · V6 · 0,9266", RESULTS_DIR / current["file"])
+    for name, scored, note in (
+        ("Task1_Gate24", "Task1_Claude_V4_0.9283", "Chỉ đối chiếu P1"),
+        ("Task2_Order24", "Task2_Contrast_0.3798", "Đã có điểm ngày 24/12"),
+        ("Task3_Evidence24", "Task3_Contrast_0.5305", "Thử nghiệm 8 phản hồi mức 2, chưa xác nhận phiên bản nộp"),
+        ("Task3_Brief24", "Task3_Contrast_0.5305", "Chưa ưu tiên nộp"),
+    ):
+        base = root / "01_TOT_NHAT" / scored / "predictions.json"
+        trial = root / "02_THU_NGHIEM" / name
+        info = read(trial / "manifest.json")
+        require(digest(base) == info["base_sha256"], f"{name} baseline changed")
+        require(digest(trial / "predictions.json") == info["sha256"], f"{name} trial changed")
+        if name == "Task2_Order24":
+            require(info["sha256"] == entry["sha256"] and info["public_score"] == entry["public_score"],
+                    "Mismatch between Order24 trial and archive")
+        print(f"{scored} · Mốc đã chấm", base)
+        print(f"{name} · {note}", trial / "predictions.json")
+
+
+def check_december25():
+    root = RESULTS_DIR / "NOP_BAI"
+    reports = RESULTS_DIR / "portable/next25"
+    summary = read(reports / "summary.json")
+    ledger = read(root / "03_DA_NOP/2026-12-25_Proof25/manifest.json")
+    entry = ledger["Task2_Proof25"]
+    for number, candidate, reference in (
+        (2, "Task2_Proof25", "Task2_Order24_0.3820"),
+        (3, "Task3_Ground25", "Task3_Contrast_0.5305"),
+    ):
+        folder = root / "02_THU_NGHIEM" / candidate
+        baseline = root / "01_TOT_NHAT" / reference / "predictions.json"
+        path = folder / "predictions.json"
+        info = read(folder / "manifest.json")
+        require(info == summary[f"task{number}"] and info["sha256"] == digest(path)
+                and info["base_sha256"] == digest(baseline), f"File changed for {candidate}")
+        old = read(baseline)
+        trial = read(path)
+        require(len(trial) == len(old) == 328 and
+                all(a["sample_id"] == b["sample_id"] for a,b in zip(old,trial)) and
+                sum(a != b for a,b in zip(old,trial)) == info["changed"], "Unexpected trial rows")
+        if number == 2:
+            require(RESULTS_DIR / entry["file"] == path and RESULTS_DIR / entry["rollback"] == baseline
+                    and all(entry[k] == info[k] for k in ("public_score", "micro_f1", "sha256", "base_sha256"))
+                    and entry["public_score"] < entry["base_score"], "Task 2 submission mismatch")
+            print("Task 2 · Proof25 · 0,3779 · hạng 5/15 · KHÔNG NỘP LẠI")
+            print("Task 2 · đề xuất khôi phục Order24 · 0,3820", baseline)
+        else:
+            for review in ("blind.json", "individual.json"):
+                require(read(reports / review)["sha256"] == digest(path), "Stale comparison")
+            latest = ledger["Task3_unconfirmed_version"]
+            require(latest["public_score"] == 0.532 and latest["file"] is None, "Unknown Task 3 release")
+            print("Task 3 · giữ 0,5320 trên cổng · chưa xác định tệp nộp lúc 23:58")
+    for filename in ("contrast.json", "consultation.json", "reader.json"):
+        require(read(reports / filename), "Missing results " + filename)
+    require((DOCS / "THU_NGHIEM_25_12.md").is_file(), "Missing 25 December guide")
+    print("Hướng dẫn chọn lượt nộp ngày 25/12", DOCS / "THU_NGHIEM_25_12.md")
+
+
 def main():
     check_bundle()
     count, archived, _ = check_or_restore(RESULTS_DIR)
@@ -35,7 +123,8 @@ def main():
     task2_v15.check()
     task3_v18.check()
     manifest = read(RESULTS_DIR / BEST / "manifest.json")
-    print(f"OK | {count} tệp kết quả | {archived} mục lưu trữ | 20/12/2026 lúc 10:44")
+    check_december24()
+    print(f"Lịch sử 20/12 · {count} tệp kết quả · {archived} mục lưu trữ")
     print("Bảng public lúc 10:44 trước V19 | hạng 1/9 | hạng trung bình 1,33")
     for path, (name, score, rank, expected) in zip(latest_files(), LATEST, strict=True):
         print(f"{name} | {score} | hạng {rank} | SHA-256 {expected[:12]}")
@@ -64,7 +153,7 @@ def main():
     from src.experiments.hybrid_regression import check as check_regressions
     check_regressions()
     from src.contrast_archive import check as check_contrast
-    print("Hai lượt Contrast mới nhất ngày 23/12", DOCS / "DOI_CHUNG_LOC_TRUNG.md")
+    print("Hai lượt Contrast ngày 23/12", DOCS / "DOI_CHUNG_LOC_TRUNG.md")
     check_contrast()
     for name, baseline in zip(("Task1_V18", "Task2_V16", "Task3_V20"), current_files(), strict=True):
         directory = RESULTS_DIR / "NOP_BAI/02_THU_NGHIEM" / name
@@ -83,6 +172,7 @@ def main():
     ):
         print(name, "tìm thấy" if path.is_file() else "thiếu", path)
     print("Hướng dẫn và các thử nghiệm tiếp theo", DOCS / "BAN_GIAO_PC.md")
+    check_december25()
 
 
 if __name__ == "__main__":

@@ -1,5 +1,13 @@
 # Kế hoạch cải thiện thứ hạng
 
+**25/12 lúc 00:13 · [Proof25 giảm còn 0,3779, hạng 5/15](THU_NGHIEM_25_12.md).** Nếu chưa khôi phục và còn lượt, nộp lại [Task 2 Order24 · 0,3820](../results/NOP_BAI/01_TOT_NHAT/Task2_Order24_0.3820/predictions.json). Không nộp lại Proof25. Giữ Task 3 ở 0,5320, chưa xác định tệp. Kiểm tra bằng `python3 -S -m src.handoff`.
+
+## Lịch sử đến ngày 24/12
+
+**24/12 · [Đối thoại Codex và Gemini Pro, kiểm tra ba task](PHAN_BIEN_3_TASK_24_12.md).** Giữ lượt nộp. Cần kiểm tra lại P1, bổ sung dữ liệu nhãn hiếm và đối chiếu các phản hồi mức 2.
+
+**24/12/2026 lúc 22:24** · [Task 2 Order24 đạt 0,3820 và bản thử Focus24](GEMINI_24_12.md). Hạng ba đạt 0,4155. Các mốc bên dưới là lịch sử.
+
 **23/12/2026 lúc 16:37** · Giữ Task 2 Contrast 0,3798 và Task 3 Contrast 0,5305, cùng hạng 4/15. [Ưu tiên Task 2 và kiểm tra nhóm lỗi thứ tự](DOI_CHUNG_LOC_TRUNG.md) · [Task 1](TASK1_CLAUDE_23_12.md). Các mốc bên dưới thuộc lịch sử.
 
 ## Kế hoạch ngày 21/12/2026 · Ưu tiên Task 1

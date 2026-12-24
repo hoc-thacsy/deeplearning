@@ -1,0 +1,163 @@
+{
+  "results": {
+    "lr_original": {
+      "macro": 0.38582,
+      "micro": 0.48,
+      "fp": 35,
+      "fn": 17
+    },
+    "lr_fixed": {
+      "macro": 0.38582,
+      "micro": 0.48,
+      "fp": 35,
+      "fn": 17
+    },
+    "lr_exclude_listB": {
+      "macro": 0.38582,
+      "micro": 0.48,
+      "fp": 35,
+      "fn": 17
+    },
+    "masked": {
+      "runs": [
+        {
+          "macro": 0.28077,
+          "micro": 0.37383,
+          "fp": 46,
+          "fn": 21
+        },
+        {
+          "macro": 0.2845,
+          "micro": 0.4,
+          "fp": 39,
+          "fn": 21
+        },
+        {
+          "macro": 0.34797,
+          "micro": 0.40777,
+          "fp": 41,
+          "fn": 20
+        },
+        {
+          "macro": 0.2977,
+          "micro": 0.41176,
+          "fp": 40,
+          "fn": 20
+        },
+        {
+          "macro": 0.36094,
+          "micro": 0.42718,
+          "fp": 40,
+          "fn": 19
+        }
+      ],
+      "mean": {
+        "macro": 0.314376,
+        "micro": 0.404108
+      }
+    },
+    "masked_skip_ties": {
+      "runs": [
+        {
+          "macro": 0.28827,
+          "micro": 0.39623,
+          "fp": 44,
+          "fn": 20
+        },
+        {
+          "macro": 0.28757,
+          "micro": 0.38776,
+          "fp": 38,
+          "fn": 22
+        },
+        {
+          "macro": 0.28597,
+          "micro": 0.38,
+          "fp": 40,
+          "fn": 22
+        },
+        {
+          "macro": 0.30003,
+          "micro": 0.39286,
+          "fp": 49,
+          "fn": 19
+        },
+        {
+          "macro": 0.29458,
+          "micro": 0.40385,
+          "fp": 42,
+          "fn": 20
+        }
+      ],
+      "mean": {
+        "macro": 0.291284,
+        "micro": 0.39214
+      }
+    },
+    "exclude_listB": {
+      "runs": [
+        {
+          "macro": 0.34546,
+          "micro": 0.39604,
+          "fp": 40,
+          "fn": 21
+        },
+        {
+          "macro": 0.30255,
+          "micro": 0.38,
+          "fp": 40,
+          "fn": 22
+        },
+        {
+          "macro": 0.30904,
+          "micro": 0.35714,
+          "fp": 51,
+          "fn": 21
+        },
+        {
+          "macro": 0.33866,
+          "micro": 0.39623,
+          "fp": 44,
+          "fn": 20
+        },
+        {
+          "macro": 0.3478,
+          "micro": 0.4,
+          "fp": 39,
+          "fn": 21
+        }
+      ],
+      "mean": {
+        "macro": 0.328702,
+        "micro": 0.385882
+      }
+    },
+    "probability_mean": {
+      "macro": 0.36128,
+      "micro": 0.47423,
+      "fp": 33,
+      "fn": 18
+    },
+    "rules_v5": {
+      "macro": 0.7034,
+      "micro": 0.81818,
+      "fp": 11,
+      "fn": 5
+    },
+    "rules_unanimous": {
+      "macro": 0.51943,
+      "micro": 0.63636,
+      "fp": 19,
+      "fn": 13,
+      "edits": 22
+    }
+  },
+  "seed": [
+    7,
+    17,
+    27,
+    37,
+    47
+  ],
+  "public_score": null
+}

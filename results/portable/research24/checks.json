@@ -1,0 +1,181 @@
+{
+  "task1": {
+    "control": {
+      "listA": "complete",
+      "listB": "names",
+      "treeA": "complete",
+      "treeB": "complete",
+      "battleA": "complete",
+      "battleB": "complete"
+    },
+    "fixed_listB": "complete",
+    "groups": {
+      "blocked": 32,
+      "unstable": 1,
+      "unknown": 6,
+      "names": 10,
+      "complete": 12
+    },
+    "changes": {
+      "unstable": 1,
+      "names": 7,
+      "blocked": 4
+    },
+    "sample": {
+      "qwk": 0.7424,
+      "mae": 1.2188,
+      "abs>=3": 6
+    },
+    "qwk_ceiling": 0.9632466076243485
+  },
+  "task2": {
+    "study": {
+      "basic": {
+        "macro": 0.856593,
+        "correct": 45,
+        "by_class": {
+          "algorithm": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 6
+          },
+          "boundary": {
+            "tp": 15,
+            "fp": 6,
+            "fn": 3
+          },
+          "clean": {
+            "tp": 9,
+            "fp": 3,
+            "fn": 0
+          },
+          "other": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "name_algorithm": {
+          "boundary": 6
+        }
+      },
+      "boundary": {
+        "macro": 0.787546,
+        "correct": 42,
+        "by_class": {
+          "algorithm": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 9
+          },
+          "boundary": {
+            "tp": 15,
+            "fp": 6,
+            "fn": 3
+          },
+          "clean": {
+            "tp": 9,
+            "fp": 3,
+            "fn": 0
+          },
+          "other": {
+            "tp": 9,
+            "fp": 3,
+            "fn": 0
+          }
+        },
+        "name_algorithm": {
+          "boundary": 6
+        }
+      },
+      "shuffle": {
+        "macro": 0.532895,
+        "correct": 33,
+        "by_class": {
+          "algorithm": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 12
+          },
+          "boundary": {
+            "tp": 18,
+            "fp": 21,
+            "fn": 0
+          },
+          "clean": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 9
+          },
+          "other": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "name_algorithm": {
+          "boundary": 6
+        }
+      }
+    },
+    "changed_by_ties": 0,
+    "candidate_gate": false,
+    "additions": {
+      "Lỗi vòng lặp": 3,
+      "Lỗi hard-code": 2
+    },
+    "before": {
+      "Lỗi vòng lặp": 20,
+      "Lỗi hard-code": 11
+    },
+    "paired_coverage": {
+      "control": 54,
+      "real": 4,
+      "public": 149
+    },
+    "conditional_max_gain": 0.04974358974358975,
+    "conditional_max_loss": 0.015310077519379845,
+    "prefix_test": {
+      "programs": 2,
+      "distinct": 2,
+      "wrong": [
+        186,
+        186
+      ],
+      "cases": [
+        588,
+        588
+      ]
+    },
+    "focus_sha256": "997bfb27594aa9657a9e93ec59667e4f4c99cdd2b6915d891dc7a6a08c0dd89f",
+    "order_sha256": "7bf34b4912fa2c2aedb3aa1e0ea3d6b5f31a66a5f90e28699a016d0099a187b3"
+  },
+  "task3": {
+    "base": "Task3_Contrast",
+    "base_sha256": "d81f27a3fdb1ebf7d35a3d18846cdebb5b17d418f1ef36de7a1e94d48feaf165",
+    "base_score": 0.5305,
+    "sha256": "63b668bfe2166cce391422af47c659168d60e19d1e8e01a877969b83ed381504",
+    "public_score": null,
+    "rows": 328,
+    "changed": 8,
+    "by_reason": {
+      "concat": 1,
+      "initials": 2,
+      "take_equal": 2,
+      "empty": 1,
+      "unstable_reader": 1,
+      "verified_reader": 1
+    },
+    "level": 2,
+    "changed_labels": 0,
+    "automatic_flags": 0,
+    "level2_disagreements": {
+      "name": 7,
+      "uniq": 2,
+      "list": 7,
+      "tree": 4,
+      "battle": 8
+    },
+    "changed_among_disagreements": 4
+  }
+}

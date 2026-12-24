@@ -1,0 +1,101 @@
+{
+  "sample": {
+    "n": 7,
+    "observations": {
+      "original": {
+        "runtime": 4,
+        "zero": 2,
+        "other_names": 1
+      },
+      "alias": {
+        "runtime": 4,
+        "zero": 2,
+        "other_names": 1
+      },
+      "no_header": {
+        "runtime": 4,
+        "zero": 2,
+        "other_names": 1
+      },
+      "alias_lf": {
+        "runtime": 4,
+        "zero": 2,
+        "other_names": 1
+      },
+      "alias_trim": {
+        "runtime": 4,
+        "zero": 2,
+        "other_names": 1
+      }
+    },
+    "recovered": 0
+  },
+  "public": {
+    "n": 32,
+    "observations": {
+      "original": {
+        "runtime": 18,
+        "zero": 6,
+        "other_count": 2,
+        "other_names": 6
+      },
+      "alias": {
+        "runtime": 18,
+        "zero": 6,
+        "other_count": 2,
+        "other_names": 6
+      },
+      "no_header": {
+        "runtime": 17,
+        "zero": 8,
+        "other_count": 2,
+        "other_names": 2,
+        "short_one": 3
+      },
+      "alias_lf": {
+        "runtime": 18,
+        "zero": 6,
+        "other_count": 2,
+        "other_names": 6
+      },
+      "alias_trim": {
+        "runtime": 18,
+        "zero": 6,
+        "other_count": 2,
+        "other_names": 6
+      }
+    },
+    "recovered": 0
+  },
+  "sample_score_above_one": {
+    "n": 4,
+    "observations": {
+      "original": {
+        "runtime": 1,
+        "zero": 2,
+        "other_names": 1
+      },
+      "alias": {
+        "runtime": 1,
+        "zero": 2,
+        "other_names": 1
+      },
+      "no_header": {
+        "runtime": 1,
+        "zero": 2,
+        "other_names": 1
+      },
+      "alias_lf": {
+        "runtime": 1,
+        "zero": 2,
+        "other_names": 1
+      },
+      "alias_trim": {
+        "runtime": 1,
+        "zero": 2,
+        "other_names": 1
+      }
+    },
+    "recovered": 0
+  }
+}

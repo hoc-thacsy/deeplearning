@@ -1,0 +1,69 @@
+{
+  "calibration": {
+    "fixed": {
+      "macro": 0.38733,
+      "micro": 0.42478
+    },
+    "synthetic_group_cv": {
+      "macro": 0.38395,
+      "micro": 0.43548
+    },
+    "thresholds": [
+      0.5,
+      0.8,
+      0.25,
+      0.15,
+      0.5,
+      0.2,
+      0.5,
+      0.5,
+      0.5,
+      0.7
+    ],
+    "leave_id_out": {
+      "macro": 0.46509,
+      "micro": 0.53704
+    },
+    "leave_kind_out": {
+      "macro": 0.41993,
+      "micro": 0.5042
+    },
+    "shuffled_macro_mean": 0.15736,
+    "shuffled_macro_p95": 0.22509,
+    "label_counts": [
+      17,
+      73,
+      276,
+      84,
+      48,
+      78,
+      0,
+      6,
+      70,
+      89
+    ],
+    "seed_groups": 15,
+    "samples": 32
+  },
+  "name_checks": [
+    {
+      "change": "guard",
+      "n": 468,
+      "before_errors": 36,
+      "passing_edits": 1
+    },
+    {
+      "change": "upper",
+      "n": 468,
+      "before_errors": 132,
+      "passing_edits": 1
+    },
+    {
+      "change": "upper",
+      "n": 468,
+      "before_errors": 96,
+      "passing_edits": 1
+    }
+  ],
+  "candidate_sha256": "b5c5d370b5b8941a09061dbc96ab08bddaf93fc5002bc67787c17956d2ab4287"
+}

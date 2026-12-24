@@ -1,0 +1,188 @@
+{
+  "sha256": "46aa76d4e23539fe4922c72eb08c9913fe1a37433edaaec88889cc1e1959b10e",
+  "seed": 42,
+  "shuffle_seed": 25,
+  "results": {
+    "qwen3.5-4b": {
+      "controls_both": 5,
+      "identical_both": false,
+      "stable": {
+        "struct_end": "new",
+        "empty_return": "old",
+        "csv": "new",
+        "empty": "new",
+        "loop2": "new",
+        "concat": "new"
+      },
+      "votes": {
+        "type": [
+          "old",
+          "new"
+        ],
+        "scope": [
+          "old",
+          "new"
+        ],
+        "control2": [
+          "old",
+          "old"
+        ],
+        "control1": [
+          "old",
+          "new"
+        ],
+        "shadow": [
+          "new",
+          "old"
+        ],
+        "struct_end": [
+          "new",
+          "new"
+        ],
+        "undeclared": [
+          "new",
+          "old"
+        ],
+        "empty_return": [
+          "old",
+          "old"
+        ],
+        "control0": [
+          "old",
+          "old"
+        ],
+        "csv": [
+          "new",
+          "new"
+        ],
+        "empty": [
+          "new",
+          "new"
+        ],
+        "loop2": [
+          "new",
+          "new"
+        ],
+        "concat": [
+          "new",
+          "new"
+        ],
+        "initials": [
+          "old",
+          "new"
+        ],
+        "equal": [
+          "old",
+          "new"
+        ],
+        "control3": [
+          "old",
+          "old"
+        ],
+        "control4": [
+          "old",
+          "old"
+        ],
+        "control5": [
+          "old",
+          "old"
+        ],
+        "same": [
+          "old",
+          "new"
+        ]
+      }
+    },
+    "qwen3-4b": {
+      "controls_both": 6,
+      "identical_both": true,
+      "stable": {
+        "scope": "new",
+        "empty_return": "old",
+        "csv": "new",
+        "empty": "new",
+        "loop2": "new",
+        "initials": "new",
+        "equal": "new"
+      },
+      "votes": {
+        "type": [
+          "new",
+          "old"
+        ],
+        "scope": [
+          "new",
+          "new"
+        ],
+        "control2": [
+          "old",
+          "old"
+        ],
+        "control1": [
+          "old",
+          "old"
+        ],
+        "shadow": [
+          "old",
+          "new"
+        ],
+        "struct_end": [
+          "old",
+          "new"
+        ],
+        "undeclared": [
+          "new",
+          "old"
+        ],
+        "empty_return": [
+          "old",
+          "old"
+        ],
+        "control0": [
+          "old",
+          "old"
+        ],
+        "csv": [
+          "new",
+          "new"
+        ],
+        "empty": [
+          "new",
+          "new"
+        ],
+        "loop2": [
+          "new",
+          "new"
+        ],
+        "concat": [
+          "new",
+          "old"
+        ],
+        "initials": [
+          "new",
+          "new"
+        ],
+        "equal": [
+          "new",
+          "new"
+        ],
+        "control3": [
+          "old",
+          "old"
+        ],
+        "control4": [
+          "old",
+          "old"
+        ],
+        "control5": [
+          "old",
+          "old"
+        ],
+        "same": [
+          "tie",
+          "tie"
+        ]
+      }
+    }
+  }
+}

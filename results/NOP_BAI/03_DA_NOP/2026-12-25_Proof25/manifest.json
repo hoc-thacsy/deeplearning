@@ -1,0 +1,62 @@
+{
+  "Task2_Proof25": {
+    "file": "NOP_BAI/02_THU_NGHIEM/Task2_Proof25/predictions.json",
+    "sha256": "070245309a3fb2c5f92daa4eeca76720688b29cbab3c2c6f28faa1f5397d8996",
+    "submitted_at": "2026-12-25T00:13:00+07:00",
+    "source": "user_leaderboard_screenshot",
+    "version_source": "user_confirmed",
+    "metric": "macro_f1",
+    "public_score": 0.3779,
+    "micro_f1": 0.4985,
+    "rank": 5,
+    "participants": 15,
+    "first_place": 0.4384,
+    "second_place": 0.416,
+    "third_place": 0.4155,
+    "fourth_place": 0.3813,
+    "base": "Task2_Order24",
+    "base_sha256": "7bf34b4912fa2c2aedb3aa1e0ea3d6b5f31a66a5f90e28699a016d0099a187b3",
+    "base_score": 0.382,
+    "base_micro_f1": 0.5008,
+    "delta_macro": -0.0041,
+    "delta_micro": -0.0023,
+    "rollback": "NOP_BAI/01_TOT_NHAT/Task2_Order24_0.3820/predictions.json",
+    "changed": 7
+  },
+  "Task3_unconfirmed_version": {
+    "submitted_at": "2026-12-24T23:58:00+07:00",
+    "public_score": 0.532,
+    "rank": 4,
+    "participants": 15,
+    "source": "user_leaderboard_screenshot",
+    "file": null,
+    "sha256": null
+  },
+  "before_proof25": {
+    "overall_rank": 4,
+    "mean_rank": 4.0,
+    "task_ranks": [
+      4,
+      4,
+      4
+    ],
+    "scores": [
+      0.9266,
+      0.382,
+      0.532
+    ],
+    "first_place": [
+      0.9473,
+      0.4384,
+      0.5998
+    ],
+    "third_place": [
+      0.9423,
+      0.4155,
+      0.5739
+    ]
+  },
+  "after_proof25": {
+    "overall_rank": null
+  }
+}

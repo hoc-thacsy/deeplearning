@@ -1,0 +1,6 @@
+{
+  "torch": "2.14.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "seconds": 14.04,
+  "peak_mib": 1406.3
+}

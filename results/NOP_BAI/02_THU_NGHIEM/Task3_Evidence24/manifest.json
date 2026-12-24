@@ -1,0 +1,28 @@
+{
+  "base": "Task3_Contrast",
+  "base_sha256": "d81f27a3fdb1ebf7d35a3d18846cdebb5b17d418f1ef36de7a1e94d48feaf165",
+  "base_score": 0.5305,
+  "sha256": "63b668bfe2166cce391422af47c659168d60e19d1e8e01a877969b83ed381504",
+  "public_score": null,
+  "rows": 328,
+  "changed": 8,
+  "by_reason": {
+    "concat": 1,
+    "initials": 2,
+    "take_equal": 2,
+    "empty": 1,
+    "unstable_reader": 1,
+    "verified_reader": 1
+  },
+  "level": 2,
+  "changed_labels": 0,
+  "automatic_flags": 0,
+  "level2_disagreements": {
+    "name": 7,
+    "uniq": 2,
+    "list": 7,
+    "tree": 4,
+    "battle": 8
+  },
+  "changed_among_disagreements": 4
+}

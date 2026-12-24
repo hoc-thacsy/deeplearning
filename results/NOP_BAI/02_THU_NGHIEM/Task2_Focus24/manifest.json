@@ -1,0 +1,25 @@
+{
+  "base": "Task2_Order24",
+  "base_score": 0.382,
+  "base_sha256": "7bf34b4912fa2c2aedb3aa1e0ea3d6b5f31a66a5f90e28699a016d0099a187b3",
+  "rows": 328,
+  "sha256": "997bfb27594aa9657a9e93ec59667e4f4c99cdd2b6915d891dc7a6a08c0dd89f",
+  "public_score": null,
+  "changed": 5,
+  "additions": {
+    "Lỗi vòng lặp": {
+      "before": 20,
+      "added": 3
+    },
+    "Lỗi hard-code": {
+      "before": 11,
+      "added": 2
+    }
+  },
+  "conditional_max_loss": 0.015310077519379845,
+  "filters": [
+    "same compilation success in GCC11 and GCC15 for new CSV labels",
+    "prob2 calls prob1 with literal CSV path and reader opens parameter"
+  ],
+  "generator": "src.experiments.focus24"
+}

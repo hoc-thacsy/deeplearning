@@ -1,0 +1,61 @@
+{
+  "archive_files": 4,
+  "matched": 328,
+  "changes_from_v15": {
+    "dung_tren_2_phan_3": 10,
+    "chu_thich_dung": 1,
+    "dung_het": 1,
+    "du_3_cau": 4,
+    "p1_sai_lam_do": 4
+  },
+  "sample_single_n": 17,
+  "gcc11": {
+    "v4": {
+      "qwk": 0.9515,
+      "mae": 0.2941,
+      "abs>=3": 1
+    },
+    "trees": {
+      "qwk": 0.4243,
+      "mae": 1.9412,
+      "abs>=3": 4
+    },
+    "blend_half": {
+      "qwk": 0.7933,
+      "mae": 1.0588,
+      "abs>=3": 3
+    }
+  },
+  "gcc15": {
+    "v4": {
+      "qwk": 0.9515,
+      "mae": 0.2941,
+      "abs>=3": 1
+    },
+    "trees": {
+      "qwk": 0.6262,
+      "mae": 1.2941,
+      "abs>=3": 2
+    },
+    "blend_half": {
+      "qwk": 0.8527,
+      "mae": 0.7059,
+      "abs>=3": 2
+    }
+  },
+  "rows": 328,
+  "changed": 4,
+  "groups": {
+    "outside": 267,
+    "blocked": 38,
+    "review": 2,
+    "agree": 21
+  },
+  "sha256": "7da6732fbc036f817c9536149704c3212ace27f0c340b7eccdc8acb363a9f2f3",
+  "base_sha256": "3b0e9547445391e660b8441826612426cae4d9a47b977820524f63c7e56fa18b",
+  "base": "Task1_Claude_V4",
+  "base_score": 0.9283,
+  "public_score": null,
+  "conditional_qwk_ceiling": 0.9298843188548453,
+  "recommendation": "audit_only"
+}

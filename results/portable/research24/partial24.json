@@ -1,0 +1,578 @@
+{
+  "seed": [
+    7,
+    17,
+    27,
+    37,
+    47
+  ],
+  "steps": 60,
+  "model": "Qwen/Qwen2.5-Coder-0.5B",
+  "revision": "8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301",
+  "labels": [
+    "Lỗi biên dịch",
+    "Lỗi nhập/xuất",
+    "Lỗi logic",
+    "Lỗi vòng lặp",
+    "Lỗi mảng/chuỗi",
+    "Lỗi hàm",
+    "Lỗi edge case",
+    "Lỗi thuật toán",
+    "Lỗi hard-code",
+    "Lỗi style"
+  ],
+  "split": "hold one entire assignment family out, real and simulated",
+  "results": {
+    "original": {
+      "mean": {
+        "macro": 0.31493,
+        "micro": 0.37539,
+        "edge_fp": 0.0
+      },
+      "runs": [
+        {
+          "macro": 0.33117,
+          "micro": 0.38462,
+          "fp": 43,
+          "fn": 21,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.3217,
+          "micro": 0.37624,
+          "fp": 41,
+          "fn": 22,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.3042,
+          "micro": 0.38095,
+          "fp": 44,
+          "fn": 21,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.299,
+          "micro": 0.35514,
+          "fp": 47,
+          "fn": 22,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.31858,
+          "micro": 0.38,
+          "fp": 40,
+          "fn": 22,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        }
+      ]
+    },
+    "exclude_listB": {
+      "mean": {
+        "macro": 0.328702,
+        "micro": 0.385882,
+        "edge_fp": 0.0
+      },
+      "runs": [
+        {
+          "macro": 0.34546,
+          "micro": 0.39604,
+          "fp": 40,
+          "fn": 21,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.30255,
+          "micro": 0.38,
+          "fp": 40,
+          "fn": 22,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.30904,
+          "micro": 0.35714,
+          "fp": 51,
+          "fn": 21,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.33866,
+          "micro": 0.39623,
+          "fp": 44,
+          "fn": 20,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.3478,
+          "micro": 0.4,
+          "fp": 39,
+          "fn": 21,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        }
+      ]
+    },
+    "fixed": {
+      "mean": {
+        "macro": 0.30742,
+        "micro": 0.367522,
+        "edge_fp": 0.0
+      },
+      "runs": [
+        {
+          "macro": 0.31518,
+          "micro": 0.35849,
+          "fp": 46,
+          "fn": 22,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.28597,
+          "micro": 0.35294,
+          "fp": 43,
+          "fn": 23,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.30027,
+          "micro": 0.35514,
+          "fp": 47,
+          "fn": 22,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.31656,
+          "micro": 0.375,
+          "fp": 37,
+          "fn": 23,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.31912,
+          "micro": 0.39604,
+          "fp": 40,
+          "fn": 21,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        }
+      ]
+    },
+    "dense": {
+      "mean": {
+        "macro": 0.311658,
+        "micro": 0.36758,
+        "edge_fp": 0.0
+      },
+      "runs": [
+        {
+          "macro": 0.30882,
+          "micro": 0.38095,
+          "fp": 44,
+          "fn": 21,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.31284,
+          "micro": 0.36364,
+          "fp": 49,
+          "fn": 21,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.31725,
+          "micro": 0.36538,
+          "fp": 44,
+          "fn": 22,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.3248,
+          "micro": 0.37931,
+          "fp": 53,
+          "fn": 19,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.29458,
+          "micro": 0.34862,
+          "fp": 49,
+          "fn": 22,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        }
+      ]
+    },
+    "masked": {
+      "mean": {
+        "macro": 0.314376,
+        "micro": 0.404108,
+        "edge_fp": 0.0
+      },
+      "runs": [
+        {
+          "macro": 0.28077,
+          "micro": 0.37383,
+          "fp": 46,
+          "fn": 21,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.2845,
+          "micro": 0.4,
+          "fp": 39,
+          "fn": 21,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.34797,
+          "micro": 0.40777,
+          "fp": 41,
+          "fn": 20,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.2977,
+          "micro": 0.41176,
+          "fp": 40,
+          "fn": 20,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.36094,
+          "micro": 0.42718,
+          "fp": 40,
+          "fn": 19,
+          "edge_fp": 0,
+          "algo": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        }
+      ]
+    },
+    "asymmetric": {
+      "mean": {
+        "macro": 0.293226,
+        "micro": 0.380666,
+        "edge_fp": 1.6
+      },
+      "runs": [
+        {
+          "macro": 0.30278,
+          "micro": 0.38983,
+          "fp": 54,
+          "fn": 18,
+          "edge_fp": 1,
+          "algo": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.29396,
+          "micro": 0.37607,
+          "fp": 54,
+          "fn": 19,
+          "edge_fp": 1,
+          "algo": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.28175,
+          "micro": 0.37705,
+          "fp": 58,
+          "fn": 18,
+          "edge_fp": 2,
+          "algo": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.29952,
+          "micro": 0.38333,
+          "fp": 56,
+          "fn": 18,
+          "edge_fp": 2,
+          "algo": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        },
+        {
+          "macro": 0.28812,
+          "micro": 0.37705,
+          "fp": 58,
+          "fn": 18,
+          "edge_fp": 2,
+          "algo": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          }
+        }
+      ]
+    }
+  },
+  "rows": 516,
+  "counts": [
+    23,
+    84,
+    288,
+    90,
+    49,
+    83,
+    18,
+    28,
+    73,
+    91
+  ],
+  "checkpoint_seed": 7,
+  "checkpoint_mode": "masked",
+  "sha256": "9833c4d2013b311100965d0e016f7aeb8e7e44ca0b5edbe602edfd7b021ae822",
+  "public_score": null
+}

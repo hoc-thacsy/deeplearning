@@ -81,3 +81,35 @@ __pycache__/
 !/results/NOP_BAI/03_DA_NOP/2026-12-20*/*.zip
 !/results/NOP_BAI/03_DA_NOP/2026-12-23_GIAM_DIEM/Task2_Hybrid2_0.3676.KHONG_NOP.json
 !/results/NOP_BAI/03_DA_NOP/2026-12-23_GIAM_DIEM/Task3_Hybrid3_0.5198.KHONG_NOP.json
+
+# Small local training result. Exclude source, raw features and base weights.
+!/results/portable/diagnosis24/
+!/results/portable/diagnosis24/adapter.safetensors
+!/results/portable/diagnosis24/report.json
+!/results/portable/diagnosis24/review.json
+!/results/portable/diagnosis24/gemini.json
+!/results/portable/diagnosis24/debate.json
+!/results/portable/diagnosis24/debate_checks.json
+!/results/portable/diagnosis24/dual24.json
+
+# Reviewed offline metrics and small adapters, no activation caches or API session IDs.
+!/results/portable/research24/
+!/results/portable/research24/checks.json
+!/results/portable/research24/research.json
+!/results/portable/research24/environment.json
+!/results/portable/research24/partial24.json
+!/results/portable/research24/size24.json
+!/results/portable/research24/transfer24.json
+!/results/portable/research24/partial24.safetensors
+!/results/portable/research24/exclude_listB.safetensors
+!/results/portable/research24/inference.json
+!/results/portable/research24/blind24.json
+
+# Aggregated 25 December comparisons, with no raw compiler traces or course inputs.
+!/results/portable/next25/
+!/results/portable/next25/contrast.json
+!/results/portable/next25/summary.json
+!/results/portable/next25/blind.json
+!/results/portable/next25/consultation.json
+!/results/portable/next25/individual.json
+!/results/portable/next25/reader.json

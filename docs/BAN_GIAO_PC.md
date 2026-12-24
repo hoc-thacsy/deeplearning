@@ -1,6 +1,16 @@
-# Bàn giao cho máy khác · 23/12/2026
+# Bàn giao cho máy khác · 25/12/2026
 
-**Task 1, 23/12 lúc 16:28** · Bản **đang nộp trên bảng là Claude V6 · 0,9266**, hạng 4/15 (`claude/NOP_BAI/Task1_v6`, SHA-256 `81abf0c0d0eb`). Bản **tốt nhất vẫn là Claude V4 · 0,9283** (`3b0e95474453`), cần nộp lại khi còn lượt. Các dòng ghi Task 1 V15 bên dưới là mốc cũ. [Đủ các lượt Task 1](TASK1_CLAUDE_23_12.md).
+**25/12 lúc 00:13 · [Proof25 giảm còn 0,3779, hạng 5/15](THU_NGHIEM_25_12.md).** Nếu chưa khôi phục và còn lượt, nộp lại [Task 2 Order24 · 0,3820](../results/NOP_BAI/01_TOT_NHAT/Task2_Order24_0.3820/predictions.json). Không nộp lại Proof25. Giữ Task 3 ở 0,5320, chưa xác định tệp. Kiểm tra bằng `python3 -S -m src.handoff`.
+
+## Lịch sử đến ngày 24/12
+
+**24/12 · [Deep Research và kết quả thử trên cả ba task](NGHIEN_CUU_24_12.md).** Giữ lượt nộp. Hai bộ trọng số LoRA đã được lưu riêng. Task 3 Evidence24 thay 8 phản hồi mức 2 và chưa có điểm public.
+
+**24/12 · [Đối thoại Codex và Gemini Pro, kiểm tra ba task](PHAN_BIEN_3_TASK_24_12.md).**
+
+**24/12/2026 lúc 22:24 · Task 2 hạng 4/15.** Giữ [Order24 · 0,3820](../results/NOP_BAI/01_TOT_NHAT/Task2_Order24_0.3820/predictions.json). Chỉ thử [Focus24](../results/NOP_BAI/02_THU_NGHIEM/Task2_Focus24/predictions.json) nếu còn lượt khôi phục. [Trang hỏi Gemini, phản biện và kiểm chứng](GEMINI_24_12.md) · [Huấn luyện LoRA và ba task](THU_NGHIEM_24_12.md).
+
+**Task 1, 23/12 lúc 16:28** · Bản **đang nộp trên bảng là Claude V6 · 0,9266**, hạng 4/15 (`claude/NOP_BAI/Task1_v6`, SHA-256 `81abf0c0d0eb`). Bản **tốt nhất vẫn là Claude V4 · 0,9283** (`3b0e95474453`). Cần rà việc tính điểm P1 trước khi chọn bản cuối. Các dòng ghi Task 1 V15 bên dưới là mốc cũ. [Đủ các lượt Task 1](TASK1_CLAUDE_23_12.md).
 
 **Task 2 và 3, 23/12 lúc 16:37** · Cả hai bản Contrast đã nộp và cùng hạng 4/15. Tiếp tục từ [Task 2 Contrast 0,3798](../results/NOP_BAI/01_TOT_NHAT/Task2_Contrast_0.3798/predictions.json) và [Task 3 Contrast 0,5305](../results/NOP_BAI/01_TOT_NHAT/Task3_Contrast_0.5305/predictions.json). Task 3 bằng Hybrid 2. [So sánh, thử nghiệm và hướng tiếp](DOI_CHUNG_LOC_TRUNG.md). Chạy `python -m src.contrast_archive` để kiểm tra ngay sau khi lấy mã.
 

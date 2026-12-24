@@ -1,5 +1,15 @@
 # Chấm bài C++ và phản hồi tiếng Việt
 
+**25/12 lúc 00:13 · [Proof25 giảm còn 0,3779, hạng 5/15](docs/THU_NGHIEM_25_12.md).** Nếu chưa khôi phục và còn lượt, nộp lại [Task 2 Order24 · 0,3820](results/NOP_BAI/01_TOT_NHAT/Task2_Order24_0.3820/predictions.json). Không nộp lại Proof25. Giữ Task 3 ở 0,5320, chưa xác định tệp. Kiểm tra bằng `python3 -S -m src.handoff`.
+
+## Lịch sử đến ngày 24/12
+
+**24/12 · [Deep Research và kết quả thử trên cả ba task](docs/NGHIEN_CUU_24_12.md).** Giữ lượt nộp. Hai bộ trọng số LoRA đã được lưu riêng. Task 3 Evidence24 thay 8 phản hồi mức 2 và chưa có điểm public.
+
+**24/12 · [Đối thoại Codex và Gemini Pro, kiểm tra ba task](docs/PHAN_BIEN_3_TASK_24_12.md).**
+
+**24/12/2026 lúc 22:24 · Task 2 hạng 4/15.** Giữ [Order24 · 0,3820](results/NOP_BAI/01_TOT_NHAT/Task2_Order24_0.3820/predictions.json). Chỉ thử [Focus24](results/NOP_BAI/02_THU_NGHIEM/Task2_Focus24/predictions.json) nếu còn lượt khôi phục. [Trang hỏi Gemini, phản biện và kiểm chứng](docs/GEMINI_24_12.md) · [Huấn luyện LoRA và ba task](docs/THU_NGHIEM_24_12.md).
+
 **Máy mới** · [Đọc bàn giao và kế hoạch cho từng task](docs/BAN_GIAO_PC.md). Chạy `python -m src.handoff` từ gốc dự án để xác minh bộ kết quả và xem đường dẫn trên máy này. Chỉ cần Python 3.10 trở lên.
 
 > **23/12/2026 lúc 16:37** · Task 2 Contrast đạt 0,3798 (Micro-F1 0,5000), Task 3 Contrast đạt 0,5305. Cả hai hạng 4/15. [Điểm, tệp và hướng tiếp theo](docs/DOI_CHUNG_LOC_TRUNG.md). [Task 1 Claude V4](docs/TASK1_CLAUDE_23_12.md) đạt 0,9283.

@@ -1,0 +1,244 @@
+{
+  "task1": {
+    "sample": {
+      "v4": {
+        "qwk": 0.9285,
+        "mae": 0.5625,
+        "abs>=3": 3
+      },
+      "v6": {
+        "qwk": 0.9772,
+        "mae": 0.2188,
+        "abs>=3": 1
+      },
+      "gate24": {
+        "qwk": 0.8379,
+        "mae": 0.8438,
+        "abs>=3": 4
+      }
+    },
+    "blocked_sample_scores": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      6,
+      7,
+      9
+    ],
+    "public": {
+      "outside": 267,
+      "blocked": 38,
+      "review": 2,
+      "agree": 21
+    },
+    "fields_among_agree": {
+      "both": 11,
+      "neither": 10
+    },
+    "masking_later_functions_on_blocked": {
+      "v4": {
+        "2->1": 4
+      },
+      "v6": {
+        "2->1": 5
+      }
+    }
+  },
+  "task2": {
+    "support": {
+      "Lỗi biên dịch": {
+        "synthetic": 17,
+        "real": 6,
+        "parents": 15
+      },
+      "Lỗi nhập/xuất": {
+        "synthetic": 73,
+        "real": 2,
+        "parents": 8
+      },
+      "Lỗi logic": {
+        "synthetic": 276,
+        "real": 12,
+        "parents": 15
+      },
+      "Lỗi vòng lặp": {
+        "synthetic": 84,
+        "real": 6,
+        "parents": 10
+      },
+      "Lỗi mảng/chuỗi": {
+        "synthetic": 48,
+        "real": 1,
+        "parents": 7
+      },
+      "Lỗi hàm": {
+        "synthetic": 78,
+        "real": 5,
+        "parents": 8
+      },
+      "Lỗi edge case": {
+        "synthetic": 0,
+        "real": 0,
+        "parents": 0
+      },
+      "Lỗi thuật toán": {
+        "synthetic": 6,
+        "real": 4,
+        "parents": 1
+      },
+      "Lỗi hard-code": {
+        "synthetic": 70,
+        "real": 3,
+        "parents": 7
+      },
+      "Lỗi style": {
+        "synthetic": 89,
+        "real": 2,
+        "parents": 14
+      }
+    },
+    "metrics": {
+      "parent_oof": {
+        "syntax": {
+          "macro": 0.32927,
+          "micro": 0.38108,
+          "fp": 1090,
+          "fn": 310
+        },
+        "full": {
+          "macro": 0.62373,
+          "micro": 0.77511,
+          "fp": 253,
+          "fn": 112
+        },
+        "rules_v5_dev": {
+          "macro": 0.57869,
+          "micro": 0.6928,
+          "fp": 176,
+          "fn": 255
+        }
+      },
+      "synthetic_to_real": {
+        "syntax": {
+          "macro": 0.23207,
+          "micro": 0.27143,
+          "fp": 80,
+          "fn": 22
+        },
+        "full": {
+          "macro": 0.49335,
+          "micro": 0.54717,
+          "fp": 36,
+          "fn": 12
+        },
+        "rules_v5_dev": {
+          "macro": 0.7034,
+          "micro": 0.81818,
+          "fp": 11,
+          "fn": 5
+        }
+      },
+      "leave_kind_out": {
+        "syntax": {
+          "macro": 0.23727,
+          "micro": 0.31193,
+          "fp": 51,
+          "fn": 24
+        },
+        "full": {
+          "macro": 0.38582,
+          "micro": 0.48,
+          "fp": 35,
+          "fn": 17
+        },
+        "rules_v5_dev": {
+          "macro": 0.7034,
+          "micro": 0.81818,
+          "fp": 11,
+          "fn": 5
+        }
+      }
+    },
+    "focus": {
+      "macro_upper_delta_by_correct_loop_and_hard": {
+        "0+0": 0.0,
+        "0+1": 0.0142857,
+        "0+2": 0.0266667,
+        "1+0": 0.0083333,
+        "1+1": 0.022619,
+        "1+2": 0.035,
+        "2+0": 0.016,
+        "2+1": 0.0302857,
+        "2+2": 0.0426667,
+        "3+0": 0.0230769,
+        "3+1": 0.0373626,
+        "3+2": 0.0497436
+      }
+    },
+    "prefix_control": {
+      "total": 468,
+      "proposed_wrong": 440
+    }
+  },
+  "task3": {
+    "brief_text_changes": 76,
+    "label_disagreements_by_level": {
+      "Task2_Order24_0.3820": {
+        "2": 28,
+        "1": 17,
+        "3": 10
+      },
+      "Task2_Focus24": {
+        "2": 30,
+        "1": 17,
+        "3": 10
+      }
+    },
+    "synthetic_pairs": {
+      "gemini-2.5-flash-lite": {
+        "first": {
+          "A1": "B",
+          "A2": "B",
+          "A3": "B",
+          "A4": "A",
+          "A5": "B",
+          "A6": "A"
+        },
+        "reverse_normalized": {
+          "A1": "B",
+          "A2": "A",
+          "A3": "B",
+          "A4": "A",
+          "A5": "A",
+          "A6": "A"
+        },
+        "consistent": 4,
+        "controls_correct_both": 3
+      },
+      "gemini-3.1-flash-lite": {
+        "first": {
+          "A1": "T",
+          "A2": "A",
+          "A3": "B",
+          "A4": "A",
+          "A5": "A",
+          "A6": "A"
+        },
+        "reverse_normalized": {
+          "A1": "A",
+          "A2": "A",
+          "A3": "B",
+          "A4": "A",
+          "A5": "A",
+          "A6": "A"
+        },
+        "consistent": 5,
+        "controls_correct_both": 4
+      }
+    }
+  },
+  "calls": 11,
+  "reported_tokens": 29896
+}
